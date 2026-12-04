@@ -16,7 +16,9 @@
         "Excel",
         "pytest"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html"
+      }
     },
     {
       "id": "accounting-budget-variance",
@@ -34,7 +36,9 @@
         "Excel",
         "pytest"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html"
+      }
     },
     {
       "id": "accounting-receivables-aging",
@@ -52,7 +56,9 @@
         "Excel",
         "pytest"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html"
+      }
     },
     {
       "id": "accounting-hisabati-pro",
@@ -176,7 +182,9 @@
         "Jupyter",
         "pytest"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html"
+      }
     },
     {
       "id": "data-branch-vs-target",
@@ -195,7 +203,9 @@
         "Excel",
         "pytest"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html"
+      }
     },
     {
       "id": "data-telco-churn",
@@ -214,7 +224,9 @@
         "pandas",
         "Jupyter"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html"
+      }
     },
     {
       "id": "data-noor-sales-analysis",
@@ -296,7 +308,9 @@
         "Excel",
         "Python"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html"
+      }
     },
     {
       "id": "ecom-orders-inventory",
@@ -314,7 +328,9 @@
         "SQLite",
         "Excel"
       ],
-      "links": {}
+      "links": {
+        "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html"
+      }
     },
     {
       "id": "ecom-dukkan",
