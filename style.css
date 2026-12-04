@@ -51,3 +51,20 @@ html[dir=rtl] .card .tag{letter-spacing:0;text-transform:none}
 .foot{padding:40px 20px;color:var(--mute);font-size:.9rem}
 a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 @media(max-width:560px){.nav{display:none}.hero{padding-top:36px}.btn{flex:1 1 auto;text-align:center}}
+.flag{margin:8px 0 4px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r);padding:18px 20px}
+html[dir=rtl] .flag{border-left:1px solid var(--line);border-right:4px solid var(--brand)}
+.flag-kicker{margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-d)}
+html[dir=rtl] .flag-kicker{letter-spacing:0;text-transform:none}
+.flag h2{margin:0 0 8px;font-size:clamp(1.15rem,3.4vw,1.5rem);line-height:1.3}
+.flag-num{margin:0 0 16px;color:var(--mute);font-size:1rem;max-width:46rem}
+.card .src{margin:0;font-size:.78rem;color:#6b7c86}
+.card .login{margin:.1rem 0 0;font-size:.78rem;color:#52636d}
+.section.sub{font-size:1.25rem;margin-top:30px}
+.archive{list-style:none;padding:0;margin:0;display:grid;gap:2px;border-top:1px solid var(--line)}
+.archive li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.archive .aname{font-weight:600;text-decoration:none;color:var(--ink);flex:1 1 14rem}
+.archive .aname:hover{color:var(--brand-d);text-decoration:underline}
+.archive .afield,.archive .asrc{font-size:.78rem;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 9px}
+.archive .amore{display:flex;gap:10px;font-size:.85rem}
+.archive .amore a{color:var(--brand-d);text-decoration:none}
+.archive .amore a:hover{text-decoration:underline}

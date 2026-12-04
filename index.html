@@ -14,6 +14,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top" data-i18n="brand">Moamen Altanahy</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#flagship" data-i18n="nav_work">Work</a>
       <a href="#projects" data-i18n="nav_projects">Projects</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
@@ -33,7 +34,19 @@
       <div class="cta">
         <a class="btn primary" href="mailto:moamen2006computer@gmail.com" data-i18n="cta_email">Email me</a>
         <a class="btn" href="https://github.com/moamen-altanahy" rel="noopener" data-i18n="cta_github">GitHub profile</a>
-        <a class="btn ghost" href="#projects" data-i18n="cta_projects">See projects</a>
+        <a class="btn ghost" href="#projects" data-i18n="cta_projects">See all 18 projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="flagship" class="wrap">
+    <div class="flag">
+      <p class="flag-kicker" data-i18n="flag_kicker">Flagship project</p>
+      <h2 data-i18n="flag_name">Coach Analyzer: Premier League managers</h2>
+      <p class="flag-num" data-i18n="flag_num">521 manager stints across 306 coaches at 51 clubs, every figure computed from one public Wikipedia table.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://coach-analyzer.vercel.app" rel="noopener" data-i18n="flag_open">Open the app</a>
+        <a class="btn ghost" href="https://github.com/moamen-altanahy/coach-analyzer-api" rel="noopener" data-i18n="flag_code">Code on GitHub</a>
       </div>
     </div>
   </section>
@@ -47,9 +60,12 @@
 
   <section id="projects" class="wrap">
     <h2 class="section" data-i18n="projects_h">Projects</h2>
-    <p class="note" data-i18n="projects_note">18 practice projects built on sample or public data. They are not client work.</p>
+    <p class="note" data-i18n="projects_note">18 practice projects, each with a working demo and open-source code. Five run on real public datasets; the other thirteen run on sample data generated inside the project.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
+    <h2 class="section sub" data-i18n="archive_h">The other projects</h2>
+    <p class="note" data-i18n="archive_note">Thirteen more, same standard: each one opens a working page or its code.</p>
+    <ul class="archive" id="archive"></ul>
     <noscript><p>This page needs JavaScript to list the projects. Code and profile: <a href="https://github.com/moamen-altanahy">github.com/moamen-altanahy</a></p></noscript>
   </section>
 
@@ -63,6 +79,6 @@
   </section>
 </main>
 <footer class="wrap foot"><span data-i18n="footer">Moamen Altanahy. Egypt. Remote only.</span></footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

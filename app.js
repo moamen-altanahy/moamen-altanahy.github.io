@@ -1,27 +1,43 @@
 (function(){
   var T={
-    en:{brand:"Moamen Altanahy",nav_projects:"Projects",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
+    en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
       role:"Third-year Business Information Systems student in Egypt, working remotely in accounting, web development, data analysis and e-commerce.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See projects",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 18 projects",
+      flag_kicker:"Flagship project",
+      flag_name:"Coach Analyzer: Premier League managers",
+      flag_num:"521 manager stints across 306 coaches at 51 clubs, every figure computed from one public Wikipedia table.",
+      flag_open:"Open the app",flag_code:"Code on GitHub",
       f_accounting:"Accounting",f_accounting_d:"Bookkeeping, financial statements, variance and receivables analysis.",
       f_web:"Web development",f_web_d:"Responsive sites and web apps in HTML, CSS, JavaScript and Python.",
       f_data:"Data analysis",f_data_d:"Cleaning, analysis and reporting with Python, SQL and Excel.",
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
-      projects_h:"Projects",projects_note:"18 projects built on real public datasets, each with a live demo and open-source code.",
+      projects_h:"Projects",
+      projects_note:"18 practice projects, each with a working demo and open-source code. Five run on real public datasets; the other thirteen run on sample data generated inside the project.",
+      archive_h:"The other projects",archive_note:"Thirteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",
-      practice:"Practice project",live:"Live app",demo:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code on GitHub",
+      live:"Live app",demo:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
+      data_public:"Data: real public dataset",data_sample:"Data: sample data generated in the project",
+      src_public:"public dataset",src_sample:"sample data",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
-    ar:{brand:"مؤمن الطناحي",nav_projects:"المشاريع",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
+    ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
       role:"طالب في السنة الثالثة بنظم المعلومات الإدارية في مصر، أعمل عن بعد في المحاسبة وتطوير المواقع وتحليل البيانات والتجارة الإلكترونية.",
-      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع",
+      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الثمانية عشر",
+      flag_kicker:"المشروع الرئيسي",
+      flag_name:"Coach Analyzer: مدربو الدوري الإنجليزي",
+      flag_num:"521 فترة تدريب لـ306 مدربين في 51 ناديًا، وكل رقم محسوب من جدول عام واحد على ويكيبيديا.",
+      flag_open:"افتح التطبيق",flag_code:"الكود على GitHub",
       f_accounting:"المحاسبة",f_accounting_d:"مسك الدفاتر والقوائم المالية وتحليل الانحرافات والمديونيات.",
       f_web:"تطوير المواقع",f_web_d:"مواقع وتطبيقات ويب متجاوبة بـ HTML وCSS وJavaScript وPython.",
       f_data:"تحليل البيانات",f_data_d:"تنظيف البيانات وتحليلها وإعداد التقارير بـ Python وSQL وExcel.",
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
-      projects_h:"المشاريع",projects_note:"18 مشروعًا مبنيًا على بيانات عامة حقيقية، كل واحد بعرض حي وكود مفتوح المصدر.",
+      projects_h:"المشاريع",
+      projects_note:"18 مشروعًا تدريبيًا، كل واحد بعرض يعمل وكود مفتوح المصدر. خمسة منها على بيانات عامة حقيقية، والثلاثة عشر الباقية على بيانات نموذجية مولّدة داخل المشروع.",
+      archive_h:"بقية المشاريع",archive_note:"ثلاثة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",
-      practice:"مشروع تدريبي",live:"التطبيق المباشر",demo:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود على GitHub",
+      live:"التطبيق المباشر",demo:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
+      data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_sample:"البيانات: بيانات نموذجية مولّدة داخل المشروع",
+      src_public:"بيانات عامة",src_sample:"بيانات نموذجية",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
@@ -32,22 +48,25 @@
 
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
   function link(href,cls,text){var a=el("a",cls,text);a.href=href;a.rel="noopener";return a;}
+  function primary(p){var L=p.links||{};return L.demo||L.report||L.live||L.repo||"#";}
 
   function renderFilters(){
     var box=document.getElementById("filters");box.textContent="";
     ["all"].concat(FIELDS).forEach(function(f){
       var b=el("button","chip",T[lang][f]);b.type="button";b.setAttribute("aria-pressed",String(filter===f));
-      b.onclick=function(){filter=f;renderFilters();renderGrid();};box.appendChild(b);
+      b.onclick=function(){filter=f;renderFilters();renderGrid();renderArchive();};box.appendChild(b);
     });
   }
+  function shown(){return projects.filter(function(p){return filter==="all"||p.field===filter;});}
   function renderGrid(){
     var g=document.getElementById("grid");g.textContent="";
-    projects.filter(function(p){return filter==="all"||p.field===filter;}).forEach(function(p){
+    shown().filter(function(p){return p.flagship;}).forEach(function(p){
       var c=el("article","card");
       c.appendChild(el("span","tag",T[lang][p.field]));
       c.appendChild(el("h3",null,p.name[lang]));
       c.appendChild(el("p",null,p.summary[lang]));
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
+      c.appendChild(el("p","src",T[lang]["data_"+p.data]));
       var L=p.links||{},acts=el("div","acts");
       if(L.demo)acts.appendChild(link(L.demo,"live",T[lang].demo));
       if(L.report)acts.appendChild(link(L.report,(L.demo?"":"live"),T[lang].report));
@@ -57,8 +76,24 @@
       if(L.repo)acts.appendChild(link(L.repo,"",T[lang].repo));
       if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
       if(acts.children.length)c.appendChild(acts);
-      if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.style.cssText="font-size:.78rem;color:#52636d;margin:.5rem 0 0";c.appendChild(nt);}
+      if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.className="login";c.appendChild(nt);}
       g.appendChild(c);
+    });
+    if(!g.children.length)g.appendChild(el("p","note",T[lang].archive_note));
+  }
+  function renderArchive(){
+    var ul=document.getElementById("archive");ul.textContent="";
+    shown().filter(function(p){return !p.flagship;}).forEach(function(p){
+      var li=el("li");
+      var a=link(primary(p),"aname",p.name[lang]);li.appendChild(a);
+      li.appendChild(el("span","afield",T[lang][p.field]));
+      li.appendChild(el("span","asrc",T[lang]["src_"+p.data]));
+      var L=p.links||{},more=el("span","amore");
+      if(L.report&&L.demo)more.appendChild(link(L.report,"",T[lang].report));
+      if(L.repo)more.appendChild(link(L.repo,"",T[lang].repo));
+      if(L.fullApp)more.appendChild(link(L.fullApp,"",T[lang].fullapp));
+      li.appendChild(more);
+      ul.appendChild(li);
     });
   }
   function apply(){
@@ -66,12 +101,12 @@
     document.title=T[lang].title;
     document.querySelectorAll("[data-i18n]").forEach(function(n){var k=n.getAttribute("data-i18n");if(T[lang][k])n.textContent=T[lang][k];});
     document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang));});
-    renderFilters();renderGrid();
+    renderFilters();renderGrid();renderArchive();
   }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();})
+  fetch("projects.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
 })();

@@ -20,7 +20,9 @@
     "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html",
     "demo": "https://daftar-murex-xi.vercel.app",
     "repo": "https://github.com/moamen-altanahy/daftar"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "accounting-budget-variance",
@@ -40,7 +42,9 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "accounting-receivables-aging",
@@ -60,7 +64,9 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "accounting-hisabati-pro",
@@ -85,7 +91,9 @@
      "en": "Demo login: demo@example.com / Demo-2026-Hisabati",
      "ar": "بيانات الدخول: demo@example.com / Demo-2026-Hisabati"
     }
-   }
+   },
+   "data": "sample",
+   "flagship": true
   },
   {
    "id": "web-zaafaran",
@@ -105,7 +113,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/zaafaran/"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "web-lamsa-salon",
@@ -125,7 +135,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/lamsa-salon/"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "web-sakana",
@@ -145,7 +157,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/sakana/"
-   }
+   },
+   "data": "sample",
+   "flagship": true
   },
   {
    "id": "web-lyaqati",
@@ -165,7 +179,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/lyaqati/"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "data-online-retail",
@@ -188,7 +204,9 @@
     "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
     "demo": "https://moamen-altanahy.github.io/online-retail-sales-analysis/",
     "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis"
-   }
+   },
+   "data": "public",
+   "flagship": true
   },
   {
    "id": "data-branch-vs-target",
@@ -211,7 +229,9 @@
     "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
     "demo": "https://moamen-altanahy.github.io/branch-sales-vs-target/",
     "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
-   }
+   },
+   "data": "public",
+   "flagship": false
   },
   {
    "id": "data-telco-churn",
@@ -234,7 +254,9 @@
     "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
     "demo": "https://moamen-altanahy.github.io/telco-churn-prediction/",
     "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
-   }
+   },
+   "data": "public",
+   "flagship": false
   },
   {
    "id": "data-noor-sales-analysis",
@@ -255,7 +277,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/noor-sales-dashboard/"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "data-coach-analyzer",
@@ -280,7 +304,9 @@
    "links": {
     "repo": "https://github.com/moamen-altanahy/coach-analyzer-api",
     "demo": "https://coach-analyzer.vercel.app"
-   }
+   },
+   "data": "public",
+   "flagship": true
   },
   {
    "id": "ecom-bazaar-el-nil",
@@ -300,7 +326,9 @@
    ],
    "links": {
     "demo": "https://moamen-altanahy.github.io/demos/bazaar-el-nil/"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "ecom-pricing-study",
@@ -319,7 +347,9 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html"
-   }
+   },
+   "data": "public",
+   "flagship": false
   },
   {
    "id": "ecom-orders-inventory",
@@ -339,7 +369,9 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html"
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "ecom-dukkan",
@@ -364,7 +396,9 @@
      "en": "Test account: liveda6a4cba / verify-pass-2026",
      "ar": "حساب تجريبي: liveda6a4cba / verify-pass-2026"
     }
-   }
+   },
+   "data": "sample",
+   "flagship": false
   },
   {
    "id": "ecom-noor-store",
@@ -390,7 +424,9 @@
      "en": "Demo login: demo@noorstore.app / NoorDemo2026 (store: /store, accounting: /admin)",
      "ar": "بيانات الدخول التجريبية: demo@noorstore.app / NoorDemo2026 (المتجر: /store، المحاسبة: /admin)"
     }
-   }
+   },
+   "data": "sample",
+   "flagship": true
   }
  ]
 }
