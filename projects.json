@@ -1,80 +1,362 @@
 {
   "projects": [
-    {"id":"accounting-small-store","field":"accounting",
-     "name":{"en":"Small Store Accounting System","ar":"نظام محاسبة لمحل صغير"},
-     "summary":{"en":"Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.","ar":"قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ."},
-     "stack":["Python","Excel","pytest"],"links":{}},
-    {"id":"accounting-budget-variance","field":"accounting",
-     "name":{"en":"Budget vs Actual: Variance Analysis","ar":"الموازنة مقابل الفعلي: تحليل الانحرافات"},
-     "summary":{"en":"Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.","ar":"ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية."},
-     "stack":["Python","Excel","pytest"],"links":{}},
-    {"id":"accounting-receivables-aging","field":"accounting",
-     "name":{"en":"Receivables Aging and Collection Priorities","ar":"أعمار الديون وأولويات التحصيل"},
-     "summary":{"en":"Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.","ar":"فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."},
-     "stack":["Python","Excel","pytest"],"links":{}},
-    {"id":"accounting-hisabati-pro","field":"accounting",
-     "name":{"en":"Hisabati Pro Accounting System","ar":"حسابي برو للمحاسبة"},
-     "summary":{"en":"Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.","ar":"لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-
-    {"id":"web-zaafaran","field":"web",
-     "name":{"en":"Zaafaran Restaurant: Menu and Order Cart","ar":"مطعم زعفران: المنيو وسلة الطلب"},
-     "summary":{"en":"Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.","ar":"منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-    {"id":"web-lamsa-salon","field":"web",
-     "name":{"en":"Lamsa Salon: Appointment Booking","ar":"كوافير لمسة: حجز المواعيد"},
-     "summary":{"en":"Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.","ar":"مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-    {"id":"web-sakana","field":"web",
-     "name":{"en":"Sakana: Property Search and Compare","ar":"سكنى: بحث ومقارنة العقارات"},
-     "summary":{"en":"Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.","ar":"عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-    {"id":"web-lyaqati","field":"web",
-     "name":{"en":"Lyaqati: Fitness App Landing Page","ar":"ليّاقتي: صفحة هبوط لتطبيق لياقة"},
-     "summary":{"en":"Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.","ar":"صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-
-    {"id":"data-online-retail","field":"data",
-     "name":{"en":"E-commerce Sales Analysis: Online Retail II","ar":"تحليل مبيعات التجارة الإلكترونية: Online Retail II"},
-     "summary":{"en":"Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most.","ar":"تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم."},
-     "stack":["Python","pandas","Jupyter","pytest"],"links":{}},
-    {"id":"data-branch-vs-target","field":"data",
-     "name":{"en":"Branch Sales vs Target: Monthly Review","ar":"مبيعات الفروع مقابل المستهدف: مراجعة شهرية"},
-     "summary":{"en":"One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook.","ar":"مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية."},
-     "stack":["Python","pandas","Excel","pytest"],"links":{}},
-    {"id":"data-telco-churn","field":"data",
-     "name":{"en":"Customer Churn Analysis: Telco","ar":"تحليل فقدان العملاء: شركة اتصالات"},
-     "summary":{"en":"Churn classifier on IBM's public Telco sample with a leakage audit, a baseline, model comparison and a cost-based threshold.","ar":"نموذج تصنيف لفقدان العملاء على عينة IBM العامة، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."},
-     "stack":["Python","scikit-learn","pandas","Jupyter"],"links":{}},
-    {"id":"data-noor-sales-analysis","field":"data",
-     "name":{"en":"Noor Store Sales Data Analysis","ar":"تحليل بيانات مبيعات متجر نور"},
-     "summary":{"en":"Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard.","ar":"تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة."},
-     "stack":["Python","pandas","matplotlib","Excel"],"links":{}},
-    {"id":"data-coach-analyzer","field":"data",
-     "name":{"en":"Coach Analyzer: Premier League Managers","ar":"Coach Analyzer: مدربو الدوري الإنجليزي"},
-     "summary":{"en":"Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.","ar":"مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية."},
-     "stack":["Python","pandas","SQLite","Node.js","Express","Chart.js","Docker"],
-     "links":{"live":"https://coach-analyzer.surge.sh/","repo":"https://github.com/moamen-altanahy/coach-analyzer-api"}},
-
-    {"id":"ecom-bazaar-el-nil","field":"ecommerce",
-     "name":{"en":"Bazaar El-Nil: Mini Online Store","ar":"بازار النيل: متجر إلكتروني مصغر"},
-     "summary":{"en":"Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, mock checkout and order tracking.","ar":"رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، ودفع تجريبي، وتتبع الطلب."},
-     "stack":["HTML","CSS","JavaScript"],"links":{}},
-    {"id":"ecom-pricing-study","field":"ecommerce",
-     "name":{"en":"Product Pricing and Feasibility Study","ar":"دراسة تسعير وجدوى منتج"},
-     "summary":{"en":"Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.","ar":"هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة."},
-     "stack":["Excel","Python"],"links":{}},
-    {"id":"ecom-orders-inventory","field":"ecommerce",
-     "name":{"en":"Multi-channel Orders and Inventory","ar":"الطلبات والمخزون متعدد القنوات"},
-     "summary":{"en":"Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.","ar":"دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC."},
-     "stack":["Python","SQLite","Excel"],"links":{}},
-    {"id":"ecom-dukkan","field":"ecommerce",
-     "name":{"en":"Dukkan: Small-Store Management System","ar":"دكان: نظام إدارة متجر صغير"},
-     "summary":{"en":"Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.","ar":"تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV."},
-     "stack":["Python","SQLite","HTML"],"links":{}},
-    {"id":"ecom-noor-store","field":"ecommerce",
-     "name":{"en":"Noor Store: Online Store with Live Accounting","ar":"متجر نور: متجر إلكتروني بمحاسبة لحظية"},
-     "summary":{"en":"Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.","ar":"متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات."},
-     "stack":["Python","HTML","CSS"],"links":{"live":"https://moamenaltanahy.pythonanywhere.com"}}
+    {
+      "id": "accounting-small-store",
+      "field": "accounting",
+      "name": {
+        "en": "Small Store Accounting System",
+        "ar": "نظام محاسبة لمحل صغير"
+      },
+      "summary": {
+        "en": "Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.",
+        "ar": "قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ."
+      },
+      "stack": [
+        "Python",
+        "Excel",
+        "pytest"
+      ],
+      "links": {}
+    },
+    {
+      "id": "accounting-budget-variance",
+      "field": "accounting",
+      "name": {
+        "en": "Budget vs Actual: Variance Analysis",
+        "ar": "الموازنة مقابل الفعلي: تحليل الانحرافات"
+      },
+      "summary": {
+        "en": "Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.",
+        "ar": "ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية."
+      },
+      "stack": [
+        "Python",
+        "Excel",
+        "pytest"
+      ],
+      "links": {}
+    },
+    {
+      "id": "accounting-receivables-aging",
+      "field": "accounting",
+      "name": {
+        "en": "Receivables Aging and Collection Priorities",
+        "ar": "أعمار الديون وأولويات التحصيل"
+      },
+      "summary": {
+        "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
+        "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
+      },
+      "stack": [
+        "Python",
+        "Excel",
+        "pytest"
+      ],
+      "links": {}
+    },
+    {
+      "id": "accounting-hisabati-pro",
+      "field": "accounting",
+      "name": {
+        "en": "Hisabati Pro Accounting System",
+        "ar": "حسابي برو للمحاسبة"
+      },
+      "summary": {
+        "en": "Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.",
+        "ar": "لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/hisabati-pro/",
+        "repo": "https://github.com/moamen-altanahy/hisabati-pro"
+      }
+    },
+    {
+      "id": "web-zaafaran",
+      "field": "web",
+      "name": {
+        "en": "Zaafaran Restaurant: Menu and Order Cart",
+        "ar": "مطعم زعفران: المنيو وسلة الطلب"
+      },
+      "summary": {
+        "en": "Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.",
+        "ar": "منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/zaafaran/"
+      }
+    },
+    {
+      "id": "web-lamsa-salon",
+      "field": "web",
+      "name": {
+        "en": "Lamsa Salon: Appointment Booking",
+        "ar": "كوافير لمسة: حجز المواعيد"
+      },
+      "summary": {
+        "en": "Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.",
+        "ar": "مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/lamsa-salon/"
+      }
+    },
+    {
+      "id": "web-sakana",
+      "field": "web",
+      "name": {
+        "en": "Sakana: Property Search and Compare",
+        "ar": "سكنى: بحث ومقارنة العقارات"
+      },
+      "summary": {
+        "en": "Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.",
+        "ar": "عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/sakana/"
+      }
+    },
+    {
+      "id": "web-lyaqati",
+      "field": "web",
+      "name": {
+        "en": "Lyaqati: Fitness App Landing Page",
+        "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
+      },
+      "summary": {
+        "en": "Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.",
+        "ar": "صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/lyaqati/"
+      }
+    },
+    {
+      "id": "data-online-retail",
+      "field": "data",
+      "name": {
+        "en": "E-commerce Sales Analysis: Online Retail II",
+        "ar": "تحليل مبيعات التجارة الإلكترونية: Online Retail II"
+      },
+      "summary": {
+        "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most.",
+        "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم."
+      },
+      "stack": [
+        "Python",
+        "pandas",
+        "Jupyter",
+        "pytest"
+      ],
+      "links": {}
+    },
+    {
+      "id": "data-branch-vs-target",
+      "field": "data",
+      "name": {
+        "en": "Branch Sales vs Target: Monthly Review",
+        "ar": "مبيعات الفروع مقابل المستهدف: مراجعة شهرية"
+      },
+      "summary": {
+        "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook.",
+        "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية."
+      },
+      "stack": [
+        "Python",
+        "pandas",
+        "Excel",
+        "pytest"
+      ],
+      "links": {}
+    },
+    {
+      "id": "data-telco-churn",
+      "field": "data",
+      "name": {
+        "en": "Customer Churn Analysis: Telco",
+        "ar": "تحليل فقدان العملاء: شركة اتصالات"
+      },
+      "summary": {
+        "en": "Churn classifier on IBM's public Telco sample with a leakage audit, a baseline, model comparison and a cost-based threshold.",
+        "ar": "نموذج تصنيف لفقدان العملاء على عينة IBM العامة، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
+      },
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "pandas",
+        "Jupyter"
+      ],
+      "links": {}
+    },
+    {
+      "id": "data-noor-sales-analysis",
+      "field": "data",
+      "name": {
+        "en": "Noor Store Sales Data Analysis",
+        "ar": "تحليل بيانات مبيعات متجر نور"
+      },
+      "summary": {
+        "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard.",
+        "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة."
+      },
+      "stack": [
+        "Python",
+        "pandas",
+        "matplotlib",
+        "Excel"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/noor-sales-dashboard/"
+      }
+    },
+    {
+      "id": "data-coach-analyzer",
+      "field": "data",
+      "name": {
+        "en": "Coach Analyzer: Premier League Managers",
+        "ar": "Coach Analyzer: مدربو الدوري الإنجليزي"
+      },
+      "summary": {
+        "en": "Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.",
+        "ar": "مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية."
+      },
+      "stack": [
+        "Python",
+        "pandas",
+        "SQLite",
+        "Node.js",
+        "Express",
+        "Chart.js",
+        "Docker"
+      ],
+      "links": {
+        "repo": "https://github.com/moamen-altanahy/coach-analyzer-api"
+      }
+    },
+    {
+      "id": "ecom-bazaar-el-nil",
+      "field": "ecommerce",
+      "name": {
+        "en": "Bazaar El-Nil: Mini Online Store",
+        "ar": "بازار النيل: متجر إلكتروني مصغر"
+      },
+      "summary": {
+        "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, mock checkout and order tracking.",
+        "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، ودفع تجريبي، وتتبع الطلب."
+      },
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/bazaar-el-nil/"
+      }
+    },
+    {
+      "id": "ecom-pricing-study",
+      "field": "ecommerce",
+      "name": {
+        "en": "Product Pricing and Feasibility Study",
+        "ar": "دراسة تسعير وجدوى منتج"
+      },
+      "summary": {
+        "en": "Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.",
+        "ar": "هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة."
+      },
+      "stack": [
+        "Excel",
+        "Python"
+      ],
+      "links": {}
+    },
+    {
+      "id": "ecom-orders-inventory",
+      "field": "ecommerce",
+      "name": {
+        "en": "Multi-channel Orders and Inventory",
+        "ar": "الطلبات والمخزون متعدد القنوات"
+      },
+      "summary": {
+        "en": "Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.",
+        "ar": "دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC."
+      },
+      "stack": [
+        "Python",
+        "SQLite",
+        "Excel"
+      ],
+      "links": {}
+    },
+    {
+      "id": "ecom-dukkan",
+      "field": "ecommerce",
+      "name": {
+        "en": "Dukkan: Small-Store Management System",
+        "ar": "دكان: نظام إدارة متجر صغير"
+      },
+      "summary": {
+        "en": "Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.",
+        "ar": "تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV."
+      },
+      "stack": [
+        "Python",
+        "SQLite",
+        "HTML"
+      ],
+      "links": {
+        "repo": "https://github.com/moamen-altanahy/dukkan"
+      }
+    },
+    {
+      "id": "ecom-noor-store",
+      "field": "ecommerce",
+      "name": {
+        "en": "Noor Store: Online Store with Live Accounting",
+        "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
+      },
+      "summary": {
+        "en": "Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.",
+        "ar": "متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات."
+      },
+      "stack": [
+        "Python",
+        "HTML",
+        "CSS"
+      ],
+      "links": {
+        "demo": "https://moamen-altanahy.github.io/demos/noor-store/",
+        "fullApp": "https://moamenaltanahy.pythonanywhere.com",
+        "login": "demo@noorstore.app / NoorDemo2026",
+        "loginNote": {
+          "en": "Demo login: demo@noorstore.app / NoorDemo2026 (store: /store, accounting: /admin)",
+          "ar": "بيانات الدخول التجريبية: demo@noorstore.app / NoorDemo2026 (المتجر: /store، المحاسبة: /admin)"
+        }
+      }
+    }
   ]
 }
