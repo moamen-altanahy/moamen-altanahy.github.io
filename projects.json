@@ -90,7 +90,7 @@
     "demo": "https://hisabati-pro.vercel.app",
     "repo": "https://github.com/moamen-altanahy/hisabati-pro",
     "loginNote": {
-     "en": "Demo login: demo@example.com / Demo-2026-Hisabati",
+     "en": "Sign in with the sample account: demo@example.com / Demo-2026-Hisabati",
      "ar": "بيانات الدخول: demo@example.com / Demo-2026-Hisabati"
     }
    },
@@ -431,8 +431,8 @@
     "fullApp": "https://moamenaltanahy.pythonanywhere.com",
     "login": "demo@noorstore.app / NoorDemo2026",
     "loginNote": {
-     "en": "Demo login: demo@noorstore.app / NoorDemo2026 (store: /store, accounting: /admin)",
-     "ar": "بيانات الدخول التجريبية: demo@noorstore.app / NoorDemo2026 (المتجر: /store، المحاسبة: /admin)"
+     "en": "Sign in with the sample account: demo@noorstore.app / NoorDemo2026 (store: /store, accounting: /admin)",
+     "ar": "بيانات الدخول: demo@noorstore.app / NoorDemo2026 (المتجر: /store، المحاسبة: /admin)"
     },
     "repo": "https://github.com/moamen-altanahy/noor-store"
    },
