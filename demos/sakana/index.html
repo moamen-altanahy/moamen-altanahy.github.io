@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكنى — بحث العقارات (نموذج تجريبي)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">سكنى <span class="brand-tag">نموذج تجريبي</span></a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" aria-current="page">الرئيسية</a>
+      <a href="compare.html">المقارنة <span class="nav-count" data-compare-count>٠</span></a>
+    </nav>
+  </div>
+  <p class="demo-banner wrap">مشروع تدريبي لعرض مهارات تطوير الويب — كل العقارات والأسعار بيانات وهمية، ولا يتم إرسال أي رسائل ولا حفظ أي بيانات خارج جهازك.</p>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="ملخص سريع عن المشروع">
+    <p class="hero-kicker">ملخص سريع &middot; مشروع تدريبي ببيانات تجريبية معلنة</p>
+    <h2 class="hero-title">ابحث وفلتر وقارن العقارات بنفسك — ثم جهّز رسالة استفسار جاهزة</h2>
+    <p class="hero-lead">وسيط عقارات صغير بلا موقع كان يجيب عن كل إعلان على حدة؛ هنا يبحث الزبون بنفسه ويفلتر ويقارن حتى ثلاثة إعلانات جنبًا إلى جنب، ثم ينسخ رسالة استفسار مكتوبة باسم الإعلان.</p>
+    <ul class="hero-stats">
+      <li><strong>١٢ إعلانًا</strong><span>في ٩ مناطق &middot; بيع وإيجار</span></li>
+      <li><strong>فلاتر تعمل معًا</strong><span>سعر ومنطقة ونوع وغرف + ترتيب + رابط مشاركة</span></li>
+      <li><strong>مقارنة حتى ٣</strong><span>مع مفضلة محفوظة على جهازك</span></li>
+    </ul>
+    <p class="hero-tools"><span class="hero-new">جديد: سعر المتر وعلامة &laquo;الأرخص للمتر&raquo;</span> <span>الأدوات: HTML + CSS + JavaScript خالص (بدون مكتبات)</span></p>
+  </section>
+
+  <section class="search-panel" aria-label="البحث والفلاتر">
+    <div class="search-row">
+      <label class="sr-only" for="q">ابحث بالعنوان أو المنطقة أو الوصف</label>
+      <input id="q" type="search" placeholder="ابحث: منطقة، نوع عقار، كلمة في الوصف…" inputmode="search">
+    </div>
+
+    <details class="filters" open>
+      <summary>الفلاتر والترتيب</summary>
+      <form id="filtersForm" action="javascript:void(0)">
+        <div class="filters-grid">
+          <div class="field">
+            <span>نطاق السعر (جنيه)</span>
+            <div class="price-row">
+              <input type="number" id="minPrice" min="0" inputmode="numeric" placeholder="من" aria-label="أقل سعر">
+              <input type="number" id="maxPrice" min="0" inputmode="numeric" placeholder="إلى" aria-label="أعلى سعر">
+            </div>
+          </div>
+          <div class="field">
+            <label for="purpose">الغرض</label>
+            <select id="purpose">
+              <option value="any">الكل</option>
+              <option value="sale">بيع</option>
+              <option value="rent">إيجار</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="minRooms">عدد الغرف</label>
+            <select id="minRooms">
+              <option value="">أي عدد</option>
+              <option value="1">١+</option>
+              <option value="2">٢+</option>
+              <option value="3">٣+</option>
+              <option value="4">٤+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">الترتيب</label>
+            <select id="sort">
+              <option value="newest">الأحدث إعلانًا</option>
+              <option value="priceAsc">السعر: من الأقل للأعلى</option>
+              <option value="priceDesc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+          <div class="field">
+            <span>المنطقة</span>
+            <div class="check-list" id="areaChecks"></div>
+          </div>
+          <div class="field">
+            <span>نوع العقار</span>
+            <div class="check-list" id="typeChecks"></div>
+          </div>
+        </div>
+        <div class="filters-grid" style="padding-top: 0;">
+          <div class="field">
+            <div class="check-list">
+              <label><input type="checkbox" id="favOnly"> المفضلة فقط</label>
+            </div>
+          </div>
+          <div class="field filters-actions">
+            <button type="button" class="btn-ghost" id="resetBtn">مسح كل الفلاتر</button>
+          </div>
+        </div>
+      </form>
+    </details>
+  </section>
+
+  <div class="results-bar"><p id="resultsCount" role="status"></p></div>
+
+  <section id="grid" class="grid" aria-label="قائمة العقارات"></section>
+
+  <div id="emptyState" class="empty" hidden>
+    <p>لا توجد نتائج مطابقة للفلاتر الحالية.</p>
+    <p>جرّب توسيع نطاق السعر، أو اختيار مناطق أخرى، أو مسح الفلاتر.</p>
+    <button type="button" class="btn-primary" id="resetFromEmpty">مسح كل الفلاتر</button>
+  </div>
+</main>
+
+<footer class="site-footer wrap">
+  <p>«سكنى» اسم وهمي لمشروع تدريبي (مشروع ٦ من بورتفوليو تطوير المواقع). الصور توضيحية مولّدة ولا تمثل عقارات حقيقية، والأسعار والمناطق والتفاصيل كلها بيانات تجريبية معلنة. المفضلة والمقارنة تُحفظ على جهازك فقط.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/lib/util.js"></script>
+<script src="js/lib/filters.js"></script>
+<script src="js/lib/store.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
