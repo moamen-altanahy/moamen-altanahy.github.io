@@ -700,5 +700,17 @@ function switchView(v){
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeCart(); closeInvoice(); } });
 renderCats(); renderProducts(); updateCartUI(); renderDash();
 </script>
+<script>
+(function(){
+  var KEY='noorDemoState.v1';
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function restore(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(!s||typeof s!=='object')return; for(var k in s){ if(Object.prototype.hasOwnProperty.call(s,k)) state[k]=s[k]; } }catch(e){} }
+  restore();
+  try{ renderCats(); renderProducts(); updateCartUI(); renderDash(); }catch(e){}
+  setInterval(save,1000);
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) save(); });
+})();
+</script>
 </body>
 </html>
