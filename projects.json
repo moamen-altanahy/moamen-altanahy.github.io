@@ -205,12 +205,11 @@
       "stack": [
         "Python",
         "pandas",
-        "Jupyter",
-        "pytest"
+        "FastAPI"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
-        "demo": "https://moamen-altanahy.github.io/online-retail-sales-analysis/",
+        "demo": "https://online-retail-sales-analysis-nine.vercel.app",
         "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis"
       },
       "data": "public",
@@ -230,12 +229,11 @@
       "stack": [
         "Python",
         "pandas",
-        "Excel",
-        "pytest"
+        "FastAPI"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
-        "demo": "https://moamen-altanahy.github.io/branch-sales-vs-target/",
+        "demo": "https://branch-sales-vs-target.vercel.app",
         "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
       },
       "data": "public",
@@ -255,12 +253,11 @@
       "stack": [
         "Python",
         "scikit-learn",
-        "pandas",
-        "Jupyter"
+        "FastAPI"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
-        "demo": "https://moamen-altanahy.github.io/telco-churn-prediction/",
+        "demo": "https://telco-churn-prediction-gules.vercel.app",
         "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
       },
       "data": "public",
@@ -280,12 +277,12 @@
       "stack": [
         "Python",
         "pandas",
-        "matplotlib",
-        "Excel"
+        "FastAPI"
       ],
       "links": {
-        "demo": "https://moamen-altanahy.github.io/noor-sales-dashboard/",
-        "repo": "https://github.com/moamen-altanahy/noor-sales-analysis"
+        "demo": "https://noor-sales-analysis.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/noor-sales-analysis",
+        "report": "https://moamen-altanahy.github.io/noor-sales-dashboard/"
       },
       "data": "sample",
       "flagship": false
@@ -457,13 +454,12 @@
       },
       "stack": [
         "Python",
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "FastAPI"
       ],
       "links": {
-        "demo": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/",
-        "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard"
+        "demo": "https://olist-marketplace-sales-dashboard.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
+        "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
       },
       "data": "public",
       "flagship": false
