@@ -247,7 +247,7 @@
         "ar": "تحليل فقدان العملاء: شركة اتصالات"
       },
       "summary": {
-        "en": "Churn classifier on IBM's public Telco sample with a leakage audit, a baseline, model comparison and a cost-based threshold.",
+        "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold.",
         "ar": "نموذج تصنيف لفقدان العملاء على عينة IBM العامة، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
       },
       "stack": [
@@ -429,8 +429,7 @@
         "CSS"
       ],
       "links": {
-        "demo": "https://moamen-altanahy.github.io/noor-store/",
-        "fullApp": "https://moamenaltanahy.pythonanywhere.com",
+        "demo": "https://moamenaltanahy.pythonanywhere.com",
         "login": "guest@noorstore.app / Guest-2026-Noor",
         "loginNote": {
           "en": "Sign in with the guest account: guest@noorstore.app / Guest-2026-Noor (store: /store, accounting: /admin)",
