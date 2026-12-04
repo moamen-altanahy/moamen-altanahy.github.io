@@ -114,7 +114,7 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/zaafaran/",
+    "demo": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
     "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant"
    },
    "data": "sample",
@@ -137,7 +137,7 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/lamsa-salon/",
+    "demo": "https://moamen-altanahy.github.io/lamsa-salon/",
     "repo": "https://github.com/moamen-altanahy/lamsa-salon"
    },
    "data": "sample",
@@ -160,7 +160,7 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/sakana/",
+    "demo": "https://moamen-altanahy.github.io/sakana-search/",
     "repo": "https://github.com/moamen-altanahy/sakana-search"
    },
    "data": "sample",
@@ -183,7 +183,7 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/lyaqati/",
+    "demo": "https://moamen-altanahy.github.io/lyaqati/",
     "repo": "https://github.com/moamen-altanahy/lyaqati"
    },
    "data": "sample",
@@ -282,7 +282,7 @@
     "Excel"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/noor-sales-dashboard/",
+    "demo": "https://moamen-altanahy.github.io/noor-sales-dashboard/",
     "repo": "https://github.com/moamen-altanahy/noor-sales-analysis"
    },
    "data": "sample",
@@ -332,7 +332,7 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/bazaar-el-nil/",
+    "demo": "https://moamen-altanahy.github.io/bazaar-el-nil/",
     "repo": "https://github.com/moamen-altanahy/bazaar-el-nil"
    },
    "data": "sample",
@@ -427,7 +427,7 @@
     "CSS"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/noor-store/",
+    "demo": "https://moamen-altanahy.github.io/noor-store/",
     "fullApp": "https://moamenaltanahy.pythonanywhere.com",
     "login": "demo@noorstore.app / NoorDemo2026",
     "loginNote": {
