@@ -58,7 +58,7 @@
             saveOrder({
                 id: 'NB-DEMO1-X7K2',
                 createdAt: '2026-11-20T14:30:00',
-                customer: { name: 'عميل تجريبي', phone: '01000000000', zone: 'cairo-giza', address: 'عنوان تجريبي للعرض فقط' },
+                customer: { name: 'عميل تجريبي', phone: '01000000000', zone: 'cairo-giza', address: 'عنوان للعرض فقط' },
                 lines: [{ name: 'منشفة قطن مصري', variantLabel: 'أبيض', qty: 1, unitPrice: 130, lineTotal: 130 }],
                 totals: { subtotal: 130, discountAmount: 0, discountCode: null, shipping: 35, total: 165 },
                 status: 'received',
@@ -359,7 +359,7 @@
                 <p>رقمك المرجعي:</p>
                 <div class="nb-order-id">${esc(order.id)}</div>
                 <h2>معاينة رسالة الطلب فقط، بدون إرسال</h2>
-                <pre style="white-space:pre-wrap;text-align:start">${esc('طلب تجريبي '+order.id+'\n'+order.lines.map(l=>l.name+' / '+l.variantLabel+' × '+l.qty+' = '+egp(l.lineTotal)).join('\n')+'\nالإجمالي: '+egp(order.totals.total))}</pre>
+                <pre style="white-space:pre-wrap;text-align:start">${esc('طلب عرض '+order.id+'\n'+order.lines.map(l=>l.name+' / '+l.variantLabel+' × '+l.qty+' = '+egp(l.lineTotal)).join('\n')+'\nالإجمالي: '+egp(order.totals.total))}</pre>
                 <p class="nb-note">احتفظ بالرقم لتتبع الطلب من صفحة «تتبع طلبك». لا يتم إرسال أي شيء لتاجر حقيقي.</p>
                 <div class="nb-summary" style="text-align:start">
                     <div class="nb-summary-row"><span>إجمالي المنتجات</span><span>${egp(order.totals.subtotal)}</span></div>

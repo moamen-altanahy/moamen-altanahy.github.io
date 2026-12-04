@@ -8,7 +8,7 @@
   function buildOrderMessage(menu, cart, note) {
     const Cart = g.RestCart;
     const Util = g.RestUtil;
-    const lines = ['طلب جديد من ' + menu.meta.brand + ' (نموذج تجريبي):', ''];
+    const lines = ['طلب جديد من ' + menu.meta.brand + ' (نموذج عرض):', ''];
     cart.forEach(function (l) {
       const item = Cart.findItem(menu, l.itemId);
       const addonNames = l.addons.map(function (a) {

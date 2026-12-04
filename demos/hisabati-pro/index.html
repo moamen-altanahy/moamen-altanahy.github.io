@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>حساباتي برو — نسخة قابلة للتنزيل</title>
+<title>Hisabati Pro Accounting System</title>
 <style>
   :root{
     --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f1; --ink:#14201d; --ink-soft:#4c5b57;
@@ -183,6 +183,21 @@
 </style>
 </head>
 <body>
+<div id="pgbar" dir="ltr" style="background:#0f766e;color:#fff;padding:10px 14px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;text-align:left">
+<a href="/" style="color:#fff;text-decoration:none;font-weight:600;white-space:nowrap">&#8592; Portfolio</a>
+<span id="pgname" data-en="Hisabati Pro Accounting System" data-ar="حسابي برو للمحاسبة" style="font-weight:700">Hisabati Pro Accounting System</span>
+<button id="pglg" type="button" style="margin-left:auto;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+<span id="pgdesc" data-en="Accounting dashboard: sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports. Interface in Arabic." data-ar="لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية." style="flex:1 1 100%;font-size:.86rem;opacity:.92">Accounting dashboard: sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports. Interface in Arabic.</span>
+<span id="pgdata" data-en="Data: sample data generated in the project" data-ar="البيانات: بيانات نموذجية مولّدة داخل المشروع" style="font-size:.78rem;opacity:.85">Data: sample data generated in the project</span>
+</div>
+<script>
+(function(){var bar=document.getElementById('pgbar'),cur='en';
+function set(l){cur=l;bar.querySelectorAll('[data-'+l+']').forEach(function(n){var v=n.getAttribute('data-'+l);if(v)n.textContent=v;});
+document.getElementById('pglg').textContent=l==='en'?'العربية':'English';}
+document.getElementById('pglg').onclick=function(){set(cur==='en'?'ar':'en');};
+})();
+</script>
+
 
 <div class="topstrip">
   <div class="topstrip-in">
@@ -265,7 +280,7 @@
     </div>
 
     <div class="note">
-      <b>بيانات تجريبية للعرض:</b> النسخة تبدأ ببيانات شركة مصرية افتراضية عشان تشوف النظام شغال فوراً.
+      <b>بيانات نموذجية للعرض:</b> النسخة تبدأ ببيانات شركة مصرية افتراضية عشان تشوف النظام شغال فوراً.
       عدّلها أو احذف أي فاتورة وابدأ ببياناتك — كل التعديلات بتنعكس على لوحة التحكم والتقارير في نفس اللحظة.
       التغييرات بتفضل طول ما الصفحة مفتوحة، وصدّر نسخة CSV أو JSON من قسم التقارير لو عايز تحتفظ بيها.
     </div>
@@ -347,7 +362,7 @@
       <div class="row-actions">
         <button class="btn primary" id="btn-export-json">تنزيل نسخة احتياطية (JSON)</button>
         <button class="btn" id="btn-export-all-csv">تنزيل كل الفواتير (CSV)</button>
-        <button class="btn danger" id="btn-reset">استعادة البيانات التجريبية</button>
+        <button class="btn danger" id="btn-reset">استعادة البيانات النموذجية</button>
       </div>
     </div>
 
@@ -378,7 +393,7 @@
         </div>
       </div>
       <div class="demo-note">
-        <p><b>ملحوظة مهمة:</b> جميع الأسماء والأرقام والبيانات المعروضة في هذه النسخة بيانات تجريبية توضيحية أُعدّت لأغراض العرض فقط، ولا تخص شركة حقيقية ولا عملاء أو موردين حقيقيين.</p>
+        <p><b>ملحوظة مهمة:</b> جميع الأسماء والأرقام والبيانات المعروضة في هذه النسخة بيانات نموذجية توضيحية أُعدّت لأغراض العرض فقط، ولا تخص شركة حقيقية ولا عملاء أو موردين حقيقيين.</p>
         <p class="en" lang="en" dir="ltr"><b>Important note:</b> All names, figures, and data shown in this version are sample demo data prepared for presentation purposes only. They do not belong to any real company, customers, or suppliers.</p>
       </div>
     </div>
@@ -959,7 +974,7 @@ document.getElementById("btn-export-json").addEventListener("click", function(){
 });
 document.getElementById("btn-reset").addEventListener("click", function(){
   resetState(); renderAll(); gotoView("dash");
-  toast("تمت استعادة البيانات التجريبية الأصلية");
+  toast("تمت استعادة البيانات النموذجية الأصلية");
 });
 
 renderAll();
@@ -976,6 +991,6 @@ renderAll();
   document.addEventListener('visibilitychange',function(){ if(document.hidden) save(); });
 })();
 </script>
-<p style="text-align:center;font-size:.75rem;color:#7b8b95;padding:16px 12px 24px;margin:0">بيانات نموذجية مبنية على بيانات عامة أو مولّدة داخل المشروع، والمشروع تدريبي وليس عملا لعميل.</p>
+<p id="pgfoot" dir="ltr" style="text-align:center;font-size:.75rem;color:#7b8b95;padding:16px 12px 24px;margin:0">Moamen Altanahy &middot; Data: sample data generated in the project</p>
 </body>
 </html>

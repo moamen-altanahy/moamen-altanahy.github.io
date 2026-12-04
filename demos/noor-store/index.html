@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>متجر نور — النسخة القابلة للتحميل | Noor Store</title>
+<title>Noor Store: Online Store with Live Accounting</title>
 <style>
 :root{
   --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1c2420; --muted:#5c6a63;
@@ -220,6 +220,21 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
+<div id="pgbar" dir="ltr" style="background:#0f766e;color:#fff;padding:10px 14px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;text-align:left">
+<a href="/" style="color:#fff;text-decoration:none;font-weight:600;white-space:nowrap">&#8592; Portfolio</a>
+<span id="pgname" data-en="Noor Store: Online Store with Live Accounting" data-ar="متجر نور: متجر إلكتروني بمحاسبة لحظية" style="font-weight:700">Noor Store: Online Store with Live Accounting</span>
+<button id="pglg" type="button" style="margin-left:auto;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+<span id="pgdesc" data-en="Store with cart and checkout where every order becomes an invoice and a revenue entry and updates stock, plus a KPI dashboard. Interface in Arabic." data-ar="متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات." style="flex:1 1 100%;font-size:.86rem;opacity:.92">Store with cart and checkout where every order becomes an invoice and a revenue entry and updates stock, plus a KPI dashboard. Interface in Arabic.</span>
+<span id="pgdata" data-en="Data: sample data generated in the project" data-ar="البيانات: بيانات نموذجية مولّدة داخل المشروع" style="font-size:.78rem;opacity:.85">Data: sample data generated in the project</span>
+</div>
+<script>
+(function(){var bar=document.getElementById('pgbar'),cur='en';
+function set(l){cur=l;bar.querySelectorAll('[data-'+l+']').forEach(function(n){var v=n.getAttribute('data-'+l);if(v)n.textContent=v;});
+document.getElementById('pglg').textContent=l==='en'?'العربية':'English';}
+document.getElementById('pglg').onclick=function(){set(cur==='en'?'ar':'en');};
+})();
+</script>
+
 
 <div class="topbar">
   <div class="topbar-in">
@@ -349,7 +364,7 @@ footer{margin-top:26px;color:var(--muted);font-size:.85rem;text-align:center}
       </div>
     </div>
     <div class="demo-note" role="note">
-      <div><b>ملحوظة مهمة:</b> كل البيانات في هذه الصفحة تجريبية توضيحية لأغراض العرض والتدريب فقط — لا يوجد متجر أو عملاء أو معاملات حقيقية، وأسماء العملاء والأرقام والطلبات المعروضة أمثلة افتراضية لشرح كيفية عمل النظام.</div>
+      <div><b>ملحوظة مهمة:</b> كل البيانات في هذه الصفحة تجريبية توضيحية لأغراض العرض فقط — لا يوجد متجر أو عملاء أو معاملات حقيقية، وأسماء العملاء والأرقام والطلبات المعروضة أمثلة افتراضية لشرح كيفية عمل النظام.</div>
       <div class="en" lang="en"><b>Please note:</b> All data on this page is sample, illustrative data for presentation and training purposes only — there is no real store, customers, or transactions; the customer names, figures, and orders shown are fictional examples demonstrating how the system works.</div>
     </div>
   </section>
@@ -712,6 +727,6 @@ renderCats(); renderProducts(); updateCartUI(); renderDash();
   document.addEventListener('visibilitychange',function(){ if(document.hidden) save(); });
 })();
 </script>
-<p style="text-align:center;font-size:.75rem;color:#7b8b95;padding:16px 12px 24px;margin:0">بيانات نموذجية مبنية على بيانات عامة أو مولّدة داخل المشروع، والمشروع تدريبي وليس عملا لعميل.</p>
+<p id="pgfoot" dir="ltr" style="text-align:center;font-size:.75rem;color:#7b8b95;padding:16px 12px 24px;margin:0">Moamen Altanahy &middot; Data: sample data generated in the project</p>
 </body>
 </html>

@@ -151,7 +151,7 @@
 
     const note = document.createElement('p');
     note.className = 'interest-note';
-    note.textContent = 'هذا نموذج تدريبي: لا يوجد رقم وسيط حقيقي ولا يُرسل أي شيء. النص جاهز لتنسخه بنفسك، وفي موقع حقيقي كان سيُرسل لرقم النشاط.';
+    note.textContent = 'هذا نموذج عرض: لا يوجد رقم وسيط حقيقي ولا يُرسل أي شيء. النص جاهز لتنسخه بنفسك، وفي موقع حقيقي كان سيُرسل لرقم النشاط.';
 
     const area = document.createElement('textarea');
     area.readOnly = true;
