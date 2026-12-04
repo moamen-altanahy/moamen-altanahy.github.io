@@ -2,7 +2,7 @@
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
       role:"Third-year Business Information Systems student in Egypt, working remotely in accounting, web development, data analysis and e-commerce.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 19 projects",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 20 projects",
       flag_kicker:"Flagship project",
       flag_name:"Coach Analyzer: Premier League managers",
       flag_num:"521 manager stints across 306 coaches at 51 clubs, every figure computed from one public Wikipedia table.",
@@ -11,10 +11,11 @@
       f_web:"Web development",f_web_d:"Responsive sites and web apps in HTML, CSS, JavaScript and Python.",
       f_data:"Data analysis",f_data_d:"Cleaning, analysis and reporting with Python, SQL and Excel.",
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
+      f_backend:"Backend",f_backend_d:"REST APIs, roles and permissions, background jobs.",
       projects_h:"Projects",
-      projects_note:"19 projects, each with a working version and open-source code. Ten run on real public datasets.",
+      projects_note:"20 projects, each with a working version and open-source code. Ten run on real public datasets.",
       archive_h:"The other projects",archive_note:"Fourteen more, same standard: each one opens a working page or its code.",
-      all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",
+      all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",backend:"Backend",
       live:"Live app",demo:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_sample:"",
       src_public:"public dataset",src_sample:"",
@@ -22,7 +23,7 @@
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
       role:"طالب في السنة الثالثة بنظم المعلومات الإدارية في مصر، أعمل عن بعد في المحاسبة وتطوير المواقع وتحليل البيانات والتجارة الإلكترونية.",
-      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الثمانية عشر",
+      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع العشرين",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"Coach Analyzer: مدربو الدوري الإنجليزي",
       flag_num:"521 فترة تدريب لـ306 مدربين في 51 ناديًا، وكل رقم محسوب من جدول عام واحد على ويكيبيديا.",
@@ -31,17 +32,18 @@
       f_web:"تطوير المواقع",f_web_d:"مواقع وتطبيقات ويب متجاوبة بـ HTML وCSS وJavaScript وPython.",
       f_data:"تحليل البيانات",f_data_d:"تنظيف البيانات وتحليلها وإعداد التقارير بـ Python وSQL وExcel.",
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
+      f_backend:"تطوير الخلفية",f_backend_d:"واجهات برمجية وأدوار وصلاحيات ومهام تعمل في الخلفية.",
       projects_h:"المشاريع",
-      projects_note:"19 مشروعًا، كل واحد بنسخة تعمل وكود مفتوح المصدر. عشرة منها على بيانات عامة حقيقية.",
+      projects_note:"20 مشروعًا، كل واحد بنسخة تعمل وكود مفتوح المصدر. عشرة منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"أربعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
-      all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",
+      all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",backend:"تطوير الخلفية",
       live:"التطبيق المباشر",demo:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_sample:"",
       src_public:"بيانات عامة",src_sample:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
-  var FIELDS=["accounting","web","data","ecommerce"];
+  var FIELDS=["accounting","web","data","ecommerce","backend"];
   var lang="en",filter="all",projects=[];
   try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s;else if((navigator.language||"").toLowerCase().indexOf("ar")===0)lang="ar";}catch(e){}
   var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")lang=q;
@@ -107,6 +109,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=19",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=20",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
 })();
