@@ -87,7 +87,7 @@
         const categories = ['الكل'].concat([...new Set(DATA.PRODUCTS.map((p) => p.category))]);
         app.innerHTML = `
             <section class="nb-hero">
-                <p class="nb-hero-kicker">ملخص سريع · مشروع تدريبي ببيانات تجريبية معلنة</p>
+                <p class="nb-hero-kicker">ملخص سريع</p>
                 <h1>كل احتياجات بيتك في مكان واحد</h1>
                 <p class="nb-hero-lead">رحلة شراء كاملة مُحاكاة: كتالوج بمتغيرات ومخزون لكل متغير، سلة تحفظ على جهازك، أكواد خصم بقواعد صريحة، مناطق شحن، وإتمام طلب وتتبعه برقم مرجعي — بلا دفع حقيقي وبلا إرسال.</p>
                 <ul class="nb-hero-stats">

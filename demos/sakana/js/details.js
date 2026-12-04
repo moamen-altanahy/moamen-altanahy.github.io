@@ -31,7 +31,7 @@
     return;
   }
 
-  document.title = listing.title + ' — سكنى (نموذج تجريبي)';
+  document.title = listing.title + ' — سكنى';
 
   const backLink = document.createElement('a');
   backLink.className = 'back-link';
