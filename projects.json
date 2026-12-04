@@ -18,7 +18,7 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html",
-    "demo": "https://daftar-murex-xi.vercel.app",
+    "app": "https://daftar-murex-xi.vercel.app",
     "repo": "https://github.com/moamen-altanahy/daftar"
    },
    "data": "public",
@@ -43,7 +43,7 @@
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html",
     "repo": "https://github.com/moamen-altanahy/nyc-variance",
-    "demo": "https://nyc-variance.vercel.app"
+    "app": "https://nyc-variance.vercel.app"
    },
    "data": "public",
    "flagship": false
@@ -67,7 +67,7 @@
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
     "repo": "https://github.com/moamen-altanahy/receivables-aging",
-    "demo": "https://receivables-aging.vercel.app"
+    "app": "https://receivables-aging.vercel.app"
    },
    "data": "public",
    "flagship": false
@@ -89,14 +89,14 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://hisabati-pro.vercel.app",
+    "app": "https://hisabati-pro.vercel.app",
     "repo": "https://github.com/moamen-altanahy/hisabati-pro",
     "loginNote": {
      "en": "Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati",
      "ar": "بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati"
     }
    },
-   "data": "sample",
+   "data": "own",
    "flagship": true
   },
   {
@@ -116,10 +116,10 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
+    "app": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
     "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -139,10 +139,10 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/lamsa-salon/",
+    "app": "https://moamen-altanahy.github.io/lamsa-salon/",
     "repo": "https://github.com/moamen-altanahy/lamsa-salon"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -162,10 +162,10 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/sakana-search/",
+    "app": "https://moamen-altanahy.github.io/sakana-search/",
     "repo": "https://github.com/moamen-altanahy/sakana-search"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": true
   },
   {
@@ -185,10 +185,10 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/lyaqati/",
+    "app": "https://moamen-altanahy.github.io/lyaqati/",
     "repo": "https://github.com/moamen-altanahy/lyaqati"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -209,7 +209,7 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
-    "demo": "https://online-retail-sales-analysis-nine.vercel.app",
+    "app": "https://online-retail-sales-analysis-nine.vercel.app",
     "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis"
    },
    "data": "public",
@@ -233,7 +233,7 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
-    "demo": "https://branch-sales-vs-target.vercel.app",
+    "app": "https://branch-sales-vs-target.vercel.app",
     "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
    },
    "data": "public",
@@ -257,7 +257,7 @@
    ],
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
-    "demo": "https://telco-churn-prediction-gules.vercel.app",
+    "app": "https://telco-churn-prediction-gules.vercel.app",
     "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
    },
    "data": "public",
@@ -280,11 +280,11 @@
     "FastAPI"
    ],
    "links": {
-    "demo": "https://noor-sales-analysis.vercel.app",
+    "app": "https://noor-sales-analysis.vercel.app",
     "repo": "https://github.com/moamen-altanahy/noor-sales-analysis",
     "report": "https://moamen-altanahy.github.io/noor-sales-dashboard/"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -309,7 +309,7 @@
    ],
    "links": {
     "repo": "https://github.com/moamen-altanahy/coach-analyzer-api",
-    "demo": "https://coach-analyzer.vercel.app"
+    "app": "https://coach-analyzer.vercel.app"
    },
    "data": "public",
    "flagship": true
@@ -331,10 +331,10 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/bazaar-el-nil/",
+    "app": "https://moamen-altanahy.github.io/bazaar-el-nil/",
     "repo": "https://github.com/moamen-altanahy/bazaar-el-nil"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -356,7 +356,7 @@
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html",
     "repo": "https://github.com/moamen-altanahy/pricing-feasibility",
-    "demo": "https://pricing-feasibility.vercel.app"
+    "app": "https://pricing-feasibility.vercel.app"
    },
    "data": "public",
    "flagship": false
@@ -380,7 +380,7 @@
    "links": {
     "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html",
     "repo": "https://github.com/moamen-altanahy/multi-channel-orders-inventory",
-    "demo": "https://multi-channel-orders-inventory.vercel.app"
+    "app": "https://multi-channel-orders-inventory.vercel.app"
    },
    "data": "public",
    "flagship": false
@@ -403,13 +403,13 @@
    ],
    "links": {
     "repo": "https://github.com/moamen-altanahy/dukkan",
-    "demo": "https://dukkan-tan.vercel.app",
+    "app": "https://dukkan-tan.vercel.app",
     "loginNote": {
      "en": "Account: liveda6a4cba / verify-pass-2026",
      "ar": "حساب للدخول: liveda6a4cba / verify-pass-2026"
     }
    },
-   "data": "sample",
+   "data": "own",
    "flagship": false
   },
   {
@@ -429,7 +429,7 @@
     "SQLite"
    ],
    "links": {
-    "demo": "https://moamenaltanahy.pythonanywhere.com",
+    "app": "https://moamenaltanahy.pythonanywhere.com",
     "login": "guest@noorstore.app / Guest-2026-Noor",
     "loginNote": {
      "en": "Sign in with the guest account: guest@noorstore.app / Guest-2026-Noor (store: /store, accounting: /admin)",
@@ -437,7 +437,7 @@
     },
     "repo": "https://github.com/moamen-altanahy/noor-store"
    },
-   "data": "sample",
+   "data": "own",
    "flagship": true
   },
   {
@@ -456,7 +456,7 @@
     "FastAPI"
    ],
    "links": {
-    "demo": "https://olist-marketplace-sales-dashboard.vercel.app",
+    "app": "https://olist-marketplace-sales-dashboard.vercel.app",
     "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
     "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
    },
@@ -482,7 +482,7 @@
     "Docker"
    ],
    "links": {
-    "demo": "https://django-orders-bookings-api.vercel.app",
+    "app": "https://django-orders-bookings-api.vercel.app",
     "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api"
    },
    "data": "own",
@@ -507,7 +507,7 @@
     "PDFKit"
    ],
    "links": {
-    "demo": "https://vat-invoicing.vercel.app",
+    "app": "https://vat-invoicing.vercel.app",
     "repo": "https://github.com/moamen-altanahy/vat-invoicing"
    },
    "data": "own",
