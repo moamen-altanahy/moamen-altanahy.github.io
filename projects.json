@@ -41,7 +41,8 @@
     "pytest"
    ],
    "links": {
-    "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html"
+    "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html",
+    "repo": "https://github.com/moamen-altanahy/nyc-variance"
    },
    "data": "sample",
    "flagship": false
@@ -63,7 +64,8 @@
     "pytest"
    ],
    "links": {
-    "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html"
+    "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
+    "repo": "https://github.com/moamen-altanahy/receivables-aging"
    },
    "data": "sample",
    "flagship": false
@@ -112,7 +114,8 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/zaafaran/"
+    "demo": "https://moamen-altanahy.github.io/demos/zaafaran/",
+    "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant"
    },
    "data": "sample",
    "flagship": false
@@ -134,7 +137,8 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/lamsa-salon/"
+    "demo": "https://moamen-altanahy.github.io/demos/lamsa-salon/",
+    "repo": "https://github.com/moamen-altanahy/lamsa-salon"
    },
    "data": "sample",
    "flagship": false
@@ -156,7 +160,8 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/sakana/"
+    "demo": "https://moamen-altanahy.github.io/demos/sakana/",
+    "repo": "https://github.com/moamen-altanahy/sakana-search"
    },
    "data": "sample",
    "flagship": true
@@ -178,7 +183,8 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/lyaqati/"
+    "demo": "https://moamen-altanahy.github.io/demos/lyaqati/",
+    "repo": "https://github.com/moamen-altanahy/lyaqati"
    },
    "data": "sample",
    "flagship": false
@@ -325,7 +331,8 @@
     "JavaScript"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/bazaar-el-nil/"
+    "demo": "https://moamen-altanahy.github.io/demos/bazaar-el-nil/",
+    "repo": "https://github.com/moamen-altanahy/bazaar-el-nil"
    },
    "data": "sample",
    "flagship": false
@@ -346,7 +353,8 @@
     "Python"
    ],
    "links": {
-    "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html"
+    "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html",
+    "repo": "https://github.com/moamen-altanahy/pricing-feasibility"
    },
    "data": "public",
    "flagship": false
@@ -368,7 +376,8 @@
     "Excel"
    ],
    "links": {
-    "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html"
+    "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html",
+    "repo": "https://github.com/moamen-altanahy/multi-channel-orders-inventory"
    },
    "data": "sample",
    "flagship": false
