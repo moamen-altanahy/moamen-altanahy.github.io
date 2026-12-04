@@ -2,7 +2,7 @@
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
       role:"Third-year Business Information Systems student in Egypt, working remotely in accounting, web development, data analysis and e-commerce.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 21 projects",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 22 projects",
       flag_kicker:"Flagship project",
       flag_name:"Coach Analyzer: Premier League managers",
       flag_num:"521 manager stints across 306 coaches at 51 clubs, every figure computed from one public Wikipedia table.",
@@ -13,7 +13,7 @@
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
       f_backend:"Backend",f_backend_d:"REST APIs, roles and permissions, background jobs.",
       projects_h:"Projects",
-      projects_note:"21 products I built and run: each opens a live app, with its code beside it. Ten run on real public datasets.",
+      projects_note:"22 products I built and run: each opens a live app, with its code beside it. Ten run on real public datasets.",
       archive_h:"The other projects",archive_note:"Fourteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",backend:"Backend",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
@@ -23,7 +23,7 @@
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
       role:"طالب في السنة الثالثة بنظم المعلومات الإدارية في مصر، أعمل عن بعد في المحاسبة وتطوير المواقع وتحليل البيانات والتجارة الإلكترونية.",
-      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الواحد والعشرين",
+      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الاثنين والعشرين",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"Coach Analyzer: مدربو الدوري الإنجليزي",
       flag_num:"521 معسكرًا لـ306 مدربين في 51 ناديًا، وكل رقم محسوب من جدول عام واحد على ويكيبيديا.",
@@ -34,7 +34,7 @@
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
       f_backend:"تطوير الخلفية",f_backend_d:"واجهات برمجية وأدوار وصلاحيات ومهام تعمل في الخلفية.",
       projects_h:"المشاريع",
-      projects_note:"٢١ منتجًا بنيتها وأشغّلها: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. عشرة منها على بيانات عامة حقيقية.",
+      projects_note:"٢٢ منتجًا بنيتها وأشغّلها: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. عشرة منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"أربعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",backend:"تطوير الخلفية",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
@@ -109,6 +109,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=23",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=24",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
 })();
