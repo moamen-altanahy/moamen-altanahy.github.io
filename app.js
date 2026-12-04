@@ -50,7 +50,7 @@
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
       var L=p.links||{},acts=el("div","acts");
       if(L.demo)acts.appendChild(link(L.demo,"live",T[lang].demo));
-      else if(L.report)acts.appendChild(link(L.report,"live",T[lang].report));
+      if(L.report)acts.appendChild(link(L.report,(L.demo?"":"live"),T[lang].report));
       else if(L.live)acts.appendChild(link(L.live,"live",T[lang].live));
       if(L.docs)acts.appendChild(link(L.docs,"",T[lang].docs));
       if(L.caseStudy)acts.appendChild(link(L.caseStudy,"",T[lang].case));

@@ -17,7 +17,9 @@
         "pytest"
       ],
       "links": {
-        "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html"
+        "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html",
+        "demo": "https://daftar-murex-xi.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/daftar"
       }
     },
     {
@@ -183,7 +185,9 @@
         "pytest"
       ],
       "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html"
+        "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
+        "demo": "https://moamen-altanahy.github.io/online-retail-sales-analysis/",
+        "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis"
       }
     },
     {
@@ -225,7 +229,9 @@
         "Jupyter"
       ],
       "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html"
+        "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
+        "demo": "https://moamen-altanahy.github.io/telco-churn-prediction/",
+        "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
       }
     },
     {
