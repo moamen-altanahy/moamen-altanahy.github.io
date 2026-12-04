@@ -487,6 +487,31 @@
    },
    "data": "own",
    "flagship": true
+  },
+  {
+   "id": "vat-invoicing-aging",
+   "field": "accounting",
+   "name": {
+    "en": "VAT Invoicing and Receivables Aging",
+    "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
+   },
+   "summary": {
+    "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, 21 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، و21 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+   },
+   "stack": [
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "React",
+    "PDFKit"
+   ],
+   "links": {
+    "demo": "https://vat-invoicing.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/vat-invoicing"
+   },
+   "data": "own",
+   "flagship": true
   }
  ]
 }
