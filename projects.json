@@ -208,7 +208,9 @@
         "pytest"
       ],
       "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html"
+        "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
+        "demo": "https://moamen-altanahy.github.io/branch-sales-vs-target/",
+        "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
       }
     },
     {
