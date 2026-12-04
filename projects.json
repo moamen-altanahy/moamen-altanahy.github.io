@@ -425,11 +425,16 @@
       },
       "stack": [
         "Python",
-        "HTML",
-        "CSS"
+        "Flask",
+        "SQLite"
       ],
       "links": {
-        "demo": "https://moamen-altanahy.github.io/noor-store/",
+        "demo": "https://moamenaltanahy.pythonanywhere.com",
+        "login": "guest@noorstore.app / Guest-2026-Noor",
+        "loginNote": {
+          "en": "Sign in with the guest account: guest@noorstore.app / Guest-2026-Noor (store: /store, accounting: /admin)",
+          "ar": "بيانات الدخول: guest@noorstore.app / Guest-2026-Noor (المتجر: /store، المحاسبة: /admin)"
+        },
         "repo": "https://github.com/moamen-altanahy/noor-store"
       },
       "data": "sample",
