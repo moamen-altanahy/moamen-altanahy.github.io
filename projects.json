@@ -282,7 +282,8 @@
     "Excel"
    ],
    "links": {
-    "demo": "https://moamen-altanahy.github.io/demos/noor-sales-dashboard/"
+    "demo": "https://moamen-altanahy.github.io/demos/noor-sales-dashboard/",
+    "repo": "https://github.com/moamen-altanahy/noor-sales-analysis"
    },
    "data": "sample",
    "flagship": false
@@ -432,10 +433,35 @@
     "loginNote": {
      "en": "Demo login: demo@noorstore.app / NoorDemo2026 (store: /store, accounting: /admin)",
      "ar": "بيانات الدخول التجريبية: demo@noorstore.app / NoorDemo2026 (المتجر: /store، المحاسبة: /admin)"
-    }
+    },
+    "repo": "https://github.com/moamen-altanahy/noor-store"
    },
    "data": "sample",
    "flagship": true
+  },
+  {
+   "id": "data-olist-marketplace",
+   "field": "data",
+   "name": {
+    "en": "Olist Marketplace Sales Dashboard",
+    "ar": "لوحة مبيعات سوق Olist الإلكتروني"
+   },
+   "summary": {
+    "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure.",
+    "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم."
+   },
+   "stack": [
+    "Python",
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "demo": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/",
+    "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard"
+   },
+   "data": "public",
+   "flagship": false
   }
  ]
 }

@@ -2,7 +2,7 @@
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
       role:"Third-year Business Information Systems student in Egypt, working remotely in accounting, web development, data analysis and e-commerce.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 18 projects",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 19 projects",
       flag_kicker:"Flagship project",
       flag_name:"Coach Analyzer: Premier League managers",
       flag_num:"521 manager stints across 306 coaches at 51 clubs, every figure computed from one public Wikipedia table.",
@@ -12,8 +12,8 @@
       f_data:"Data analysis",f_data_d:"Cleaning, analysis and reporting with Python, SQL and Excel.",
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
       projects_h:"Projects",
-      projects_note:"18 projects, each with a working demo and open-source code. Five run on real public datasets; the other thirteen run on sample data generated inside the project.",
-      archive_h:"The other projects",archive_note:"Thirteen more, same standard: each one opens a working page or its code.",
+      projects_note:"19 projects, each with a working demo and open-source code. Six run on real public datasets; the other thirteen run on sample data generated inside the project.",
+      archive_h:"The other projects",archive_note:"Fourteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",
       live:"Live app",demo:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_sample:"Data: sample data generated in the project",
@@ -32,8 +32,8 @@
       f_data:"تحليل البيانات",f_data_d:"تنظيف البيانات وتحليلها وإعداد التقارير بـ Python وSQL وExcel.",
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
       projects_h:"المشاريع",
-      projects_note:"18 مشروعًا، كل واحد بعرض يعمل وكود مفتوح المصدر. خمسة منها على بيانات عامة حقيقية، والثلاثة عشر الباقية على بيانات نموذجية مولّدة داخل المشروع.",
-      archive_h:"بقية المشاريع",archive_note:"ثلاثة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
+      projects_note:"19 مشروعًا، كل واحد بعرض يعمل وكود مفتوح المصدر. ستة منها على بيانات عامة حقيقية، والثلاثة عشر الباقية على بيانات نموذجية مولّدة داخل المشروع.",
+      archive_h:"بقية المشاريع",archive_note:"أربعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",
       live:"التطبيق المباشر",demo:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_sample:"البيانات: بيانات نموذجية مولّدة داخل المشروع",
@@ -107,6 +107,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=8",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=9",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
 })();
