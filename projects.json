@@ -77,8 +77,12 @@
         "JavaScript"
       ],
       "links": {
-        "demo": "https://moamen-altanahy.github.io/demos/hisabati-pro/",
-        "repo": "https://github.com/moamen-altanahy/hisabati-pro"
+        "demo": "https://hisabati-pro.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/hisabati-pro",
+        "loginNote": {
+          "en": "Demo login: demo@example.com / Demo-2026-Hisabati",
+          "ar": "بيانات الدخول: demo@example.com / Demo-2026-Hisabati"
+        }
       }
     },
     {
