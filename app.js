@@ -9,7 +9,7 @@
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
       projects_h:"Projects",projects_note:"18 practice projects built on sample or public data. They are not client work.",
       all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",
-      practice:"Practice project",live:"Live app",demo:"Open the demo",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code on GitHub",
+      practice:"Practice project",live:"Live app",demo:"Open the demo",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code on GitHub",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_projects:"المشاريع",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
@@ -21,7 +21,7 @@
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
       projects_h:"المشاريع",projects_note:"18 مشروع تدريبي مبني على بيانات تجريبية أو عامة. هي ليست أعمالا لعملاء.",
       all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",
-      practice:"مشروع تدريبي",live:"التطبيق المباشر",demo:"افتح العرض التجريبي",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود على GitHub",
+      practice:"مشروع تدريبي",live:"التطبيق المباشر",demo:"افتح العرض التجريبي",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود على GitHub",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
@@ -50,6 +50,7 @@
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
       var L=p.links||{},acts=el("div","acts");
       if(L.demo)acts.appendChild(link(L.demo,"live",T[lang].demo));
+      else if(L.report)acts.appendChild(link(L.report,"live",T[lang].report));
       else if(L.live)acts.appendChild(link(L.live,"live",T[lang].live));
       if(L.docs)acts.appendChild(link(L.docs,"",T[lang].docs));
       if(L.caseStudy)acts.appendChild(link(L.caseStudy,"",T[lang].case));
