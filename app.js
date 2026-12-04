@@ -12,7 +12,7 @@
       f_data:"Data analysis",f_data_d:"Cleaning, analysis and reporting with Python, SQL and Excel.",
       f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
       projects_h:"Projects",
-      projects_note:"19 projects, each with a working version and open-source code. Six run on real public datasets; the other thirteen run on sample data generated inside the project.",
+      projects_note:"19 projects, each with a working version and open-source code. Ten run on real public datasets; the other nine run on sample data generated inside the project.",
       archive_h:"The other projects",archive_note:"Fourteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",
       live:"Live app",demo:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
@@ -32,7 +32,7 @@
       f_data:"تحليل البيانات",f_data_d:"تنظيف البيانات وتحليلها وإعداد التقارير بـ Python وSQL وExcel.",
       f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
       projects_h:"المشاريع",
-      projects_note:"19 مشروعًا، كل واحد بنسخة تعمل وكود مفتوح المصدر. ستة منها على بيانات عامة حقيقية، والثلاثة عشر الباقية على بيانات نموذجية مولّدة داخل المشروع.",
+      projects_note:"19 مشروعًا، كل واحد بنسخة تعمل وكود مفتوح المصدر. عشرة منها على بيانات عامة حقيقية، والتسعة الباقية على بيانات نموذجية مولّدة داخل المشروع.",
       archive_h:"بقية المشاريع",archive_note:"أربعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",
       live:"التطبيق المباشر",demo:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
@@ -107,6 +107,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=13",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=14",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
 })();
