@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم زعفران — نموذج منيو وطلبات تجريبي</title>
+<meta name="description" content="نموذج تدريبي لموقع منيو وسلة طلب ببيانات وهمية معلنة؛ لا يمثل مطعمًا حقيقيًا ولا يستقبل طلبات فعلية.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1>مطعم زعفران</h1>
+      <span class="badge">نموذج تجريبي</span>
+    </div>
+    <span id="hoursChip" class="chip">…</span>
+  </div>
+  <p id="demoNote" class="wrap demo-note"></p>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="ملخص سريع عن المشروع">
+    <p class="hero-kicker">ملخص سريع &middot; مشروع تدريبي ببيانات تجريبية معلنة</p>
+    <h2 class="hero-title">منيو مطعم كامل وسلة طلب تحسب إجماليها تلقائيًا</h2>
+    <p class="hero-lead">الزبون يتصفح المنيو بفئاته وأسعاره، يجمع طلبه في سلة بإضافات اختيارية، ويحصل على رسالة طلب مرتبة جاهزة للنسخ — بلا إرسال وبلا خادم.</p>
+    <ul class="hero-stats">
+      <li><strong>١٢ صنفًا</strong><span>في ٥ فئات &middot; الأسعار ١٠&ndash;٣٢٠ ج.م</span></li>
+      <li><strong>إجمالي تلقائي</strong><span>يُحسب من بيانات المنيو مباشرة</span></li>
+      <li><strong>مواعيد عمل ذكية</strong><span>تعطيل الطلب عند الإغلاق + موعد الفتح التالي</span></li>
+    </ul>
+    <p class="hero-tools"><span class="hero-new">جديد: سجل الطلبات وزر &laquo;اطلب تاني&raquo;</span> <span>الأدوات: HTML + CSS + JavaScript خالص (بدون مكتبات)</span></p>
+  </section>
+
+  <div id="menuRoot"></div>
+
+  <section id="cart" class="cart-section">
+    <h2>سلة الطلب</h2>
+    <div id="cartRoot"></div>
+    <div id="historyRoot"></div>
+    <label class="note-label" for="orderNote">ملاحظات على الطلب (اختياري)</label>
+    <textarea id="orderNote" rows="2" placeholder="مثال: بدون بصل، الخبز زيادة…"></textarea>
+    <button id="prepareBtn" type="button" class="btn primary">جهّز رسالة الطلب</button>
+    <div id="orderArea" hidden>
+      <textarea id="orderOut" rows="8" readonly></textarea>
+      <button id="copyBtn" type="button" class="btn">انسخ الرسالة</button>
+      <p id="orderHint" class="hint"></p>
+    </div>
+  </section>
+</main>
+
+<div id="cartBar" class="cart-bar">
+  <a href="#cart" id="cartBarText">السلة فارغة</a>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>«زعفران» اسم وهمي لمشروع تدريبي — كل الأصناف والأسعار والصور تجريبية معلنة، ولا يوجد أي استقبال فعلي للطلبات.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/lib/util.js"></script>
+<script src="js/lib/hours.js"></script>
+<script src="js/lib/cart.js"></script>
+<script src="js/lib/order-message.js"></script>
+<script src="js/lib/history.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
