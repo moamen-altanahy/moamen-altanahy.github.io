@@ -1,0 +1,53 @@
+:root{--bg:#f8fafb;--card:#fff;--ink:#14232b;--mute:#52636d;--line:#dde5ea;--brand:#0f766e;--brand-d:#0b5a54;--soft:#e6f4f2;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+html[dir=rtl] body{line-height:1.8}
+a{color:var(--brand-d)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:56px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.nav{display:flex;gap:16px}
+.nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--brand-d)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--brand);color:#fff}
+.hero{padding:56px 0 36px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.status{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.9rem;color:var(--brand-d);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#16a34a}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 12px}
+.role{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--mute);max-width:44rem;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--brand);color:var(--brand-d);text-decoration:none;font-weight:600;background:#fff}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(.96)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-top:8px;padding-bottom:20px}
+.field{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.field h2{font-size:1.05rem;margin:0 0 4px;color:var(--brand-d)}
+.field p{margin:0;color:var(--mute);font-size:.93rem}
+.section{font-size:1.6rem;margin:36px 0 6px}
+.note{color:var(--mute);margin:0 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .tag{font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--brand-d);text-transform:uppercase}
+html[dir=rtl] .card .tag{letter-spacing:0;text-transform:none}
+.card h3{margin:0;font-size:1.08rem;line-height:1.4}
+.card p{margin:0;color:var(--mute);font-size:.95rem;flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.stack li{background:var(--soft);color:var(--brand-d);border-radius:6px;padding:2px 8px;font-size:.8rem;direction:ltr}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.card .acts a{font-size:.9rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--brand);text-decoration:none}
+.card .acts a.live{background:var(--brand);color:#fff}
+.contact p{max-width:40rem}
+.links{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.links li{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.links li span{min-width:70px;color:var(--mute);font-size:.9rem}
+.foot{padding:40px 20px;color:var(--mute);font-size:.9rem}
+a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:560px){.nav{display:none}.hero{padding-top:36px}.btn{flex:1 1 auto;text-align:center}}
