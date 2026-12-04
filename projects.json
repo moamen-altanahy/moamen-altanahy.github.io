@@ -199,8 +199,8 @@
         "ar": "تحليل مبيعات التجارة الإلكترونية: Online Retail II"
       },
       "summary": {
-        "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most.",
-        "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم."
+        "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most; the live app lets a visitor write a note on any month, saved in the site's database.",
+        "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم، مع تطبيق حيّ يتيح للزائر كتابة ملاحظة على أي شهر تُحفظ في قاعدة بيانات الموقع."
       },
       "stack": [
         "Python",
@@ -223,8 +223,8 @@
         "ar": "مبيعات الفروع مقابل المستهدف: مراجعة شهرية"
       },
       "summary": {
-        "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook.",
-        "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية."
+        "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook; a visitor can pin a branch target and it is stored in the site's database and applied to the branch table.",
+        "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية، ويتيح للزائر تثبيت هدف لفرع يُحفظ في قاعدة بيانات الموقع ويُطبَّق على جدول الفروع."
       },
       "stack": [
         "Python",
@@ -247,8 +247,8 @@
         "ar": "تحليل فقدان العملاء: شركة اتصالات"
       },
       "summary": {
-        "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold.",
-        "ar": "نموذج تصنيف لفقدان العملاء على عينة IBM العامة، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
+        "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns.",
+        "ar": "نموذج تصنيف لفقدان العملاء على مجموعة بيانات IBM العامة (Telco)، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
       },
       "stack": [
         "Python",
@@ -271,8 +271,8 @@
         "ar": "تحليل بيانات مبيعات متجر نور"
       },
       "summary": {
-        "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard.",
-        "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة."
+        "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard; the live app also lets a visitor note why a month moved, saved in the site's database.",
+        "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة، مع تطبيق حيّ يتيح للزائر تدوين سبب تحرك أي شهر في قاعدة بيانات الموقع."
       },
       "stack": [
         "Python",
@@ -322,8 +322,8 @@
         "ar": "بازار النيل: متجر إلكتروني مصغر"
       },
       "summary": {
-        "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, mock checkout and order tracking.",
-        "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، ودفع تجريبي، وتتبع الطلب."
+        "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.",
+        "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه."
       },
       "stack": [
         "HTML",
@@ -405,8 +405,8 @@
         "repo": "https://github.com/moamen-altanahy/dukkan",
         "demo": "https://dukkan-tan.vercel.app",
         "loginNote": {
-          "en": "Test account: liveda6a4cba / verify-pass-2026",
-          "ar": "حساب تجريبي: liveda6a4cba / verify-pass-2026"
+          "en": "Account: liveda6a4cba / verify-pass-2026",
+          "ar": "حساب للدخول: liveda6a4cba / verify-pass-2026"
         }
       },
       "data": "sample",
@@ -448,8 +448,8 @@
         "ar": "لوحة مبيعات سوق Olist الإلكتروني"
       },
       "summary": {
-        "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure.",
-        "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم."
+        "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
+        "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
       },
       "stack": [
         "Python",
