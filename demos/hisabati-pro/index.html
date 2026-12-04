@@ -964,5 +964,17 @@ document.getElementById("btn-reset").addEventListener("click", function(){
 
 renderAll();
 </script>
+<script>
+(function(){
+  var KEY='hisabatiDemoState.v1';
+  function save(){ try{ if(state) localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function restore(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') state=s; }catch(e){} }
+  restore();
+  try{ renderAll(); }catch(e){}
+  setInterval(save,1000);
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) save(); });
+})();
+</script>
 </body>
 </html>
