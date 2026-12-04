@@ -471,8 +471,8 @@
     "ar": "واجهة برمجية للطلبات والحجوزات"
    },
    "summary": {
-    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 50 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
-    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و50 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
+    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 51 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و51 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
    },
    "stack": [
     "Python",
