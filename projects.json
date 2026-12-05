@@ -515,6 +515,7 @@
     },
     {
       "id": "erp-sales-purchasing-accounting",
+      "hero": true,
       "field": "accounting",
       "name": {
         "en": "ERP: Sales, Purchasing and Accounting",
