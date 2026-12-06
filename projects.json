@@ -1,544 +1,545 @@
 {
-  "projects": [
-    {
-      "id": "accounting-small-store",
-      "field": "accounting",
-      "name": {
-        "en": "Small Store Accounting System",
-        "ar": "نظام محاسبة لمحل صغير"
-      },
-      "summary": {
-        "en": "Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.",
-        "ar": "قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ."
-      },
-      "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html",
-        "app": "https://daftar-murex-xi.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/daftar"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "accounting-budget-variance",
-      "field": "accounting",
-      "name": {
-        "en": "Budget vs Actual: Variance Analysis",
-        "ar": "الموازنة مقابل الفعلي: تحليل الانحرافات"
-      },
-      "summary": {
-        "en": "Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.",
-        "ar": "ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية."
-      },
-      "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html",
-        "repo": "https://github.com/moamen-altanahy/nyc-variance",
-        "app": "https://nyc-variance.vercel.app"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "accounting-receivables-aging",
-      "field": "accounting",
-      "name": {
-        "en": "Receivables Aging and Collection Priorities",
-        "ar": "أعمار الديون وأولويات التحصيل"
-      },
-      "summary": {
-        "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
-        "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
-      },
-      "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
-        "repo": "https://github.com/moamen-altanahy/receivables-aging",
-        "app": "https://receivables-aging.vercel.app"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "accounting-hisabati-pro",
-      "field": "erp",
-      "name": {
-        "en": "Hisabati Pro Accounting System",
-        "ar": "حسابي برو للمحاسبة"
-      },
-      "summary": {
-        "en": "Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.",
-        "ar": "لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://hisabati-pro.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/hisabati-pro",
-        "loginNote": {
-          "en": "Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati",
-          "ar": "بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati"
-        }
-      },
-      "data": "own",
-      "flagship": true
-    },
-    {
-      "id": "web-zaafaran",
-      "field": "frontend",
-      "name": {
-        "en": "Zaafaran Restaurant: Menu and Order Cart",
-        "ar": "مطعم زعفران: المنيو وسلة الطلب"
-      },
-      "summary": {
-        "en": "Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.",
-        "ar": "منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
-        "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant"
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "web-lamsa-salon",
-      "field": "frontend",
-      "name": {
-        "en": "Lamsa Salon: Appointment Booking",
-        "ar": "كوافير لمسة: حجز المواعيد"
-      },
-      "summary": {
-        "en": "Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.",
-        "ar": "مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://moamen-altanahy.github.io/lamsa-salon/",
-        "repo": "https://github.com/moamen-altanahy/lamsa-salon"
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "web-sakana",
-      "field": "frontend",
-      "name": {
-        "en": "Sakana: Property Search and Compare",
-        "ar": "سكنى: بحث ومقارنة العقارات"
-      },
-      "summary": {
-        "en": "Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.",
-        "ar": "عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://moamen-altanahy.github.io/sakana-search/",
-        "repo": "https://github.com/moamen-altanahy/sakana-search"
-      },
-      "data": "own",
-      "flagship": true
-    },
-    {
-      "id": "web-lyaqati",
-      "field": "frontend",
-      "name": {
-        "en": "Lyaqati: Fitness App Landing Page",
-        "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
-      },
-      "summary": {
-        "en": "Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.",
-        "ar": "صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://moamen-altanahy.github.io/lyaqati/",
-        "repo": "https://github.com/moamen-altanahy/lyaqati"
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "data-online-retail",
-      "field": "data",
-      "name": {
-        "en": "E-commerce Sales Analysis: Online Retail II",
-        "ar": "تحليل مبيعات التجارة الإلكترونية: Online Retail II"
-      },
-      "summary": {
-        "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most; the live app lets a visitor write a note on any month, saved in the site's database.",
-        "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم، مع تطبيق حيّ يتيح للزائر كتابة ملاحظة على أي شهر تُحفظ في قاعدة بيانات الموقع."
-      },
-      "stack": [
-        "Python",
-        "pandas",
-        "FastAPI"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
-        "app": "https://online-retail-sales-analysis-nine.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis"
-      },
-      "data": "public",
-      "flagship": true
-    },
-    {
-      "id": "data-branch-vs-target",
-      "field": "data",
-      "name": {
-        "en": "Branch Sales vs Target: Monthly Review",
-        "ar": "مبيعات الفروع مقابل المستهدف: مراجعة شهرية"
-      },
-      "summary": {
-        "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook; a visitor can pin a branch target and it is stored in the site's database and applied to the branch table.",
-        "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية، ويتيح للزائر تثبيت هدف لفرع يُحفظ في قاعدة بيانات الموقع ويُطبَّق على جدول الفروع."
-      },
-      "stack": [
-        "Python",
-        "pandas",
-        "FastAPI"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
-        "app": "https://branch-sales-vs-target.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "data-telco-churn",
-      "field": "data",
-      "name": {
-        "en": "Customer Churn Analysis: Telco",
-        "ar": "تحليل فقدان العملاء: شركة اتصالات"
-      },
-      "summary": {
-        "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns.",
-        "ar": "نموذج تصنيف لفقدان العملاء على مجموعة بيانات IBM العامة (Telco)، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
-      },
-      "stack": [
-        "Python",
-        "scikit-learn",
-        "FastAPI"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
-        "app": "https://telco-churn-prediction-gules.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "data-noor-sales-analysis",
-      "field": "data",
-      "name": {
-        "en": "Noor Store Sales Data Analysis",
-        "ar": "تحليل بيانات مبيعات متجر نور"
-      },
-      "summary": {
-        "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard; the live app also lets a visitor note why a month moved, saved in the site's database.",
-        "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة، مع تطبيق حيّ يتيح للزائر تدوين سبب تحرك أي شهر في قاعدة بيانات الموقع."
-      },
-      "stack": [
-        "Python",
-        "pandas",
-        "FastAPI"
-      ],
-      "links": {
-        "app": "https://noor-sales-analysis.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/noor-sales-analysis",
-        "report": "https://moamen-altanahy.github.io/noor-sales-dashboard/"
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "data-coach-analyzer",
-      "field": "data",
-      "name": {
-        "en": "Coach Analyzer: Premier League Managers",
-        "ar": "Coach Analyzer: مدربو الدوري الإنجليزي"
-      },
-      "summary": {
-        "en": "Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.",
-        "ar": "مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية."
-      },
-      "stack": [
-        "Python",
-        "pandas",
-        "SQLite",
-        "Node.js",
-        "Express",
-        "Chart.js",
-        "Docker"
-      ],
-      "links": {
-        "repo": "https://github.com/moamen-altanahy/coach-analyzer-api",
-        "app": "https://coach-analyzer.vercel.app"
-      },
-      "data": "public",
-      "flagship": true
-    },
-    {
-      "id": "ecom-bazaar-el-nil",
-      "field": "frontend",
-      "name": {
-        "en": "Bazaar El-Nil: Mini Online Store",
-        "ar": "بازار النيل: متجر إلكتروني مصغر"
-      },
-      "summary": {
-        "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.",
-        "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه."
-      },
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "app": "https://moamen-altanahy.github.io/bazaar-el-nil/",
-        "repo": "https://github.com/moamen-altanahy/bazaar-el-nil"
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "ecom-pricing-study",
-      "field": "data",
-      "name": {
-        "en": "Product Pricing and Feasibility Study",
-        "ar": "دراسة تسعير وجدوى منتج"
-      },
-      "summary": {
-        "en": "Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.",
-        "ar": "هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة."
-      },
-      "stack": [
-        "Python",
-        "FastAPI",
-        "PostgreSQL"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html",
-        "repo": "https://github.com/moamen-altanahy/pricing-feasibility",
-        "app": "https://pricing-feasibility.vercel.app"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "ecom-orders-inventory",
-      "field": "backend",
-      "name": {
-        "en": "Multi-channel Orders and Inventory",
-        "ar": "الطلبات والمخزون متعدد القنوات"
-      },
-      "summary": {
-        "en": "Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.",
-        "ar": "دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC."
-      },
-      "stack": [
-        "Node.js",
-        "PostgreSQL",
-        "JavaScript"
-      ],
-      "links": {
-        "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html",
-        "repo": "https://github.com/moamen-altanahy/multi-channel-orders-inventory",
-        "app": "https://multi-channel-orders-inventory.vercel.app"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "ecom-dukkan",
-      "field": "erp",
-      "name": {
-        "en": "Dukkan: Small-Store Management System",
-        "ar": "دكان: نظام إدارة متجر صغير"
-      },
-      "summary": {
-        "en": "Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.",
-        "ar": "تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV."
-      },
-      "stack": [
-        "Python",
-        "SQLite",
-        "HTML"
-      ],
-      "links": {
-        "repo": "https://github.com/moamen-altanahy/dukkan",
-        "app": "https://dukkan-tan.vercel.app",
-        "loginNote": {
-          "en": "Account: liveda6a4cba / verify-pass-2026",
-          "ar": "حساب للدخول: liveda6a4cba / verify-pass-2026"
-        }
-      },
-      "data": "own",
-      "flagship": false
-    },
-    {
-      "id": "ecom-noor-store",
-      "field": "erp",
-      "name": {
-        "en": "Noor Store: Online Store with Live Accounting",
-        "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
-      },
-      "summary": {
-        "en": "Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.",
-        "ar": "متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات."
-      },
-      "stack": [
-        "Python",
-        "Flask",
-        "SQLite"
-      ],
-      "links": {
-        "app": "https://moamenaltanahy.pythonanywhere.com",
-        "login": "guest@noorstore.app / Guest-2026-Noor",
-        "loginNote": {
-          "en": "Sign in with the guest account: guest@noorstore.app / Guest-2026-Noor (store: /store, accounting: /admin)",
-          "ar": "بيانات الدخول: guest@noorstore.app / Guest-2026-Noor (المتجر: /store، المحاسبة: /admin)"
-        },
-        "repo": "https://github.com/moamen-altanahy/noor-store"
-      },
-      "data": "own",
-      "flagship": true
-    },
-    {
-      "id": "data-olist-marketplace",
-      "field": "data",
-      "name": {
-        "en": "Olist Marketplace Sales Dashboard",
-        "ar": "لوحة مبيعات سوق Olist الإلكتروني"
-      },
-      "summary": {
-        "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
-        "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
-      },
-      "stack": [
-        "Python",
-        "FastAPI"
-      ],
-      "links": {
-        "app": "https://olist-marketplace-sales-dashboard.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
-        "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
-      },
-      "data": "public",
-      "flagship": false
-    },
-    {
-      "id": "backend-orders-bookings-api",
-      "field": "backend",
-      "name": {
-        "en": "Orders and Bookings API",
-        "ar": "واجهة برمجية للطلبات والحجوزات"
-      },
-      "summary": {
-        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 51 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
-        "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و51 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
-      },
-      "stack": [
-        "Python",
-        "Django",
-        "PostgreSQL",
-        "Celery",
-        "Docker"
-      ],
-      "links": {
-        "app": "https://django-orders-bookings-api.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api"
-      },
-      "data": "own",
-      "flagship": true
-    },
-    {
-      "id": "vat-invoicing-aging",
-      "field": "accounting",
-      "name": {
-        "en": "VAT Invoicing and Receivables Aging",
-        "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
-      },
-      "summary": {
-        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, 21 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database.",
-        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، و21 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
-      },
-      "stack": [
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "React",
-        "PDFKit"
-      ],
-      "links": {
-        "app": "https://vat-invoicing.vercel.app",
-        "repo": "https://github.com/moamen-altanahy/vat-invoicing"
-      },
-      "data": "own",
-      "flagship": true
-    },
-    {
-      "id": "erp-sales-purchasing-accounting",
-      "hero": true,
-      "field": "erp",
-      "name": {
-        "en": "ERP: Sales, Purchasing and Accounting",
-        "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
-      },
-      "summary": {
-        "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 92 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.",
-        "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و92 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
-      },
-      "stack": [
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "React",
-        "Tailwind"
-      ],
-      "links": {
-        "app": "https://erp-accounting-two.vercel.app",
-        "docs": "https://erp-accounting-two.vercel.app/docs",
-        "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"
-      },
-      "data": "own",
-      "flagship": true
+ "projects": [
+  {
+   "id": "accounting-small-store",
+   "field": "accounting",
+   "name": {
+    "en": "Small Store Accounting System",
+    "ar": "نظام محاسبة لمحل صغير"
+   },
+   "summary": {
+    "en": "Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.",
+    "ar": "قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ."
+   },
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/accounting-small-store.html",
+    "app": "https://daftar-murex-xi.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/daftar"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "accounting-budget-variance",
+   "field": "accounting",
+   "name": {
+    "en": "Budget vs Actual: Variance Analysis",
+    "ar": "الموازنة مقابل الفعلي: تحليل الانحرافات"
+   },
+   "summary": {
+    "en": "Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.",
+    "ar": "ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية."
+   },
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/accounting-budget-variance.html",
+    "repo": "https://github.com/moamen-altanahy/nyc-variance",
+    "app": "https://nyc-variance.vercel.app"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "accounting-receivables-aging",
+   "field": "accounting",
+   "name": {
+    "en": "Receivables Aging and Collection Priorities",
+    "ar": "أعمار الديون وأولويات التحصيل"
+   },
+   "summary": {
+    "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
+    "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
+   },
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
+    "repo": "https://github.com/moamen-altanahy/receivables-aging",
+    "app": "https://receivables-aging.vercel.app"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "accounting-hisabati-pro",
+   "field": "erp",
+   "name": {
+    "en": "Hisabati Pro Accounting System",
+    "ar": "حسابي برو للمحاسبة"
+   },
+   "summary": {
+    "en": "Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.",
+    "ar": "لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://hisabati-pro.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/hisabati-pro",
+    "loginNote": {
+     "en": "Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati",
+     "ar": "بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati"
     }
-  ]
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "web-zaafaran",
+   "field": "frontend",
+   "name": {
+    "en": "Zaafaran Restaurant: Menu and Order Cart",
+    "ar": "مطعم زعفران: المنيو وسلة الطلب"
+   },
+   "summary": {
+    "en": "Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.",
+    "ar": "منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
+    "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant"
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "web-lamsa-salon",
+   "field": "frontend",
+   "name": {
+    "en": "Lamsa Salon: Appointment Booking",
+    "ar": "كوافير لمسة: حجز المواعيد"
+   },
+   "summary": {
+    "en": "Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.",
+    "ar": "مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://moamen-altanahy.github.io/lamsa-salon/",
+    "repo": "https://github.com/moamen-altanahy/lamsa-salon"
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "web-sakana",
+   "field": "frontend",
+   "name": {
+    "en": "Sakana: Property Search and Compare",
+    "ar": "سكنى: بحث ومقارنة العقارات"
+   },
+   "summary": {
+    "en": "Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.",
+    "ar": "عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://moamen-altanahy.github.io/sakana-search/",
+    "repo": "https://github.com/moamen-altanahy/sakana-search"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "web-lyaqati",
+   "field": "frontend",
+   "name": {
+    "en": "Lyaqati: Fitness App Landing Page",
+    "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
+   },
+   "summary": {
+    "en": "Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.",
+    "ar": "صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://moamen-altanahy.github.io/lyaqati/",
+    "repo": "https://github.com/moamen-altanahy/lyaqati"
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "data-online-retail",
+   "field": "data",
+   "name": {
+    "en": "E-commerce Sales Analysis: Online Retail II",
+    "ar": "تحليل مبيعات التجارة الإلكترونية: Online Retail II"
+   },
+   "summary": {
+    "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most; the live app lets a visitor write a note on any month, saved in the site's database.",
+    "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم، مع تطبيق حيّ يتيح للزائر كتابة ملاحظة على أي شهر تُحفظ في قاعدة بيانات الموقع."
+   },
+   "stack": [
+    "Python",
+    "pandas",
+    "FastAPI"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/data-online-retail.html",
+    "app": "https://moamen-altanahy.github.io/online-retail-sales-analysis/",
+    "repo": "https://github.com/moamen-altanahy/online-retail-sales-analysis",
+    "docs": "https://online-retail-sales-analysis-nine.vercel.app/docs"
+   },
+   "data": "public",
+   "flagship": true
+  },
+  {
+   "id": "data-branch-vs-target",
+   "field": "data",
+   "name": {
+    "en": "Branch Sales vs Target: Monthly Review",
+    "ar": "مبيعات الفروع مقابل المستهدف: مراجعة شهرية"
+   },
+   "summary": {
+    "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook; a visitor can pin a branch target and it is stored in the site's database and applied to the branch table.",
+    "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية، ويتيح للزائر تثبيت هدف لفرع يُحفظ في قاعدة بيانات الموقع ويُطبَّق على جدول الفروع."
+   },
+   "stack": [
+    "Python",
+    "pandas",
+    "FastAPI"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/data-branch-vs-target.html",
+    "app": "https://branch-sales-vs-target.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/branch-sales-vs-target"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "data-telco-churn",
+   "field": "data",
+   "name": {
+    "en": "Customer Churn Analysis: Telco",
+    "ar": "تحليل فقدان العملاء: شركة اتصالات"
+   },
+   "summary": {
+    "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns.",
+    "ar": "نموذج تصنيف لفقدان العملاء على مجموعة بيانات IBM العامة (Telco)، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
+   },
+   "stack": [
+    "Python",
+    "scikit-learn",
+    "FastAPI"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/data-telco-churn.html",
+    "app": "https://telco-churn-prediction-gules.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/telco-churn-prediction"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "data-noor-sales-analysis",
+   "field": "data",
+   "name": {
+    "en": "Noor Store Sales Data Analysis",
+    "ar": "تحليل بيانات مبيعات متجر نور"
+   },
+   "summary": {
+    "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard; the live app also lets a visitor note why a month moved, saved in the site's database.",
+    "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة، مع تطبيق حيّ يتيح للزائر تدوين سبب تحرك أي شهر في قاعدة بيانات الموقع."
+   },
+   "stack": [
+    "Python",
+    "pandas",
+    "FastAPI"
+   ],
+   "links": {
+    "app": "https://noor-sales-analysis.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/noor-sales-analysis",
+    "report": "https://moamen-altanahy.github.io/noor-sales-dashboard/"
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "data-coach-analyzer",
+   "field": "data",
+   "name": {
+    "en": "Coach Analyzer: Premier League Managers",
+    "ar": "Coach Analyzer: مدربو الدوري الإنجليزي"
+   },
+   "summary": {
+    "en": "Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.",
+    "ar": "مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية."
+   },
+   "stack": [
+    "Python",
+    "pandas",
+    "SQLite",
+    "Node.js",
+    "Express",
+    "Chart.js",
+    "Docker"
+   ],
+   "links": {
+    "repo": "https://github.com/moamen-altanahy/coach-analyzer-api",
+    "app": "https://coach-analyzer.vercel.app"
+   },
+   "data": "public",
+   "flagship": true
+  },
+  {
+   "id": "ecom-bazaar-el-nil",
+   "field": "frontend",
+   "name": {
+    "en": "Bazaar El-Nil: Mini Online Store",
+    "ar": "بازار النيل: متجر إلكتروني مصغر"
+   },
+   "summary": {
+    "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.",
+    "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه."
+   },
+   "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://moamen-altanahy.github.io/bazaar-el-nil/",
+    "repo": "https://github.com/moamen-altanahy/bazaar-el-nil"
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "ecom-pricing-study",
+   "field": "data",
+   "name": {
+    "en": "Product Pricing and Feasibility Study",
+    "ar": "دراسة تسعير وجدوى منتج"
+   },
+   "summary": {
+    "en": "Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.",
+    "ar": "هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة."
+   },
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/ecom-pricing-study.html",
+    "repo": "https://github.com/moamen-altanahy/pricing-feasibility",
+    "app": "https://pricing-feasibility.vercel.app"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "ecom-orders-inventory",
+   "field": "backend",
+   "name": {
+    "en": "Multi-channel Orders and Inventory",
+    "ar": "الطلبات والمخزون متعدد القنوات"
+   },
+   "summary": {
+    "en": "Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.",
+    "ar": "دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC."
+   },
+   "stack": [
+    "Node.js",
+    "PostgreSQL",
+    "JavaScript"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html",
+    "repo": "https://github.com/moamen-altanahy/multi-channel-orders-inventory",
+    "app": "https://multi-channel-orders-inventory.vercel.app"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "ecom-dukkan",
+   "field": "erp",
+   "name": {
+    "en": "Dukkan: Small-Store Management System",
+    "ar": "دكان: نظام إدارة متجر صغير"
+   },
+   "summary": {
+    "en": "Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.",
+    "ar": "تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV."
+   },
+   "stack": [
+    "Python",
+    "SQLite",
+    "HTML"
+   ],
+   "links": {
+    "repo": "https://github.com/moamen-altanahy/dukkan",
+    "app": "https://dukkan-tan.vercel.app",
+    "loginNote": {
+     "en": "Account: liveda6a4cba / verify-pass-2026",
+     "ar": "حساب للدخول: liveda6a4cba / verify-pass-2026"
+    }
+   },
+   "data": "own",
+   "flagship": false
+  },
+  {
+   "id": "ecom-noor-store",
+   "field": "erp",
+   "name": {
+    "en": "Noor Store: Online Store with Live Accounting",
+    "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
+   },
+   "summary": {
+    "en": "Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.",
+    "ar": "متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات."
+   },
+   "stack": [
+    "Python",
+    "Flask",
+    "SQLite"
+   ],
+   "links": {
+    "app": "https://moamenaltanahy.pythonanywhere.com",
+    "login": "guest@noorstore.app / Guest-2026-Noor",
+    "loginNote": {
+     "en": "Sign in with the guest account: guest@noorstore.app / Guest-2026-Noor (store: /store, accounting: /admin)",
+     "ar": "بيانات الدخول: guest@noorstore.app / Guest-2026-Noor (المتجر: /store، المحاسبة: /admin)"
+    },
+    "repo": "https://github.com/moamen-altanahy/noor-store"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "data-olist-marketplace",
+   "field": "data",
+   "name": {
+    "en": "Olist Marketplace Sales Dashboard",
+    "ar": "لوحة مبيعات سوق Olist الإلكتروني"
+   },
+   "summary": {
+    "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
+    "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
+   },
+   "stack": [
+    "Python",
+    "FastAPI"
+   ],
+   "links": {
+    "app": "https://olist-marketplace-sales-dashboard.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
+    "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
+   },
+   "data": "public",
+   "flagship": false
+  },
+  {
+   "id": "backend-orders-bookings-api",
+   "field": "backend",
+   "name": {
+    "en": "Orders and Bookings API",
+    "ar": "واجهة برمجية للطلبات والحجوزات"
+   },
+   "summary": {
+    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 51 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و51 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
+   },
+   "stack": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "Celery",
+    "Docker"
+   ],
+   "links": {
+    "app": "https://django-orders-bookings-api.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "vat-invoicing-aging",
+   "field": "accounting",
+   "name": {
+    "en": "VAT Invoicing and Receivables Aging",
+    "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
+   },
+   "summary": {
+    "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, 21 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، و21 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+   },
+   "stack": [
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "React",
+    "PDFKit"
+   ],
+   "links": {
+    "app": "https://vat-invoicing.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/vat-invoicing"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "erp-sales-purchasing-accounting",
+   "hero": true,
+   "field": "erp",
+   "name": {
+    "en": "ERP: Sales, Purchasing and Accounting",
+    "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
+   },
+   "summary": {
+    "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 92 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و92 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+   },
+   "stack": [
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "React",
+    "Tailwind"
+   ],
+   "links": {
+    "app": "https://erp-accounting-two.vercel.app",
+    "docs": "https://erp-accounting-two.vercel.app/docs",
+    "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"
+   },
+   "data": "own",
+   "flagship": true
+  }
+ ]
 }
