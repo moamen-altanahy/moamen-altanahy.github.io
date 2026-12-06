@@ -9,14 +9,14 @@
       flag_stack:"NestJS · TypeScript · PostgreSQL · React · Tailwind",
       flag_open:"Open the live app",flag_code:"Code on GitHub",
       f_accounting:"Accounting",f_accounting_d:"Bookkeeping, financial statements, variance and receivables analysis.",
-      f_web:"Web development",f_web_d:"Responsive sites and web apps in HTML, CSS, JavaScript and Python.",
+      f_web:"Frontend",f_web_d:"Responsive sites and web apps in HTML, CSS, JavaScript and Python.",
       f_data:"Data analysis",f_data_d:"Cleaning, analysis and reporting with Python, SQL and Excel.",
-      f_ecommerce:"E-commerce",f_ecommerce_d:"Stores, pricing studies, orders and inventory.",
+      f_ecommerce:"ERP",f_ecommerce_d:"Sales, purchasing, stock and accounting systems.",
       f_backend:"Backend",f_backend_d:"REST APIs, roles and permissions, background jobs.",
       projects_h:"Projects",
       projects_note:"22 products I built and run: each opens a live app, with its code beside it. Ten run on real public datasets.",
       archive_h:"The other projects",archive_note:"Fourteen more, same standard: each one opens a working page or its code.",
-      all:"All",accounting:"Accounting",web:"Web development",data:"Data analysis",ecommerce:"E-commerce",backend:"Backend",
+      all:"All",accounting:"Accounting",frontend:"Frontend",data:"Data analysis",backend:"Backend",erp:"ERP",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"",
       src_public:"public dataset",src_own:"",
@@ -31,21 +31,21 @@
       flag_stack:"NestJS · TypeScript · PostgreSQL · React · Tailwind",
       flag_open:"افتح التطبيق المباشر",flag_code:"الكود على GitHub",
       f_accounting:"المحاسبة",f_accounting_d:"مسك الدفاتر والقوائم المالية وتحليل الانحرافات والمديونيات.",
-      f_web:"تطوير المواقع",f_web_d:"مواقع وتطبيقات ويب متجاوبة بـ HTML وCSS وJavaScript وPython.",
+      f_web:"الواجهة الأمامية",f_web_d:"مواقع وتطبيقات ويب متجاوبة بـ HTML وCSS وJavaScript وPython.",
       f_data:"تحليل البيانات",f_data_d:"تنظيف البيانات وتحليلها وإعداد التقارير بـ Python وSQL وExcel.",
-      f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"المتاجر ودراسات التسعير والطلبات والمخزون.",
+      f_ecommerce:"أنظمة ERP",f_ecommerce_d:"المبيعات والمشتريات والمخزون والمحاسبة.",
       f_backend:"تطوير الخلفية",f_backend_d:"واجهات برمجية وأدوار وصلاحيات ومهام تعمل في الخلفية.",
       projects_h:"المشاريع",
       projects_note:"٢٢ منتجًا بنيتها وأشغّلها: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. عشرة منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"أربعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
-      all:"الكل",accounting:"المحاسبة",web:"تطوير المواقع",data:"تحليل البيانات",ecommerce:"التجارة الإلكترونية",backend:"تطوير الخلفية",
+      all:"الكل",accounting:"المحاسبة",frontend:"الواجهة الأمامية",data:"تحليل البيانات",backend:"تطوير الخلفية",erp:"أنظمة ERP",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
-  var FIELDS=["accounting","web","data","ecommerce","backend"];
+  var FIELDS=["accounting","frontend","data","backend","erp"];
   var lang="en",filter="all",projects=[];
   try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s;else if((navigator.language||"").toLowerCase().indexOf("ar")===0)lang="ar";}catch(e){}
   var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")lang=q;
@@ -83,7 +83,7 @@
   }
   function renderGrid(){
     var g=document.getElementById("grid");if(!g||!projects.length)return;g.textContent="";
-    shown().filter(function(p){return p.flagship&&!p.hero;}).forEach(function(p){g.appendChild(cardNode(p));});
+    shown().filter(function(p){return p.flagship;}).forEach(function(p){g.appendChild(cardNode(p));});
     if(!g.children.length)g.appendChild(el("p","note",T[lang].archive_note));
   }
   function renderArchive(){
@@ -101,6 +101,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=26",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=27",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){/* keep the static HTML list in place */});
 })();
