@@ -65,10 +65,11 @@ html[lang="ar"] .en{display:none}
   </section>
 
   <section class="fields wrap" aria-label="Fields">
+    <div class="field"><h2 data-i18n="f_backend">Backend</h2><p data-i18n="f_backend_d">REST APIs, roles and permissions, background jobs.</p></div>
+    <div class="field"><h2 data-i18n="f_web">Frontend</h2><p data-i18n="f_web_d">Responsive sites and web apps in HTML, CSS, JavaScript and Python.</p></div>
     <div class="field"><h2 data-i18n="f_accounting">Accounting</h2><p data-i18n="f_accounting_d">Bookkeeping, financial statements, variance and receivables analysis.</p></div>
-    <div class="field"><h2 data-i18n="f_web">Web development</h2><p data-i18n="f_web_d">Responsive sites and web apps in HTML, CSS, JavaScript and Python.</p></div>
     <div class="field"><h2 data-i18n="f_data">Data analysis</h2><p data-i18n="f_data_d">Cleaning, analysis and reporting with Python, SQL and Excel.</p></div>
-    <div class="field"><h2 data-i18n="f_ecommerce">E-commerce</h2><p data-i18n="f_ecommerce_d">Stores, pricing studies, orders and inventory.</p></div>
+    <div class="field"><h2 data-i18n="f_ecommerce">ERP</h2><p data-i18n="f_ecommerce_d">Sales, purchasing, stock and accounting systems.</p></div>
   </section>
 
   <section id="projects" class="wrap">
@@ -77,7 +78,7 @@ html[lang="ar"] .en{display:none}
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid">
         <article class="card">
-          <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+          <span class="tag"><span class="en">ERP</span><span class="ar" dir="rtl">أنظمة ERP</span></span>
           <h3><span class="en">Hisabati Pro Accounting System</span><span class="ar" dir="rtl">حسابي برو للمحاسبة</span></h3>
           <p><span class="en">Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.</span><span class="ar" dir="rtl">لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -88,7 +89,7 @@ html[lang="ar"] .en{display:none}
           <p class="login"><span class="en">Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati</span><span class="ar" dir="rtl">بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati</span></p>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير المواقع</span></span>
+          <span class="tag"><span class="en">Frontend</span><span class="ar" dir="rtl">الواجهة الأمامية</span></span>
           <h3><span class="en">Sakana: Property Search and Compare</span><span class="ar" dir="rtl">سكنى: بحث ومقارنة العقارات</span></h3>
           <p><span class="en">Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.</span><span class="ar" dir="rtl">عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -121,7 +122,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+          <span class="tag"><span class="en">ERP</span><span class="ar" dir="rtl">أنظمة ERP</span></span>
           <h3><span class="en">Noor Store: Online Store with Live Accounting</span><span class="ar" dir="rtl">متجر نور: متجر إلكتروني بمحاسبة لحظية</span></h3>
           <p><span class="en">Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.</span><span class="ar" dir="rtl">متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات.</span></p>
           <ul class="stack"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
@@ -149,6 +150,17 @@ html[lang="ar"] .en{display:none}
           <div class="acts">
           <a class="live" rel="noopener" href="https://vat-invoicing.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
           <a rel="noopener" href="https://github.com/moamen-altanahy/vat-invoicing"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag"><span class="en">ERP</span><span class="ar" dir="rtl">أنظمة ERP</span></span>
+          <h3><span class="en">ERP: Sales, Purchasing and Accounting</span><span class="ar" dir="rtl">نظام ERP للمبيعات والمشتريات والمحاسبة</span></h3>
+          <p><span class="en">A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 92 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.</span><span class="ar" dir="rtl">نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و92 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة.</span></p>
+          <ul class="stack"><li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>React</li><li>Tailwind</li></ul>
+          <div class="acts">
+          <a class="live" rel="noopener" href="https://erp-accounting-two.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+          <a rel="noopener" href="https://erp-accounting-two.vercel.app/docs"><span class="en">API docs</span><span class="ar" dir="rtl">توثيق الـ API</span></a>
+          <a rel="noopener" href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
           </div>
         </article>
     </div>
@@ -192,7 +204,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير المواقع</span></span>
+          <span class="tag"><span class="en">Frontend</span><span class="ar" dir="rtl">الواجهة الأمامية</span></span>
           <h3><span class="en">Zaafaran Restaurant: Menu and Order Cart</span><span class="ar" dir="rtl">مطعم زعفران: المنيو وسلة الطلب</span></h3>
           <p><span class="en">Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.</span><span class="ar" dir="rtl">منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -202,7 +214,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير المواقع</span></span>
+          <span class="tag"><span class="en">Frontend</span><span class="ar" dir="rtl">الواجهة الأمامية</span></span>
           <h3><span class="en">Lamsa Salon: Appointment Booking</span><span class="ar" dir="rtl">كوافير لمسة: حجز المواعيد</span></h3>
           <p><span class="en">Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.</span><span class="ar" dir="rtl">مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -212,7 +224,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير المواقع</span></span>
+          <span class="tag"><span class="en">Frontend</span><span class="ar" dir="rtl">الواجهة الأمامية</span></span>
           <h3><span class="en">Lyaqati: Fitness App Landing Page</span><span class="ar" dir="rtl">ليّاقتي: صفحة هبوط لتطبيق لياقة</span></h3>
           <p><span class="en">Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.</span><span class="ar" dir="rtl">صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -257,7 +269,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+          <span class="tag"><span class="en">Frontend</span><span class="ar" dir="rtl">الواجهة الأمامية</span></span>
           <h3><span class="en">Bazaar El-Nil: Mini Online Store</span><span class="ar" dir="rtl">بازار النيل: متجر إلكتروني مصغر</span></h3>
           <p><span class="en">Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.</span><span class="ar" dir="rtl">رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه.</span></p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
@@ -267,7 +279,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+          <span class="tag"><span class="en">Data analysis</span><span class="ar" dir="rtl">تحليل البيانات</span></span>
           <h3><span class="en">Product Pricing and Feasibility Study</span><span class="ar" dir="rtl">دراسة تسعير وجدوى منتج</span></h3>
           <p><span class="en">Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.</span><span class="ar" dir="rtl">هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة.</span></p>
           <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
@@ -279,7 +291,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+          <span class="tag"><span class="en">Backend</span><span class="ar" dir="rtl">تطوير الخلفية</span></span>
           <h3><span class="en">Multi-channel Orders and Inventory</span><span class="ar" dir="rtl">الطلبات والمخزون متعدد القنوات</span></h3>
           <p><span class="en">Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.</span><span class="ar" dir="rtl">دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC.</span></p>
           <ul class="stack"><li>Node.js</li><li>PostgreSQL</li><li>JavaScript</li></ul>
@@ -291,7 +303,7 @@ html[lang="ar"] .en{display:none}
           </div>
         </article>
         <article class="card">
-          <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+          <span class="tag"><span class="en">ERP</span><span class="ar" dir="rtl">أنظمة ERP</span></span>
           <h3><span class="en">Dukkan: Small-Store Management System</span><span class="ar" dir="rtl">دكان: نظام إدارة متجر صغير</span></h3>
           <p><span class="en">Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.</span><span class="ar" dir="rtl">تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV.</span></p>
           <ul class="stack"><li>Python</li><li>SQLite</li><li>HTML</li></ul>
@@ -327,6 +339,6 @@ html[lang="ar"] .en{display:none}
   </section>
 </main>
 <footer class="wrap foot"><span data-i18n="footer">Moamen Altanahy. Egypt. Remote only.</span></footer>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
