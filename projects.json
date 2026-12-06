@@ -74,7 +74,7 @@
     },
     {
       "id": "accounting-hisabati-pro",
-      "field": "accounting",
+      "field": "erp",
       "name": {
         "en": "Hisabati Pro Accounting System",
         "ar": "حسابي برو للمحاسبة"
@@ -101,7 +101,7 @@
     },
     {
       "id": "web-zaafaran",
-      "field": "web",
+      "field": "frontend",
       "name": {
         "en": "Zaafaran Restaurant: Menu and Order Cart",
         "ar": "مطعم زعفران: المنيو وسلة الطلب"
@@ -124,7 +124,7 @@
     },
     {
       "id": "web-lamsa-salon",
-      "field": "web",
+      "field": "frontend",
       "name": {
         "en": "Lamsa Salon: Appointment Booking",
         "ar": "كوافير لمسة: حجز المواعيد"
@@ -147,7 +147,7 @@
     },
     {
       "id": "web-sakana",
-      "field": "web",
+      "field": "frontend",
       "name": {
         "en": "Sakana: Property Search and Compare",
         "ar": "سكنى: بحث ومقارنة العقارات"
@@ -170,7 +170,7 @@
     },
     {
       "id": "web-lyaqati",
-      "field": "web",
+      "field": "frontend",
       "name": {
         "en": "Lyaqati: Fitness App Landing Page",
         "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
@@ -316,7 +316,7 @@
     },
     {
       "id": "ecom-bazaar-el-nil",
-      "field": "ecommerce",
+      "field": "frontend",
       "name": {
         "en": "Bazaar El-Nil: Mini Online Store",
         "ar": "بازار النيل: متجر إلكتروني مصغر"
@@ -339,7 +339,7 @@
     },
     {
       "id": "ecom-pricing-study",
-      "field": "ecommerce",
+      "field": "data",
       "name": {
         "en": "Product Pricing and Feasibility Study",
         "ar": "دراسة تسعير وجدوى منتج"
@@ -363,7 +363,7 @@
     },
     {
       "id": "ecom-orders-inventory",
-      "field": "ecommerce",
+      "field": "backend",
       "name": {
         "en": "Multi-channel Orders and Inventory",
         "ar": "الطلبات والمخزون متعدد القنوات"
@@ -387,7 +387,7 @@
     },
     {
       "id": "ecom-dukkan",
-      "field": "ecommerce",
+      "field": "erp",
       "name": {
         "en": "Dukkan: Small-Store Management System",
         "ar": "دكان: نظام إدارة متجر صغير"
@@ -414,7 +414,7 @@
     },
     {
       "id": "ecom-noor-store",
-      "field": "ecommerce",
+      "field": "erp",
       "name": {
         "en": "Noor Store: Online Store with Live Accounting",
         "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
@@ -516,7 +516,7 @@
     {
       "id": "erp-sales-purchasing-accounting",
       "hero": true,
-      "field": "accounting",
+      "field": "erp",
       "name": {
         "en": "ERP: Sales, Purchasing and Accounting",
         "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
@@ -537,7 +537,8 @@
         "docs": "https://erp-accounting-two.vercel.app/docs",
         "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"
       },
-      "data": "own"
+      "data": "own",
+      "flagship": true
     }
   ]
 }
