@@ -62,9 +62,7 @@
     });
   }
   function shown(){return projects.filter(function(p){return filter==="all"||p.field===filter;});}
-  function renderGrid(){
-    var g=document.getElementById("grid");g.textContent="";
-    shown().filter(function(p){return p.flagship&&!p.hero;}).forEach(function(p){
+  function cardNode(p){
       var c=el("article","card");
       c.appendChild(el("span","tag",T[lang][p.field]));
       c.appendChild(el("h3",null,p.name[lang]));
@@ -81,24 +79,16 @@
       if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
       if(acts.children.length)c.appendChild(acts);
       if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.className="login";c.appendChild(nt);}
-      g.appendChild(c);
-    });
+      return c;
+  }
+  function renderGrid(){
+    var g=document.getElementById("grid");if(!g||!projects.length)return;g.textContent="";
+    shown().filter(function(p){return p.flagship&&!p.hero;}).forEach(function(p){g.appendChild(cardNode(p));});
     if(!g.children.length)g.appendChild(el("p","note",T[lang].archive_note));
   }
   function renderArchive(){
-    var ul=document.getElementById("archive");ul.textContent="";
-    shown().filter(function(p){return !p.flagship&&!p.hero;}).forEach(function(p){
-      var li=el("li");
-      var a=link(primary(p),"aname",p.name[lang]);li.appendChild(a);
-      li.appendChild(el("span","afield",T[lang][p.field]));
-      if(T[lang]["src_"+p.data])li.appendChild(el("span","asrc",T[lang]["src_"+p.data]));
-      var L=p.links||{},more=el("span","amore");
-      if(L.report&&L.app)more.appendChild(link(L.report,"",T[lang].report));
-      if(L.repo)more.appendChild(link(L.repo,"",T[lang].repo));
-      if(L.fullApp)more.appendChild(link(L.fullApp,"",T[lang].fullapp));
-      li.appendChild(more);
-      ul.appendChild(li);
-    });
+    var g=document.getElementById("archive");if(!g||!projects.length)return;g.textContent="";
+    shown().filter(function(p){return !p.flagship&&!p.hero;}).forEach(function(p){g.appendChild(cardNode(p));});
   }
   function apply(){
     var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
@@ -112,5 +102,5 @@
   });
   apply();
   fetch("projects.json?v=26",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
-    .catch(function(){var g=document.getElementById("grid");g.textContent=T[lang].loadfail;});
+    .catch(function(){/* keep the static HTML list in place */});
 })();
