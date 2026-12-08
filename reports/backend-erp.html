@@ -20,7 +20,27 @@
 <p><strong>What the review found.</strong> A role could be assigned to someone by a user who did not hold that role's permissions. Role creation already refused to grant permissions the granter lacks, but assignment did not check. In practice only the company-manager role carries the right to manage users, and it already holds every permission, so nothing was open by default. The exposure was a narrower custom role with user management in it: its holder could have awarded the manager role to someone else, or to themselves.</p>
 <p><strong>What changed.</strong> Assignment now runs the role's permissions through the same check that role creation uses, and refuses with a 403 that names the permissions the granter is missing. Five tests cover it: two of them fail on the previous code and pass now, one confirms a manager can still assign the manager role, one confirms a narrower role is still assignable, and one confirms a role from another company is still rejected. Verified on the live API after the deploy: sign-in 201, user list 200, no token 401, unknown role 400.</p>
 </div>
-<h2>Error handling, scale and tests</h2><div class="axis"><p>The other three axes are in progress on this project and will be added to this page when they are live: a single error envelope with a request id, index and query work for larger tables, and the test suite wired into the build.</p></div>
+<h2>Error handling</h2><div class="axis">
+<p>A failure now says what went wrong and carries an id that points to the request it came from.</p>
+<ul>
+<li>Every response carries <code>X-Request-ID</code>, and an error body repeats it next to the path and the time.</li>
+<li>Database errors are mapped to the caller's fault: a duplicate is a 409, a missing or malformed reference is a 400. A 500 no longer carries the driver's own text.</li>
+<li>Security headers are set once for every response: nosniff, frame-deny, referrer-policy, permissions-policy, and HSTS in production.</li>
+</ul></div>
+<h2>Performance at larger data</h2><div class="axis">
+<p>The lists stay bounded and stay on an index as the tables grow.</p>
+<ul>
+<li>Page size is capped at 100 on every paginated list; asking for more is a 400 that says so, so no client can pull a whole table.</li>
+<li>Composite indexes on invoices by company and date, invoices by company and status, and payments by company and date.</li>
+<li>Company filtering happens inside the query, so the database never reads rows it then discards.</li>
+</ul></div>
+<h2>Reliable tests</h2><div class="axis">
+<p>The permission change is covered by five tests that need no database, and the project keeps its end-to-end suite.</p>
+<ul>
+<li>Two of the five fail on the previous code and pass now: the narrow role trying to award a wider one, on create and on update.</li>
+<li>Three confirm nothing regressed: a manager can still assign the manager role, a narrower role is still assignable, a role from another company is still a 400.</li>
+<li>The end-to-end suite covers authentication, role permissions, invoices, payments, stock, the journal and the reports, against a live database.</li>
+</ul></div>
 <div dir="rtl" lang="ar" style="margin-top:8px"><h2>الصلاحيات والأمان</h2><div class="axis">
 <p>الوصول بيتحقق منه على السيرفر مع كل طلب، والتحقق بيستخدم دور الحساب الحالي مش اللي كان معاه وقت الدخول.</p>
 <ul>
@@ -33,7 +53,7 @@
 </ul>
 <p><strong>اللي المراجعة لقيته.</strong> كان ممكن حد يسلّم دور لمستخدم وهو مش حامل صلاحيات الدور ده. إنشاء الأدوار كان بيرفض منح صلاحيات مش موجودة عند المانح، لكن التسليم مكانش بيتحقق. عمليًا دور مدير الشركة بس هو اللي شايل حق إدارة المستخدمين، وهو أصلًا شايل كل الصلاحيات، فمفيش حاجة كانت مفتوحة افتراضيًا. الثغرة كانت في دور مخصص أضيق فيه إدارة مستخدمين: صاحبه كان يقدر يسلّم دور المدير لحد تاني أو لنفسه.</p>
 <p><strong>اللي اتغير.</strong> التسليم بقى بيمرّر صلاحيات الدور على نفس الفحص اللي إنشاء الأدوار بيستخدمه، وبيرفض بـ 403 بيسمّي الصلاحيات الناقصة عند المانح. خمس اختبارات بتغطي الحالة: اتنين بيفشلوا على الكود القديم وينجحوا دلوقتي، وواحد بيتأكد إن المدير لسه يقدر يسلّم دور المدير، وواحد إن الدور الأضيق لسه بيتسلّم، وواحد إن دور شركة تانية لسه بيترفض. واتأكدنا على الـ API المباشر بعد النشر: الدخول 201، قائمة المستخدمين 200، من غير توكن 401، دور غير معروف 400.</p>
-</div><h2>معالجة الأخطاء والأداء والاختبارات</h2><div class="axis"><p>المحاور التلاتة التانية شغّالة على المشروع ده وهتتضاف للصفحة لما تبقى مباشرة: شكل خطأ واحد بمعرّف طلب، وفهارس واستعلامات لبيانات أكبر، ومجموعة الاختبارات مربوطة بالبناء.</p></div></div>
+</div><h2>معالجة الأخطاء</h2><div class="axis"><p>أي خطأ بقى بيقول إيه اللي حصل وبيشيل معرّف يوصلك للطلب اللي جابه.</p><ul><li>كل رد بيشيل <code>X-Request-ID</code>، وجسم الخطأ بيكرره جنب المسار والوقت.</li><li>أخطاء قاعدة البيانات بتتحول لخطأ العميل: التكرار 409، والمرجع الناقص أو المعرّف الغلط 400، والخطأ 500 مبقالوش بيشيل نص الدرايفر.</li><li>هيدرات الأمان بتتحط مرة واحدة لكل رد: nosniff و frame-deny و referrer-policy و permissions-policy و HSTS في الإنتاج.</li></ul></div><h2>الأداء مع بيانات أكبر</h2><div class="axis"><p>القوائم بقت محدودة وبقت على فهرس مع كبر الجداول.</p><ul><li>حجم الصفحة بحد أقصى ١٠٠ في كل قائمة، وأكتر من كده بيرجع 400 بيقول السبب.</li><li>فهارس مركبة على الفواتير بالشركة والتاريخ، والفواتير بالشركة والحالة، والمدفوعات بالشركة والتاريخ.</li><li>فلترة الشركة بتحصل جوّه الاستعلام، فالداتابيز مش بتقرا صفوف وترميها.</li></ul></div><h2>اختبارات موثوقة</h2><div class="axis"><p>تغيير الصلاحيات مغطى بخمس اختبارات مش محتاجة داتابيز، والمشروع محافظ على مجموعة الاختبارات الشاملة.</p><ul><li>اتنين من الخمسة بيفشلوا على الكود القديم وينجحوا دلوقتي: الدور الأضيق وهو بيحاول يسلّم دور أوسع، في الإنشاء والتعديل.</li><li>وتلاتة بيتأكدوا إن مفيش حاجة اتكسرت: المدير لسه يقدر يسلّم دور المدير، والدور الأضيق لسه بيتسلّم، ودور شركة تانية لسه 400.</li><li>مجموعة الاختبارات الشاملة بتغطي المصادقة وصلاحيات الأدوار والفواتير والمدفوعات والمخزون والقيود والتقارير على داتابيز حقيقية.</li></ul></div></div>
 <p class="links"><a href="https://erp-accounting-two.vercel.app" rel="noopener">Open the live app</a><a href="https://erp-accounting-two.vercel.app/docs" rel="noopener">API docs</a><a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting" rel="noopener">Code on GitHub</a></p>
 <p class="note">Deployed from the repository on 8 December 2026; the checks above were run against the live URL after that deploy.<br><span dir="rtl">تم النشر من المستودع في ٨ ديسمبر ٢٠٢٦، والفحوصات دي اتعملت على الرابط المباشر بعد النشر.</span></p>
 </section>
