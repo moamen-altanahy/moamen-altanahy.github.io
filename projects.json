@@ -1,6 +1,107 @@
 {
  "projects": [
   {
+   "id": "erp-sales-purchasing-accounting",
+   "hero": true,
+   "field": "erp",
+   "name": {
+    "en": "ERP: Sales, Purchasing and Accounting",
+    "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
+   },
+   "summary": {
+    "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 92 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و92 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+   },
+   "stack": [
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "React",
+    "Tailwind"
+   ],
+   "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
+   "links": {
+    "app": "https://erp-accounting-two.vercel.app",
+    "docs": "https://erp-accounting-two.vercel.app/docs",
+    "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "accounting-receivables-aging",
+   "field": "accounting",
+   "name": {
+    "en": "Receivables Aging and Collection Priorities",
+    "ar": "أعمار الديون وأولويات التحصيل"
+   },
+   "summary": {
+    "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
+    "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
+   },
+   "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+   ],
+   "links": {
+    "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
+    "repo": "https://github.com/moamen-altanahy/receivables-aging",
+    "app": "https://receivables-aging.vercel.app"
+   },
+   "data": "public",
+   "flagship": true
+  },
+  {
+   "id": "backend-orders-bookings-api",
+   "field": "backend",
+   "name": {
+    "en": "Orders and Bookings API",
+    "ar": "واجهة برمجية للطلبات والحجوزات"
+   },
+   "summary": {
+    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 51 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و51 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
+   },
+   "stack": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "Celery",
+    "Docker"
+   ],
+   "links": {
+    "app": "https://django-orders-bookings-api.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api",
+    "report": "https://moamen-altanahy.github.io/reports/backend-orders-bookings-api.html"
+   },
+   "data": "own",
+   "flagship": true
+  },
+  {
+   "id": "data-olist-marketplace",
+   "field": "data",
+   "name": {
+    "en": "Olist Marketplace Sales Dashboard",
+    "ar": "لوحة مبيعات سوق Olist الإلكتروني"
+   },
+   "summary": {
+    "en": "A sales dashboard built on 97,910 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
+    "ar": "لوحة مبيعات مبنية على 97,910 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
+   },
+   "stack": [
+    "Python",
+    "FastAPI"
+   ],
+   "links": {
+    "app": "https://olist-marketplace-sales-dashboard.vercel.app",
+    "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
+    "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
+   },
+   "data": "public",
+   "flagship": true
+  },
+  {
    "id": "accounting-small-store",
    "field": "accounting",
    "name": {
@@ -49,30 +150,6 @@
    "flagship": false
   },
   {
-   "id": "accounting-receivables-aging",
-   "field": "accounting",
-   "name": {
-    "en": "Receivables Aging and Collection Priorities",
-    "ar": "أعمار الديون وأولويات التحصيل"
-   },
-   "summary": {
-    "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
-    "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
-   },
-   "stack": [
-    "Python",
-    "FastAPI",
-    "PostgreSQL"
-   ],
-   "links": {
-    "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
-    "repo": "https://github.com/moamen-altanahy/receivables-aging",
-    "app": "https://receivables-aging.vercel.app"
-   },
-   "data": "public",
-   "flagship": false
-  },
-  {
    "id": "accounting-hisabati-pro",
    "field": "erp",
    "name": {
@@ -98,7 +175,7 @@
     }
    },
    "data": "own",
-   "flagship": true
+   "flagship": false
   },
   {
    "id": "web-zaafaran",
@@ -167,7 +244,7 @@
     "repo": "https://github.com/moamen-altanahy/sakana-search"
    },
    "data": "own",
-   "flagship": true
+   "flagship": false
   },
   {
    "id": "web-lyaqati",
@@ -215,7 +292,7 @@
     "docs": "https://online-retail-sales-analysis-nine.vercel.app/docs"
    },
    "data": "public",
-   "flagship": true
+   "flagship": false
   },
   {
    "id": "data-branch-vs-target",
@@ -314,7 +391,7 @@
     "app": "https://coach-analyzer.vercel.app"
    },
    "data": "public",
-   "flagship": true
+   "flagship": false
   },
   {
    "id": "ecom-bazaar-el-nil",
@@ -440,56 +517,7 @@
     "repo": "https://github.com/moamen-altanahy/noor-store"
    },
    "data": "own",
-   "flagship": true
-  },
-  {
-   "id": "data-olist-marketplace",
-   "field": "data",
-   "name": {
-    "en": "Olist Marketplace Sales Dashboard",
-    "ar": "لوحة مبيعات سوق Olist الإلكتروني"
-   },
-   "summary": {
-    "en": "A sales dashboard built on 97,910 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
-    "ar": "لوحة مبيعات مبنية على 97,910 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
-   },
-   "stack": [
-    "Python",
-    "FastAPI"
-   ],
-   "links": {
-    "app": "https://olist-marketplace-sales-dashboard.vercel.app",
-    "repo": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard",
-    "report": "https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"
-   },
-   "data": "public",
    "flagship": false
-  },
-  {
-   "id": "backend-orders-bookings-api",
-   "field": "backend",
-   "name": {
-    "en": "Orders and Bookings API",
-    "ar": "واجهة برمجية للطلبات والحجوزات"
-   },
-   "summary": {
-    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and 51 tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
-    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و51 اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
-   },
-   "stack": [
-    "Python",
-    "Django",
-    "PostgreSQL",
-    "Celery",
-    "Docker"
-   ],
-   "links": {
-    "app": "https://django-orders-bookings-api.vercel.app",
-    "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api",
-    "report": "https://moamen-altanahy.github.io/reports/backend-orders-bookings-api.html"
-   },
-   "data": "own",
-   "flagship": true
   },
   {
    "id": "vat-invoicing-aging",
@@ -515,35 +543,7 @@
     "report": "https://moamen-altanahy.github.io/reports/vat-invoicing-aging.html"
    },
    "data": "own",
-   "flagship": true
-  },
-  {
-   "id": "erp-sales-purchasing-accounting",
-   "hero": true,
-   "field": "erp",
-   "name": {
-    "en": "ERP: Sales, Purchasing and Accounting",
-    "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
-   },
-   "summary": {
-    "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 92 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.",
-    "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و92 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
-   },
-   "stack": [
-    "NestJS",
-    "TypeScript",
-    "PostgreSQL",
-    "React",
-    "Tailwind"
-   ],
-   "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
-   "links": {
-    "app": "https://erp-accounting-two.vercel.app",
-    "docs": "https://erp-accounting-two.vercel.app/docs",
-    "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting"
-   },
-   "data": "own",
-   "flagship": true
+   "flagship": false
   }
  ]
 }
