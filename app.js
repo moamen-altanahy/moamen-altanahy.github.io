@@ -66,8 +66,7 @@
   function shown(){return projects.filter(function(p){return filter==="all"||p.field===filter;});}
   function cardNode(p){
       var c=el("article","card");
-      c.appendChild(el("span","tag",T[lang][p.field]));
-      if(p.flagship)c.appendChild(el("p","src",T[lang].featured));
+      c.appendChild(el("span","tag",T[lang][p.field]+(p.flagship?" \u00b7 "+T[lang].featured:"")));
       c.appendChild(el("h3",null,p.name[lang]));
       c.appendChild(el("p",null,p.summary[lang]));
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
@@ -104,6 +103,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=30",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=31",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){/* keep the static HTML list in place */});
 })();
