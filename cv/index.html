@@ -22,6 +22,10 @@ html[lang="ar"] .en{display:none}
 .contactline{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 20px;padding:0;list-style:none;font-size:.93rem;color:var(--mute)}
 .contactline a{color:var(--brand-d);text-decoration:none}
 .contactline a:hover{text-decoration:underline}
+.cvswitch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cvswitch a{font-size:.9rem;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--brand-d);text-decoration:none}
+.cvswitch a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cvswitch a:hover{filter:brightness(.97)}
 .cv section{margin:26px 0}
 .cv h2{font-size:1.15rem;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--brand-d);letter-spacing:.01em}
 .cv p{margin:0 0 10px}
@@ -48,7 +52,7 @@ html[dir="rtl"] .skills dd{text-align:right}
   .entry-when{margin-inline-start:0;width:100%}
 }
 @media print{
-  .top,.cta,.mirror,.foot{display:none}
+  .top,.cta,.mirror,.foot,.cvswitch{display:none}
   body{background:#fff}
   .cv{padding:0}
   .cv section{break-inside:avoid}
@@ -83,6 +87,12 @@ html[dir="rtl"] .skills dd{text-align:right}
     <li><a href="https://moamen-altanahy.github.io/" dir="ltr">moamen-altanahy.github.io</a></li>
     <li><a href="https://github.com/moamen-altanahy" rel="noopener" dir="ltr">github.com/moamen-altanahy</a></li>
   </ul>
+
+  <div class="cvswitch" role="group" aria-label="CV field">
+    <a href="/cv/" aria-current="page" class="on"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير ويب</span></a>
+    <a href="/cv/accounting/"><span class="en">Accounting</span><span class="ar" dir="rtl">محاسبة</span></a>
+    <a href="/cv/data-analysis/"><span class="en">Data analysis</span><span class="ar" dir="rtl">تحليل بيانات</span></a>
+  </div>
 
   <div class="cta">
     <a class="btn primary" href="Moamen_Altanahy_CV_web_development.pdf" download><span class="en">Download the PDF (web development)</span><span class="ar" dir="rtl">حمّل نسخة PDF (تطوير الويب)</span></a>
