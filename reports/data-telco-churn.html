@@ -28,4 +28,39 @@ document.querySelectorAll('[data-title-en]').forEach(function(n){document.title=
 var b=document.getElementById('lg');b.textContent=x==='en'?'العربية':'English';b.setAttribute('aria-label',x==='en'?'Switch to Arabic':'Switch to English');}
 document.getElementById('lg').onclick=function(){set(l.lang==='ar'?'en':'ar');};
 set(l.lang==='ar'?'ar':'en');})();
-</script></body></html>
+</script><section class="eng" dir="auto">
+<style>
+.eng{max-width:820px;margin:0 auto;padding:18px;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#14232b;line-height:1.7}
+.eng h2{font-size:1.05rem;margin:26px 0 8px;border-inline-start:4px solid #0f766e;padding-inline-start:8px}
+.eng h1{font-size:1.35rem;margin:0 0 6px}
+.eng .lead{color:#52636d;margin:0 0 14px}
+.eng .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.eng .kpi{background:#fff;border:1px solid #dde5ea;border-radius:12px;padding:12px}
+.eng .kpi .v{font-size:1.15rem;font-weight:700;color:#0f766e}
+.eng .kpi .l{font-size:.78rem;color:#52636d}
+.eng .axis{background:#fff;border:1px solid #dde5ea;border-radius:12px;padding:14px;margin:0 0 12px}
+.eng .axis h3{margin:0 0 6px;font-size:.95rem;color:#0f766e}
+.eng .axis p{margin:0 0 8px;font-size:.92rem}
+.eng .axis ul{margin:6px 0 0 18px;padding:0;font-size:.9rem}
+.eng figure{margin:14px 0;background:#fff;border:1px solid #dde5ea;border-radius:12px;padding:8px}
+.eng figure img{width:100%;height:auto;display:block;border-radius:6px}
+.eng figcaption{font-size:.78rem;color:#52636d;padding:6px 4px 2px}
+.eng .links a{display:inline-block;margin:0 10px 8px 0;font-weight:600;color:#0f766e}
+.eng .note{font-size:.8rem;color:#52636d}
+</style>
+<h1>Customer Churn Analysis: Telco <span style="color:#52636d;font-weight:400;font-size:.85rem">/ تحليل فقدان العملاء: Telco</span></h1>
+<p class="lead">Churn analysis on 7,043 real customer records: EDA, a logistic model, a live what-if predictor and a retention campaign calculator.<br><span dir="rtl">تحليل فقدان العملاء على ٧٠٤٣ سجل حقيقي: تحليل استكشافي، ونموذج لوجستي، وحاسبة تجربة مباشرة، وحاسبة حملة احتفاظ.</span></p>
+<div class="kpis">
+<div class="kpi"><div class="v">9 &rarr; 17</div><div class="l">tests, before and after</div></div>
+<div class="kpi"><div class="v">4</div><div class="l">axes: errors, security, scale, tests</div></div>
+<div class="kpi"><div class="v">live</div><div class="l"><a href="https://telco-churn-prediction-gules.vercel.app" rel="noopener">telco-churn-prediction-gules.vercel.app</a></div></div>
+</div>
+<h2>Error handling</h2><div class="axis"><p>Traceable responses and JSON failures.</p><ul><li>X-Request-ID and X-Response-Time-ms on every response.</li><li>An unexpected error returns a fixed JSON body with the request id.</li><li>Inputs are validated by the API, so a bad value is a 422 with the field, not a crash.</li></ul></div>
+<h2>Permissions and security</h2><div class="axis"><p>Hardened response headers on every route.</p><ul><li>nosniff, frame-deny, referrer-policy, COOP, restrictive Permissions-Policy.</li><li>The API is read-only apart from the saved scenarios.</li></ul></div>
+<h2>Performance at larger data</h2><div class="axis"><p>The summary payload is compressed and can be requested in parts.</p><ul><li>gzip on responses over 500 bytes.</li><li>/api/summary?section= returns one part of the payload; an unknown section is a 400.</li></ul></div>
+<h2>Reliable tests</h2><div class="axis"><p>The suite grew from 9 to 17 tests.</p><ul><li>8 new API tests: headers, gzip, section selection, the 400, the JSON error shape and the limiter.</li><li>The model and scenario tests still run, now on a machine with the model dependencies installed.</li></ul></div>
+<figure><img src="img/telco-churn.png" alt="Customer Churn Analysis: Telco running on its live URL" loading="lazy"><figcaption>Screenshot of telco-churn-prediction-gules.vercel.app taken after this upgrade was deployed.</figcaption></figure>
+<p class="links"><a href="https://telco-churn-prediction-gules.vercel.app" rel="noopener">Open the live app</a><a href="https://github.com/moamen-altanahy/telco-churn-prediction" rel="noopener">Code on GitHub</a></p>
+<p class="note">Deployed from the repository on 8 December 2026; the checks below were run against the live URL after that deploy.<br><span dir="rtl">تم النشر من المستودع في ٨ ديسمبر ٢٠٢٦، والفحوصات دي اتعملت على الرابط المباشر بعد النشر.</span></p>
+</section>
+</body></html>

@@ -484,7 +484,8 @@
    ],
    "links": {
     "app": "https://django-orders-bookings-api.vercel.app",
-    "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api"
+    "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api",
+    "report": "https://moamen-altanahy.github.io/reports/backend-orders-bookings-api.html"
    },
    "data": "own",
    "flagship": true
@@ -509,7 +510,8 @@
    ],
    "links": {
     "app": "https://vat-invoicing.vercel.app",
-    "repo": "https://github.com/moamen-altanahy/vat-invoicing"
+    "repo": "https://github.com/moamen-altanahy/vat-invoicing",
+    "report": "https://moamen-altanahy.github.io/reports/vat-invoicing-aging.html"
    },
    "data": "own",
    "flagship": true
