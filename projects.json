@@ -450,8 +450,8 @@
     "ar": "لوحة مبيعات سوق Olist الإلكتروني"
    },
    "summary": {
-    "en": "A sales dashboard built on 98,207 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
-    "ar": "لوحة مبيعات مبنية على 98,207 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
+    "en": "A sales dashboard built on 97,910 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
+    "ar": "لوحة مبيعات مبنية على 97,910 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
    },
    "stack": [
     "Python",
