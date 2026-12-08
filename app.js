@@ -13,6 +13,7 @@
       f_data:"Data analysis",f_data_d:"SQL with joins, CTEs and window functions, Python with pandas and scikit-learn, Power BI, Tableau and Cognos, RFM segmentation, churn models and dashboards.",
       f_ecommerce:"ERP",f_ecommerce_d:"Multi-company sales, purchasing and stock at moving-average cost, double-entry journals and role-based permissions (NestJS, React, PostgreSQL).",
       f_backend:"Backend",f_backend_d:"REST APIs in Django, FastAPI, Express and NestJS. JWT roles and permissions, PostgreSQL, Docker and automated tests.",
+      featured:"Featured project",
       projects_h:"Featured projects",
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
       archive_h:"The other projects",archive_note:"Eighteen more, same standard: each one opens a working page or its code.",
@@ -35,6 +36,7 @@
       f_data:"تحليل البيانات",f_data_d:"SQL بالـ joins وCTEs والدوال النافذية، وPython بـ pandas وscikit-learn، وPower BI وTableau وCognos، وتقسيم RFM، ونماذج التنبؤ بفقدان العملاء، ولوحات المعلومات.",
       f_ecommerce:"أنظمة ERP",f_ecommerce_d:"مبيعات ومشتريات ومخزون بمتوسط التكلفة لعدة شركات، وقيود مزدوجة، وصلاحيات حسب الدور (NestJS وReact وPostgreSQL).",
       f_backend:"تطوير الخلفية",f_backend_d:"واجهات REST بـ Django وFastAPI وExpress وNestJS، وصلاحيات JWT، وPostgreSQL، وDocker، واختبارات آلية.",
+      featured:"مشروع مختار",
       projects_h:"مشاريع مختارة",
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"ثمانية عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
@@ -65,6 +67,7 @@
   function cardNode(p){
       var c=el("article","card");
       c.appendChild(el("span","tag",T[lang][p.field]));
+      if(p.flagship)c.appendChild(el("p","src",T[lang].featured));
       c.appendChild(el("h3",null,p.name[lang]));
       c.appendChild(el("p",null,p.summary[lang]));
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
@@ -101,6 +104,6 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=29",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  fetch("projects.json?v=30",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
     .catch(function(){/* keep the static HTML list in place */});
 })();
