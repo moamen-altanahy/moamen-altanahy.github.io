@@ -535,6 +535,7 @@
     "React",
     "Tailwind"
    ],
+   "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
    "links": {
     "app": "https://erp-accounting-two.vercel.app",
     "docs": "https://erp-accounting-two.vercel.app/docs",

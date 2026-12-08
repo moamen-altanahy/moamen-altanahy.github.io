@@ -1,0 +1,40 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERP: permissions and security review</title><meta name="description" content="A multi-company ERP: how access control actually works, what the review found, and what changed."><style>body{margin:0;background:#f6f8f9}</style></head><body><section class="eng" dir="auto">
+<style>body{margin:0;background:#f6f8f9}.eng .axis code{background:#eef3f6;padding:1px 5px;border-radius:4px;font-size:.85em}</style>
+<h1>ERP: Sales, Purchasing and Accounting <span style="color:#52636d;font-weight:400;font-size:.85rem">/ نظام ERP للمبيعات والمشتريات والمحاسبة</span></h1>
+<p class="lead">A multi-company ERP with four roles per company. This page covers the permissions review: how access is enforced, what the review found, and what changed.<br><span dir="rtl">نظام ERP متعدد الشركات بأربعة أدوار لكل شركة. الصفحة دي بتغطي مراجعة الصلاحيات: إزاي الوصول بيتحكم فيه، والمراجعة لقت إيه، وإيه اللي اتغير.</span></p>
+<div class="kpis">
+<div class="kpi"><div class="v">92</div><div class="l">end-to-end checks, plus 5 new permission tests</div></div>
+<div class="kpi"><div class="v">1</div><div class="l">gap found and closed</div></div>
+<div class="kpi"><div class="v">live</div><div class="l"><a href="https://erp-accounting-two.vercel.app" rel="noopener">erp-accounting-two.vercel.app</a></div></div>
+</div>
+<h2>Permissions and security</h2><div class="axis">
+<p>Access is checked on the server for every call, and the check uses the account's current role, not what it held when it signed in.</p>
+<ul>
+<li>Authentication is global: every route requires a valid token except sign-in, the two self-service calls and the company's own record. There is no unguarded endpoint.</li>
+<li>Each of the 60+ routes names the permission it needs, and the guard runs before the handler. A sales rep asking for the journal gets a 403.</li>
+<li>The token carries identity only. Role permissions, company and active status are read from the database on every request, so removing a permission or deactivating an account takes effect on the next call.</li>
+<li>Company data is separated in the query itself: customers, invoices, payments, purchases, returns, stock, accounting and reports all filter by the caller's company inside the database query, not after it.</li>
+<li>Roles belong to a company. The global administrator role can never be handed to a company user, and system roles cannot be edited.</li>
+<li>The backup export only contains the caller's own company, and password hashes are never included.</li>
+</ul>
+<p><strong>What the review found.</strong> A role could be assigned to someone by a user who did not hold that role's permissions. Role creation already refused to grant permissions the granter lacks, but assignment did not check. In practice only the company-manager role carries the right to manage users, and it already holds every permission, so nothing was open by default. The exposure was a narrower custom role with user management in it: its holder could have awarded the manager role to someone else, or to themselves.</p>
+<p><strong>What changed.</strong> Assignment now runs the role's permissions through the same check that role creation uses, and refuses with a 403 that names the permissions the granter is missing. Five tests cover it: two of them fail on the previous code and pass now, one confirms a manager can still assign the manager role, one confirms a narrower role is still assignable, and one confirms a role from another company is still rejected. Verified on the live API after the deploy: sign-in 201, user list 200, no token 401, unknown role 400.</p>
+</div>
+<h2>Error handling, scale and tests</h2><div class="axis"><p>The other three axes are in progress on this project and will be added to this page when they are live: a single error envelope with a request id, index and query work for larger tables, and the test suite wired into the build.</p></div>
+<div dir="rtl" lang="ar" style="margin-top:8px"><h2>الصلاحيات والأمان</h2><div class="axis">
+<p>الوصول بيتحقق منه على السيرفر مع كل طلب، والتحقق بيستخدم دور الحساب الحالي مش اللي كان معاه وقت الدخول.</p>
+<ul>
+<li>المصادقة شاملة: كل مسار محتاج توكن صالح ما عدا تسجيل الدخول وطلبين للحساب نفسه وسجل شركته. مفيش مسار مفتوح.</li>
+<li>أكتر من ٦٠ مسار كل واحد بيحدد الصلاحية اللي محتاجها، والجارد بيشتغل قبل الهاندلر. مندوب المبيعات لما يطلب دفتر اليومية بياخد 403.</li>
+<li>التوكن شايل الهوية بس. صلاحيات الدور والشركة وحالة التفعيل بتتقري من الداتابيز مع كل طلب، فسحب صلاحية أو تعطيل حساب بيسري على الطلب اللي بعده.</li>
+<li>فصل بيانات الشركات بيحصل جوّه الاستعلام نفسه: العملاء والفواتير والمدفوعات والمشتريات والمرتجعات والمخزون والحسابات والتقارير كلها بتفلتر بشركة المستخدم داخل قاعدة البيانات.</li>
+<li>الأدوار بتاعة الشركة. دور مدير النظام العام مينفعش يتسلّم لمستخدم شركة، وأدوار النظام مينفعش تتعدل.</li>
+<li>تصدير النسخة الاحتياطية بيحتوي شركة المستخدم بس، وهاشات كلمات المرور مش بتتصدّر أبدًا.</li>
+</ul>
+<p><strong>اللي المراجعة لقيته.</strong> كان ممكن حد يسلّم دور لمستخدم وهو مش حامل صلاحيات الدور ده. إنشاء الأدوار كان بيرفض منح صلاحيات مش موجودة عند المانح، لكن التسليم مكانش بيتحقق. عمليًا دور مدير الشركة بس هو اللي شايل حق إدارة المستخدمين، وهو أصلًا شايل كل الصلاحيات، فمفيش حاجة كانت مفتوحة افتراضيًا. الثغرة كانت في دور مخصص أضيق فيه إدارة مستخدمين: صاحبه كان يقدر يسلّم دور المدير لحد تاني أو لنفسه.</p>
+<p><strong>اللي اتغير.</strong> التسليم بقى بيمرّر صلاحيات الدور على نفس الفحص اللي إنشاء الأدوار بيستخدمه، وبيرفض بـ 403 بيسمّي الصلاحيات الناقصة عند المانح. خمس اختبارات بتغطي الحالة: اتنين بيفشلوا على الكود القديم وينجحوا دلوقتي، وواحد بيتأكد إن المدير لسه يقدر يسلّم دور المدير، وواحد إن الدور الأضيق لسه بيتسلّم، وواحد إن دور شركة تانية لسه بيترفض. واتأكدنا على الـ API المباشر بعد النشر: الدخول 201، قائمة المستخدمين 200، من غير توكن 401، دور غير معروف 400.</p>
+</div><h2>معالجة الأخطاء والأداء والاختبارات</h2><div class="axis"><p>المحاور التلاتة التانية شغّالة على المشروع ده وهتتضاف للصفحة لما تبقى مباشرة: شكل خطأ واحد بمعرّف طلب، وفهارس واستعلامات لبيانات أكبر، ومجموعة الاختبارات مربوطة بالبناء.</p></div></div>
+<p class="links"><a href="https://erp-accounting-two.vercel.app" rel="noopener">Open the live app</a><a href="https://erp-accounting-two.vercel.app/docs" rel="noopener">API docs</a><a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting" rel="noopener">Code on GitHub</a></p>
+<p class="note">Deployed from the repository on 8 December 2026; the checks above were run against the live URL after that deploy.<br><span dir="rtl">تم النشر من المستودع في ٨ ديسمبر ٢٠٢٦، والفحوصات دي اتعملت على الرابط المباشر بعد النشر.</span></p>
+</section>
+</body></html>
