@@ -86,7 +86,6 @@
   function renderGrid(){
     var g=document.getElementById("grid");if(!g||!projects.length)return;g.textContent="";
     shown().filter(function(p){return p.flagship;}).forEach(function(p){g.appendChild(cardNode(p));});
-    if(!g.children.length)g.appendChild(el("p","note",T[lang].archive_note));
   }
   function renderArchive(){
     var g=document.getElementById("archive");if(!g||!projects.length)return;g.textContent="";
