@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach Analyzer: Premier League Managers</title>
+<style>*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0}
+header{background:linear-gradient(120deg,#1e3a8a 0%,#1e40af 55%,#0d9488 100%);color:#fff;padding:34px 24px 30px}
+.head-in{max-width:1100px;margin:0 auto}
+header h1{margin:0;font-size:28px;line-height:1.35}
+header .en{font-size:12px;letter-spacing:2.5px;opacity:.75;font-weight:700;margin-bottom:8px}
+header p{margin:10px 0 0;opacity:.92;font-size:15px;line-height:1.7}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:5px 12px;font-size:12.5px}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:24px}
+.take{background:#fff;border-right:4px solid #0d9488;border-radius:12px;padding:16px 18px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.take b{color:#1e40af;display:block;margin-bottom:4px;font-size:15px}
+.take span{color:#475569;font-size:13.5px;line-height:1.7}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+  border-top:4px solid #1e40af}
+.kpi.teal{border-top-color:#0d9488} .kpi.teal .v{color:#0f766e}
+.kpi .v{font-size:25px;font-weight:800;color:#1e40af;line-height:1.2}
+.kpi .l{color:#334155;font-size:14px;font-weight:700;margin-top:6px}
+.kpi .s{color:#64748b;font-size:12.5px;margin-top:3px;line-height:1.6}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:20px}
+.card h2{margin:0 0 4px;font-size:18px;color:#1e40af}
+.card .cap{color:#64748b;font-size:13px;margin:0 0 14px;line-height:1.7}
+.brow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.blabel{flex:0 0 150px;color:#334155;font-weight:600;text-align:left;direction:ltr}
+.btrack{flex:1;background:#eef2f7;border-radius:999px;height:16px;overflow:hidden}
+.bfill{display:block;height:100%;background:linear-gradient(90deg,#1e40af,#0d9488);border-radius:999px}
+.bval{flex:0 0 62px;font-weight:800;color:#1e40af;text-align:center}
+.bnote{flex:0 0 110px;color:#64748b;font-size:12px}
+.ywrap{display:flex;align-items:flex-end;gap:4px;height:190px;padding-top:18px;overflow-x:auto}
+.ycol{flex:1 0 26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.ybar{width:100%;background:linear-gradient(180deg,#0d9488,#1e40af);border-radius:5px 5px 0 0;min-height:2px}
+.yv{font-size:10px;color:#1e40af;font-weight:700;margin-bottom:3px}
+.yl{font-size:9.5px;color:#64748b;margin-top:4px;letter-spacing:-.3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:right}
+th{background:#eff6ff;color:#1e40af} tr:hover td{background:#f8fafc}
+.tw{overflow-x:auto}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.rec{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+  display:flex;gap:12px;align-items:flex-start}
+.rec .n{flex:0 0 30px;height:30px;border-radius:50%;background:#1e40af;color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:15px}
+.rec p{margin:2px 0 0;line-height:1.8;font-size:14.5px}
+.foot{color:#64748b;font-size:13px;text-align:center;margin-top:8px;line-height:1.9}
+.sec{margin:26px 0 12px;font-size:19px;color:#1e3a8a;border-bottom:2px solid #bfdbfe;padding-bottom:6px}
+a{color:#1d4ed8}</style></head><body>
+<div id="pgbar" dir="ltr" style="background:#0f766e;color:#fff;padding:10px 14px;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;text-align:left">
+<a href="/" style="color:#fff;text-decoration:none;font-weight:600;white-space:nowrap">&#8592; Portfolio</a>
+<span id="pgname" data-en="Coach Analyzer: Premier League Managers" data-ar="تحليل مدربي الدوري الإنجليزي الممتاز" style="font-weight:700">Coach Analyzer: Premier League Managers</span>
+<button id="pglg" type="button" style="margin-left:auto;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+<span id="pgdesc" data-en="Every Premier League manager stint since 1975, counted from a public list and served by an API. Interface in Arabic." data-ar="كل فترات مدربي الدوري الإنجليزي الممتاز منذ 1975، محسوبة من قائمة عامة ومقدمة عبر واجهة برمجية." style="flex:1 1 100%;font-size:.86rem;opacity:.92">Every Premier League manager stint since 1975, counted from a public list and served by an API. Interface in Arabic.</span>
+</div>
+<script>
+(function(){var bar=document.getElementById('pgbar'),cur='en';
+function set(l){cur=l;bar.querySelectorAll('[data-'+l+']').forEach(function(n){var v=n.getAttribute('data-'+l);if(v)n.textContent=v;});
+document.getElementById('pglg').textContent=l==='en'?'العربية':'English';}
+document.getElementById('pglg').onclick=function(){set(cur==='en'?'ar':'en');};
+})();
+</script>
+
+<header><div class="head-in">
+<div class="en">COACH ANALYZER &nbsp;•&nbsp; PREMIER LEAGUE MANAGERS &nbsp;•&nbsp; 1975 – 2026</div>
+<h1>👔 فترات مدربي الدوري الإنجليزي الممتاز — تحليل كامل</h1>
+<p>كل رقم في هذه الصفحة يُحسب في قاعدة البيانات عند الطلب من جدول الفترات: 521 فترة،
+306 مدربا و51 ناديا. لا رقم مكتوب يدويا في الصفحة.</p>
+<div class="chips"><span class="chip">📚 المصدر: قائمة مدربي الدوري الإنجليزي على ويكيبيديا</span>
+<span class="chip">🗓️ محدثة حتى 18 نوفمبر 2026</span>
+<span class="chip">📥 جُمعت في 4 ديسمبر 2026</span>
+<span class="chip">🧮 SQLite + pandas + Express</span>
+</div>
+</div></header>
+<main>
+<div class="strip">
+<div class="take"><b>⏳ متوسط الفترة يخفي النصف الآخر</b><span>متوسط الفترة الدائمة 861.3 يوما مقابل وسيط 586 يوما،
+أي أن قلة من الفترات الطويلة جدا ترفع المتوسط بينما نصف الفترات أقصر من 586 يوما.</span></div>
+<div class="take"><b>🔁 الفترات المؤقتة جزء كبير من الصورة</b><span>122 فترة من 521
+(23.4%) كانت بصفة مؤقتة، و399 فقط دائمة (76.6%).</span></div>
+<div class="take"><b>🏟️ أكثر ناد تغييرا</b><span>تشيلسي: 33 فترة لـ28 مدربا،
+منها 12 فترة مؤقتة، بمتوسط 573 يوما للفترة الدائمة.</span></div>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v">521</div><div class="l">فترة تدريب</div><div class="s">مسجلة في قاعدة البيانات</div></div>
+<div class="kpi"><div class="v">306</div><div class="l">مدربا</div><div class="s">من 51 ناديا</div></div>
+<div class="kpi"><div class="v">399</div><div class="l">فترة دائمة</div><div class="s">و122 بصفة مؤقتة (23.4%)</div></div>
+<div class="kpi"><div class="v">586 يوم</div><div class="l">وسيط الفترة الدائمة</div><div class="s">المتوسط 861.3 يوم</div></div>
+<div class="kpi teal"><div class="v">20</div><div class="l">فترة جارية</div><div class="s">أحدث بداية 2026-11-18</div></div>
+<div class="kpi teal"><div class="v">9,704 يوم</div><div class="l">أطول فترة</div><div class="s">أليكس فيرجسون مع مانشستر يونايتد</div></div>
+</div>
+
+<div class="card"><h2>📉 الفترات حسب العقد</h2><p class="cap">عدد الفترات التي بدأت في كل عقد، وبجانبها وسيط مدة الفترة الدائمة في ذلك العقد (بالأيام).</p>
+<div class="brow"><span class="blabel">1970</span><span class="btrack"><span class="bfill" style="width:0.6%"></span></span><span class="bval">1</span><span class="bnote">6,697</span></div>
+<div class="brow"><span class="blabel">1980</span><span class="btrack"><span class="bfill" style="width:3.6%"></span></span><span class="bval">6</span><span class="bnote">3,237.5</span></div>
+<div class="brow"><span class="blabel">1990</span><span class="btrack"><span class="bfill" style="width:61.9%"></span></span><span class="bval">104</span><span class="bnote">943</span></div>
+<div class="brow"><span class="blabel">2000</span><span class="btrack"><span class="bfill" style="width:78.0%"></span></span><span class="bval">131</span><span class="bnote">717.5</span></div>
+<div class="brow"><span class="blabel">2010</span><span class="btrack"><span class="bfill" style="width:100.0%"></span></span><span class="bval">168</span><span class="bnote">527.5</span></div>
+<div class="brow"><span class="blabel">2020</span><span class="btrack"><span class="bfill" style="width:66.1%"></span></span><span class="bval">111</span><span class="bnote">325</span></div></div>
+
+<div class="card"><h2>📊 التعيينات في السنة</h2><p class="cap">كل تعيين جديد سُجل في القائمة، من 1995 حتى 2026. الرقم فوق كل عمود هو عدد التعيينات في تلك السنة.</p>
+<div class="ywrap"><div class="ycol" title="1995: 11"><span class="yv">11</span><span class="ybar" style="height:50.0%"></span><span class="yl">1995</span></div><div class="ycol" title="1996: 11"><span class="yv">11</span><span class="ybar" style="height:50.0%"></span><span class="yl">1996</span></div><div class="ycol" title="1997: 11"><span class="yv">11</span><span class="ybar" style="height:50.0%"></span><span class="yl">1997</span></div><div class="ycol" title="1998: 17"><span class="yv">17</span><span class="ybar" style="height:77.3%"></span><span class="yl">1998</span></div><div class="ycol" title="1999: 7"><span class="yv">7</span><span class="ybar" style="height:31.8%"></span><span class="yl">1999</span></div><div class="ycol" title="2000: 15"><span class="yv">15</span><span class="ybar" style="height:68.2%"></span><span class="yl">2000</span></div><div class="ycol" title="2001: 13"><span class="yv">13</span><span class="ybar" style="height:59.1%"></span><span class="yl">2001</span></div><div class="ycol" title="2002: 11"><span class="yv">11</span><span class="ybar" style="height:50.0%"></span><span class="yl">2002</span></div><div class="ycol" title="2003: 10"><span class="yv">10</span><span class="ybar" style="height:45.5%"></span><span class="yl">2003</span></div><div class="ycol" title="2004: 14"><span class="yv">14</span><span class="ybar" style="height:63.6%"></span><span class="yl">2004</span></div><div class="ycol" title="2005: 5"><span class="yv">5</span><span class="ybar" style="height:22.7%"></span><span class="yl">2005</span></div><div class="ycol" title="2006: 14"><span class="yv">14</span><span class="ybar" style="height:63.6%"></span><span class="yl">2006</span></div><div class="ycol" title="2007: 20"><span class="yv">20</span><span class="ybar" style="height:90.9%"></span><span class="yl">2007</span></div><div class="ycol" title="2008: 15"><span class="yv">15</span><span class="ybar" style="height:68.2%"></span><span class="yl">2008</span></div><div class="ycol" title="2009: 14"><span class="yv">14</span><span class="ybar" style="height:63.6%"></span><span class="yl">2009</span></div><div class="ycol" title="2010: 14"><span class="yv">14</span><span class="ybar" style="height:63.6%"></span><span class="yl">2010</span></div><div class="ycol" title="2011: 12"><span class="yv">12</span><span class="ybar" style="height:54.5%"></span><span class="yl">2011</span></div><div class="ycol" title="2012: 16"><span class="yv">16</span><span class="ybar" style="height:72.7%"></span><span class="yl">2012</span></div><div class="ycol" title="2013: 18"><span class="yv">18</span><span class="ybar" style="height:81.8%"></span><span class="yl">2013</span></div><div class="ycol" title="2014: 15"><span class="yv">15</span><span class="ybar" style="height:68.2%"></span><span class="yl">2014</span></div><div class="ycol" title="2015: 22"><span class="yv">22</span><span class="ybar" style="height:100.0%"></span><span class="yl">2015</span></div><div class="ycol" title="2016: 17"><span class="yv">17</span><span class="ybar" style="height:77.3%"></span><span class="yl">2016</span></div><div class="ycol" title="2017: 19"><span class="yv">19</span><span class="ybar" style="height:86.4%"></span><span class="yl">2017</span></div><div class="ycol" title="2018: 16"><span class="yv">16</span><span class="ybar" style="height:72.7%"></span><span class="yl">2018</span></div><div class="ycol" title="2019: 19"><span class="yv">19</span><span class="ybar" style="height:86.4%"></span><span class="yl">2019</span></div><div class="ycol" title="2020: 3"><span class="yv">3</span><span class="ybar" style="height:13.6%"></span><span class="yl">2020</span></div><div class="ycol" title="2021: 20"><span class="yv">20</span><span class="ybar" style="height:90.9%"></span><span class="yl">2021</span></div><div class="ycol" title="2022: 17"><span class="yv">17</span><span class="ybar" style="height:77.3%"></span><span class="yl">2022</span></div><div class="ycol" title="2023: 22"><span class="yv">22</span><span class="ybar" style="height:100.0%"></span><span class="yl">2023</span></div><div class="ycol" title="2024: 17"><span class="yv">17</span><span class="ybar" style="height:77.3%"></span><span class="yl">2024</span></div><div class="ycol" title="2025: 12"><span class="yv">12</span><span class="ybar" style="height:54.5%"></span><span class="yl">2025</span></div><div class="ycol" title="2026: 20"><span class="yv">20</span><span class="ybar" style="height:90.9%"></span><span class="yl">2026</span></div></div></div>
+
+<div class="grid2">
+<div class="card"><h2>🌍 جنسيات المدربين</h2><p class="cap">أعلى عشر جنسيات بعدد المدربين. إنجلترا وحدها 45.1% من المدربين في القائمة.</p>
+<div class="brow"><span class="blabel">England</span><span class="btrack"><span class="bfill" style="width:100.0%"></span></span><span class="bval">138</span></div>
+<div class="brow"><span class="blabel">Scotland</span><span class="btrack"><span class="bfill" style="width:29.0%"></span></span><span class="bval">40</span></div>
+<div class="brow"><span class="blabel">Spain</span><span class="btrack"><span class="bfill" style="width:12.3%"></span></span><span class="bval">17</span></div>
+<div class="brow"><span class="blabel">Italy</span><span class="btrack"><span class="bfill" style="width:10.9%"></span></span><span class="bval">15</span></div>
+<div class="brow"><span class="blabel">Wales</span><span class="btrack"><span class="bfill" style="width:8.7%"></span></span><span class="bval">12</span></div>
+<div class="brow"><span class="blabel">Netherlands</span><span class="btrack"><span class="bfill" style="width:8.0%"></span></span><span class="bval">11</span></div>
+<div class="brow"><span class="blabel">France</span><span class="btrack"><span class="bfill" style="width:7.2%"></span></span><span class="bval">10</span></div>
+<div class="brow"><span class="blabel">Germany</span><span class="btrack"><span class="bfill" style="width:6.5%"></span></span><span class="bval">9</span></div>
+<div class="brow"><span class="blabel">Northern Ireland</span><span class="btrack"><span class="bfill" style="width:5.8%"></span></span><span class="bval">8</span></div>
+<div class="brow"><span class="blabel">Portugal</span><span class="btrack"><span class="bfill" style="width:5.8%"></span></span><span class="bval">8</span></div></div>
+<div class="card"><h2>🔁 أكثر المدربين تكرارا</h2><p class="cap">المدربون الذين عادوا أكثر من غيره، مع عدد الأندية وإجمالي الأيام.</p>
+<div class="tw"><table><thead><tr><th>المدرب</th><th>الفترات</th><th>الأندية</th><th>إجمالي الأيام</th></tr></thead><tbody><tr><td>Sam Allardyce</td><td>9</td><td>9</td><td>5,960</td></tr><tr><td>Roy Hodgson</td><td>7</td><td>6</td><td>3,898</td></tr><tr><td>Mark Hughes</td><td>6</td><td>6</td><td>4,491</td></tr><tr><td>Harry Redknapp</td><td>6</td><td>5</td><td>6,979</td></tr><tr><td>David Moyes</td><td>6</td><td>4</td><td>7,208</td></tr><tr><td>Steve Bruce</td><td>5</td><td>5</td><td>5,968</td></tr><tr><td>Alan Pardew</td><td>5</td><td>5</td><td>4,175</td></tr><tr><td>Chris Hughton</td><td>5</td><td>4</td><td>2,869</td></tr><tr><td>Ron Atkinson</td><td>4</td><td>4</td><td>2,190</td></tr><tr><td>Graeme Souness</td><td>4</td><td>4</td><td>3,495</td></tr></tbody></table></div></div>
+</div>
+
+<div class="card"><h2>🏆 أطول عشر فترات</h2><p class="cap">مدة كل فترة محسوبة بالأيام بين تاريخ البداية وتاريخ النهاية.</p>
+<div class="tw"><table><thead><tr><th>المدرب</th><th>النادي</th><th>من</th><th>إلى</th><th>الأيام</th></tr></thead><tbody><tr><td>Alex Ferguson</td><td>Manchester United</td><td>1986-11-06</td><td>2013-06-01</td><td>9,704</td></tr><tr><td>Arsène Wenger</td><td>Arsenal</td><td>1996-10-01</td><td>2018-05-13</td><td>7,894</td></tr><tr><td>Brian Clough</td><td>Nottingham Forest</td><td>1975-01-06</td><td>1993-05-08</td><td>6,697</td></tr><tr><td>Alan Curbishley</td><td>Charlton Athletic</td><td>1991-07-24</td><td>2006-05-08</td><td>5,402</td></tr><tr><td>Joe Royle</td><td>Oldham Athletic</td><td>1982-07-14</td><td>1994-11-10</td><td>4,502</td></tr><tr><td>David Moyes</td><td>Everton</td><td>2002-03-15</td><td>2013-06-01</td><td>4,096</td></tr><tr><td>Pep Guardiola</td><td>Manchester City</td><td>2016-07-01</td><td>2026-05-24</td><td>3,614</td></tr><tr><td>Sean Dyche</td><td>Burnley</td><td>2012-10-30</td><td>2022-04-15</td><td>3,454</td></tr><tr><td>Steve Coppell</td><td>Crystal Palace</td><td>1984-06-03</td><td>1993-05-17</td><td>3,270</td></tr><tr><td>George Graham</td><td>Arsenal</td><td>1986-05-14</td><td>1995-02-21</td><td>3,205</td></tr></tbody></table></div></div>
+
+<div class="card"><h2>🏟️ الأندية الأكثر تغييرا للمدربين</h2><p class="cap">مرتبة بعدد الفترات، مع عدد المدربين وعدد الفترات المؤقتة ومتوسط الفترة الدائمة.</p>
+<div class="tw"><table><thead><tr><th>النادي</th><th>الفترات</th><th>المدربون</th><th>فترات مؤقتة</th><th>متوسط الفترة الدائمة (يوم)</th></tr></thead><tbody><tr><td>Chelsea</td><td>33</td><td>28</td><td>12</td><td>573</td></tr><tr><td>Tottenham Hotspur</td><td>31</td><td>27</td><td>11</td><td>604</td></tr><tr><td>Southampton</td><td>27</td><td>24</td><td>5</td><td>475</td></tr><tr><td>Aston Villa</td><td>23</td><td>22</td><td>9</td><td>850</td></tr><tr><td>Newcastle United</td><td>25</td><td>21</td><td>7</td><td>700</td></tr><tr><td>Crystal Palace</td><td>25</td><td>20</td><td>9</td><td>640</td></tr><tr><td>Leicester City</td><td>21</td><td>19</td><td>7</td><td>671</td></tr><tr><td>Everton</td><td>22</td><td>18</td><td>7</td><td>859</td></tr><tr><td>West Bromwich Albion</td><td>18</td><td>17</td><td>5</td><td>576</td></tr><tr><td>West Ham United</td><td>18</td><td>16</td><td>3</td><td>873</td></tr></tbody></table></div></div>
+
+<div class="card"><h2>📐 استقرار الأندية</h2><p class="cap">الأندية التي قضت عشرة مواسم أو أكثر في الدوري، مرتبة بعدد المدربين لكل موسم، مع وسيط الفترة الدائمة ونسبة الفترات المؤقتة.</p>
+<div class="tw"><table><thead><tr><th>النادي</th><th>المدربون</th><th>المواسم</th><th>مدربون لكل موسم</th><th>وسيط الفترة الدائمة (يوم)</th><th>نسبة الفترات المؤقتة</th></tr></thead><tbody><tr><td>West Bromwich Albion</td><td>17</td><td>21</td><td>0.8</td><td>552</td><td>27.8%</td></tr><tr><td>Chelsea</td><td>28</td><td>36</td><td>0.8</td><td>571</td><td>36.4%</td></tr><tr><td>Tottenham Hotspur</td><td>27</td><td>35</td><td>0.8</td><td>504.5</td><td>35.5%</td></tr><tr><td>Southampton</td><td>24</td><td>35</td><td>0.7</td><td>354</td><td>18.5%</td></tr><tr><td>Aston Villa</td><td>22</td><td>32</td><td>0.7</td><td>1,054.5</td><td>39.1%</td></tr><tr><td>Newcastle United</td><td>21</td><td>35</td><td>0.6</td><td>482.5</td><td>28%</td></tr><tr><td>Leicester City</td><td>19</td><td>34</td><td>0.6</td><td>481</td><td>33.3%</td></tr><tr><td>Fulham</td><td>14</td><td>27</td><td>0.5</td><td>851</td><td>13.3%</td></tr><tr><td>Everton</td><td>18</td><td>36</td><td>0.5</td><td>553</td><td>31.8%</td></tr><tr><td>Blackburn Rovers</td><td>10</td><td>20</td><td>0.5</td><td>596.5</td><td>0%</td></tr><tr><td>Sheffield Wednesday</td><td>5</td><td>10</td><td>0.5</td><td>748.5</td><td>33.3%</td></tr><tr><td>Crystal Palace</td><td>20</td><td>43</td><td>0.5</td><td>366.5</td><td>36%</td></tr></tbody></table></div></div>
+
+<div class="card"><h2>👥 أجيال المدربين</h2><p class="cap">كل جيل حسب عقد أول فترة له: عدد المدربين، ووسيط إجمالي أيامهم، ونسبة من لم يدرب إلا في فترة واحدة، ونسبة من ما زال يعمل.</p>
+<div class="tw"><table><thead><tr><th>الجيل</th><th>المدربون</th><th>وسيط إجمالي الأيام</th><th>فترة واحدة فقط</th><th>ما زال يعمل</th></tr></thead><tbody><tr><td>1970</td><td>1</td><td>6,697</td><td>100%</td><td>0%</td></tr><tr><td>1980</td><td>6</td><td>5,270</td><td>16.7%</td><td>0%</td></tr><tr><td>1990</td><td>83</td><td>944</td><td>51.8%</td><td>0%</td></tr><tr><td>2000</td><td>75</td><td>475</td><td>54.7%</td><td>1.3%</td></tr><tr><td>2010</td><td>86</td><td>339</td><td>61.6%</td><td>7%</td></tr><tr><td>2020</td><td>55</td><td>287</td><td>65.5%</td><td>23.6%</td></tr></tbody></table></div></div>
+
+<h2 class="sec">🧭 ما تقوله الأرقام</h2>
+<div class="recs">
+<div class="rec"><div class="n">1</div><p>الفترات تقصر مع الوقت: وسيط الفترة الدائمة للفترات التي بدأت في التسعينيات 943 يوما
+(104 فترة)، وفي عشرينيات هذا العقد 325 يوما فقط (111 فترة).</p></div>
+<div class="rec"><div class="n">2</div><p>سام ألاردايس أكثر من درب في الدوري: 9 فترات في 9 أندية، بإجمالي 5,960 يوما.</p></div>
+<div class="rec"><div class="n">3</div><p>أليكس فيرجسون مع مانشستر يونايتد تبقى أطول فترة: 9,704 يوما من 1986-11-06 إلى 2013-06-01.</p></div>
+<div class="rec"><div class="n">4</div><p>نحو ربع الفترات (23.4%) مؤقتة. وبين الأندية العشرة الأكثر تغييرا، أعلى نسبة فترات مؤقتة عند أستون فيلا (9 من 23)، وأكثرها عددا عند تشيلسي (12 فترة).</p></div>
+<div class="rec"><div class="n">5</div><p>45.1% من المدربين إنجليز، ثم اسكتلندا (40) وإسبانيا (17). إنجلترا واسكتلندا معا 58.2% من القائمة.</p></div>
+<div class="rec"><div class="n">6</div><p>جيل هذا العقد أقصر: وسيط إجمالي الأيام 287 يوما فقط، و65.5% منهم لم يحصلوا إلا على فترة واحدة.</p></div>
+</div>
+
+<div class="card"><h2>📌 حدود هذه الأرقام</h2>
+<p class="cap">المصدر قائمة عامة على ويكيبيديا بترخيص مفتوح، نسخة 1386085327 محدثة حتى 18 نوفمبر 2026 وجُمعت في 4 ديسمبر 2026.
+الجدول يسجل الفترات وتواريخها فقط، ولا يحتوي نتائج المباريات ولا النقاط ولا البطولات، فكل ما في هذه الصفحة يخص مدة الفترة وعددها.
+ما يظهر في المصدر كفترة مؤقتة يُحسب مؤقتا، والفترات الجارية بلا تاريخ نهاية تُحسب حتى تاريخ الجمع.
+أي تغيير في القائمة بعد تاريخ الجمع لا يظهر هنا حتى إعادة الجمع.</p></div>
+
+<p class="foot">كل الأرقام محسوبة من جدول الفترات عبر واجهة برمجية: <a href="https://coach-analyzer.vercel.app">التطبيق المباشر</a> •
+<a href="https://github.com/moamen-altanahy/coach-analyzer-api">الكود</a> •
+<a href="https://en.wikipedia.org/wiki/List_of_Premier_League_managers">المصدر</a><br>
+الصفحة تعرض بيانات من مصدر عام وليست عملا لعميل.</p>
+</main><p id="pgfoot" dir="ltr" style="text-align:center;font-size:.75rem;color:#7b8b95;padding:16px 12px 24px;margin:0">Moamen Altanahy</p>
+</body></html>

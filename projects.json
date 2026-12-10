@@ -388,7 +388,8 @@
    ],
    "links": {
     "repo": "https://github.com/moamen-altanahy/coach-analyzer-api",
-    "app": "https://coach-analyzer.vercel.app"
+    "app": "https://coach-analyzer.vercel.app",
+    "report": "https://moamen-altanahy.github.io/coach-analyzer-dashboard/"
    },
    "data": "public",
    "flagship": false
