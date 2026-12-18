@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "production.json");
-const AXES = ["tests", "ci_cd", "security", "performance", "monitoring", "docs", "seed_data"];
+const AXES = ["tests", "coverage", "ci_cd", "staging", "security", "performance", "monitoring", "docs", "seed_data"];
 const offline = process.argv.includes("--offline");
 
 const problems = [];
@@ -52,10 +52,6 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   }
   if (!entry.verified_at || Number.isNaN(Date.parse(entry.verified_at))) fail(id, "verified_at is missing or not a date");
 
-  if (!entry.tests || typeof entry.tests.count !== "number" || !Number.isFinite(entry.tests.count)) fail(id, "tests.count must be the number the runner printed");
-  if (!entry.tests || !entry.tests.command) fail(id, "tests.command is missing");
-  if (!entry.tests || !isUrl(entry.tests.evidence)) fail(id, "tests.evidence must be a URL");
-
   if (entry.staging && (entry.staging.url || entry.staging.health_url)) {
     if (!isUrl(entry.staging.url)) fail(id, "staging.url must be a URL a stranger can open");
     if (!isUrl(entry.staging.health_url)) fail(id, "staging.health_url must be a URL");
@@ -70,9 +66,11 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   const axes = entry.axes || {};
   for (const axis of AXES) {
     const a = axes[axis];
-    if (!a) { fail(id, `axes.${axis} is missing`); continue; }
-    if (a.status !== "verified") { warn(id, `axes.${axis} is ${a.status || "unset"}, its badge stays off`); continue; }
+    if (!a) { fail(id, `axes.${axis} is missing (write it as pending if it is not done)`); continue; }
+    if (a.status === "not_applicable") { warn(id, `axes.${axis} is not applicable: ${a.note || "no reason given"}`); continue; }
+    if (a.status !== "verified") { warn(id, `axes.${axis} shows as ${a.status || "pending"}`); continue; }
     if (!isUrl(a.evidence)) fail(id, `axes.${axis}.evidence must be a URL`);
+    if (!a.value) fail(id, `axes.${axis}.value is missing (the line the page prints)`);
   }
   for (const extra of Object.keys(axes)) {
     if (!AXES.includes(extra)) warn(id, `unknown axis "${extra}" is ignored by the page`);

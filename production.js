@@ -1,38 +1,49 @@
 /* Production block for project pages.
-   Reads /production.json and renders one project's verified production facts.
-   Rule: nothing is rendered unless the entry says verified and the value carries
-   evidence. A project with no entry, or an unverified one, shows nothing at all. */
+   Reads /production.json and renders one project's production record: nine separate
+   items, each with its real value and a link to the evidence behind it, plus the
+   walkthrough video and the case study.
+   Rules: a value is shown only when its entry is verified and carries an evidence URL.
+   An item that is not done shows as Pending, an item that does not apply shows as
+   Not applicable, so the three states are visibly different. Nothing else is drawn. */
 (function () {
   "use strict";
 
-  var AXES = [
-    { key: "tests", en: "Tests", ar: "اختبارات" },
-    { key: "ci_cd", en: "CI and staging", ar: "تكامل ونشر وبيئة اختبار" },
-    { key: "security", en: "Security and audit log", ar: "أمان وسجل تدقيق" },
-    { key: "performance", en: "Measured performance", ar: "أداء مقاس" },
-    { key: "monitoring", en: "Monitoring and backup", ar: "مراقبة ونسخ احتياطي" },
-    { key: "docs", en: "Documentation", ar: "توثيق" },
-    { key: "seed_data", en: "Seed data", ar: "بيانات تشغيل واقعية" }
+  var ITEMS = [
+    { key: "tests", en: "Tests", ar: "الاختبارات" },
+    { key: "coverage", en: "Coverage", ar: "التغطية" },
+    { key: "ci_cd", en: "CI and last run", ar: "التكامل وآخر تشغيل" },
+    { key: "staging", en: "Staging", ar: "بيئة الاختبار" },
+    { key: "security", en: "Security and audit log", ar: "الأمان وسجل التدقيق" },
+    { key: "performance", en: "Measured performance", ar: "الأداء المقاس" },
+    { key: "monitoring", en: "Monitoring and backup restore", ar: "المراقبة واستعادة النسخة" },
+    { key: "docs", en: "Documentation", ar: "التوثيق" },
+    { key: "seed_data", en: "Seed data and edge cases", ar: "بيانات التشغيل والحالات الصعبة" }
   ];
 
   var CSS =
     ".prod{margin:26px 0 8px;padding:18px 18px 14px;border:1px solid #dbe3e6;border-radius:14px;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1f2a30}" +
     ".prod[hidden]{display:none}" +
-    ".prod h2{margin:0 0 2px;font-size:1.15rem;line-height:1.3}" +
+    ".prod h2{margin:0;font-size:1.15rem;line-height:1.3}" +
     ".prod .prod-ar{display:block;font-size:.95rem;font-weight:600;color:#52636d;margin:2px 0 0}" +
     ".prod .prod-when{color:#52636d;font-size:.82rem;margin:6px 0 14px}" +
-    ".prod .prod-tests{display:flex;align-items:baseline;gap:8px;margin:0 0 14px}" +
-    ".prod .prod-tests b{font-size:1.6rem;line-height:1}" +
-    ".prod .prod-tests span{color:#52636d;font-size:.88rem}" +
-    ".prod ul.prod-axes{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}" +
-    ".prod ul.prod-axes li{display:flex;align-items:flex-start;gap:7px;font-size:.88rem;line-height:1.35;padding:8px 10px;border:1px solid #e4ecee;border-radius:10px;background:#f8fbfb}" +
-    ".prod ul.prod-axes li i{flex:0 0 auto;width:16px;height:16px;margin-top:1px;border-radius:50%;background:#0f766e;color:#fff;font-style:normal;font-size:11px;line-height:16px;text-align:center}" +
-    ".prod ul.prod-axes li small{display:block;color:#52636d;font-size:.78rem}" +
-    ".prod .prod-links{display:flex;flex-wrap:wrap;gap:8px;margin:0}" +
+    ".prod ol.prod-items{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;counter-reset:item}" +
+    ".prod ol.prod-items li{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:10px 12px;border:1px solid #e4ecee;border-radius:11px;background:#f8fbfb}" +
+    ".prod ol.prod-items li .mark{width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:20px;font-weight:700}" +
+    ".prod li.is-verified .mark{background:#0f766e;color:#fff}" +
+    ".prod li.is-pending{border-style:dashed;background:#fcfcfc}" +
+    ".prod li.is-pending .mark{background:#fff;color:#8a979e;border:1px solid #c9d4d8}" +
+    ".prod li.is-na{background:#fbfbfb}" +
+    ".prod li.is-na .mark{background:#e6ebed;color:#5d6b72}" +
+    ".prod .name{display:block;font-weight:600;font-size:.9rem;line-height:1.25}" +
+    ".prod .name small{display:block;font-weight:500;color:#52636d;font-size:.78rem}" +
+    ".prod .val{display:block;font-size:.86rem;margin-top:4px;line-height:1.35}" +
+    ".prod .val.muted{color:#7a888f;font-style:italic}" +
+    ".prod .note{display:block;color:#52636d;font-size:.76rem;margin-top:3px}" +
+    ".prod .ev{display:inline-block;font-size:.76rem;color:#0f766e;margin-top:4px}" +
+    ".prod .prod-links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}" +
     ".prod .prod-links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid #0f766e;color:#0f766e;text-decoration:none;font-size:.86rem}" +
-    ".prod .prod-links a.primary{background:#0f766e;color:#fff}" +
-    ".prod .prod-src{margin:12px 0 0;color:#52636d;font-size:.78rem}" +
-    ".prod .prod-src a{color:#52636d}";
+    ".prod .prod-links span.pend{padding:7px 12px;border-radius:9px;border:1px dashed #c9d4d8;color:#7a888f;font-size:.84rem}" +
+    ".prod .prod-src{margin:12px 0 0;color:#52636d;font-size:.78rem}";
 
   function styled() {
     if (document.getElementById("prod-css")) return;
@@ -49,11 +60,45 @@
     return n;
   }
 
-  function verified(axis) {
-    return axis && axis.status === "verified" && axis.evidence;
+  function stateOf(axis) {
+    if (!axis) return "pending";
+    if (axis.status === "not_applicable") return "na";
+    if (axis.status === "verified" && axis.evidence) return "verified";
+    return "pending";
   }
 
-  function render(box, id, entry) {
+  function row(item, axis) {
+    var state = stateOf(axis);
+    var li = el("li", "is-" + state);
+    var mark = el("span", "mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7");
+    li.appendChild(mark);
+
+    var body = el("div");
+    var name = el("span", "name", item.en);
+    var ar = el("small", null, item.ar);
+    ar.setAttribute("dir", "rtl");
+    ar.setAttribute("lang", "ar");
+    name.appendChild(ar);
+    body.appendChild(name);
+
+    if (state === "verified") {
+      body.appendChild(el("span", "val", axis.value || "Done"));
+      var ev = el("a", "ev", "Evidence");
+      ev.href = axis.evidence;
+      ev.rel = "noopener";
+      body.appendChild(ev);
+      if (axis.note) body.appendChild(el("span", "note", axis.note));
+    } else if (state === "na") {
+      body.appendChild(el("span", "val muted", "Not applicable" + (axis.note ? ": " + axis.note : "")));
+    } else {
+      body.appendChild(el("span", "val muted", "Pending"));
+      if (axis && axis.note) body.appendChild(el("span", "note", axis.note));
+    }
+    li.appendChild(body);
+    return li;
+  }
+
+  function render(box, entry) {
     var frag = document.createDocumentFragment();
 
     var h = el("h2", null, "Built to a production standard");
@@ -63,73 +108,29 @@
     h.appendChild(hAr);
     frag.appendChild(h);
 
-    var when = el("p", "prod-when", "Checked against the live deployment" + (entry.verified_at ? " on " + entry.verified_at.slice(0, 10) : "") + ".");
-    frag.appendChild(when);
+    frag.appendChild(el("p", "prod-when",
+      "Checked against the live deployment" + (entry.verified_at ? " on " + entry.verified_at.slice(0, 10) : "") +
+      ". Every value links to the evidence behind it."));
 
+    var list = el("ol", "prod-items");
     var axes = entry.axes || {};
-    if (axes.tests && verified(axes.tests) && entry.tests && typeof entry.tests.count === "number") {
-      var t = el("p", "prod-tests");
-      t.appendChild(el("b", null, String(entry.tests.count)));
-      t.appendChild(el("span", null, "automated tests, all passing" + (entry.tests.command ? " (" + entry.tests.command + ")" : "")));
-      frag.appendChild(t);
-    }
-
-    var list = el("ul", "prod-axes");
-    var any = false;
-    AXES.forEach(function (a) {
-      var ax = axes[a.key];
-      if (!verified(ax)) return;
-      any = true;
-      var li = el("li");
-      li.appendChild(el("i", null, "\u2713"));
-      var wrap = el("span");
-      wrap.appendChild(document.createTextNode(a.en));
-      var ar = el("small", null, a.ar);
-      ar.setAttribute("dir", "rtl");
-      ar.setAttribute("lang", "ar");
-      wrap.appendChild(ar);
-      if (ax.note) wrap.appendChild(el("small", null, ax.note));
-      li.appendChild(wrap);
-      list.appendChild(li);
-    });
-    if (any) frag.appendChild(list);
+    ITEMS.forEach(function (item) { list.appendChild(row(item, axes[item.key])); });
+    frag.appendChild(list);
 
     var links = el("div", "prod-links");
-    if (entry.staging && entry.staging.url && verified(axes.ci_cd)) {
-      var st = el("a", "primary", "Try the staging build");
-      st.href = entry.staging.url;
-      st.rel = "noopener";
-      links.appendChild(st);
-    }
-    if (entry.video && entry.video.url) {
-      var v = el("a", null, "Watch the walkthrough");
-      v.href = entry.video.url;
-      v.rel = "noopener";
-      links.appendChild(v);
-    }
-    if (entry.case_study && entry.case_study.url) {
-      var c = el("a", null, "Read the case study");
-      c.href = entry.case_study.url;
-      links.appendChild(c);
-    }
-    if (links.children.length) frag.appendChild(links);
-
-    var src = el("p", "prod-src");
-    var evidence = [];
-    AXES.forEach(function (a) {
-      if (verified(axes[a.key])) evidence.push(axes[a.key].evidence);
-    });
-    if (evidence.length) {
-      src.appendChild(document.createTextNode("Evidence: "));
-      evidence.slice(0, 3).forEach(function (u, i) {
-        if (i) src.appendChild(document.createTextNode(", "));
-        var a = el("a", null, u.replace(/^https?:\/\//, "").slice(0, 48));
-        a.href = u;
+    function extra(label, obj) {
+      if (obj && obj.url) {
+        var a = el("a", null, label);
+        a.href = obj.url;
         a.rel = "noopener";
-        src.appendChild(a);
-      });
-      frag.appendChild(src);
+        links.appendChild(a);
+      } else {
+        links.appendChild(el("span", "pend", label + ": pending"));
+      }
     }
+    extra("Watch the walkthrough", entry.video);
+    extra("Read the case study", entry.case_study);
+    frag.appendChild(links);
 
     box.textContent = "";
     box.appendChild(frag);
@@ -147,7 +148,7 @@
         var entry = (data.projects || {})[id];
         if (!entry || entry.verified !== true) return;
         styled();
-        render(box, id, entry);
+        render(box, entry);
       })
       .catch(function () { /* leave the block hidden */ });
   }

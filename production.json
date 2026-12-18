@@ -15,12 +15,6 @@
   "erp-sales-purchasing-accounting": {
    "verified": true,
    "verified_at": "2026-12-18T10:57:00Z",
-   "tests": {
-    "count": 125,
-    "command": "npm test (33 unit and integration, 92 end to end)",
-    "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
-   },
-   "staging": {},
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
    },
@@ -30,35 +24,47 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
-     "note": "125 passed, 0 failed"
+     "value": "125 tests passed, 0 failed (33 unit and integration, 92 end to end)",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "56.01% of statements (899 of 1605), 58.61% of lines",
+     "evidence": "https://erp-accounting-two.vercel.app/api/status",
+     "note": "the coverage summary the same run printed"
     },
     "ci_cd": {
      "status": "verified",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
-     "note": "pipeline deploys the live app; staging not live yet"
+     "value": "Last run 18 December, 125 passing, 0 failing; deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
     },
     "security": {
      "status": "verified",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/common/middleware/request-context.middleware.ts",
-     "note": "permission per route, audit log, security headers"
+     "value": "A permission on every route, per-address rate limit with a tighter login limit, audit log of writes, security headers",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/common/middleware/request-context.middleware.ts"
     },
     "performance": {
      "status": "verified",
-     "evidence": "https://erp-accounting-two.vercel.app/api/status",
-     "note": "p95 34.3 ms at 300 requests, 0 errors"
+     "value": "p95 34.3 ms at 300 requests, 0 errors; p50 10.7 ms in the load test",
+     "evidence": "https://erp-accounting-two.vercel.app/api/status"
     },
     "monitoring": {
      "status": "verified",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
-     "note": "backup restore drill in the pipeline; health check reads the database and cache"
+     "value": "Backup restore drill: a 155,502-byte dump restored into a scratch database, row counts compared table by table; health check reads the database and the cache",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
     },
     "docs": {
      "status": "verified",
+     "value": "docs/ARCHITECTURE.md, docs/DECISIONS.md, docs/CASE-STUDY.md, plus the API reference at /docs",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/tree/main/docs"
     },
     "seed_data": {
      "status": "verified",
+     "value": "Generated data with the ugly cases: empty company, product with no stock, product sold below cost, overdue invoice, cancelled invoice, refused payment",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    }

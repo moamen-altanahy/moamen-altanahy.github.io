@@ -23,24 +23,45 @@ finishes drops in without touching the page.
 3. `node tools/verify-production.mjs` checks the file before anything is committed: shape,
    required evidence, and that each staging health URL, video URL and case study URL answers.
 
+## The nine items
+
+Every project block shows these nine, always in this order, each as its own row with its real
+value and a link to the evidence:
+
+1. Tests, with the count
+2. Coverage
+3. CI and the last run
+4. Staging URL
+5. Security and audit log
+6. Measured performance
+7. Monitoring and backup restore
+8. Documentation
+9. Seed data and the edge cases it covers
+
+Then the walkthrough video and the case study, as two links.
+
+An item that is not done yet shows as **Pending**, in a dashed row. An item that genuinely does
+not apply shows as **Not applicable**, with the reason. Neither disappears: a reader can tell the
+difference between not done, not applicable and done.
+
 ## What one entry looks like
 
 ```json
 "accounting-hisabati-pro": {
   "verified": true,
   "verified_at": "2026-12-20T09:30:00Z",
-  "tests": { "count": 34, "command": "pytest -q", "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/123456" },
-  "staging": { "url": "https://hisabati-pro-staging.vercel.app", "health_url": "https://hisabati-pro-staging.vercel.app/health", "health_status": 200, "checked_at": "2026-12-20T09:30:00Z" },
   "video": { "url": "https://moamen-altanahy.github.io/demos/hisabati-pro.mp4" },
   "case_study": { "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html" },
   "axes": {
-    "tests":       { "status": "verified", "evidence": "<url showing the run and the count>" },
-    "ci_cd":       { "status": "verified", "evidence": "<url of the pipeline run that deployed staging>" },
-    "security":    { "status": "verified", "evidence": "<url of the audit-log endpoint or the code that writes it>" },
-    "performance": { "status": "verified", "evidence": "<url of the measured run>", "note": "p95 180 ms on the orders list at 50k rows" },
-    "monitoring":  { "status": "verified", "evidence": "<url of the health check or the backup log>" },
-    "docs":        { "status": "verified", "evidence": "<url of the docs page or README section>" },
-    "seed_data":   { "status": "verified", "evidence": "<url of the seed script or the loaded dataset>" }
+    "tests":       { "status": "verified", "value": "34 tests passed, 0 failed", "evidence": "<url of the run>" },
+    "coverage":    { "status": "verified", "value": "61.2% of statements", "evidence": "<url showing the summary>" },
+    "ci_cd":       { "status": "verified", "value": "Last run 20 December, 34 passing", "evidence": "<url of the run>" },
+    "staging":     { "status": "pending", "note": "not live yet" },
+    "security":    { "status": "verified", "value": "one line of what is in place", "evidence": "<url>" },
+    "performance": { "status": "verified", "value": "p95 180 ms at 300 requests", "evidence": "<url of the measured run>" },
+    "monitoring":  { "status": "verified", "value": "restore drill: dump restored, row counts compared", "evidence": "<url of the drill>" },
+    "docs":        { "status": "verified", "value": "docs/ plus the API reference", "evidence": "<url>" },
+    "seed_data":   { "status": "verified", "value": "the edge cases the seed covers", "evidence": "<url>" }
   }
 }
 ```
@@ -51,15 +72,12 @@ finishes drops in without touching the page.
 | --- | --- | --- |
 | `verified` | the whole block | `true` only after the build side checked it against the live deployment |
 | `verified_at` | the whole block | ISO timestamp; the page prints the date |
-| `tests.count` | the test line | the number the test runner printed, not an estimate |
-| `tests.command` | the test line | the exact command, printed next to the count |
-| `staging.url` | the staging button | a URL a stranger can open; leave `staging` empty until it is live, the button then stays off |
-| `staging.health_url` | the staging button | must answer 200 when the verifier runs |
-| `video.url` | the video link | a file under `/demos/` or a page that plays it |
-| `case_study.url` | the case study link | a page on this site |
-| `axes.<axis>.status` | each badge | `verified` or `pending`; only `verified` renders |
-| `axes.<axis>.evidence` | each badge | a URL that shows the thing being claimed |
-| `axes.performance.note` | optional | one measured line, printed under the badge |
+| `video.url` | the walkthrough link | a file under `/demos/`; without it the row says pending |
+| `case_study.url` | the case study link | a page on this site; without it the row says pending |
+| `axes.<item>.status` | every item | `verified`, `pending` or `not_applicable` |
+| `axes.<item>.value` | verified items | the line the page prints, with the real number in it |
+| `axes.<item>.evidence` | verified items | a URL that shows the thing being claimed |
+| `axes.<item>.note` | optional | printed under the value, or as the reason for not applicable |
 
 ## What the build side needs to send per project
 
