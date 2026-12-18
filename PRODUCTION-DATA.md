@@ -53,7 +53,7 @@ finishes drops in without touching the page.
 | `verified_at` | the whole block | ISO timestamp; the page prints the date |
 | `tests.count` | the test line | the number the test runner printed, not an estimate |
 | `tests.command` | the test line | the exact command, printed next to the count |
-| `staging.url` | the staging button | a URL a stranger can open |
+| `staging.url` | the staging button | a URL a stranger can open; leave `staging` empty until it is live, the button then stays off |
 | `staging.health_url` | the staging button | must answer 200 when the verifier runs |
 | `video.url` | the video link | a file under `/demos/` or a page that plays it |
 | `case_study.url` | the case study link | a page on this site |

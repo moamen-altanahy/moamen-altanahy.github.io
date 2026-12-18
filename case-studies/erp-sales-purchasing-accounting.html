@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERP for a small trading company: case study | Moamen Altanahy</title>
+<meta name="description" content="How the ERP for a small trading company was rebuilt: invariants with tests behind them, a crash found and fixed, overselling under concurrency, rounding that agrees with the accountant, and the numbers the pipeline measured.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ERP for a small trading company: case study">
+<meta property="og:description" content="The rebuild of the ERP, what broke, what fixed it, and the numbers measured in the pipeline.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 0;padding:0 20px;color:var(--mut);font-size:.84rem}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>ERP for a small trading company</h1>
+    <div class="links">
+      <a class="primary" href="https://erp-accounting-two.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://erp-accounting-two.vercel.app/status" rel="noopener">Status page</a>
+      <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4">Walkthrough video</a>
+      <a href="https://moamen-altanahy.github.io/reports/backend-erp.html">What changed, axis by axis</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+
+<p><strong>Live.</strong> <a href="https://erp-accounting-two.vercel.app">https://erp-accounting-two.vercel.app</a> · <strong>Status page.</strong> <a href="https://erp-accounting-two.vercel.app/status">/status</a> · <strong>Code.</strong> <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting</a></p>
+<p>An ERP for a trading company that sells on credit and keeps its books in the same system that
+issues the invoices: customers, suppliers, products, sales and purchase invoices, returns, stock
+movements, payments, double-entry accounting and the financial statements, in Arabic RTL, for more
+than one company, with roles that decide who may do what.</p>
+<h2>The problem</h2>
+<p>A small trading company usually keeps three records that disagree: an invoice file, a stock
+spreadsheet and an accountant&#39;s ledger. The disagreement is expensive in a specific way — stock is
+sold that is not there, a customer goes over their credit limit without anyone noticing, and the
+trial balance does not close at the end of the month, so someone spends two days finding the
+difference by hand. Off-the-shelf ERP is priced and shaped for a company ten times the size.</p>
+<h2>What it does</h2>
+<p>The invoice is the unit of work. Creating one reserves nothing; posting it is a single transaction
+that deducts stock, writes the double-entry journal, assigns the document number and records the
+activity — or none of that happens. Payments and returns adjust the invoice and the ledger together,
+and the trial balance, balance sheet, profit and loss, cash flow, aging and stock valuation are
+read from those entries rather than recomputed by hand.</p>
+<p>Invariants the system protects, each with a test behind it:</p>
+<ul>
+<li>stock never goes negative, even when several invoices race for the last unit;</li>
+<li>an invoice cannot be posted twice, even when six requests arrive at once;</li>
+<li>every journal entry balances to the cent, and amounts are stored as numeric, never floats;</li>
+<li>a company can only ever see its own customers, invoices, accounts and backups.</li>
+</ul>
+<h2>How it is built</h2>
+<p>NestJS and TypeORM over PostgreSQL, Redis for the report cache, React and Vite with Tailwind for the
+Arabic RTL interface, Nginx in front, Docker Compose for the whole stack, and a serverless entry for
+the hosted deployment. Money is stored in numeric columns and rounded once, at the edge of the
+calculation. Row locks and a unique document sequence make the concurrency guarantees above hold
+under load. Architecture and the decision record live in <code>docs/ARCHITECTURE.md</code> and
+<code>docs/DECISIONS.md</code>.</p>
+<h2>The hard parts</h2>
+<p><strong>A crash on the first request, found by this rebuild.</strong> The response-time header was being set in
+the response&#39;s <code>finish</code> handler, after the headers had already gone out. On Node 22 that throws
+<code>ERR_HTTP_HEADERS_SENT</code>, and it throws inside an event handler, so it takes the whole process down.
+The fix wraps <code>writeHead</code> and sets the header before the response starts; the header is still there,
+and the process survives. It is now covered by an integration test that asserts the header exists on
+every response.</p>
+<p><strong>Overselling under concurrency.</strong> Four invoices racing for the last unit must produce exactly one
+posting and a stock of zero, never a negative number. The posting path takes a row lock on the
+product inside the same transaction as the journal entry, and the end-to-end suite fires the race for
+real and checks the outcome.</p>
+<p><strong>Rounding that has to agree with the accountant.</strong> A header discount has to be split across lines in
+proportion, tax computed on the discounted base, and the sum of the lines has to equal the invoice
+total to the cent. The end-to-end suite asserts the exact expected figures (subtotal 1000, discount
+100, tax 126.00, total 1026.00 on the reference invoice) rather than a tolerance.</p>
+<p><strong>Knowing whether it is healthy.</strong> A health endpoint that only returns <code>{&quot;status&quot;:&quot;ok&quot;}</code> is a
+promise. This one queries the database and pings the cache on every call and answers 503 when either
+fails, and the public status page shows the same measurement next to the numbers the pipeline
+produced.</p>
+<h2>Results, measured in CI</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Number</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unit and integration tests</td>
+<td>33 passing</td>
+<td>jest, run 50279678731</td>
+</tr>
+<tr>
+<td>End-to-end tests</td>
+<td>92 passing, 0 failing</td>
+<td>the suite against a live API with real Postgres and Redis</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>56.01% of statements (899/1605)</td>
+<td>the coverage summary the run printed</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>p50 10.7 ms · p95 26.1 ms · p99 30.5 ms at 300 requests, concurrency 15, 0 errors</td>
+<td>the load test in the same run</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>1,119 requests/second on the health route</td>
+<td>the same run</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>155,502-byte dump, restored into a scratch database, row counts compared table by table</td>
+<td>the restore drill in the same run</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>permissions per route, per-IP rate limit with a tighter login limit, audit log of writes, security headers on every response</td>
+<td><code>docs/DECISIONS.md</code></td>
+</tr>
+</tbody></table>
+<p>Run: <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731</a></p>
+<h2>What is deliberately not there</h2>
+<ul>
+<li>No managed database backups on the hosting tier: the backup story is a scheduled export plus the
+restore drill, which actually restores and compares row counts rather than claiming a backup.</li>
+<li>The rate limiter counts per warm instance on a serverless host, so the effective limit is per
+instance, not global. Written down in <code>docs/DECISIONS.md</code> instead of claimed as global.</li>
+<li>The e-invoice document follows the Egyptian Tax Authority structure but is not signed with the
+company&#39;s e-seal and not submitted to their portal: that needs the company&#39;s registered
+credentials, and the document says so in its own metadata.</li>
+<li>The seed data is generated and includes deliberately ugly cases (an empty company, a product with
+no stock, a product sold below cost, an overdue invoice, a cancelled invoice, a refused payment)
+so that a visitor can try to break it.</li>
+</ul>
+<hr>
+<div class="ar-block" dir="rtl" lang="ar"><h2>النسخة العربية</h2>
+<p>نظام ERP لشركة تجارة صغيرة: عملاء وموردون وأصناف وفواتير بيع وشراء ومرتجعات وحركات مخزون وتحصيلات
+ومحاسبة قيد مزدوج وقوائم مالية، بواجهة عربية من اليمين إلى اليسار، لأكثر من شركة، بصلاحيات تحدد من
+يفعل ماذا.</p>
+<p><strong>المشكلة.</strong> ثلاث سجلات لا تتفق: ملف الفواتير، وشيت المخزون، ودفتر المحاسب. الثمن يظهر في صنف يُباع
+وهو غير موجود، وعميل يتجاوز حد الائتمان دون تنبيه، وميزان مراجعة لا يُقفل آخر الشهر.</p>
+<p><strong>الحل.</strong> الفاتورة هي وحدة العمل: ترحيلها معاملة واحدة تخصم المخزون وتكتب القيد وتأخذ رقم المستند
+وتسجل النشاط، أو لا يحدث أي منها. والقوائم المالية تُقرأ من هذه القيود لا تُحسب يدويًا.</p>
+<p><strong>أصعب ثلاث نقاط.</strong> انهيار العملية على أول طلب لأن ترويسة زمن الاستجابة كانت تُضبط بعد إرسال
+الترويسات (أُصلح ويغطيه اختبار)، والبيع الزائد عند تزاحم فواتير على آخر قطعة (قفل صف داخل نفس
+المعاملة، والاختبارات تُشعل التزاحم فعليًا)، وتقريب الخصم والضريبة بحيث يساوي مجموع السطور إجمالي
+الفاتورة بالقرش.</p>
+<p><strong>أرقام مقاسة في خط الإنتاج.</strong> 33 اختبار وحدة وتكامل، و92 اختبار شامل ناجح، وتغطية 56.01% من
+التعليمات، وزمن استجابة p95 يساوي 26.1 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية
+بحجم 155,502 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
+</div>
+
+</article>
+</div>
+<footer class="note">Every figure on this page was produced by the pipeline run or by the live status endpoint, and both are linked above.</footer>
+</body>
+</html>

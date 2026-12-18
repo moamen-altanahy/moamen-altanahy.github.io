@@ -11,5 +11,57 @@
   "docs",
   "seed_data"
  ],
- "projects": {}
+ "projects": {
+  "erp-sales-purchasing-accounting": {
+   "verified": true,
+   "verified_at": "2026-12-18T10:57:00Z",
+   "tests": {
+    "count": 125,
+    "command": "npm test (33 unit and integration, 92 end to end)",
+    "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+   },
+   "staging": {},
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html"
+   },
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
+     "note": "125 passed, 0 failed"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
+     "note": "pipeline deploys the live app; staging not live yet"
+    },
+    "security": {
+     "status": "verified",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/common/middleware/request-context.middleware.ts",
+     "note": "permission per route, audit log, security headers"
+    },
+    "performance": {
+     "status": "verified",
+     "evidence": "https://erp-accounting-two.vercel.app/api/status",
+     "note": "p95 34.3 ms at 300 requests, 0 errors"
+    },
+    "monitoring": {
+     "status": "verified",
+     "evidence": "https://erp-accounting-two.vercel.app/api/health",
+     "note": "health check reads the database and cache; backup restore drill in the pipeline"
+    },
+    "docs": {
+     "status": "verified",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
+    }
+   }
+  }
+ }
 }

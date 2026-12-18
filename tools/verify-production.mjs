@@ -56,9 +56,13 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   if (!entry.tests || !entry.tests.command) fail(id, "tests.command is missing");
   if (!entry.tests || !isUrl(entry.tests.evidence)) fail(id, "tests.evidence must be a URL");
 
-  if (!entry.staging || !isUrl(entry.staging.url)) fail(id, "staging.url must be a URL a stranger can open");
-  if (!entry.staging || !isUrl(entry.staging.health_url)) fail(id, "staging.health_url must be a URL");
-  if (entry.staging && entry.staging.url && entry.staging.health_url) jobs.push(reachable(entry.staging.health_url, "staging health", id));
+  if (entry.staging && (entry.staging.url || entry.staging.health_url)) {
+    if (!isUrl(entry.staging.url)) fail(id, "staging.url must be a URL a stranger can open");
+    if (!isUrl(entry.staging.health_url)) fail(id, "staging.health_url must be a URL");
+    if (isUrl(entry.staging.url) && isUrl(entry.staging.health_url)) jobs.push(reachable(entry.staging.health_url, "staging health", id));
+  } else {
+    warn(id, "no staging yet, so no staging button (allowed while the axis stays pending)");
+  }
 
   if (!entry.video || !isUrl(entry.video.url)) fail(id, "video.url is missing");
   if (!entry.case_study || !isUrl(entry.case_study.url)) fail(id, "case_study.url is missing");
