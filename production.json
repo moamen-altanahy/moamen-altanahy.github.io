@@ -50,8 +50,8 @@
     },
     "monitoring": {
      "status": "verified",
-     "evidence": "https://erp-accounting-two.vercel.app/api/health",
-     "note": "health check reads the database and cache; backup restore drill in the pipeline"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731",
+     "note": "backup restore drill in the pipeline; health check reads the database and cache"
     },
     "docs": {
      "status": "verified",

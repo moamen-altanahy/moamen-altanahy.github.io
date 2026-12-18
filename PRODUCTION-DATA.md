@@ -73,6 +73,16 @@ finishes drops in without touching the page.
 Nothing goes into `production.json` until all of that is in hand. If one axis is not done,
 it stays `pending` and its badge stays off the page; the rest of the block still renders.
 
+## Two rules for later entries
+
+**Monitoring.** The monitoring badge may only claim a backup where a restore drill actually ran,
+and its evidence is the run URL that shows the drill. Where no drill has run, the badge note says
+health and logs only, never backup.
+
+**Database axis.** He has ordered a real database and API on all 22 projects. Where a project's data
+is still a JSON file served straight to the page, the database axis stays pending until the lane says
+the data comes from the database. Do not mark it verified because a schema file exists.
+
 ## Banned wording
 
 The same rules as the rest of the site: no AI tools mentioned, no practice/sample/training/
