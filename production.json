@@ -14,7 +14,7 @@
  "projects": {
   "erp-sales-purchasing-accounting": {
    "verified": true,
-   "verified_at": "2026-12-18T10:57:00Z",
+   "verified_at": "2026-12-18T11:15:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
    },
@@ -25,7 +25,7 @@
     "tests": {
      "status": "verified",
      "value": "125 tests passed, 0 failed (33 unit and integration, 92 end to end)",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
     },
     "coverage": {
      "status": "verified",
@@ -36,7 +36,7 @@
     "ci_cd": {
      "status": "verified",
      "value": "Last run 18 December, 125 passing, 0 failing; deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
     },
     "staging": {
      "status": "pending",
@@ -49,13 +49,14 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 34.3 ms at 300 requests, 0 errors; p50 10.7 ms in the load test",
-     "evidence": "https://erp-accounting-two.vercel.app/api/status"
+     "value": "p95 33.4 ms at 300 requests, 0 errors",
+     "evidence": "https://erp-accounting-two.vercel.app/api/status",
+     "note": "the live status page carries the current figure"
     },
     "monitoring": {
      "status": "verified",
      "value": "Backup restore drill: a 155,502-byte dump restored into a scratch database, row counts compared table by table; health check reads the database and the cache",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
     },
     "docs": {
      "status": "verified",

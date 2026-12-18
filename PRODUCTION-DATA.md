@@ -91,6 +91,16 @@ difference between not done, not applicable and done.
 Nothing goes into `production.json` until all of that is in hand. If one axis is not done,
 it stays `pending` and its badge stays off the page; the rest of the block still renders.
 
+## Where the values come from
+
+Each project's own in-app status page is the source: it carries all nine items with their evidence
+links on one URL, and anything not done renders there as Pending with the reason. Read that page,
+copy the value it states, and keep the link it gives as the evidence.
+
+The verifier stays the gate. If the status page says Pending for an item, the portfolio block says
+Pending for that item too, never a tick. When a project's status page reports a new run, refresh the
+value and the run link together so the page never shows an older figure than the evidence behind it.
+
 ## Two rules for later entries
 
 **Monitoring.** The monitoring badge may only claim a backup where a restore drill actually ran,
