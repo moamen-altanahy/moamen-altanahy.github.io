@@ -178,6 +178,124 @@
      "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
     }
    }
+  },
+  "accounting-budget-variance": {
+   "verified": true,
+   "verified_at": "2026-12-18T13:22:00Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/accounting-budget-variance.html"
+   },
+   "guided": {
+    "url": "https://nyc-variance.vercel.app/demo"
+   },
+   "build_note": "The numbers come from the pipeline run on commit c28a65b; the deployment serving this page is commit 3b0afce, because CI writes the numbers back after the build. The status page names both.",
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "29 tests passed, 0 failed (12 unit, 17 end to end)",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "68.3% of statements, branches, functions and lines",
+     "evidence": "https://nyc-variance.vercel.app/api/status"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, every step green, deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "rate limit, headers and request ids are live; the audit write is not wired yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 92.2 ms at 300 requests, 0 errors",
+     "evidence": "https://nyc-variance.vercel.app/api/status"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Backup and restore drill in the pipeline: 3 tables compared, all row counts matched; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "321 budget lines across nine fiscal years, plus empty-year and malformed-line cases in the tests",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/blob/main/app/seed.py"
+    }
+   }
+  },
+  "accounting-receivables-aging": {
+   "verified": true,
+   "verified_at": "2026-12-18T13:22:00Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/accounting-receivables-aging.html"
+   },
+   "guided": {
+    "url": "https://receivables-aging.vercel.app/demo"
+   },
+   "build_note": "The numbers come from the pipeline run on commit d6be923; the deployment serving this page is commit 718f69e, because CI writes the numbers back after the build. The status page names both.",
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "31 tests passed (15 unit, 16 end to end); the pipeline run succeeded",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "68.6% of statements, branches, functions and lines",
+     "evidence": "https://receivables-aging.vercel.app/api/status"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, every step green, deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "rate limit, headers and request ids are live; the audit write is not wired yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 92.6 ms at 300 requests, 0 errors",
+     "evidence": "https://receivables-aging.vercel.app/api/status"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Backup and restore drill in the pipeline: 3 tables compared, all row counts matched; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "54,011 orders from a real 2018 marketplace register, plus empty-register and invalid-terms cases in the tests",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/blob/main/app/seed.py"
+    }
+   }
   }
  }
 }

@@ -111,6 +111,7 @@
     frag.appendChild(el("p", "prod-when",
       "Checked against the live deployment" + (entry.verified_at ? " on " + entry.verified_at.slice(0, 10) : "") +
       ". Every value links to the evidence behind it."));
+    if (entry.build_note) frag.appendChild(el("p", "prod-when", entry.build_note));
 
     var list = el("ol", "prod-items");
     var axes = entry.axes || {};
