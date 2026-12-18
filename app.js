@@ -1,4 +1,5 @@
 (function(){
+  var prod={};
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
       role:"Works remotely in backend, frontend, accounting, data analysis and ERP. 22 live projects, all online.",
@@ -76,7 +77,8 @@
       if(L.report)acts.appendChild(link(L.report,(L.app?"":"live"),T[lang].report));
       else if(L.live)acts.appendChild(link(L.live,"live",T[lang].live));
       if(L.docs)acts.appendChild(link(L.docs,"",T[lang].docs));
-      if(L.caseStudy)acts.appendChild(link(L.caseStudy,"",T[lang].case));
+      var cs=L.caseStudy||(prod[p.id]&&prod[p.id].case_study&&prod[p.id].case_study.url);
+      if(cs)acts.appendChild(link(cs,"",T[lang].case));
       if(L.repo)acts.appendChild(link(L.repo,"",T[lang].repo));
       if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
       if(acts.children.length)c.appendChild(acts);
@@ -102,6 +104,7 @@
     b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
   });
   apply();
-  fetch("projects.json?v=31",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;renderGrid();renderArchive();})
+  var loadProd=fetch("production.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{projects:{}};}).then(function(j){prod=(j&&j.projects)||{};}).catch(function(){prod={};});
+  fetch("projects.json?v=32",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
     .catch(function(){/* keep the static HTML list in place */});
 })();

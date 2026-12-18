@@ -69,6 +69,56 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    }
+  },
+  "vat-invoicing-aging": {
+   "verified": true,
+   "verified_at": "2026-12-18T11:15:00Z",
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "46 tests passed, 0 failed (36 unit, 10 end to end)",
+     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50283166165"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "94.65% of statements and of lines, 81.92% of branches",
+     "evidence": "https://vat-invoicing.vercel.app/status.json"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, 46 passing, 0 failing",
+     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50283166165"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "no audit log yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 18.2 ms at 200 requests, 0 errors",
+     "evidence": "https://vat-invoicing.vercel.app/status.json"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Health check at /health reads the database; JSON access logs carry the request id",
+     "evidence": "https://vat-invoicing.vercel.app/health",
+     "note": "health and logs only, no restore drill evidenced yet"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "docs/ARCHITECTURE.md, docs/DECISIONS.md, docs/RUNBOOK.md, docs/CASE-STUDY.md",
+     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "A seed script that loads the sample invoices the app starts from",
+     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
+    }
+   }
   }
  }
 }

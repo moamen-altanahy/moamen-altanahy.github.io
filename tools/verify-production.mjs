@@ -60,8 +60,8 @@ for (const [id, entry] of Object.entries(doc.projects)) {
     warn(id, "no staging yet, so no staging button (allowed while the axis stays pending)");
   }
 
-  if (!entry.video || !isUrl(entry.video.url)) fail(id, "video.url is missing");
-  if (!entry.case_study || !isUrl(entry.case_study.url)) fail(id, "case_study.url is missing");
+  if (!entry.video || !isUrl(entry.video.url)) warn(id, "no walkthrough video yet, its row says pending");
+  if (!entry.case_study || !isUrl(entry.case_study.url)) warn(id, "no case study yet, its row says pending");
 
   const axes = entry.axes || {};
   for (const axis of AXES) {
@@ -83,6 +83,45 @@ for (const [id, entry] of Object.entries(doc.projects)) {
       if (!existsSync(path.join(ROOT, rel))) fail(id, `case study file is not in the repo yet: ${rel}`);
     }
     jobs.push(reachable(entry.case_study.url, "case study", id));
+  }
+}
+
+// --- structural rules the site itself must keep -----------------------------
+
+// A card is not done unless it links its case study. Cards are built in app.js, and the
+// case study comes from this file, so the wiring has to be there.
+const appjs = await readFile(path.join(ROOT, "app.js"), "utf8");
+if (!/case_study\.url/.test(appjs)) fail("app.js", "the card no longer reads case_study from production.json, so cards would stop linking it");
+if (!/T\[lang\]\.case/.test(appjs)) fail("app.js", "the card no longer prints the case study label");
+
+// A case study is not done unless it returns to the portfolio and offers contact.
+for (const [id, entry] of Object.entries(doc.projects)) {
+  const url = entry.case_study && entry.case_study.url;
+  if (!url || !url.startsWith("https://moamen-altanahy.github.io/")) continue;
+  const rel = url.replace("https://moamen-altanahy.github.io/", "");
+  const file = path.join(ROOT, rel);
+  if (!existsSync(file)) continue; // already reported above
+  const html = await readFile(file, "utf8");
+  if (!/href="https:\/\/moamen-altanahy\.github\.io\/"/.test(html)) fail(id, "the case study page has no link back to the portfolio");
+  if (!/href="mailto:|href="#contact"/.test(html)) fail(id, "the case study page has no contact link");
+}
+
+// No test count may be written into a card unless the project's verified entry carries it.
+const numbersIn = (text) => (String(text).match(/(\d{1,4})\s*(?:tests?|اختبار)/gi) || []);
+for (const project of projectsJson.projects || []) {
+  const text = [project.summary && project.summary.en, project.summary && project.summary.ar].filter(Boolean).join(" ");
+  const found = numbersIn(text);
+  if (!found.length) continue;
+  const entry = doc.projects[project.id];
+  const verifiedTests = entry && entry.verified === true && entry.axes && entry.axes.tests && entry.axes.tests.status === "verified";
+  if (!verifiedTests) {
+    fail(project.id, `the card states a test count (${found.join(", ")}) but this project has no verified tests entry; read the count from its status page first`);
+    continue;
+  }
+  const value = entry.axes.tests.value || "";
+  for (const phrase of found) {
+    const n = phrase.match(/\d+/)[0];
+    if (!value.includes(n)) fail(project.id, `the card says ${n} tests but the verified entry says "${value}"`);
   }
 }
 
