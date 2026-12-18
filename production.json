@@ -55,8 +55,8 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "Backup restore drill: a 155,502-byte dump restored into a scratch database, row counts compared table by table; health check reads the database and the cache",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
+     "value": "Backup and restore drill in the pipeline: the dump is restored into a scratch database and the row counts are compared table by table; the health check reads the database and the cache",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50294462823"
     },
     "docs": {
      "status": "verified",
@@ -163,8 +163,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "Health check reads the database and answers 503 when it is down; JSON logs carry the request id; restore drill in the pipeline",
-     "evidence": "https://daftar-murex-xi.vercel.app/api/health"
+     "value": "Health check reads the database and answers 503 when it is down; JSON logs carry the request id of every call",
+     "evidence": "https://daftar-murex-xi.vercel.app/api/health",
+     "note": "no backup claim: the restore drill has not been re-run since the exit status was fixed"
     },
     "docs": {
      "status": "verified",

@@ -101,6 +101,12 @@ The verifier stays the gate. If the status page says Pending for an item, the po
 Pending for that item too, never a tick. When a project's status page reports a new run, refresh the
 value and the run link together so the page never shows an older figure than the evidence behind it.
 
+**Backup and restore.** A backup claim needs a run made after the drill's exit status was actually
+honoured (a drill piped into tee used to print green even when it failed), and that run's output has
+to show the tables and the row counts matching. A drill from an older run does not count, and neither
+does a lane's word for it. Where the drill has not been re-run, the monitoring row says health and
+logs only, and the note says why.
+
 ## Two rules for later entries
 
 **Monitoring.** The monitoring badge may only claim a backup where a restore drill actually ran,
