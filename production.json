@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-18",
+ "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
+ "axes": [
+  "tests",
+  "ci_cd",
+  "security",
+  "performance",
+  "monitoring",
+  "docs",
+  "seed_data"
+ ],
+ "projects": {}
+}
