@@ -130,6 +130,12 @@
     }
     extra("Watch the walkthrough", entry.video);
     extra("Read the case study", entry.case_study);
+    if (entry.guided) {
+      var g = el("a", null, "Try the guided walkthrough");
+      g.href = entry.guided.url;
+      g.rel = "noopener";
+      links.appendChild(g);
+    }
     frag.appendChild(links);
 
     box.textContent = "";

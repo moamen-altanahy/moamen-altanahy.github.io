@@ -119,6 +119,64 @@
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
     }
    }
+  },
+  "accounting-small-store": {
+   "verified": true,
+   "verified_at": "2026-12-18T12:18:00Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/accounting-small-store.html"
+   },
+   "guided": {
+    "url": "https://daftar-murex-xi.vercel.app/demo"
+   },
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "31 tests passed (14 unit, 17 end to end); the pipeline run succeeded",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50284027349"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "73.7% of statements, branches, functions and lines",
+     "evidence": "https://daftar-murex-xi.vercel.app/api/status"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, every step green, deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50284027349"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "rate limit, headers and request ids are live; the audit table is not wired to the entry write yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 80 ms at 300 requests, 0 errors",
+     "evidence": "https://daftar-murex-xi.vercel.app/api/status"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Health check reads the database and answers 503 when it is down; JSON logs carry the request id; restore drill in the pipeline",
+     "evidence": "https://daftar-murex-xi.vercel.app/api/health"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+     "evidence": "https://github.com/moamen-altanahy/daftar/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "21,866 invoices from a real 2017 order register, plus empty-register and invalid-entry cases in the tests",
+     "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
+    }
+   }
   }
  }
 }
