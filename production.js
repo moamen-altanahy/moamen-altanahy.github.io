@@ -28,22 +28,23 @@
     ".prod .prod-when{color:#52636d;font-size:.82rem;margin:6px 0 14px}" +
     ".prod ol.prod-items{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;counter-reset:item}" +
     ".prod ol.prod-items li{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:10px 12px;border:1px solid #e4ecee;border-radius:11px;background:#f8fbfb}" +
-    ".prod ol.prod-items li .mark{width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:20px;font-weight:700}" +
-    ".prod li.is-verified .mark{background:#0f766e;color:#fff}" +
+    ".prod ol.prod-items li .prod-mark{width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:20px;font-weight:700}" +
+    ".prod li.is-verified .prod-mark{background:#0f766e;color:#fff}" +
     ".prod li.is-pending{border-style:dashed;background:#fcfcfc}" +
-    ".prod li.is-pending .mark{background:#fff;color:#8a979e;border:1px solid #c9d4d8}" +
+    ".prod li.is-pending .prod-mark{background:#fff;color:#8a979e;border:1px solid #c9d4d8}" +
     ".prod li.is-na{background:#fbfbfb}" +
-    ".prod li.is-na .mark{background:#e6ebed;color:#5d6b72}" +
-    ".prod .name{display:block;font-weight:600;font-size:.9rem;line-height:1.25}" +
-    ".prod .name small{display:block;font-weight:500;color:#52636d;font-size:.78rem}" +
-    ".prod .val{display:block;font-size:.86rem;margin-top:4px;line-height:1.35}" +
-    ".prod .val.muted{color:#7a888f;font-style:italic}" +
-    ".prod .note{display:block;color:#52636d;font-size:.76rem;margin-top:3px}" +
-    ".prod .ev{display:inline-block;font-size:.76rem;color:#0f766e;margin-top:4px}" +
+    ".prod li.is-na .prod-mark{background:#e6ebed;color:#5d6b72}" +
+    ".prod .prod-name{display:block;font-weight:600;font-size:.9rem;line-height:1.25}" +
+    ".prod .prod-name small{display:block;font-weight:500;color:#52636d;font-size:.78rem}" +
+    ".prod .prod-val{display:block;border:0;background:none;padding:0;font-size:.86rem;margin-top:4px;line-height:1.35}" +
+    ".prod .prod-val.muted{color:#7a888f;font-style:italic}" +
+    ".prod .prod-note{display:block;border:0;background:none;padding:0;color:#52636d;font-size:.76rem;line-height:1.35;margin-top:3px}" +
+    ".prod .prod-ev{display:inline-block;font-size:.76rem;color:#0f766e;margin-top:4px}" +
     ".prod .prod-links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}" +
     ".prod .prod-links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid #0f766e;color:#0f766e;text-decoration:none;font-size:.86rem}" +
     ".prod .prod-links span.pend{padding:7px 12px;border-radius:9px;border:1px dashed #c9d4d8;color:#7a888f;font-size:.84rem}" +
-    ".prod .prod-src{margin:12px 0 0;color:#52636d;font-size:.78rem}";
+    ".prod .prod-src{margin:12px 0 0;color:#52636d;font-size:.78rem}" +
+    "@media (max-width:520px){.prod{padding:14px 12px 12px}.prod ol.prod-items{grid-template-columns:1fr;gap:8px}.prod ol.prod-items li{padding:9px 10px}.prod .prod-links a,.prod .prod-links span.pend{width:100%;text-align:center}.prod h2{font-size:1.05rem}}";
 
   function styled() {
     if (document.getElementById("prod-css")) return;
@@ -70,11 +71,11 @@
   function row(item, axis) {
     var state = stateOf(axis);
     var li = el("li", "is-" + state);
-    var mark = el("span", "mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7");
+    var mark = el("span", "prod-mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7");
     li.appendChild(mark);
 
     var body = el("div");
-    var name = el("span", "name", item.en);
+    var name = el("span", "prod-name", item.en);
     var ar = el("small", null, item.ar);
     ar.setAttribute("dir", "rtl");
     ar.setAttribute("lang", "ar");
@@ -82,17 +83,17 @@
     body.appendChild(name);
 
     if (state === "verified") {
-      body.appendChild(el("span", "val", axis.value || "Done"));
-      var ev = el("a", "ev", "Evidence");
+      body.appendChild(el("span", "prod-val", axis.value || "Done"));
+      var ev = el("a", "prod-ev", "Evidence");
       ev.href = axis.evidence;
       ev.rel = "noopener";
       body.appendChild(ev);
-      if (axis.note) body.appendChild(el("span", "note", axis.note));
+      if (axis.note) body.appendChild(el("span", "prod-note", axis.note));
     } else if (state === "na") {
-      body.appendChild(el("span", "val muted", "Not applicable" + (axis.note ? ": " + axis.note : "")));
+      body.appendChild(el("span", "prod-val muted", "Not applicable" + (axis.note ? ": " + axis.note : "")));
     } else {
-      body.appendChild(el("span", "val muted", "Pending"));
-      if (axis && axis.note) body.appendChild(el("span", "note", axis.note));
+      body.appendChild(el("span", "prod-val muted", "Pending"));
+      if (axis && axis.note) body.appendChild(el("span", "prod-note", axis.note));
     }
     li.appendChild(body);
     return li;
