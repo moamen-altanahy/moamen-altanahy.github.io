@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hisabati Pro: Arabic accounting, a case study | Moamen Altanahy</title>
+<meta name="description" content="How an Arabic accounting app was rebuilt: money in whole piastres so the reports reconcile, a health route that did not exist until the live check caught it, per-user isolation with a test behind it, and the numbers the pipeline measured.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hisabati Pro: Arabic accounting, a case study">
+<meta property="og:description" content="The rebuild of the ERP, what broke, what fixed it, and the numbers measured in the pipeline.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note p{margin:0 0 6px}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Hisabati Pro: Arabic accounting</h1>
+    <div class="links">
+      <a class="primary" href="https://hisabati-pro.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://hisabati-pro.vercel.app/status" rel="noopener">Status page</a>
+      <a href="https://hisabati-pro.vercel.app/demo" rel="noopener">Guided walkthrough</a>
+      <a href="https://github.com/moamen-altanahy/hisabati-pro" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4">Walkthrough video</a>
+      <a href="https://moamen-altanahy.github.io/reports/accounting-hisabati-pro.html">What changed, axis by axis</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+<p style="background:#f2f7f7;border:1px solid #dbe3e6;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#52635d">The figures below come from the pipeline run that produced them, commit <code>374dd14</code>. The deployment serving this page is commit <code>6a743c1</code>, because CI writes the numbers back after the build, so the two can differ by one deploy. The status page names both.</p>
+
+<p><strong>Live.</strong> <a href="https://hisabati-pro.vercel.app">https://hisabati-pro.vercel.app</a> · <strong>Status.</strong> <a href="https://hisabati-pro.vercel.app/status">https://hisabati-pro.vercel.app/status</a> · <strong>Guided walkthrough.</strong> <a href="https://hisabati-pro.vercel.app/demo">https://hisabati-pro.vercel.app/demo</a> ·
+<strong>Code.</strong> <a href="https://github.com/moamen-altanahy/hisabati-pro">https://github.com/moamen-altanahy/hisabati-pro</a></p>
+<h2>The problem</h2>
+<p>A small trading business needs four answers from one place: who owes me, what do I owe, how much VAT do I collect and pay, and what is my real profit. A spreadsheet answers them by hand, and VAT quietly becomes part of revenue.</p>
+<h2>What was built</h2>
+<p>An Arabic accounting app with customers and suppliers, sales and purchase invoices at 14% VAT in whole piastres, partial payments, a double-entry journal, a trial balance and profit figures. The invariant: every invoice, payment and expense posts a balanced entry, and profit never includes VAT.</p>
+<h2>How it is put together</h2>
+<p>FastAPI on a Vercel Python function, PostgreSQL, one HTML page, CI on GitHub Actions. The detail is in <code>docs/ARCHITECTURE.md</code>, and every decision a reader would question is in
+<code>docs/DECISIONS.md</code>.</p>
+<h2>The hard parts, and what was done about them</h2>
+<ol>
+<li><strong>Rounding that would not reconcile.</strong> Percentages on pounds produced half-piastre amounts that rounded differently in different reports. All money is integer piastres with half-up rounding in one place, and a test covers the .5 cases.</li>
+<li><strong>A health route that did not exist.</strong> The deployment answered 404 on /api/health, so nothing could check it. It now reports the database check and answers 503 when the database does not answer; the first build of it failed on the live URL with a name error that only the live check caught.</li>
+<li><strong>Per-user isolation.</strong> Every query is filtered by the signed-in user, and a test signs in as two users and asserts neither can read the other&#39;s invoices.</li>
+</ol>
+<h2>Results, measured</h2>
+<p>The status page at <code>https://hisabati-pro.vercel.app/status</code> carries the live figures and the link to the run that produced
+them: the test count and the coverage the runner printed, the last CI run, the measured p95 from the
+load test, the health check, and the restore drill that compared row counts table by table.</p>
+<h2>Seed data</h2>
+<p>A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment are covered by tests.</p>
+<h2>What is deliberately not there</h2>
+<p>No user accounts on the three analysis apps: the data is a published register, and a login would add
+personal data without adding anything a visitor needs. The rate limiter counts per warm serverless
+instance, not globally, because a shared store is a dependency the free tier does not provide. There
+are no managed database backups: the restore drill in CI plus a <code>pg_dump</code> export is the backup story,
+and it is written down in <code>docs/RUNBOOK.md</code> rather than implied.</p>
+
+<hr>
+<div class="ar-block" dir="rtl" lang="ar">
+<h2>النسخة العربية</h2>
+<p>تطبيق محاسبة عربي: عملاء وموردون، وفواتير بيع وشراء بضريبة قيمة مضافة ١٤٪ بالقروش الصحيحة، ودفعات جزئية، ودفتر يومية بالقيد المزدوج، وميزان مراجعة وأرقام ربح. القاعدة أن كل فاتورة ودفعة ومصروف ترحّل قيدًا متوازنًا، وأن الربح لا يحتوي الضريبة أبدًا.</p>
+<p><strong>المشكلة.</strong> تاجر صغير يحتاج أربعة أجوبة من مكان واحد: من عليه، وما عليه، وكم ضريبة يحصّل ويدفع، وما ربحه الحقيقي. الشيت يجيبها بيده، والضريبة تتسرّب إلى الإيراد دون أن يلاحظ أحد.</p>
+<p><strong>أصعب ثلاث نقاط.</strong> تقريب لا يتصالح: النسب على الجنيهات أنتجت أنصاف قروش تُقرَّب بشكل مختلف في تقارير مختلفة، فأصبح كل المال قروشًا صحيحة بتقريب نصف لأعلى في مكان واحد، واختبار يغطي حالات النصف. وفحص صحة لم يكن موجودًا: النشر كان يرد 404 على /api/health فلا شيء يستطيع فحصه، وأصبح يبلّغ عن فحص قاعدة البيانات ويرد 503 إذا لم تجب، وأول بناء له فشل على الرابط المباشر بخطأ اسم لم يظهره إلا الفحص الحقيقي. وعزل بين المستخدمين: كل استعلام مقيّد بالمستخدم المسجّل، واختبار يدخل بحسابين ويؤكد أن لا واحد يقرأ فواتير الآخر.</p>
+<p><strong>البيانات.</strong> مجموعة بداية يحمّلها الحساب الجديد عند الطلب، والحالة الافتراضية حساب فارغ، والمبالغ غير الصالحة والدفع الزائد يغطيهما الاختبار.</p>
+<p><strong>ما ليس موجودًا بقصد.</strong> لا نسخ احتياطي مُدار من الاستضافة: القصة اختبار استعادة في التكامل المستمر مع تصدير pg_dump، مكتوبة في <code>docs/RUNBOOK.md</code> لا مفترضة. وحدّ الطلبات لكل نسخة دافئة لا عالميًا.</p>
+</div>
+
+</article>
+</div>
+<footer class="note">
+  <p class="back">Every figure on this page was produced by the pipeline run or by the live status endpoint, and both are linked above.</p>
+  <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
+</footer>
+</body>
+</html>

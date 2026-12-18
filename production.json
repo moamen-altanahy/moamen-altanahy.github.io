@@ -296,6 +296,65 @@
      "evidence": "https://github.com/moamen-altanahy/receivables-aging/blob/main/app/seed.py"
     }
    }
+  },
+  "accounting-hisabati-pro": {
+   "verified": true,
+   "verified_at": "2026-12-18T13:49:00Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"
+   },
+   "guided": {
+    "url": "https://hisabati-pro.vercel.app/demo"
+   },
+   "build_note": "The numbers come from the pipeline run on commit 374dd14; the deployment serving this page is commit 6a743c1, because CI writes the numbers back after the build. The status page names both.",
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "38 tests passed, 0 failed (21 unit, 17 end to end)",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "79.0% of statements, branches, functions and lines",
+     "evidence": "https://hisabati-pro.vercel.app/api/status"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, every step green, deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "per-user isolation with a test, tighter limits on login and register, headers and request ids are live; there is no audit log yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 94.7 ms at 300 requests, 0 errors",
+     "evidence": "https://hisabati-pro.vercel.app/api/status"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Restore drill: 9 of 9 tables restored with identical row counts from a 21 KB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment covered by tests",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/blob/main/app/main.py"
+    }
+   }
   }
  }
 }
