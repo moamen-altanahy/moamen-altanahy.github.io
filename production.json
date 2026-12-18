@@ -359,7 +359,7 @@
   },
   "backend-orders-bookings-api": {
    "verified": true,
-   "verified_at": "2026-12-18T15:19:00Z",
+   "verified_at": "2026-12-18T17:27:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
    },
@@ -369,22 +369,22 @@
    "guided": {
     "url": "https://django-orders-bookings-api.vercel.app/demo"
    },
-   "build_note": "The numbers come from the pipeline run on commit e2e0a0b; the deployment serving this page is commit 1eb23de, because CI writes the numbers back after the build. The status page names both.",
+   "build_note": "The numbers come from the pipeline run on commit eee37ae; the deployment serving this page is commit 00c9da3, because CI writes the numbers back after the build. The status page names both.",
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "68 tests passed, 0 failed",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+     "value": "74 tests passed, 0 failed",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
     },
     "coverage": {
      "status": "verified",
-     "value": "93.2% of statements, branches, functions and lines",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+     "value": "93.1% of statements, branches, functions and lines",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
     },
     "staging": {
      "status": "pending",
@@ -396,13 +396,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 54.3 ms at 300 requests, 0 errors",
+     "value": "p95 53 ms at 300 requests, 0 errors",
      "evidence": "https://django-orders-bookings-api.vercel.app/api/status/"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 12 of 12 tables restored with identical row counts from a 28 KB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+     "value": "Restore drill: 12 of 12 tables restored with identical row counts from a 30 KB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
     },
     "docs": {
      "status": "verified",
