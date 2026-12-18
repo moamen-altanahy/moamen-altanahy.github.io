@@ -122,7 +122,7 @@
   },
   "accounting-small-store": {
    "verified": true,
-   "verified_at": "2026-12-18T12:18:00Z",
+   "verified_at": "2026-12-18T15:19:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
    },
@@ -135,22 +135,23 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "31 tests passed (14 unit, 17 end to end); the pipeline run succeeded",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50284027349"
+     "value": "32 tests passed (14 unit, 18 end to end); the pipeline run succeeded",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
     },
     "coverage": {
      "status": "verified",
-     "value": "73.7% of statements, branches, functions and lines",
+     "value": "72.8% of statements, branches, functions and lines",
      "evidence": "https://daftar-murex-xi.vercel.app/api/status"
     },
     "ci_cd": {
      "status": "verified",
      "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50284027349"
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
     },
     "staging": {
-     "status": "pending",
-     "note": "not live yet"
+     "status": "verified",
+     "value": "A second deployment on its own database, seeded with the same 21,866 invoices as production",
+     "evidence": "https://daftar-staging-eight.vercel.app"
     },
     "security": {
      "status": "pending",
@@ -158,14 +159,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 80 ms at 300 requests, 0 errors",
+     "value": "p95 119.1 ms at 300 requests, 0 errors",
      "evidence": "https://daftar-murex-xi.vercel.app/api/status"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Health check reads the database and answers 503 when it is down; JSON logs carry the request id of every call",
-     "evidence": "https://daftar-murex-xi.vercel.app/api/health",
-     "note": "no backup claim: the restore drill has not been re-run since the exit status was fixed"
+     "value": "Restore drill: 4 of 4 tables restored with identical row counts from a 1.8 MB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
     },
     "docs": {
      "status": "verified",
@@ -181,7 +181,7 @@
   },
   "accounting-budget-variance": {
    "verified": true,
-   "verified_at": "2026-12-18T13:22:00Z",
+   "verified_at": "2026-12-18T15:19:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
    },
@@ -209,8 +209,9 @@
      "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
     },
     "staging": {
-     "status": "pending",
-     "note": "not live yet"
+     "status": "verified",
+     "value": "A second deployment on its own database, carrying the same 321 budget lines across the fiscal years 2016 to 2025",
+     "evidence": "https://nyc-variance-staging.vercel.app"
     },
     "security": {
      "status": "pending",
@@ -353,6 +354,64 @@
      "status": "verified",
      "value": "A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment covered by tests",
      "evidence": "https://github.com/moamen-altanahy/hisabati-pro/blob/main/app/main.py"
+    }
+   }
+  },
+  "backend-orders-bookings-api": {
+   "verified": true,
+   "verified_at": "2026-12-18T15:19:00Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html"
+   },
+   "guided": {
+    "url": "https://django-orders-bookings-api.vercel.app/demo"
+   },
+   "build_note": "The numbers come from the pipeline run on commit e2e0a0b; the deployment serving this page is commit 1eb23de, because CI writes the numbers back after the build. The status page names both.",
+   "axes": {
+    "tests": {
+     "status": "verified",
+     "value": "68 tests passed, 0 failed",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+    },
+    "coverage": {
+     "status": "verified",
+     "value": "93.2% of statements, branches, functions and lines",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "value": "Last run 18 December, every step green, deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+    },
+    "staging": {
+     "status": "pending",
+     "note": "not live yet"
+    },
+    "security": {
+     "status": "pending",
+     "note": "JWT roles, a per-user rate limit with Retry-After and security headers are live; there is no audit-log table yet"
+    },
+    "performance": {
+     "status": "verified",
+     "value": "p95 54.3 ms at 300 requests, 0 errors",
+     "evidence": "https://django-orders-bookings-api.vercel.app/api/status/"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "Restore drill: 12 of 12 tables restored with identical row counts from a 28 KB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50314987796"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "pending",
+     "note": "the API has no seed script yet; the suite creates its own fixtures"
     }
    }
   }
