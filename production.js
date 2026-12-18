@@ -23,7 +23,7 @@
   var CSS =
     ".prod{margin:26px 0 8px;padding:18px 18px 14px;border:1px solid #dbe3e6;border-radius:14px;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#1f2a30}" +
     ".prod[hidden]{display:none}" +
-    ".prod h2{margin:0;font-size:1.15rem;line-height:1.3}" +
+    ".prod h2{margin:0;padding:0;border:0;background:none;font-size:1.15rem;line-height:1.3}" +
     ".prod .prod-ar{display:block;font-size:.95rem;font-weight:600;color:#52636d;margin:2px 0 0}" +
     ".prod .prod-when{color:#52636d;font-size:.82rem;margin:6px 0 14px}" +
     ".prod ol.prod-items{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;counter-reset:item}" +
