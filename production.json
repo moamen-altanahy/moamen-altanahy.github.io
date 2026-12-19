@@ -80,7 +80,7 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "94.65% of statements and of lines, 81.92% of branches",
+     "value": "94.65% of statements and of lines, 81.85% of branches",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "ci_cd": {
