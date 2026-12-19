@@ -71,7 +71,7 @@
   },
   "vat-invoicing-aging": {
    "verified": true,
-   "verified_at": "2026-12-18T11:15:00Z",
+   "verified_at": "2026-12-19T04:28:00Z",
    "axes": {
     "tests": {
      "status": "verified",
@@ -89,8 +89,9 @@
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50283166165"
     },
     "staging": {
-     "status": "pending",
-     "note": "not live yet"
+     "status": "verified",
+     "value": "A second deployment of the same code with its own data and its own database",
+     "evidence": "https://vat-invoicing-staging.vercel.app"
     },
     "security": {
      "status": "pending",
