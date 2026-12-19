@@ -103,10 +103,8 @@
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "monitoring": {
-     "status": "verified",
-     "value": "Health check at /health reads the database; JSON access logs carry the request id",
-     "evidence": "https://vat-invoicing.vercel.app/health",
-     "note": "health and logs only, no restore drill evidenced yet"
+     "status": "pending",
+     "note": "health check reads the database and answers 503 when it is down, and JSON logs carry the request id, but no restore has been tried on this project, so the backup half of the item is not evidenced"
     },
     "docs": {
      "status": "verified",
