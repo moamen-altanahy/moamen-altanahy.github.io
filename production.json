@@ -14,7 +14,7 @@
  "projects": {
   "erp-sales-purchasing-accounting": {
    "verified": true,
-   "verified_at": "2026-12-18T11:15:00Z",
+   "verified_at": "2026-12-19T01:30:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4?v=2"
    },
@@ -24,19 +24,18 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "125 tests passed, 0 failed (33 unit and integration, 92 end to end)",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
+     "value": "129 tests passed, 0 failed (37 unit and integration, 92 end to end)",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "coverage": {
      "status": "verified",
-     "value": "56.01% of statements (899 of 1605), 58.61% of lines",
-     "evidence": "https://erp-accounting-two.vercel.app/api/status",
-     "note": "the coverage summary the same run printed"
+     "value": "59.5% of lines, 56.9% of statements",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, 125 passing, 0 failing; deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50282766845"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50377004512"
     },
     "staging": {
      "status": "pending",
@@ -49,14 +48,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 33.4 ms at 300 requests, 0 errors",
-     "evidence": "https://erp-accounting-two.vercel.app/api/status",
-     "note": "the live status page carries the current figure"
+     "value": "p95 33.5 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Backup and restore drill in the pipeline: the dump is restored into a scratch database and the row counts are compared table by table; the health check reads the database and the cache",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50294462823"
+     "value": "Restore drill: 10 of 10 tables restored with identical row counts from a 157 KB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50377004512"
     },
     "docs": {
      "status": "verified",
@@ -68,7 +66,8 @@
      "value": "Generated data with the ugly cases: empty company, product with no stock, product sold below cost, overdue invoice, cancelled invoice, refused payment",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
-   }
+   },
+   "build_note": "The numbers come from run 50377004512 on commit 8043995, written into the repository's committed status file (status.generated.ts). The live endpoint still serves the older run 50282766845 with 125 tests, and the commit those numbers belong to is 8550aee, so the file is ahead of the deployment."
   },
   "vat-invoicing-aging": {
    "verified": true,
@@ -122,7 +121,7 @@
   },
   "accounting-small-store": {
    "verified": true,
-   "verified_at": "2026-12-18T15:19:00Z",
+   "verified_at": "2026-12-19T01:30:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
    },
@@ -135,18 +134,18 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "32 tests passed (14 unit, 18 end to end); the pipeline run succeeded",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
+     "value": "39 tests passed, 0 failed (21 unit, 18 end to end)",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "72.8% of statements, branches, functions and lines",
-     "evidence": "https://daftar-murex-xi.vercel.app/api/status"
+     "value": "76.3% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50419013558"
     },
     "staging": {
      "status": "verified",
@@ -159,13 +158,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 119.1 ms at 300 requests, 0 errors",
-     "evidence": "https://daftar-murex-xi.vercel.app/api/status"
+     "value": "p95 77.2 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 4 of 4 tables restored with identical row counts from a 1.8 MB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50303428618"
+     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50419013558"
     },
     "docs": {
      "status": "verified",
@@ -177,11 +176,12 @@
      "value": "21,866 invoices from a real 2017 order register, plus empty-register and invalid-entry cases in the tests",
      "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
     }
-   }
+   },
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers."
   },
   "accounting-budget-variance": {
    "verified": true,
-   "verified_at": "2026-12-18T15:19:00Z",
+   "verified_at": "2026-12-19T01:30:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
    },
@@ -191,22 +191,22 @@
    "guided": {
     "url": "https://nyc-variance.vercel.app/demo"
    },
-   "build_note": "The numbers come from the pipeline run on commit c28a65b; the deployment serving this page is commit 3b0afce, because CI writes the numbers back after the build. The status page names both.",
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521 on commit 406d814, written into the repository's own status file. The deployed build is 3b0afce, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "29 tests passed, 0 failed (12 unit, 17 end to end)",
-     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+     "value": "36 tests passed, 0 failed (19 unit, 17 end to end)",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "68.3% of statements, branches, functions and lines",
-     "evidence": "https://nyc-variance.vercel.app/api/status"
+     "value": "73.4% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521"
     },
     "staging": {
      "status": "verified",
@@ -219,13 +219,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 92.2 ms at 300 requests, 0 errors",
-     "evidence": "https://nyc-variance.vercel.app/api/status"
+     "value": "p95 89.7 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Backup and restore drill in the pipeline: 3 tables compared, all row counts matched; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50303432956"
+     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521"
     },
     "docs": {
      "status": "verified",
@@ -300,7 +300,7 @@
   },
   "accounting-hisabati-pro": {
    "verified": true,
-   "verified_at": "2026-12-18T13:49:00Z",
+   "verified_at": "2026-12-19T01:30:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
    },
@@ -310,22 +310,22 @@
    "guided": {
     "url": "https://hisabati-pro.vercel.app/demo"
    },
-   "build_note": "The numbers come from the pipeline run on commit 374dd14; the deployment serving this page is commit 6a743c1, because CI writes the numbers back after the build. The status page names both.",
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504 on commit b80f83a, written into the repository's own status file. The deployed build is 6a743c1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "38 tests passed, 0 failed (21 unit, 17 end to end)",
-     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+     "value": "43 tests passed, 0 failed (26 unit, 17 end to end)",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "79.0% of statements, branches, functions and lines",
-     "evidence": "https://hisabati-pro.vercel.app/api/status"
+     "value": "78.3% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504"
     },
     "staging": {
      "status": "pending",
@@ -337,13 +337,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 94.7 ms at 300 requests, 0 errors",
-     "evidence": "https://hisabati-pro.vercel.app/api/status"
+     "value": "p95 138.1 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 9 of 9 tables restored with identical row counts from a 21 KB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50303442939"
+     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504"
     },
     "docs": {
      "status": "verified",
@@ -359,7 +359,7 @@
   },
   "backend-orders-bookings-api": {
    "verified": true,
-   "verified_at": "2026-12-18T17:27:00Z",
+   "verified_at": "2026-12-19T01:30:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
    },
@@ -369,22 +369,22 @@
    "guided": {
     "url": "https://django-orders-bookings-api.vercel.app/demo"
    },
-   "build_note": "The numbers come from the pipeline run on commit eee37ae; the deployment serving this page is commit 00c9da3, because CI writes the numbers back after the build. The status page names both.",
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351 on commit e7eda5b, written into the repository's own status file. The deployed build is 00c9da3, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
     "tests": {
      "status": "verified",
      "value": "74 tests passed, 0 failed",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "93.1% of statements, branches, functions and lines",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
+     "value": "93.2% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
     },
     "ci_cd": {
      "status": "verified",
      "value": "The run behind these numbers is green and deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351"
     },
     "staging": {
      "status": "pending",
@@ -396,13 +396,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 53 ms at 300 requests, 0 errors",
-     "evidence": "https://django-orders-bookings-api.vercel.app/api/status/"
+     "value": "p95 67 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 12 of 12 tables restored with identical row counts from a 30 KB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50347452606"
+     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351"
     },
     "docs": {
      "status": "verified",
