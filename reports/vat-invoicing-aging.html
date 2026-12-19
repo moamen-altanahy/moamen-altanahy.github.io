@@ -23,7 +23,7 @@
 <div class="kpis">
 <div class="kpi"><div class="v">21 &rarr; 30</div><div class="l">tests, before and after</div></div>
 <div class="kpi"><div class="v">4</div><div class="l">axes: errors, security, scale, tests</div></div>
-<div class="kpi"><div class="v">live</div><div class="l"><a href="https://vat-invoicing.vercel.app" rel="noopener">vat-invoicing.vercel.app</a></div></div>
+<div class="kpi"><div class="v">live</div><div class="l"><a href="https://vat-invoicing.vercel.app" rel="noopener">vat-invoicing.vercel.app</a><p><a class="btn" href="https://moamen-altanahy.github.io/demos/vat-invoicing-aging.mp4" rel="noopener"><span class="t" data-en="Watch the walkthrough" data-ar="شاهد الفيديو">Watch the walkthrough</span></a></p></div></div>
 </div>
 <h2>Error handling</h2><div class="axis"><p>Wrong requests get an answer they can act on instead of a generic failure.</p><ul><li>Every response carries X-Request-ID and error bodies repeat it.</li><li>A wrong method on a known path is a 405; a non-JSON body is a 415; an oversized body is a 413.</li><li>Database error codes are mapped: unique violation 409, foreign key 409, check violation 400, serialization failure 503.</li></ul></div>
 <h2>Permissions and security</h2><div class="axis"><p>The service refuses traffic it does not expect and answers with hardened headers.</p><ul><li>Security headers, HSTS behind HTTPS, no X-Powered-By.</li><li>200 KB body cap, per-address write throttling, optional shared API key.</li><li>Unhandled rejections are logged instead of taking the process down.</li></ul></div>
