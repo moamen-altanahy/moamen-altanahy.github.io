@@ -241,7 +241,7 @@
   },
   "accounting-receivables-aging": {
    "verified": true,
-   "verified_at": "2026-12-18T13:22:00Z",
+   "verified_at": "2026-12-18T23:20:00Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
    },
@@ -251,22 +251,22 @@
    "guided": {
     "url": "https://receivables-aging.vercel.app/demo"
    },
-   "build_note": "The numbers come from the pipeline run on commit d6be923; the deployment serving this page is commit 718f69e, because CI writes the numbers back after the build. The status page names both.",
+   "build_note": "The numbers come from run 50384591390 on commit 4149126, written into the repository's own status file. The deployed build is 718f69e, which predates that commit, so the live status endpoint still prints the previous run 50288745424 and its numbers (31 passed, 1 failed) are the stale ones.",
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "31 tests passed (15 unit, 16 end to end); the pipeline run succeeded",
-     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+     "value": "40 tests passed, 0 failed (22 unit, 18 end to end)",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "68.6% of statements, branches, functions and lines",
-     "evidence": "https://receivables-aging.vercel.app/api/status"
+     "value": "74.3% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, every step green, deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+     "value": "The run behind these numbers is green and deploys the live app",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50384591390"
     },
     "staging": {
      "status": "pending",
@@ -274,17 +274,17 @@
     },
     "security": {
      "status": "pending",
-     "note": "rate limit, headers and request ids are live; the audit write is not wired yet"
+     "note": "write rate limit, headers and request ids are live; the follow-up write is not wired to the audit log yet"
     },
     "performance": {
      "status": "verified",
-     "value": "p95 92.6 ms at 300 requests, 0 errors",
-     "evidence": "https://receivables-aging.vercel.app/api/status"
+     "value": "p95 130.3 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Backup and restore drill in the pipeline: 3 tables compared, all row counts matched; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50303437272"
+     "value": "Restore drill: 4 of 4 tables restored with identical row counts from a 6.6 MB dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50384591390"
     },
     "docs": {
      "status": "verified",

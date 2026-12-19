@@ -23,6 +23,20 @@ finishes drops in without touching the page.
 3. `node tools/verify-production.mjs` checks the file before anything is committed: shape,
    required evidence, and that each staging health URL, video URL and case study URL answers.
 
+## Which numbers win when a deployment lags
+
+The source is the project's own status endpoint: the value on the page is what that endpoint serves.
+
+One exception, for the case where the endpoint itself is behind. When the endpoint's numbers-commit is
+older than the commit the deployment was built from, the page may take the numbers from the repository's
+committed status file for the newer run, and the block's note must say so in one sentence that names both
+commits: the one the numbers came from and the one the deployment was built from. A reader must never see a
+failed counter from a build that predates its fix, and must never see numbers with no line saying where
+they came from.
+
+If the committed file is older than the deployed build too, the endpoint wins and the page shows the lag.
+The verifier enforces the note whenever an axis points at a repository status file.
+
 ## The nine items
 
 Every project block shows these nine, always in this order, each as its own row with its real

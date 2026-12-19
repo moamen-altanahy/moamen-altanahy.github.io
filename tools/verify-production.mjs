@@ -76,6 +76,19 @@ for (const [id, entry] of Object.entries(doc.projects)) {
     if (!AXES.includes(extra)) warn(id, `unknown axis "${extra}" is ignored by the page`);
   }
 
+  // Numbers taken from a repository status file instead of the live endpoint must say so,
+  // naming both the commit the numbers came from and the commit the deployment was built from.
+  const fromRepoFile = Object.values(axes).some((a) => isUrl(a?.evidence) && /raw\.githubusercontent\.com/.test(a.evidence));
+  if (fromRepoFile) {
+    const note = String(entry.build_note || "");
+    if (!note) fail(id, "numbers come from a repository status file, so build_note must name both commits");
+    else {
+      if (!/\b[0-9a-f]{7}\b/.test(note)) fail(id, "build_note must name the commit the numbers came from");
+      const commits = note.match(/\b[0-9a-f]{7}\b/g) || [];
+      if (commits.length < 2) fail(id, "build_note must name both the numbers commit and the deployed build commit");
+    }
+  }
+
   if (isUrl(entry.video?.url)) jobs.push(reachable(entry.video.url, "video", id));
   if (isUrl(entry.case_study?.url)) {
     if (entry.case_study.url.startsWith("https://moamen-altanahy.github.io/")) {
