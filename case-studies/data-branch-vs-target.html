@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branch Sales vs Target: a case study | Moamen Altanahy</title>
-<meta name="description" content="How a branch-versus-target dashboard was rebuilt so the page is a thin client over an API, every figure traces to a pipeline step, and the targets and notes live in PostgreSQL.">
+<meta name="description" content="A monthly review of 1,115 branches against their targets: attainment, the gap in money and percent, and the branches that missed, served month by month from a real database.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Branch Sales vs Target: a case study">
 <meta property="og:description" content="The rebuild of the ERP, what broke, what fixed it, and the numbers measured in the pipeline.">
@@ -57,42 +57,23 @@ footer.note a{color:var(--brand)}
 </header>
 <div class="wrap">
 <article>
-
-<p><strong>Live.</strong> <a href="https://branch-sales-vs-target.vercel.app">https://branch-sales-vs-target.vercel.app</a> · <strong>Status.</strong> <a href="https://branch-sales-vs-target.vercel.app/status">https://branch-sales-vs-target.vercel.app/status</a></p>
-<h2>The problem</h2>
-<p>The analysis answers a question a manager asks every month, and the answer usually arrives as a
-screenshot of a spreadsheet: no filters, no reproducible steps, and nobody can tell which numbers
-were computed before or after the cleaning step.</p>
-<h2>What was built</h2>
-<p>A pipeline that cleans the public dataset once and writes the aggregates, and a service that serves
-them: the page is a thin client over the API, every number on it can be traced to a step in
-<code>pipeline.py</code>, and the visitor-facing features (notes, targets, scenarios) are rows in PostgreSQL.</p>
-<h2>The hard parts, and what was done about them</h2>
-<ol>
-<li><strong>Leakage in the churn model.</strong> The first version scored far too well; a feature that would only
-be known after the customer left was removed, and a test now pins the honest score against the
-baseline.</li>
-<li><strong>A page that looked right and was stale.</strong> The aggregates were baked into the page; they are now
-served by the API from the pipeline output, so the page cannot disagree with the data.</li>
-<li><strong>A health check that could not fail.</strong> It now checks the database and reports the failing
-dependency, which is what makes the status page worth reading.</li>
-</ol>
-<h2>Results, measured</h2>
-<p>Every number is written by this project&#39;s own pipeline and shown on its status page: test count,
-coverage, the p95 of the load test, the restore drill&#39;s table comparison, and the live database
-check timing. None of them is typed into this document.</p>
-<h2>What is deliberately not there</h2>
-<p>No managed backups, an in-process rate limiter, and cold starts on the serverless host. Each is in
-<code>docs/DECISIONS.md</code> under &quot;Limits of the free tier&quot;.</p>
-
+<p><strong>What it is.</strong> A monthly review of 1,115 branches against their sales targets: who hit the number, who is close, and who is far behind, with the gap in money and in percent.</p>
+<h2>The question</h2>
+<p>Head office asks one question every month: which branches missed their target, and by how much. The answer normally arrives as a spreadsheet screenshot that cannot be filtered by month, cannot be re-run, and does not survive a change in the target.</p>
+<h2>What it does</h2>
+<p>The service serves one month at a time: for June 2015 it returns 1,115 branches with actual sales, target, variance, attainment and a status of hit, near or missed, and the page renders that as a table sorted by the weakest performers. A visitor can set a target for a branch, and those targets are rows in PostgreSQL in the <code>branch_targets</code> table, so a review can be reopened later with the same numbers.</p>
+<h2>The data and the numbers it reports</h2>
+<p>For June 2015 the branches sold 207,275,140 against a target of 199,586,103.30, which is 103.8% attainment and 5.0% growth. Of the 1,115 branches, 873 hit the target, 207 came near it and 34 finished below 90% of it. The weakest ten are listed with their attainment: the bottom branch reached 67.6% of a 173,967.15 target with 117,672 of sales, a gap of 56,295.15.</p>
+<h2>What it deliberately does not do</h2>
+<p>It does not predict next month and it does not allocate targets for you; it reports the comparison you asked for. The rate limiter counts per warm instance rather than globally, there are no managed backups beyond the restore drill in CI, and the serverless cold start is part of the measured p95.</p>
 <hr>
 <div class="ar-block" dir="rtl" lang="ar">
 <h2>النسخة العربية</h2>
-<p>لوحة تقارن مبيعات الفروع بالهدف الشهري: ١٬١١٥ فرعًا، ونسبة تحقق إجمالية، وقائمة بأضعف الفروع تحقيقًا. كل رقم استعلام على قاعدة بيانات حقيقية، والصفحة عميل رقيق فوق الواجهة.</p>
-<p><strong>المشكلة.</strong> الجواب يصل عادة كصورة من شيت: بلا مرشّحات، وبلا خطوات يمكن إعادتها، ولا أحد يعرف أي رقم حُسب قبل التنظيف وأي رقم بعده.</p>
-<p><strong>ما بُني.</strong> خطّ بيانات ينظّف المجموعة العامة مرة واحدة ويكتب التجميعات، وخدمة تقدّمها، وكل رقم على الصفحة يمكن تتبّعه إلى خطوة في pipeline.py، والأهداف والملاحظات والسيناريوهات التي يضيفها الزائر صفوف في PostgreSQL.</p>
-<p><strong>أصعب النقاط.</strong> صفحة كانت تبدو صحيحة وهي قديمة، فأصبحت التجميعات تُخدم من الواجهة لا من الصفحة. وفحص صحة لم يكن يستطيع الفشل، وأصبح يقيس قاعدة البيانات ويسمّي التابع المتعثّر.</p>
-<p><strong>ما ليس موجودًا بقصد.</strong> لا نسخ احتياطي مُدار، وحدّ الطلبات داخل العملية، وزمن إقلاع بارد على الاستضافة المجانية، وكلها مكتوبة في docs/DECISIONS.md.</p>
+<p><strong>ما هو.</strong> مراجعة شهرية لـ١٬١١٥ فرعًا مقابل أهداف مبيعاتها: من حقّق الرقم، ومن قريب، ومن بعيد، بالفارق بالمال وبالنسبة.</p>
+<p><strong>السؤال.</strong> الإدارة تسأل كل شهر سؤالًا واحدًا: أي الفروع لم تحقق هدفها، وبكم. والجواب يصل عادة كصورة من شيت لا تُرشَّح بالشهر، ولا تُعاد، ولا تصمد إذا تغيّر الهدف.</p>
+<p><strong>ما يفعله.</strong> الخدمة تقدّم شهرًا واحدًا في كل طلب: لشهر يونيو ٢٠١٥ ترجع ١٬١١٥ فرعًا بالمبيعات الفعلية والهدف والفارق ونسبة التحقيق وحالة «حقّق» أو «قريب» أو «دون الهدف»، والصفحة تعرضها جدولًا مرتّبًا بالأضعف. والزائر يضع هدفًا لفرع، وهذه الأهداف صفوف في PostgreSQL في جدول branch_targets، فتُفتح المراجعة لاحقًا بالأرقام نفسها.</p>
+<p><strong>البيانات والأرقام.</strong> في يونيو ٢٠١٥ باعت الفروع ٢٠٧٬٢٧٥٬١٤٠ مقابل هدف ١٩٩٬٥٨٦٬١٠٣٫٣٠، أي تحقيق ١٠٣٫٨٪ ونمو ٥٫٠٪. من ١٬١١٥ فرعًا حقّق ٨٧٣ الهدف، و٢٠٧ اقترب، و٣٤ أنهى تحت ٩٠٪ منه. وأضعف عشرة مذكورون بنسبة تحقيقهم: آخر فرع بلغ ٦٧٫٦٪ من هدف ١٧٣٬٩٦٧٫١٥ بمبيعات ١١٧٬٦٧٢، أي فارق ٥٦٬٢٩٥٫١٥.</p>
+<p><strong>ما لا يفعله بقصد.</strong> لا يتنبّأ بالشهر القادم ولا يوزّع الأهداف عنك؛ يقدّم المقارنة التي طلبتها. وحدّ الطلبات لكل نسخة دافئة لا عالميًا، ولا نسخ احتياطي مُدار خارج اختبار الاستعادة في التكامل المستمر، وزمن الإقلاع البارد جزء من الـp95 المقاس.</p>
 </div>
 </article>
 </div>
