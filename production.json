@@ -140,6 +140,7 @@
     "url": "https://daftar-murex-xi.vercel.app"
    },
    "report": "/reports/accounting-small-store.html",
+   "status_url": "https://daftar-murex-xi.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/accounting-small-store.html"
    },
@@ -201,6 +202,7 @@
     "url": "https://nyc-variance.vercel.app"
    },
    "report": "/reports/accounting-budget-variance.html",
+   "status_url": "https://nyc-variance.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/accounting-budget-variance.html"
    },
@@ -262,6 +264,7 @@
     "url": "https://receivables-aging.vercel.app"
    },
    "report": "/reports/accounting-receivables-aging.html",
+   "status_url": "https://receivables-aging.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/accounting-receivables-aging.html"
    },
@@ -322,6 +325,7 @@
     "url": "https://hisabati-pro.vercel.app"
    },
    "report": "/reports/accounting-hisabati-pro.html",
+   "status_url": "https://hisabati-pro.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"
    },
@@ -382,6 +386,7 @@
     "url": "https://django-orders-bookings-api.vercel.app"
    },
    "report": "/reports/backend-orders-bookings-api.html",
+   "status_url": "https://django-orders-bookings-api.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html"
    },
