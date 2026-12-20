@@ -16,7 +16,7 @@
  "projects": {
   "erp-sales-purchasing-accounting": {
    "verified": true,
-   "verified_at": "2026-12-19T01:30:00Z",
+   "verified_at": "2026-12-20T16:35:00Z",
    "app": {
     "url": "https://erp-accounting-two.vercel.app"
    },
@@ -27,22 +27,22 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "129 tests passed, 0 failed (37 unit and integration, 92 end to end)",
+     "value": "149 tests passed, 0 failed (44 unit and integration, 105 end to end)",
      "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "coverage": {
      "status": "verified",
-     "value": "59.5% of lines, 56.9% of statements",
+     "value": "58.29% of lines, 55.92% of statements, 32.02% of branches",
      "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "ci_cd": {
      "status": "verified",
      "value": "The run behind these numbers is green and deploys the live app",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50377004512"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50612239381"
     },
     "staging": {
      "status": "verified",
-     "value": "A second deployment of the same code with its own data and its own database, serving commit 73707a7. Its numbers block is still the one baked from the earlier run 50294462823 on commit 86cf193 (125 tests all passing, 56.08% of statements, p95 22.4 ms at 200 requests), and staging labels those numbers as coming from that run rather than live.",
+     "value": "A second deployment of the same code with its own data and its own database, serving commit d3b4072. Its numbers block is baked from the earlier run 50562475021 on staging commit 33ab9fa (149 tests all passing, 55.95% of statements, p95 34.6 ms at 300 requests), and staging labels those numbers as coming from that run rather than live.",
      "evidence": "https://erp-staging-xi.vercel.app/api/health"
     },
     "security": {
@@ -52,13 +52,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 33.5 ms at 300 requests, 0 errors",
+     "value": "p95 31.6 ms at 300 requests, 0 errors",
      "evidence": "https://raw.githubusercontent.com/moamen-altanahy/erp-sales-purchasing-accounting/main/apps/api/src/modules/core/status.generated.ts"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 10 of 10 tables restored with identical row counts from a 157 KB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50377004512"
+     "value": "Restore drill: 10 of 10 tables restored with identical row counts from a 158,783-byte dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50612239381"
     },
     "docs": {
      "status": "verified",
@@ -71,7 +71,7 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "The numbers come from run 50377004512 on commit 8043995, written into the repository's committed status file (status.generated.ts). The live endpoint still serves the older run 50282766845 with 125 tests, and the commit those numbers belong to is 8550aee, so the file is ahead of the deployment."
+   "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures."
   },
   "vat-invoicing-aging": {
    "verified": true,
