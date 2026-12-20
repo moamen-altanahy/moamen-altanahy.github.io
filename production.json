@@ -989,7 +989,7 @@
    "verified": true,
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
-    "url": "https://moamen-altanahy.github.io/bazaar-el-nil/"
+    "url": "https://bazaar-el-nil.vercel.app"
    },
    "video": {
     "url": "https://bazaar-el-nil.vercel.app/demo/video"
