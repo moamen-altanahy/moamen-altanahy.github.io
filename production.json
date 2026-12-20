@@ -44,8 +44,9 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50377004512"
     },
     "staging": {
-     "status": "pending",
-     "note": "not live yet"
+     "status": "verified",
+     "value": "A second deployment of the same code with its own data and its own database, serving commit 73707a7. Its numbers block is still the one baked from the earlier run 50294462823 on commit 86cf193 (125 tests all passing, 56.08% of statements, p95 22.4 ms at 200 requests), and staging labels those numbers as coming from that run rather than live.",
+     "evidence": "https://erp-staging-xi.vercel.app/api/health"
     },
     "security": {
      "status": "verified",
