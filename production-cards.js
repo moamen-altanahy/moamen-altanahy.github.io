@@ -57,21 +57,21 @@
       .then(function (data) {
         var projects = data.projects || {};
         var any = false;
-        var byReport = {};
+        var byApp = {};
         Object.keys(projects).forEach(function (id) {
           var e = projects[id];
-          if (e && e.report) byReport[e.report] = e;
+          if (e && e.app && e.app.url) byApp[e.app.url.replace(/\/$/, "")] = e;
         });
         Array.prototype.forEach.call(cards, function (card) {
           if (card.querySelector(".pcard")) return;
-          var rep = card.querySelector('a[href*="/reports/"]');
-          if (!rep) return;
-          var href = rep.getAttribute("href");
-          var path = href.replace(/^https?:\/\/[^/]+/, "");
-          var entry = byReport[path];
+          var entry = null;
+          Array.prototype.forEach.call(card.querySelectorAll("a[href]"), function (a) {
+            if (entry) return;
+            var h = a.getAttribute("href").replace(/\/$/, "");
+            if (byApp[h]) entry = byApp[h];
+          });
           if (!entry || entry.verified !== true) return;
           any = true;
-          entry.report = href;
           card.appendChild(build(entry));
         });
         if (any) styled();
