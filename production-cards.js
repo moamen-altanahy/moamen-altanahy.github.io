@@ -50,20 +50,28 @@
     return box;
   }
   function start() {
-    var cards = document.querySelectorAll("[data-project]");
+    var cards = document.querySelectorAll("article.card, .card");
     if (!cards.length) return;
     fetch("/production.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (data) {
         var projects = data.projects || {};
         var any = false;
+        var byReport = {};
+        Object.keys(projects).forEach(function (id) {
+          var e = projects[id];
+          if (e && e.report) byReport[e.report] = e;
+        });
         Array.prototype.forEach.call(cards, function (card) {
-          var entry = projects[card.getAttribute("data-project")];
-          if (!entry || entry.verified !== true) return;
           if (card.querySelector(".pcard")) return;
-          any = true;
           var rep = card.querySelector('a[href*="/reports/"]');
-          entry.report = rep ? rep.getAttribute("href") : "#";
+          if (!rep) return;
+          var href = rep.getAttribute("href");
+          var path = href.replace(/^https?:\/\/[^/]+/, "");
+          var entry = byReport[path];
+          if (!entry || entry.verified !== true) return;
+          any = true;
+          entry.report = href;
           card.appendChild(build(entry));
         });
         if (any) styled();
