@@ -79,6 +79,9 @@
    "app": {
     "url": "https://vat-invoicing.vercel.app"
    },
+   "video": {
+    "url": "https://vat-invoicing.vercel.app/demo/video"
+   },
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
    },
@@ -931,6 +934,9 @@
    "app": {
     "url": "https://coach-analyzer.vercel.app"
    },
+   "video": {
+    "url": "https://coach-analyzer.vercel.app/demo/video"
+   },
    "report": "/reports/data-coach-analyzer.html",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/data-coach-analyzer.html"
@@ -984,6 +990,9 @@
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
     "url": "https://moamen-altanahy.github.io/bazaar-el-nil/"
+   },
+   "video": {
+    "url": "https://bazaar-el-nil.vercel.app/demo/video"
    },
    "report": "/reports/data-bazaar-el-nil.html",
    "case_study": {
@@ -1204,6 +1213,9 @@
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
     "url": "https://moamenaltanahy.pythonanywhere.com"
+   },
+   "video": {
+    "url": "https://moamenaltanahy.pythonanywhere.com/demo/video"
    },
    "report": "/reports/data-noor-store.html",
    "case_study": {
