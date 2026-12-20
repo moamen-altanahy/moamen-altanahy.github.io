@@ -86,6 +86,7 @@
     "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
    },
    "report": "/reports/vat-invoicing-aging.html",
+   "status_url": "https://vat-invoicing.vercel.app/status.json",
    "axes": {
     "tests": {
      "status": "verified",
@@ -659,6 +660,7 @@
     "url": "https://zaafaran-restaurant.vercel.app/demo/video"
    },
    "report": "/reports/data-zaafaran-restaurant.html",
+   "status_url": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
    },
@@ -713,6 +715,7 @@
     "url": "https://moamen-altanahy.github.io/lamsa-salon/"
    },
    "report": "/reports/data-lamsa-salon.html",
+   "status_url": "https://moamen-altanahy.github.io/lamsa-salon/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"
    },
@@ -770,6 +773,7 @@
     "url": "https://moamen-altanahy.github.io/lyaqati/"
    },
    "report": "/reports/data-lyaqati.html",
+   "status_url": "https://moamen-altanahy.github.io/lyaqati/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"
    },
@@ -827,6 +831,7 @@
     "url": "https://sakana-search.vercel.app"
    },
    "report": "/reports/data-sakana-search.html",
+   "status_url": "https://moamen-altanahy.github.io/sakana-search/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-sakana.html"
    },
@@ -881,6 +886,7 @@
     "url": "https://noor-sales-analysis.vercel.app"
    },
    "report": "/reports/data-noor-sales-analysis.html",
+   "status_url": "https://noor-sales-analysis.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/data-noor-sales-analysis.html"
    },
@@ -938,6 +944,7 @@
     "url": "https://coach-analyzer.vercel.app/demo/video"
    },
    "report": "/reports/data-coach-analyzer.html",
+   "status_url": "https://coach-analyzer.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/data-coach-analyzer.html"
    },
@@ -995,6 +1002,7 @@
     "url": "https://bazaar-el-nil.vercel.app/demo/video"
    },
    "report": "/reports/data-bazaar-el-nil.html",
+   "status_url": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"
    },
@@ -1006,7 +1014,7 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "81.68% of lines",
+     "value": "81.79% of statements and lines",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "ci_cd": {
@@ -1026,7 +1034,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 25.1 ms over 200 requests, 0 errors",
+     "value": "p95 29.1 ms over 200 requests, 0 errors",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "monitoring": {
@@ -1053,6 +1061,7 @@
     "url": "https://pricing-feasibility.vercel.app"
    },
    "report": "/reports/ecom-pricing-study.html",
+   "status_url": "https://pricing-feasibility.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-pricing-study.html"
    },
@@ -1107,6 +1116,7 @@
     "url": "https://multi-channel-orders-inventory.vercel.app"
    },
    "report": "/reports/ecom-orders-inventory.html",
+   "status_url": "https://multi-channel-orders-inventory.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-orders-inventory.html"
    },
@@ -1161,6 +1171,7 @@
     "url": "https://dukkan-tan.vercel.app"
    },
    "report": "/reports/ecom-dukkan.html",
+   "status_url": "https://dukkan-tan.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html"
    },
@@ -1218,18 +1229,19 @@
     "url": "https://moamenaltanahy.pythonanywhere.com/demo/video"
    },
    "report": "/reports/data-noor-store.html",
+   "status_url": "https://moamenaltanahy.pythonanywhere.com/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html"
    },
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "43 tests, 43 passing",
+     "value": "44 tests, 44 passing",
      "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "82.8% of statements and lines",
+     "value": "80.64% of statements and lines",
      "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "ci_cd": {
@@ -1248,7 +1260,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 60.9 ms over 200 requests, 0 errors",
+     "value": "p95 47.2 ms over 200 requests, 0 errors",
      "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "monitoring": {

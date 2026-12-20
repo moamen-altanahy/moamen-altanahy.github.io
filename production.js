@@ -71,6 +71,7 @@
   function row(item, axis) {
     var state = stateOf(axis);
     var li = el("li", "is-" + state);
+    li.setAttribute("data-axis", item.key);
     var mark = el("span", "prod-mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7");
     li.appendChild(mark);
 
@@ -119,6 +120,15 @@
     ITEMS.forEach(function (item) { list.appendChild(row(item, axes[item.key])); });
     frag.appendChild(list);
 
+    // Live refresh: read the project's own status.json at page load and, for rows that are
+    // already verified, show the number it serves right now. The committed copy stays as the
+    // fallback, and the line under the list says which one answered.
+    if (entry.status_url) {
+      var src = el("p", "prod-when prod-src", "Numbers: committed copy.");
+      frag.appendChild(src);
+      liveRefresh(entry, list, src);
+    }
+
     var links = el("div", "prod-links");
     function extra(label, obj) {
       if (obj && obj.url) {
@@ -144,6 +154,51 @@
     box.textContent = "";
     box.appendChild(frag);
     box.hidden = false;
+  }
+
+
+  function fmtTests(t) {
+    if (!t || t.total == null) return null;
+    return t.passed === t.total ? (t.passed + " tests, " + t.passed + " passing")
+      : (t.total + " tests, " + t.passed + " passing");
+  }
+  function fmtCov(c) {
+    if (!c || c.lines == null) return null;
+    var v = c.lines + "% of statements and lines";
+    if (c.branches != null && c.branches !== c.lines) v += ", " + c.branches + "% of branches";
+    return v;
+  }
+  function fmtPerf(l) {
+    if (!l || l.p95Ms == null) return null;
+    return "p95 " + l.p95Ms + " ms over " + (l.requests != null ? l.requests : "?") +
+      " requests, " + (l.errors != null ? l.errors : "?") + " errors";
+  }
+  function liveRefresh(entry, list, src) {
+    var url = entry.status_url;
+    fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (st) {
+        var live = { tests: fmtTests(st.tests), coverage: fmtCov(st.coverage), performance: fmtPerf(st.load) };
+        var used = 0;
+        ITEMS.forEach(function (item) {
+          var v = live[item.key];
+          if (!v) return;
+          var row = list.querySelector('li[data-axis="' + item.key + '"]');
+          if (!row) return;
+          var axis = (entry.axes || {})[item.key] || {};
+          if (axis.status !== "verified") return;
+          var val = row.querySelector(".prod-val");
+          if (val) { val.textContent = v; used++; }
+        });
+        var host = url.replace(/^https?:\/\//, "").split("/")[0];
+        var when = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        src.textContent = used
+          ? "Numbers read live from " + host + " at " + when + "; the committed copy is the fallback."
+          : "Numbers: committed copy; the live status file answered but carries no test, coverage or load figure.";
+      })
+      .catch(function () {
+        src.textContent = "Numbers: committed copy; the live status file did not answer from this browser, so the committed copy is shown.";
+      });
   }
 
   function start() {
