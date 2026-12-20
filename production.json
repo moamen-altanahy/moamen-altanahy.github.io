@@ -4,7 +4,9 @@
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
   "tests",
+  "coverage",
   "ci_cd",
+  "staging",
   "security",
   "performance",
   "monitoring",
@@ -15,6 +17,9 @@
   "erp-sales-purchasing-accounting": {
    "verified": true,
    "verified_at": "2026-12-19T01:30:00Z",
+   "app": {
+    "url": "https://erp-accounting-two.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4?v=2"
    },
@@ -72,6 +77,9 @@
   "vat-invoicing-aging": {
    "verified": true,
    "verified_at": "2026-12-19T04:28:00Z",
+   "app": {
+    "url": "https://vat-invoicing.vercel.app"
+   },
    "axes": {
     "tests": {
      "status": "verified",
@@ -121,6 +129,9 @@
   "accounting-small-store": {
    "verified": true,
    "verified_at": "2026-12-19T01:30:00Z",
+   "app": {
+    "url": "https://daftar-murex-xi.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
    },
@@ -181,6 +192,9 @@
   "accounting-budget-variance": {
    "verified": true,
    "verified_at": "2026-12-19T01:30:00Z",
+   "app": {
+    "url": "https://nyc-variance.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
    },
@@ -241,6 +255,9 @@
   "accounting-receivables-aging": {
    "verified": true,
    "verified_at": "2026-12-18T23:20:00Z",
+   "app": {
+    "url": "https://receivables-aging.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
    },
@@ -300,6 +317,9 @@
   "accounting-hisabati-pro": {
    "verified": true,
    "verified_at": "2026-12-19T01:30:00Z",
+   "app": {
+    "url": "https://hisabati-pro.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
    },
@@ -359,6 +379,9 @@
   "backend-orders-bookings-api": {
    "verified": true,
    "verified_at": "2026-12-19T01:30:00Z",
+   "app": {
+    "url": "https://django-orders-bookings-api.vercel.app"
+   },
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
    },

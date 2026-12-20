@@ -130,6 +130,7 @@
         links.appendChild(el("span", "pend", label + ": pending"));
       }
     }
+    extra("Open the live app", entry.app);
     extra("Watch the walkthrough", entry.video);
     extra("Read the case study", entry.case_study);
     if (entry.guided) {
