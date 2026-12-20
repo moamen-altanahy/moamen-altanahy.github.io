@@ -653,7 +653,10 @@
    "verified": true,
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
-    "url": "https://moamen-altanahy.github.io/zaafaran-restaurant/"
+    "url": "https://zaafaran-restaurant.vercel.app"
+   },
+   "video": {
+    "url": "https://zaafaran-restaurant.vercel.app/demo/video"
    },
    "report": "/reports/data-zaafaran-restaurant.html",
    "case_study": {
@@ -661,14 +664,12 @@
    },
    "axes": {
     "tests": {
-     "status": "verified",
-     "value": "52 tests, 52 passing",
-     "evidence": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
+     "status": "pending",
+     "note": "the app's own status page reports this row as Pending because its fetch has a repo-slug bug, not because the run is missing: the committed run on commit ceac04e is green and reports 65 tests; the row fills itself once the lane fixes the slug"
     },
     "coverage": {
-     "status": "verified",
-     "value": "69.64% of lines",
-     "evidence": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
+     "status": "pending",
+     "note": "the app's own status page reports this row as Pending because its fetch has a repo-slug bug, not because the run is missing: the committed run on commit ceac04e is green and reports 65 tests; the row fills itself once the lane fixes the slug"
     },
     "ci_cd": {
      "status": "verified",
@@ -677,7 +678,7 @@
     },
     "staging": {
      "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "note": "the app reports no second deployment yet"
     },
     "security": {
      "status": "pending",
@@ -685,9 +686,8 @@
      "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "verified",
-     "value": "p95 26.7 ms over 200 requests, 0 errors",
-     "evidence": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
+     "status": "pending",
+     "note": "the app's own status page reports no load-test number for this deployment yet; the committed run measured p95 26.7 ms at 200 requests, and the row fills itself once the repo-slug bug is fixed"
     },
     "monitoring": {
      "status": "verified",
