@@ -890,6 +890,9 @@
    "app": {
     "url": "https://noor-sales-analysis.vercel.app"
    },
+   "video": {
+    "url": "https://noor-sales-analysis.vercel.app/demo/video"
+   },
    "report": "/reports/data-noor-sales-analysis.html",
    "status_url": "https://noor-sales-analysis.vercel.app/status.json",
    "case_study": {
@@ -1065,6 +1068,9 @@
    "app": {
     "url": "https://pricing-feasibility.vercel.app"
    },
+   "video": {
+    "url": "https://pricing-feasibility.vercel.app/demo/video"
+   },
    "report": "/reports/ecom-pricing-study.html",
    "status_url": "https://pricing-feasibility.vercel.app/status.json",
    "case_study": {
@@ -1119,6 +1125,9 @@
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
     "url": "https://multi-channel-orders-inventory.vercel.app"
+   },
+   "video": {
+    "url": "https://multi-channel-orders-inventory.vercel.app/demo/video"
    },
    "report": "/reports/ecom-orders-inventory.html",
    "status_url": "https://multi-channel-orders-inventory.vercel.app/status.json",
