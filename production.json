@@ -717,7 +717,10 @@
    "verified": true,
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
-    "url": "https://moamen-altanahy.github.io/lamsa-salon/"
+    "url": "https://lamsa-salon-delta.vercel.app"
+   },
+   "video": {
+    "url": "https://lamsa-salon-delta.vercel.app/demo/video"
    },
    "report": "/reports/data-lamsa-salon.html",
    "status_url": "https://moamen-altanahy.github.io/lamsa-salon/status.json",
@@ -727,13 +730,13 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "53 tests, 53 passing",
-     "evidence": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "value": "33 unit and 20 end-to-end tests passing",
+     "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "coverage": {
-     "status": "verified",
-     "value": "63.42% of lines",
-     "evidence": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "status": "pending",
+     "note": "the app's own status page reports coverage as Pending: the coverage step reported no table in this run",
+     "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "ci_cd": {
      "status": "verified",
@@ -752,7 +755,7 @@
     "performance": {
      "status": "verified",
      "value": "p95 30.3 ms over 200 requests, 0 errors",
-     "evidence": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "monitoring": {
      "status": "verified",
@@ -775,7 +778,10 @@
    "verified": true,
    "verified_at": "2026-12-20T02:30:00Z",
    "app": {
-    "url": "https://moamen-altanahy.github.io/lyaqati/"
+    "url": "https://lyaqati.vercel.app"
+   },
+   "video": {
+    "url": "https://lyaqati.vercel.app/demo/video"
    },
    "report": "/reports/data-lyaqati.html",
    "status_url": "https://moamen-altanahy.github.io/lyaqati/status.json",
@@ -785,13 +791,13 @@
    "axes": {
     "tests": {
      "status": "verified",
-     "value": "37 tests, 37 passing",
-     "evidence": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "value": "34 unit and 16 end-to-end tests passing",
+     "evidence": "https://lyaqati.vercel.app/status"
     },
     "coverage": {
-     "status": "verified",
-     "value": "74.06% of lines",
-     "evidence": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "status": "pending",
+     "note": "the app's own status page reports coverage as Pending: the coverage step reported no table in this run",
+     "evidence": "https://lyaqati.vercel.app/status"
     },
     "ci_cd": {
      "status": "verified",
@@ -809,8 +815,8 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 41.7 ms over 200 requests, 0 errors",
-     "evidence": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "value": "p95 25.2 ms over 200 requests, 0 errors",
+     "evidence": "https://lyaqati.vercel.app/status"
     },
     "monitoring": {
      "status": "verified",
