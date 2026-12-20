@@ -90,11 +90,11 @@
     "tests": {
      "status": "verified",
      "value": "46 tests passed, 0 failed (36 unit, 10 end to end)",
-     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50283166165"
+     "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "94.65% of statements and of lines, 81.85% of branches",
+     "value": "90.85% of statements and of lines, 81.99% of branches",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "ci_cd": {
@@ -113,7 +113,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 18.2 ms at 200 requests, 0 errors",
+     "value": "p95 17.4 ms at 200 requests, 0 errors",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "monitoring": {
