@@ -81,6 +81,12 @@
    "app": {
     "url": "https://vat-invoicing.vercel.app"
    },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/vat-invoicing-aging.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
+   },
    "report": "/reports/vat-invoicing-aging.html",
    "axes": {
     "tests": {
