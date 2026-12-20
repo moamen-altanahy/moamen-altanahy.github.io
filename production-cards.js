@@ -49,9 +49,13 @@
     box.appendChild(link);
     return box;
   }
-  function start() {
+  function start(attempt) {
+    attempt = attempt || 0;
     var cards = document.querySelectorAll("article.card, .card");
-    if (!cards.length) return;
+    if (!cards.length) {
+      if (attempt < 40) setTimeout(function () { start(attempt + 1); }, 250);
+      return;
+    }
     fetch("/production.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (data) {
