@@ -82,6 +82,9 @@
       })
       .catch(function () {});
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  function tick() { try { start(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick);
+  else tick();
+  var n = 0;
+  var iv = setInterval(function () { tick(); if (++n > 30) clearInterval(iv); }, 500);
 })();
