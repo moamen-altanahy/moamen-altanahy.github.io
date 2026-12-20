@@ -1276,12 +1276,14 @@
    },
    "axes": {
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283946068 on commit 3679a8a is green and reports 43 tests, 43 passing"
+     "status": "verified",
+     "value": "43 tests, 43 passing",
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283946068 on commit 3679a8a is green and reports 82.8% of lines"
+     "status": "verified",
+     "value": "82.8% of statements and lines",
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1290,7 +1292,7 @@
     },
     "staging": {
      "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "note": "there is no second deployment: the app runs on PythonAnywhere with its own database and nothing else"
     },
     "security": {
      "status": "pending",
@@ -1298,8 +1300,9 @@
      "evidence": "https://github.com/moamen-altanahy/noor-store/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283946068 on commit 3679a8a is green and reports p95 60.9 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "value": "p95 60.9 ms over 200 requests, 0 errors",
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "monitoring": {
      "status": "pending",
