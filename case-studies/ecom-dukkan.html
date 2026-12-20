@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dukkan: Small-Store Management System: a case study | Moamen Altanahy</title>
+<meta name="description" content="The rebuild of Dukkan: Small-Store Management System: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dukkan: Small-Store Management System: a case study">
+<meta property="og:description" content="The rebuild of Dukkan: Small-Store Management System: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html">
+<meta name="theme-color" content="#0f766e">
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f6f8f9;color:#1f2a30;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:#0f766e;color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+header.top .links a{display:inline-block;padding:8px 14px;border-radius:9px;background:#fff;color:#0f766e;text-decoration:none;font-size:.88rem;font-weight:600}
+header.top .links a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65)}
+article{background:#fff;border:1px solid #dbe3e6;border-radius:14px;padding:26px 24px}
+article h1{font-size:1.35rem;margin:0 0 10px}
+article h2{font-size:1.1rem;margin:26px 0 8px;color:#0f766e}
+article h3{font-size:1rem;margin:20px 0 6px}
+article p{margin:0 0 12px}
+article ul,article ol{margin:0 0 12px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article code{background:#eef3f4;padding:1px 5px;border-radius:5px;font-size:.9em}
+article blockquote{margin:0 0 12px;padding:10px 14px;border-inline-start:3px solid #0f766e;background:#f3f8f8;color:#33454f}
+article hr{border:0;border-top:1px solid #e4ecee;margin:20px 0}
+article a{color:#0f766e}
+footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
+.note{background:#fff8e6;border:1px solid #f0dca8;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#6b4b00;margin:0 0 16px}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<p class="kick">Case study</p>
+<h1>Dukkan: Small-Store Management System: a case study</h1>
+<div class="links">
+<a href="https://dukkan-tan.vercel.app" rel="noopener">Open the live app</a>
+<a class="ghost" href="https://moamen-altanahy.github.io/demos/ecom-dukkan.mp4" rel="noopener">Watch the walkthrough</a>
+<a class="ghost" href="https://moamen-altanahy.github.io/reports/ecom-dukkan.html" rel="noopener">Open the report</a>
+</div>
+</div></header>
+<div class="wrap">
+<p class="note">This page is the written case study for Dukkan: Small-Store Management System. The numbers it quotes are produced by the project's own pipeline and shown on its status page; the live app and the walkthrough are one click above.</p>
+<article>
+<h2>The problem</h2>
+<p>A corner shop keeps its day in a notebook: sales, returns, what is left on the shelf, and what the month made. When the notebook is lost or the cashier miscounts, there is no way to reconstruct the day, and a shared spreadsheet gives every shop the same numbers.</p>
+<h2>The solution</h2>
+<p>A small shop's day: catalogue, invoices, returns, stock movements, profit reports and a backup/restore, each shop isolated with its own database file and its own audit trail.</p>
+<h2>What was hard</h2>
+<p>["Isolation had to be real: each shop is a separate SQLite file and a user can only reach their own, so a bug in one route cannot leak another shop's books.", 'Invoices, returns and stock have to agree after a restore, so the backup is validated before it replaces anything and the previous state is kept.', 'The Arabic interface and the audit log had to work on a serverless host whose filesystem is read-only except /tmp.']</p>
+<h2>Result</h2>
+<p>Measured on the deployment itself, from the run the status page links to:</p>
+<ul><li><strong>82 tests passing</strong> (74 unit/integration, 8 end-to-end), 0 failing.</li><li><strong>84.7% line coverage</strong>, 84.7% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.2 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283943260 on commit 8d66e5db34, 2026-12-18T11:17:04.335160+00:00.</li></ul>
+<p>These numbers are written by CI into <code>status.json</code> and rendered at <code>/status</code>; none of them is typed by hand.</p>
+<hr>
+<p>Numbers in this case study come from the status page of the live deployment (<code>/status</code>), which is written by the CI pipeline from the real test, coverage and load runs.</p>
+</article>
+<footer>Moamen Altanahy · Egypt · Remote only · <a href="https://moamen-altanahy.github.io/">Portfolio</a> · <a href="mailto:moamen2006computer@gmail.com">Contact</a></footer>
+</div>
+</body>
+</html>

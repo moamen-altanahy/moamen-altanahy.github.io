@@ -682,6 +682,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/web-zaafaran.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
+   },
    "axes": {
     "tests": {
      "status": "verified",
@@ -738,6 +741,9 @@
    "report": "/reports/data-lamsa-salon.html",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/web-lamsa-salon.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"
    },
    "axes": {
     "tests": {
@@ -796,6 +802,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/web-lyaqati.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"
+   },
    "axes": {
     "tests": {
      "status": "verified",
@@ -853,6 +862,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/web-sakana.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/web-sakana.html"
+   },
    "axes": {
     "tests": {
      "status": "pending",
@@ -906,6 +918,9 @@
    "report": "/reports/data-noor-sales-analysis.html",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/data-noor-sales-analysis.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/data-noor-sales-analysis.html"
    },
    "axes": {
     "tests": {
@@ -961,6 +976,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/data-coach-analyzer.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/data-coach-analyzer.html"
+   },
    "axes": {
     "tests": {
      "status": "pending",
@@ -1014,6 +1032,9 @@
    "report": "/reports/data-bazaar-el-nil.html",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/ecom-bazaar-el-nil.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"
    },
    "axes": {
     "tests": {
@@ -1073,6 +1094,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/ecom-pricing-study.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/ecom-pricing-study.html"
+   },
    "axes": {
     "tests": {
      "status": "pending",
@@ -1126,6 +1150,9 @@
    "report": "/reports/ecom-orders-inventory.html",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/ecom-orders-inventory.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/ecom-orders-inventory.html"
    },
    "axes": {
     "tests": {
@@ -1181,6 +1208,9 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/ecom-dukkan.mp4"
    },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html"
+   },
    "axes": {
     "tests": {
      "status": "pending",
@@ -1234,6 +1264,9 @@
    "report": "/reports/data-noor-store.html",
    "video": {
     "url": "https://moamen-altanahy.github.io/demos/ecom-noor-store.mp4"
+   },
+   "case_study": {
+    "url": "https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html"
    },
    "axes": {
     "tests": {
