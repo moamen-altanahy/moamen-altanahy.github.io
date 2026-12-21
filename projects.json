@@ -9,8 +9,8 @@
     "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة"
    },
    "summary": {
-    "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 105 end-to-end checks passing, and the live copy runs on a hosted PostgreSQL database.",
-    "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و105 فحصًا شاملًا ناجحًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+    "en": "A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock with moving-average cost, payments, double-entry journal with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface. NestJS API, React, PostgreSQL, 160 tests, and the live copy runs on a hosted PostgreSQL database.",
+    "ar": "نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء، مرتجعات وإشعارات دائنة، مخزون بمتوسط التكلفة، مدفوعات، قيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي، وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار. واجهة برمجة NestJS وReact وPostgreSQL، و160 اختبارًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
    },
    "stack": [
     "NestJS",

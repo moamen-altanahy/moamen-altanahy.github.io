@@ -360,8 +360,8 @@
   // element cannot survive there. Match the sentence and swap only the number it carries; a
   // sentence that does not match is left exactly as written.
   var CARD_TESTS = [
-    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+end-to-end checks passing)/, field: "e2e" },
-    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+\u0641\u062d\u0635\u064b\u0627 \u0634\u0627\u0645\u0644\u064b\u0627 \u0646\u0627\u062c\u062d\u064b\u0627)/, field: "e2e" },
+    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+tests,? and the live copy)/, field: "total" },
+    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+\u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627\u060c \u0648\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629)/, field: "total" },
     { id: "vat-invoicing-aging", re: /(\d+)(\s+tests against a real PostgreSQL)/ },
     { id: "vat-invoicing-aging", re: /(\d+)(\s+\u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0639\u0644\u0649 PostgreSQL \u062d\u0642\u064a\u0642\u064a)/ },
     { id: "backend-orders-bookings-api", re: /(\d+)(\s+tests cover login, permissions)/ },
