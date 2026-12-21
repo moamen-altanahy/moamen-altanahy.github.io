@@ -801,7 +801,7 @@
     "url": "https://moamen-altanahy.github.io/videos/web-zaafaran.mp4"
    },
    "report": "/reports/data-zaafaran-restaurant.html",
-   "status_url": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json",
+   "status_url": "https://zaafaran-restaurant.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
    },
@@ -815,7 +815,7 @@
      "status": "verified",
      "evidence": "https://zaafaran-restaurant.vercel.app/status.json",
      "kind": "tests",
-     "source": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
+     "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -843,7 +843,7 @@
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50416208519",
      "kind": "drill",
-     "source": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
+     "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -868,7 +868,7 @@
     "url": "https://moamen-altanahy.github.io/videos/web-lamsa-salon.mp4"
    },
    "report": "/reports/data-lamsa-salon.html",
-   "status_url": "https://moamen-altanahy.github.io/lamsa-salon/status.json",
+   "status_url": "https://lamsa-salon-delta.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"
    },
@@ -882,13 +882,13 @@
      "status": "verified",
      "evidence": "https://lamsa-salon-delta.vercel.app/status.json",
      "kind": "tests",
-     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "source": "https://lamsa-salon-delta.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
      "evidence": "https://lamsa-salon-delta.vercel.app/status",
      "kind": "coverage",
-     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "source": "https://lamsa-salon-delta.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -908,13 +908,13 @@
      "status": "verified",
      "evidence": "https://lamsa-salon-delta.vercel.app/status",
      "kind": "performance",
-     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "source": "https://lamsa-salon-delta.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483",
      "kind": "drill",
-     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
+     "source": "https://lamsa-salon-delta.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -939,7 +939,7 @@
     "url": "https://moamen-altanahy.github.io/videos/web-lyaqati.mp4"
    },
    "report": "/reports/data-lyaqati.html",
-   "status_url": "https://moamen-altanahy.github.io/lyaqati/status.json",
+   "status_url": "https://lyaqati.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"
    },
@@ -953,7 +953,7 @@
      "status": "verified",
      "evidence": "https://lyaqati.vercel.app/status.json",
      "kind": "tests",
-     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "source": "https://lyaqati.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -978,13 +978,13 @@
      "status": "verified",
      "evidence": "https://lyaqati.vercel.app/status",
      "kind": "performance",
-     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "source": "https://lyaqati.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50416214646",
      "kind": "drill",
-     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
+     "source": "https://lyaqati.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -1006,7 +1006,7 @@
     "url": "https://sakana-search.vercel.app"
    },
    "report": "/reports/data-sakana-search.html",
-   "status_url": "https://moamen-altanahy.github.io/sakana-search/status.json",
+   "status_url": "https://sakana-search.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/web-sakana.html"
    },
@@ -1020,7 +1020,7 @@
      "status": "verified",
      "evidence": "https://sakana-search.vercel.app/status.json",
      "kind": "tests",
-     "source": "https://moamen-altanahy.github.io/sakana-search/status.json"
+     "source": "https://sakana-search.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1048,7 +1048,7 @@
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143",
      "kind": "drill",
-     "source": "https://moamen-altanahy.github.io/sakana-search/status.json"
+     "source": "https://sakana-search.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -1208,7 +1208,7 @@
     "url": "https://moamen-altanahy.github.io/videos/ecom-bazaar-el-nil.mp4"
    },
    "report": "/reports/data-bazaar-el-nil.html",
-   "status_url": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
+   "status_url": "https://bazaar-el-nil.vercel.app/status.json",
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"
    },
@@ -1222,13 +1222,13 @@
      "status": "verified",
      "evidence": "https://bazaar-el-nil.vercel.app/status.json",
      "kind": "tests",
-     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "source": "https://bazaar-el-nil.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
      "kind": "coverage",
-     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "source": "https://bazaar-el-nil.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1249,7 +1249,7 @@
      "status": "verified",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
      "kind": "performance",
-     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "source": "https://bazaar-el-nil.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
