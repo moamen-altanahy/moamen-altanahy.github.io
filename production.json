@@ -78,7 +78,7 @@
    },
    "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures.",
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4"
    }
   },
   "vat-invoicing-aging": {
@@ -88,7 +88,7 @@
     "url": "https://vat-invoicing.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/vat-invoicing-aging.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/vat-invoicing-aging.mp4"
    },
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
@@ -214,7 +214,7 @@
    },
    "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
    }
   },
   "accounting-budget-variance": {
@@ -284,7 +284,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/accounting-budget-variance.mp4"
    }
   },
   "accounting-receivables-aging": {
@@ -353,7 +353,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/accounting-receivables-aging.mp4"
    }
   },
   "accounting-hisabati-pro": {
@@ -421,7 +421,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/accounting-hisabati-pro.mp4"
    }
   },
   "backend-orders-bookings-api": {
@@ -488,7 +488,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/backend-orders-bookings-api.mp4"
    }
   },
   "data-olist-marketplace": {
@@ -550,7 +550,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-olist-marketplace.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-olist-marketplace.mp4"
    }
   },
   "data-online-retail": {
@@ -612,7 +612,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-online-retail.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-online-retail.mp4"
    }
   },
   "data-branch-vs-target": {
@@ -674,7 +674,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-branch-vs-target.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-branch-vs-target.mp4"
    }
   },
   "data-telco-churn": {
@@ -736,7 +736,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-telco-churn.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-telco-churn.mp4"
    }
   },
   "web-zaafaran": {
@@ -746,7 +746,7 @@
     "url": "https://zaafaran-restaurant.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-zaafaran.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/web-zaafaran.mp4"
    },
    "report": "/reports/data-zaafaran-restaurant.html",
    "status_url": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json",
@@ -809,7 +809,7 @@
     "url": "https://lamsa-salon-delta.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-lamsa-salon.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/web-lamsa-salon.mp4"
    },
    "report": "/reports/data-lamsa-salon.html",
    "status_url": "https://moamen-altanahy.github.io/lamsa-salon/status.json",
@@ -875,7 +875,7 @@
     "url": "https://lyaqati.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-lyaqati.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/web-lyaqati.mp4"
    },
    "report": "/reports/data-lyaqati.html",
    "status_url": "https://moamen-altanahy.github.io/lyaqati/status.json",
@@ -994,7 +994,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-sakana.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/web-sakana.mp4"
    }
   },
   "data-noor-sales-analysis": {
@@ -1004,7 +1004,7 @@
     "url": "https://noor-sales-analysis.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-noor-sales-analysis.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-noor-sales-analysis.mp4"
    },
    "report": "/reports/data-noor-sales-analysis.html",
    "status_url": "https://noor-sales-analysis.vercel.app/status.json",
@@ -1067,7 +1067,7 @@
     "url": "https://coach-analyzer.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-coach-analyzer.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/data-coach-analyzer.mp4"
    },
    "report": "/reports/data-coach-analyzer.html",
    "status_url": "https://coach-analyzer.vercel.app/status.json",
@@ -1130,7 +1130,7 @@
     "url": "https://bazaar-el-nil.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-bazaar-el-nil.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/ecom-bazaar-el-nil.mp4"
    },
    "report": "/reports/data-bazaar-el-nil.html",
    "status_url": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
@@ -1197,7 +1197,7 @@
     "url": "https://pricing-feasibility.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-pricing-study.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/ecom-pricing-study.mp4"
    },
    "report": "/reports/ecom-pricing-study.html",
    "status_url": "https://pricing-feasibility.vercel.app/status.json",
@@ -1260,7 +1260,7 @@
     "url": "https://multi-channel-orders-inventory.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-orders-inventory.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/ecom-orders-inventory.mp4"
    },
    "report": "/reports/ecom-orders-inventory.html",
    "status_url": "https://multi-channel-orders-inventory.vercel.app/status.json",
@@ -1375,7 +1375,7 @@
     }
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-dukkan.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/ecom-dukkan.mp4"
    }
   },
   "ecom-noor-store": {
@@ -1385,7 +1385,7 @@
     "url": "https://moamenaltanahy.pythonanywhere.com"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-noor-store.mp4"
+    "url": "https://moamen-altanahy.github.io/videos/ecom-noor-store.mp4"
    },
    "report": "/reports/data-noor-store.html",
    "status_url": "https://moamenaltanahy.pythonanywhere.com/status.json",
