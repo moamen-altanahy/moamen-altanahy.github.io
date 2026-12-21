@@ -321,7 +321,40 @@
       .catch(function () { /* the committed figure stays */ });
   }
 
+  // Numbers on any page (the homepage cards included) are filled from the project's own
+  // status file: an element marked data-live-tests with a data-project attribute gets the
+  // count that file serves, and the number written in the HTML is only the fallback.
+  function homeTests() {
+    var nodes = document.querySelectorAll("[data-live-tests][data-project]");
+    if (!nodes.length) return;
+    var groups = {};
+    for (var i = 0; i < nodes.length; i++) {
+      var pid = nodes[i].getAttribute("data-project");
+      if (!pid) continue;
+      (groups[pid] = groups[pid] || []).push(nodes[i]);
+    }
+    fetch("/production.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (data) {
+        Object.keys(groups).forEach(function (pid) {
+          var e = (data.projects || {})[pid];
+          if (!e || !e.tests_source) return;
+          var url = e.tests_source;
+          fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (d) {
+              var n = pickTests(d);
+              if (!n) return;
+              groups[pid].forEach(function (node) { node.textContent = n.total; });
+            })
+            .catch(function () { /* the committed figure stays */ });
+        });
+      })
+      .catch(function () { /* the committed figure stays */ });
+  }
+
   function start() {
+    homeTests();
     var box = document.querySelector("[data-production]");
     if (!box) return;
     var id = box.getAttribute("data-project") || "";
