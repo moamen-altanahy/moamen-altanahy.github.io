@@ -75,7 +75,7 @@
   },
   "vat-invoicing-aging": {
    "verified": true,
-   "verified_at": "2026-12-19T04:28:00Z",
+   "verified_at": "2026-12-21T08:32:00Z",
    "app": {
     "url": "https://vat-invoicing.vercel.app"
    },
@@ -95,13 +95,13 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "90.85% of statements and of lines, 81.99% of branches",
+     "value": "90.67% of statements and of lines, 81.92% of branches",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "Last run 18 December, 46 passing, 0 failing",
-     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50283166165"
+     "value": "Last run 21 December, 46 passing, 0 failing",
+     "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50741333579"
     },
     "staging": {
      "status": "verified",
@@ -114,7 +114,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 17.4 ms at 200 requests, 0 errors",
+     "value": "p95 17.1 ms at 200 requests, 0 errors",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "monitoring": {
@@ -131,7 +131,8 @@
      "value": "A seed script that loads the sample invoices the app starts from",
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
     }
-   }
+   },
+   "build_note": "The numbers come from run 50741333579 on commit 32747d6, and the live status file the rows cite serves that same run, so the deployment and the numbers agree. An earlier committed run, 50589312316 on 03e0cba, carried 90.67% of statements too but a p95 of 21.4 ms at 200 requests; this deployment measured 17.1 ms."
   },
   "accounting-small-store": {
    "verified": true,
