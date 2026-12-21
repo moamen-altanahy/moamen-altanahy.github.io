@@ -55,7 +55,7 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>["Isolation had to be real: each shop is a separate SQLite file and a user can only reach their own, so a bug in one route cannot leak another shop's books.", 'Invoices, returns and stock have to agree after a restore, so the backup is validated before it replaces anything and the previous state is kept.', 'The Arabic interface and the audit log had to work on a serverless host whose filesystem is read-only except /tmp.']</p>
 <h2>Result</h2>
 <p>Measured on the deployment itself, from the run the status page links to:</p>
-<ul><li><strong>82 tests passing</strong> (74 unit/integration, 8 end-to-end), 0 failing.</li><li><strong>84.7% line coverage</strong>, 84.7% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.2 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283943260 on commit 8d66e5db34, 2026-12-18T11:17:04.335160+00:00.</li></ul>
+<ul><li><strong>86 tests passing</strong> (78 unit/integration, 8 end-to-end), 0 failing.</li><li><strong>83.5% line coverage</strong>, 84.7% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.2 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283943260 on commit 8d66e5db34, 2026-12-18T11:17:04.335160+00:00.</li></ul>
 <p>These numbers are written by CI into <code>status.json</code> and rendered at <code>/status</code>; none of them is typed by hand.</p>
 <hr>
 <p>Numbers in this case study come from the status page of the live deployment (<code>/status</code>), which is written by the CI pipeline from the real test, coverage and load runs.</p>
