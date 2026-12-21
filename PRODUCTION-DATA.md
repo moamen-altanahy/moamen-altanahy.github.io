@@ -68,7 +68,7 @@ difference between not done, not applicable and done.
 "accounting-hisabati-pro": {
   "verified": true,
   "verified_at": "2026-12-20T09:30:00Z",
-  "video": { "url": "https://moamen-altanahy.github.io/demos/hisabati-pro.mp4" },
+  "video": { "url": "https://moamen-altanahy.github.io/videos/hisabati-pro.mp4" },
   "case_study": { "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html" },
   "axes": {
     "database_api":{ "status": "pending", "note": "the lane has not sent the database and API evidence link yet" },
@@ -91,7 +91,7 @@ difference between not done, not applicable and done.
 | --- | --- | --- |
 | `verified` | the whole block | `true` only after the build side checked it against the live deployment |
 | `verified_at` | the whole block | ISO timestamp; the page prints the date |
-| `video.url` | the walkthrough link | a file under `/demos/`; without it the row says pending |
+| `video.url` | the walkthrough link | a file under `/videos/`; without it the row says pending |
 | `case_study.url` | the case study link | a page on this site; without it the row says pending |
 | `axes.<item>.status` | every item | `verified`, `pending` or `not_applicable` |
 | `axes.<item>.value` | verified items | the line the page prints, with the real number in it |

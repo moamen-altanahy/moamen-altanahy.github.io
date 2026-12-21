@@ -135,6 +135,12 @@ else {
   }
 }
 
+// The media folder carries no banned word either: no link or value may point at the old path.
+for (const [id, entry] of Object.entries(doc.projects)) {
+  const all = JSON.stringify(entry);
+  if (/\/demos\//.test(all)) fail(id, "a link still points at the old /demos/ path");
+}
+
 // No banned wording may reach a reader, in English or Arabic, including in the values the
 // page prints and the notes under them. The media folder name is a URL path and is not
 // scanned here; only text a visitor reads.
