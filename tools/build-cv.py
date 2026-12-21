@@ -145,8 +145,8 @@ WEB = {
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, double-entry journals with trial balance, balance sheet and cash flow, and role permissions; 149 tests, 105 of them end to end (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app"),
-            ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits and 74 tests (Django, PostgreSQL, Docker). django-orders-bookings-api.vercel.app"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, React, PostgreSQL). Live test and coverage figures: erp-accounting-two.vercel.app/status"),
+            ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits (Django, PostgreSQL, Docker). Live test and coverage figures: django-orders-bookings-api.vercel.app/status"),
             ("pt", "<b>VAT Invoicing</b> - React front end on a Node/Express and PostgreSQL API: 14% VAT, gapless invoice numbers, partial payments and Arabic PDF invoices. vat-invoicing.vercel.app"),
             ("pt", "<b>Bazaar El-Nil Online Store</b> - Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, checkout and tracking. moamen-altanahy.github.io/bazaar-el-nil"),
             ("pt", "<b>Lamsa Salon Booking</b> - Booking slots generated from working hours and service length, double-booking prevention, edit and cancel. moamen-altanahy.github.io/lamsa-salon"),
