@@ -83,7 +83,9 @@ for (const [id, entry] of Object.entries(doc.projects)) {
     if (a.status === "not_applicable") { warn(id, `axes.${axis} is not applicable: ${a.note || "no reason given"}`); continue; }
     if (a.status !== "verified") { warn(id, `axes.${axis} shows as ${a.status || "pending"}`); continue; }
     if (!isUrl(a.evidence)) fail(id, `axes.${axis}.evidence must be a URL`);
-    if (!a.value) fail(id, `axes.${axis}.value is missing (the line the page prints)`);
+    const liveOk = a.kind && isUrl(a.source);
+    if (!a.value && !liveOk) fail(id, `axes.${axis} needs either a value with evidence, or a kind and a source the page reads at load`);
+    if (a.value && liveOk) fail(id, `axes.${axis} carries both a stored value and a live source; a stored number can go stale, so keep only the source`);
   }
   for (const extra of Object.keys(axes)) {
     if (!AXES.includes(extra)) warn(id, `unknown axis "${extra}" is ignored by the page`);
@@ -250,6 +252,7 @@ for (const project of projectsJson.projects || []) {
     continue;
   }
   const value = entry.axes.tests.value || "";
+  if (!value) continue; // read at load from the entry's source
   for (const phrase of found) {
     const n = phrase.match(/\d+/)[0];
     if (!value.includes(n)) fail(project.id, `the card says ${n} tests but the verified entry says "${value}"`);
