@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21",
+ "updated_at": "2026-12-20",
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
   "database_api",
@@ -88,7 +88,7 @@
     "url": "https://vat-invoicing.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/vat-invoicing-aging.mp4"
+    "url": "https://vat-invoicing.vercel.app/demo/video"
    },
    "case_study": {
     "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
@@ -140,7 +140,7 @@
     },
     "seed_data": {
      "status": "verified",
-     "value": "A seed script that loads the starting invoices the app starts from",
+     "value": "A seed script that loads the sample invoices the app starts from",
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
     }
    },
@@ -499,8 +499,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/overview answers 200 with 74 categories, 27 states and 20 months read from Postgres",
+     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/api/overview"
     },
     "tests": {
      "status": "pending",
@@ -560,8 +561,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/summary answers 200 with 5,853 customer rows over 25 months read from Postgres",
+     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/api/summary"
     },
     "tests": {
      "status": "pending",
@@ -621,8 +623,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/review answers 200 with 1,115 branches read from Postgres",
+     "evidence": "https://branch-sales-vs-target.vercel.app/api/review"
     },
     "tests": {
      "status": "pending",
@@ -682,8 +685,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/summary answers 200 with 3 contract types, 5 tenure bands and 10 churn drivers read from Postgres",
+     "evidence": "https://telco-churn-prediction-gules.vercel.app/api/summary"
     },
     "tests": {
      "status": "pending",
@@ -738,7 +742,7 @@
     "url": "https://zaafaran-restaurant.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-zaafaran.mp4"
+    "url": "https://zaafaran-restaurant.vercel.app/demo/video"
    },
    "report": "/reports/data-zaafaran-restaurant.html",
    "status_url": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json",
@@ -747,8 +751,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/menu answers 200 with 27 dishes read from Postgres",
+     "evidence": "https://zaafaran-restaurant.vercel.app/api/menu"
     },
     "tests": {
      "status": "pending",
@@ -800,7 +805,7 @@
     "url": "https://lamsa-salon-delta.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-lamsa-salon.mp4"
+    "url": "https://lamsa-salon-delta.vercel.app/demo/video"
    },
    "report": "/reports/data-lamsa-salon.html",
    "status_url": "https://moamen-altanahy.github.io/lamsa-salon/status.json",
@@ -809,8 +814,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/services answers 200 with 10 services and 3 stylists read from Postgres",
+     "evidence": "https://lamsa-salon-delta.vercel.app/api/services"
     },
     "tests": {
      "status": "verified",
@@ -865,7 +871,7 @@
     "url": "https://lyaqati.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-lyaqati.mp4"
+    "url": "https://lyaqati.vercel.app/demo/video"
    },
    "report": "/reports/data-lyaqati.html",
    "status_url": "https://moamen-altanahy.github.io/lyaqati/status.json",
@@ -874,8 +880,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/meta answers 200 with 876 exercises, 17 muscles and 12 equipment types read from Postgres",
+     "evidence": "https://lyaqati.vercel.app/api/meta"
     },
     "tests": {
      "status": "verified",
@@ -936,8 +943,9 @@
    },
    "axes": {
     "database_api": {
-     "status": "pending",
-     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+     "status": "verified",
+     "value": "/api/listings answers 200 with 910 listings read from Postgres, paged 12 at a time",
+     "evidence": "https://sakana-search.vercel.app/api/listings"
     },
     "tests": {
      "status": "pending",
@@ -992,7 +1000,7 @@
     "url": "https://noor-sales-analysis.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-noor-sales-analysis.mp4"
+    "url": "https://noor-sales-analysis.vercel.app/demo/video"
    },
    "report": "/reports/data-noor-sales-analysis.html",
    "status_url": "https://noor-sales-analysis.vercel.app/status.json",
@@ -1054,7 +1062,7 @@
     "url": "https://coach-analyzer.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-coach-analyzer.mp4"
+    "url": "https://coach-analyzer.vercel.app/demo/video"
    },
    "report": "/reports/data-coach-analyzer.html",
    "status_url": "https://coach-analyzer.vercel.app/status.json",
@@ -1116,7 +1124,7 @@
     "url": "https://bazaar-el-nil.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-bazaar-el-nil.mp4"
+    "url": "https://bazaar-el-nil.vercel.app/demo/video"
    },
    "report": "/reports/data-bazaar-el-nil.html",
    "status_url": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
@@ -1182,7 +1190,7 @@
     "url": "https://pricing-feasibility.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-pricing-study.mp4"
+    "url": "https://pricing-feasibility.vercel.app/demo/video"
    },
    "report": "/reports/ecom-pricing-study.html",
    "status_url": "https://pricing-feasibility.vercel.app/status.json",
@@ -1244,7 +1252,7 @@
     "url": "https://multi-channel-orders-inventory.vercel.app"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-orders-inventory.mp4"
+    "url": "https://multi-channel-orders-inventory.vercel.app/demo/video"
    },
    "report": "/reports/ecom-orders-inventory.html",
    "status_url": "https://multi-channel-orders-inventory.vercel.app/status.json",
@@ -1368,7 +1376,7 @@
     "url": "https://moamenaltanahy.pythonanywhere.com"
    },
    "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-noor-store.mp4"
+    "url": "https://moamenaltanahy.pythonanywhere.com/demo/video"
    },
    "report": "/reports/data-noor-store.html",
    "status_url": "https://moamenaltanahy.pythonanywhere.com/status.json",
