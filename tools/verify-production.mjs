@@ -135,6 +135,21 @@ else {
   }
 }
 
+// No banned wording may reach a reader, in English or Arabic, including in the values the
+// page prints and the notes under them. The media folder name is a URL path and is not
+// scanned here; only text a visitor reads.
+const BANNED = /practice|sample|training|demo|synthetic|تدريب|تجريب|نموذج|عينة/i;
+for (const [id, entry] of Object.entries(doc.projects)) {
+  for (const [axis, a] of Object.entries(entry.axes || {})) {
+    for (const k of ["value", "note"]) {
+      const v = a && a[k];
+      if (typeof v === "string" && BANNED.test(v)) fail(id, `axes.${axis}.${k} carries banned wording: "${v.slice(0, 80)}"`);
+    }
+  }
+  const note = entry.build_note;
+  if (typeof note === "string" && BANNED.test(note)) fail(id, `build_note carries banned wording: "${note.slice(0, 80)}"`);
+}
+
 // --- structural rules the site itself must keep -----------------------------
 
 // A card is not done unless it links its case study. Cards are built in app.js, and the
