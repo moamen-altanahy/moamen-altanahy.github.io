@@ -233,6 +233,9 @@
     fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (st) {
+        // Some deployments answer {success, data:{ci:{...}}}; read the record either way.
+        if (st && st.data && st.data.ci) st = st.data.ci;
+        else if (st && st.data && (st.data.tests || st.data.load || st.data.coverage)) st = st.data;
         var live = { tests: fmtTests(st.tests), coverage: fmtCov(st.coverage), performance: fmtPerf(st.load) };
         var used = 0;
         Object.keys(live).forEach(function (k) {

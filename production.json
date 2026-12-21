@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20",
+ "updated_at": "2026-12-21",
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
   "database_api",
@@ -17,7 +17,7 @@
  "projects": {
   "erp-sales-purchasing-accounting": {
    "verified": true,
-   "verified_at": "2026-12-21T10:00:00Z",
+   "verified_at": "2026-12-21T14:00:00Z",
    "app": {
     "url": "https://erp-accounting-two.vercel.app"
    },
@@ -34,21 +34,21 @@
     "tests": {
      "status": "verified",
      "value": "160 tests, 160 passing",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
     },
     "coverage": {
      "status": "verified",
      "value": "77.14% of lines, 73.4% of statements, 43.51% of branches",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "CI is green on the merged fix; its deployment is queued behind the account daily deployment limit",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
+     "value": "CI is green and this deployment is the one serving the app the page links to",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
     },
     "staging": {
      "status": "verified",
-     "value": "A second deployment of the same code on the staging branch, serving commit d3b4072 on its own Neon database",
+     "value": "A second deployment of the same code on its own Neon database, health checked at the same time as the build",
      "evidence": "https://erp-staging-xi.vercel.app/api/health"
     },
     "security": {
@@ -58,13 +58,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 38.9 ms at 300 requests, 0 errors",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
+     "value": "p95 37.5 ms at 300 requests, 0 errors",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Health opens a connection and answers 503 when the database is down; restore drill 10 of 10 tables from a 164,979-byte dump",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
+     "value": "Health opens a connection and answers 503 when the database is down; restore drill 10 of 10 tables from a 165,118-byte dump",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
     },
     "docs": {
      "status": "verified",
@@ -77,10 +77,12 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "Numbers come from run 50774790792 on commit f8aa2b1. The live deployment still serves 569caca until the account daily deployment limit resets around 12:00 EET on 22 December.",
+   "build_note": "Numbers come from run 50807692872 on commit 6106242, written into the app's own status file. The deployment serving the app answers /api/status with the same figures, and the page reads them there.",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4"
-   }
+   },
+   "status_url": "https://erp-accounting-two.vercel.app/api/status",
+   "tests_source": "https://erp-accounting-two.vercel.app/api/status"
   },
   "vat-invoicing-aging": {
    "verified": true,
