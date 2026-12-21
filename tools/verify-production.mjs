@@ -186,6 +186,29 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   }
 }
 
+// Any page that carries a project block must also carry that project's case study link, so a
+// visitor who lands on a dashboard or a report never has to go back to the homepage to find it.
+const { readdirSync } = await import("node:fs");
+const htmlFiles = [];
+(function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    if (name === ".git" || name === "node_modules") continue;
+    const full = path.join(dir, name);
+    if (name.endsWith(".html")) htmlFiles.push(full);
+    else if (!name.includes(".")) { try { walk(full); } catch { /* not a directory */ } }
+  }
+})(ROOT);
+for (const file of htmlFiles) {
+  const html = await readFile(file, "utf8");
+  const m = html.match(/data-project="([^"]+)"/);
+  if (!m) continue;
+  const entry = doc.projects[m[1]];
+  if (!entry) { fail(path.relative(ROOT, file), `carries a block for unknown project ${m[1]}`); continue; }
+  const cs = entry.case_study && entry.case_study.url;
+  if (!cs) continue; // reported above
+  if (!html.includes(cs)) fail(path.relative(ROOT, file), "carries a project block but does not link that project's case study");
+}
+
 // The homepage cards are built from projects.json, so the case study link has to be there too:
 // a card that waits for production.json to load can otherwise reach nothing.
 for (const project of projectsJson.projects || []) {
