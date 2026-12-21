@@ -1,0 +1,52 @@
+/* Case-study numbers, read from the project's own status file at load.
+   The page names its project in the script tag; the figures it quotes in prose are rewritten
+   from the source the project page uses. Nothing is stored here, and a page whose source does
+   not answer keeps its last figures, each still beside the run that produced it. */
+(function () {
+  "use strict";
+  var me = document.currentScript;
+  var id = me && me.getAttribute("data-project");
+  if (!id) return;
+
+  function hostOf(u) { return String(u || "").replace(/^https?:\/\//, "").split("/")[0]; }
+  function shape(j) {
+    if (j && j.data && j.data.ci) return j.data.ci;
+    if (j && j.data && (j.data.tests || j.data.load || j.data.coverage)) return j.data;
+    return j;
+  }
+  function apply(d) {
+    if (!d) return;
+    var t = d.tests, c = d.coverage, l = d.load, run = d.runId;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue, o = v;
+      if (t && t.total != null) v = v.replace(/\b\d+\s+tests passing\b/g, t.total + " tests passing");
+      if (c && c.lines != null) v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, c.lines + "% line coverage");
+      if (c && c.branches != null) v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, c.branches + "% branch coverage");
+      if (l && l.p95Ms != null) v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 " + l.p95Ms + " ms");
+      if (run) v = v.replace(/\brun\s+\d{6,}\b/g, "run " + run);
+      if (v !== o) node.nodeValue = v;
+    }
+    if (run) {
+      var links = document.querySelectorAll('a[href*="/actions/runs/"]');
+      for (var i = 0; i < links.length; i++) {
+        links[i].href = links[i].href.replace(/\/actions\/runs\/\d+/, "/actions/runs/" + run);
+      }
+    }
+  }
+
+  fetch("/production.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (data) {
+      var e = (data.projects || {})[id];
+      if (!e) throw 0;
+      var a = e.axes || {};
+      var src = (a.tests && a.tests.source) || e.status_url || e.tests_source;
+      if (!src) throw 0;
+      return fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { apply(shape(j)); });
+    })
+    .catch(function () { /* the last figures stay, each with its run */ });
+})();

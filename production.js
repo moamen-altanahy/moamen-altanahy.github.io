@@ -144,8 +144,11 @@
     name.appendChild(ar);
     body.appendChild(name);
 
-    if (state === "verified") {
-      parts.forEach(function (p) {
+    // Each part is drawn as it stands, so a row that is half done still shows the half that is
+    // real, with its live number, and says Pending only about the part that is pending.
+    parts.forEach(function (p) {
+      var st = stateOf(p.axis);
+      if (st === "verified") {
         var live = p.axis.kind && p.axis.source;
         var v = el("span", "prod-val", live ? "reading from the source\u2026" : (p.axis.value || "Done"));
         v.setAttribute("data-part", p.key);
@@ -156,18 +159,14 @@
         ev.rel = "noopener";
         body.appendChild(ev);
         if (p.axis.note) body.appendChild(el("span", "prod-note", p.axis.note));
-      });
-    } else if (state === "na") {
-      var why = parts.map(function (p) { return p.axis && p.axis.note; }).filter(Boolean).join("; ");
-      body.appendChild(el("span", "prod-val muted", "Not applicable" + (why ? ": " + why : "")));
-    } else {
-      body.appendChild(el("span", "prod-val muted", "Pending"));
-      parts.forEach(function (p) {
-        if (stateOf(p.axis) === "verified") return;
-        var why = p.axis && p.axis.note;
-        if (why) body.appendChild(el("span", "prod-note", why));
-      });
-    }
+      } else if (st === "na") {
+        body.appendChild(el("span", "prod-val muted", "Not applicable" + (p.axis && p.axis.note ? ": " + p.axis.note : "")));
+      } else {
+        var head = parts.length > 1 ? "Pending: " + p.key.replace(/_/g, " ") : "Pending";
+        body.appendChild(el("span", "prod-val muted", head));
+        if (p.axis && p.axis.note) body.appendChild(el("span", "prod-note", p.axis.note));
+      }
+    });
     li.appendChild(body);
     return li;
   }
