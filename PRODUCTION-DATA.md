@@ -40,19 +40,23 @@ The verifier enforces the note whenever an axis points at a repository status fi
 ## The nine items
 
 Every project block shows these nine, always in this order, each as its own row with its real
-value and a link to the evidence:
+value and a link to the evidence. They are the nine he fixed on 21 December, in his order:
 
-1. Tests, with the count
-2. Coverage
-3. CI and the last run
-4. Staging URL
-5. Security and audit log
-6. Measured performance
-7. Monitoring and backup restore
-8. Documentation
-9. Seed data and the edge cases it covers
+1. A real database and a real API (a dashboard too, never a data file baked into the page)
+2. Unit, integration and end-to-end tests, with a real coverage number
+3. Automatic deploy, and a working staging environment with its own database
+4. Permissions, rate limits, hardening and an audit log
+5. Indexes, cache, measured response times and a load test with a number
+6. Structured logs, error tracking, a health check, and a backup whose restore was actually tried
+7. Architecture, decisions, API reference and how to run it
+8. Realistic data with the error cases and the limits a visitor can try
+9. A short walkthrough video and a case study
 
-Then the walkthrough video and the case study, as two links.
+Rows 2, 3 and 9 are built from more than one thing: row 2 from `tests` and `coverage`, row 3 from
+`ci_cd` and `staging`, row 9 from `video.url` and `case_study.url`. A row made of parts is verified
+only when every part is verified, so a merged row can never hide a part that is still missing.
+`tools/verify-production.mjs` fails the build if the page declares anything other than these nine,
+in this order, wired to these parts.
 
 An item that is not done yet shows as **Pending**, in a dashed row. An item that genuinely does
 not apply shows as **Not applicable**, with the reason. Neither disappears: a reader can tell the
@@ -67,6 +71,7 @@ difference between not done, not applicable and done.
   "video": { "url": "https://moamen-altanahy.github.io/demos/hisabati-pro.mp4" },
   "case_study": { "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html" },
   "axes": {
+    "database_api":{ "status": "pending", "note": "the lane has not sent the database and API evidence link yet" },
     "tests":       { "status": "verified", "value": "34 tests passed, 0 failed", "evidence": "<url of the run>" },
     "coverage":    { "status": "verified", "value": "61.2% of statements", "evidence": "<url showing the summary>" },
     "ci_cd":       { "status": "verified", "value": "Last run 20 December, 34 passing", "evidence": "<url of the run>" },

@@ -10,7 +10,20 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "production.json");
-const AXES = ["tests", "coverage", "ci_cd", "staging", "security", "performance", "monitoring", "docs", "seed_data"];
+const AXES = ["database_api", "tests", "coverage", "ci_cd", "staging", "security", "performance", "monitoring", "docs", "seed_data"];
+// The nine rows the project page must show, in his order. A row is built from one or more
+// stored axes; production.js must declare exactly these keys, in this order.
+const ROWS = [
+  ["database_api", ["database_api"]],
+  ["tests_coverage", ["tests", "coverage"]],
+  ["ci_staging", ["ci_cd", "staging"]],
+  ["security", ["security"]],
+  ["performance", ["performance"]],
+  ["monitoring", ["monitoring"]],
+  ["docs", ["docs"]],
+  ["seed_data", ["seed_data"]],
+  ["video_case_study", null],
+];
 const offline = process.argv.includes("--offline");
 
 const problems = [];
@@ -96,6 +109,29 @@ for (const [id, entry] of Object.entries(doc.projects)) {
       if (!existsSync(path.join(ROOT, rel))) fail(id, `case study file is not in the repo yet: ${rel}`);
     }
     jobs.push(reachable(entry.case_study.url, "case study", id));
+  }
+}
+
+// --- the nine rows on the page ------------------------------------------------
+
+// The page must show exactly his nine items, in his order, each wired to the axes behind it.
+const prodjs = await readFile(path.join(ROOT, "production.js"), "utf8");
+const itemsBlock = prodjs.match(/var ITEMS = \[([\s\S]*?)\];/);
+if (!itemsBlock) fail("production.js", "the ITEMS list that defines the nine rows is gone");
+else {
+  const keys = [...itemsBlock[1].matchAll(/key:\s*"([a-z_]+)"/g)].map((m) => m[1]);
+  const want = ROWS.map((r) => r[0]);
+  if (keys.length !== 9) fail("production.js", `the page must show nine rows, it declares ${keys.length}`);
+  else if (keys.join(",") !== want.join(",")) fail("production.js", `the nine rows are out of order or renamed: ${keys.join(",")} (expected ${want.join(",")})`);
+  const chunks = [...itemsBlock[1].matchAll(/\{\s*key:\s*"([a-z_]+)"[\s\S]*?\}/g)].map((m) => ({ key: m[1], body: m[0] }));
+  for (const [rowKey, parts] of ROWS) {
+    if (!parts) continue;
+    const chunk = chunks.find((c) => c.key === rowKey);
+    const m = chunk && chunk.body.match(/parts:\s*\[([^\]]*)\]/);
+    const declared = m ? [...m[1].matchAll(/"([a-z_]+)"/g)].map((x) => x[1]) : [];
+    if (declared.join(",") !== parts.join(",")) {
+      fail("production.js", `row ${rowKey} must be built from ${parts.join("+")}, it reads ${declared.join("+") || "nothing"}`);
+    }
   }
 }
 

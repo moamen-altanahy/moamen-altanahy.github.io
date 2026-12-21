@@ -8,16 +8,19 @@
 (function () {
   "use strict";
 
+  /* The nine items in the order he fixed them. A row that comes from more than one stored
+     axis is verified only when every part is verified, so a merged row never hides a part
+     that is still missing. */
   var ITEMS = [
-    { key: "tests", en: "Tests", ar: "الاختبارات" },
-    { key: "coverage", en: "Coverage", ar: "التغطية" },
-    { key: "ci_cd", en: "CI and last run", ar: "التكامل وآخر تشغيل" },
-    { key: "staging", en: "Staging", ar: "بيئة الاختبار" },
-    { key: "security", en: "Security and audit log", ar: "الأمان وسجل التدقيق" },
-    { key: "performance", en: "Measured performance", ar: "الأداء المقاس" },
-    { key: "monitoring", en: "Monitoring and backup restore", ar: "المراقبة واستعادة النسخة" },
-    { key: "docs", en: "Documentation", ar: "التوثيق" },
-    { key: "seed_data", en: "Seed data and edge cases", ar: "بيانات التشغيل والحالات الصعبة" }
+    { key: "database_api", en: "Real database and API", ar: "قاعدة بيانات حقيقية وواجهة برمجة", parts: ["database_api"] },
+    { key: "tests_coverage", en: "Unit, integration and end-to-end tests with coverage", ar: "اختبارات الوحدة والتكامل والشمول بالتغطية", parts: ["tests", "coverage"] },
+    { key: "ci_staging", en: "Automatic deploy and a working staging environment", ar: "نشر آلي وبيئة اختبار شغالة", parts: ["ci_cd", "staging"] },
+    { key: "security", en: "Permissions, rate limits, hardening and audit log", ar: "الصلاحيات وحدود الطلبات والحماية وسجل التدقيق", parts: ["security"] },
+    { key: "performance", en: "Indexes, cache and measured response times", ar: "الفهارس والكاش وأزمنة الاستجابة المقاسة", parts: ["performance"] },
+    { key: "monitoring", en: "Logs, error tracking, health check and a restore that was tried", ar: "السجلات وتتبع الأخطاء وفحص الصحة واستعادة جرت فعلا", parts: ["monitoring"] },
+    { key: "docs", en: "Architecture, decisions, API reference and how to run it", ar: "المعمارية والقرارات ومرجع الواجهة وطريقة التشغيل", parts: ["docs"] },
+    { key: "seed_data", en: "Realistic data with the error cases and limits", ar: "بيانات واقعية مع حالات الخطأ والحدود", parts: ["seed_data"] },
+    { key: "video_case_study", en: "Short walkthrough video and case study", ar: "فيديو شرح قصير ودراسة حالة", special: "media" }
   ];
 
   var CSS =
@@ -68,12 +71,19 @@
     return "pending";
   }
 
-  function row(item, axis) {
-    var state = stateOf(axis);
+  function row(item, axes, entry) {
+    if (item.special === "media") return mediaRow(item, entry);
+
+    var parts = (item.parts || [item.key]).map(function (k) {
+      return { key: k, axis: axes[k] || null };
+    });
+    var states = parts.map(function (p) { return stateOf(p.axis); });
+    var state = states.every(function (s) { return s === "verified"; }) ? "verified"
+      : states.every(function (s) { return s === "na"; }) ? "na" : "pending";
+
     var li = el("li", "is-" + state);
     li.setAttribute("data-axis", item.key);
-    var mark = el("span", "prod-mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7");
-    li.appendChild(mark);
+    li.appendChild(el("span", "prod-mark", state === "verified" ? "\u2713" : state === "na" ? "\u2013" : "\u00b7"));
 
     var body = el("div");
     var name = el("span", "prod-name", item.en);
@@ -84,17 +94,60 @@
     body.appendChild(name);
 
     if (state === "verified") {
-      body.appendChild(el("span", "prod-val", axis.value || "Done"));
-      var ev = el("a", "prod-ev", "Evidence");
-      ev.href = axis.evidence;
-      ev.rel = "noopener";
-      body.appendChild(ev);
-      if (axis.note) body.appendChild(el("span", "prod-note", axis.note));
+      parts.forEach(function (p) {
+        var v = el("span", "prod-val", p.axis.value || "Done");
+        v.setAttribute("data-part", p.key);
+        body.appendChild(v);
+        var ev = el("a", "prod-ev", parts.length > 1 ? "Evidence: " + p.key.replace(/_/g, " ") : "Evidence");
+        ev.href = p.axis.evidence;
+        ev.rel = "noopener";
+        body.appendChild(ev);
+        if (p.axis.note) body.appendChild(el("span", "prod-note", p.axis.note));
+      });
     } else if (state === "na") {
-      body.appendChild(el("span", "prod-val muted", "Not applicable" + (axis.note ? ": " + axis.note : "")));
+      var why = parts.map(function (p) { return p.axis && p.axis.note; }).filter(Boolean).join("; ");
+      body.appendChild(el("span", "prod-val muted", "Not applicable" + (why ? ": " + why : "")));
     } else {
       body.appendChild(el("span", "prod-val muted", "Pending"));
-      if (axis && axis.note) body.appendChild(el("span", "prod-note", axis.note));
+      parts.forEach(function (p) {
+        if (stateOf(p.axis) === "verified") return;
+        var why = p.axis && p.axis.note;
+        if (why) body.appendChild(el("span", "prod-note", why));
+      });
+    }
+    li.appendChild(body);
+    return li;
+  }
+
+  function mediaRow(item, entry) {
+    var video = entry && entry.video && entry.video.url;
+    var study = entry && entry.case_study && entry.case_study.url;
+    var state = video && study ? "verified" : "pending";
+    var li = el("li", "is-" + state);
+    li.setAttribute("data-axis", item.key);
+    li.appendChild(el("span", "prod-mark", state === "verified" ? "\u2713" : "\u00b7"));
+
+    var body = el("div");
+    var name = el("span", "prod-name", item.en);
+    var ar = el("small", null, item.ar);
+    ar.setAttribute("dir", "rtl");
+    ar.setAttribute("lang", "ar");
+    name.appendChild(ar);
+    body.appendChild(name);
+
+    if (state === "verified") {
+      body.appendChild(el("span", "prod-val", "A short walkthrough video and a written case study, both published"));
+      var a1 = el("a", "prod-ev", "Evidence: video");
+      a1.href = video;
+      a1.rel = "noopener";
+      body.appendChild(a1);
+      var a2 = el("a", "prod-ev", "Evidence: case study");
+      a2.href = study;
+      a2.rel = "noopener";
+      body.appendChild(a2);
+    } else {
+      body.appendChild(el("span", "prod-val muted", "Pending"));
+      body.appendChild(el("span", "prod-note", !video && !study ? "Neither the video nor the case study is published yet" : !video ? "The case study is published, the video is not" : "The video is published, the case study is not"));
     }
     li.appendChild(body);
     return li;
@@ -117,7 +170,7 @@
 
     var list = el("ol", "prod-items");
     var axes = entry.axes || {};
-    ITEMS.forEach(function (item) { list.appendChild(row(item, axes[item.key])); });
+    ITEMS.forEach(function (item) { list.appendChild(row(item, axes, entry)); });
     frag.appendChild(list);
 
     // Live refresh: read the project's own status.json at page load and, for rows that are
@@ -180,15 +233,15 @@
       .then(function (st) {
         var live = { tests: fmtTests(st.tests), coverage: fmtCov(st.coverage), performance: fmtPerf(st.load) };
         var used = 0;
-        ITEMS.forEach(function (item) {
-          var v = live[item.key];
+        Object.keys(live).forEach(function (k) {
+          var v = live[k];
           if (!v) return;
-          var row = list.querySelector('li[data-axis="' + item.key + '"]');
-          if (!row) return;
-          var axis = (entry.axes || {})[item.key] || {};
+          var axis = (entry.axes || {})[k] || {};
           if (axis.status !== "verified") return;
-          var val = row.querySelector(".prod-val");
-          if (val) { val.textContent = v; used++; }
+          var span = list.querySelector('span.prod-val[data-part="' + k + '"]');
+          if (!span) return;
+          span.textContent = v;
+          used++;
         });
         var host = url.replace(/^https?:\/\//, "").split("/")[0];
         var when = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });

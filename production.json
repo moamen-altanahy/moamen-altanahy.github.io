@@ -3,6 +3,7 @@
  "updated_at": "2026-12-20",
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
+  "database_api",
   "tests",
   "coverage",
   "ci_cd",
@@ -25,6 +26,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "149 tests passed, 0 failed (44 unit and integration, 105 end to end)",
@@ -88,6 +93,10 @@
    "report": "/reports/vat-invoicing-aging.html",
    "status_url": "https://vat-invoicing.vercel.app/status.json",
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "46 tests passed, 0 failed (36 unit, 10 end to end)",
@@ -149,6 +158,10 @@
     "url": "https://daftar-murex-xi.vercel.app/demo"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "39 tests passed, 0 failed (21 unit, 18 end to end)",
@@ -212,6 +225,10 @@
    },
    "build_note": "The numbers come from run https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521 on commit 406d814, written into the repository's own status file. The deployed build is 3b0afce, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "36 tests passed, 0 failed (19 unit, 17 end to end)",
@@ -274,6 +291,10 @@
    },
    "build_note": "The numbers come from run 50384591390 on commit 4149126, written into the repository's own status file. The deployed build is 718f69e, which predates that commit, so the live status endpoint still prints the previous run 50288745424 and its numbers (31 passed, 1 failed) are the stale ones.",
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "40 tests passed, 0 failed (22 unit, 18 end to end)",
@@ -335,6 +356,10 @@
    },
    "build_note": "The numbers come from run https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504 on commit b80f83a, written into the repository's own status file. The deployed build is 6a743c1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "43 tests passed, 0 failed (26 unit, 17 end to end)",
@@ -396,6 +421,10 @@
    },
    "build_note": "The numbers come from run https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351 on commit e7eda5b, written into the repository's own status file. The deployed build is 00c9da3, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "74 tests passed, 0 failed",
@@ -451,6 +480,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-olist-marketplace.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployed status page renders 0 tests and 0% coverage while the committed run reports 53 tests and 81.1% of lines; the committed run 50415384898 on commit d73e488 reports 53 tests and 81.1% of lines, and that run is green"
@@ -505,6 +538,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-online-retail.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415400449 on commit 479f8f3 is green and reports 45 tests, 45 passing"
@@ -559,6 +596,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-branch-vs-target.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415373409 on commit 5cb899f is green and reports 33 tests, 33 passing"
@@ -613,6 +654,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-telco-churn.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415378331 on commit 91b2cc6 is green and reports 48 tests, 48 passing"
@@ -671,6 +716,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the app's own status page reports this row as Pending because its fetch has a repo-slug bug, not because the run is missing: the committed run on commit ceac04e is green and reports 65 tests; the row fills itself once the lane fixes the slug"
@@ -729,6 +778,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "33 unit and 20 end-to-end tests passing",
@@ -790,6 +843,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "34 unit and 16 end-to-end tests passing",
@@ -848,6 +905,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/web-sakana.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415380143 on commit 92af311 is green and reports 33 tests, 33 passing"
@@ -906,6 +967,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-noor-sales-analysis.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283950432 on commit 36a47c9 is green and reports 44 tests, 44 passing"
@@ -964,6 +1029,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/data-coach-analyzer.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50293739206 on commit 501c4db is green and reports 37 tests, 37 passing"
@@ -1022,6 +1091,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "37 tests, 37 passing",
@@ -1084,6 +1157,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-pricing-study.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283954093 on commit e42b111 is green and reports 29 tests, 29 passing"
@@ -1142,6 +1219,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-orders-inventory.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283938938 on commit 3f29521 is green and reports 35 tests, 35 passing"
@@ -1197,6 +1278,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "pending",
      "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50385002805 on commit b7c9ec8 is green and reports 86 tests, 86 passing"
@@ -1255,6 +1340,10 @@
     "url": "https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html"
    },
    "axes": {
+    "database_api": {
+     "status": "pending",
+     "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+    },
     "tests": {
      "status": "verified",
      "value": "44 tests, 44 passing",
