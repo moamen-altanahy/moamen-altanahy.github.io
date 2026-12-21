@@ -287,7 +287,8 @@
     var d = decodeContents(raw);
     var t = d && (d.tests || (d.ci && d.ci.tests) || (d.data && d.data.ci && d.data.ci.tests));
     if (!t || t.total == null) return null;
-    return { total: Number(t.total), passed: t.passed == null ? Number(t.total) : Number(t.passed) };
+    return { total: Number(t.total), passed: t.passed == null ? Number(t.total) : Number(t.passed),
+             e2e: t.e2e == null ? null : Number(t.e2e) };
   }
   function testsRefresh(entry, list) {
     if (!entry.tests_source) return;
@@ -317,6 +318,8 @@
         var n = pickTests(d);
         if (!n) return;
         for (var i = 0; i < nodes.length; i++) nodes[i].textContent = n.total;
+        var e2e = document.querySelectorAll("[data-live-e2e]");
+        if (n.e2e != null) for (var j = 0; j < e2e.length; j++) e2e[j].textContent = n.e2e;
       })
       .catch(function () { /* the committed figure stays */ });
   }
@@ -353,8 +356,60 @@
       .catch(function () { /* the committed figure stays */ });
   }
 
+  // The homepage card summaries are rendered from projects.json with textContent, so a marker
+  // element cannot survive there. Match the sentence and swap only the number it carries; a
+  // sentence that does not match is left exactly as written.
+  var CARD_TESTS = [
+    { id: "vat-invoicing-aging", re: /(\d+)(\s+tests against a real PostgreSQL)/ },
+    { id: "vat-invoicing-aging", re: /(\d+)(\s+\u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0639\u0644\u0649 PostgreSQL \u062d\u0642\u064a\u0642\u064a)/ },
+    { id: "backend-orders-bookings-api", re: /(\d+)(\s+tests cover login, permissions)/ },
+    { id: "backend-orders-bookings-api", re: /(\d+)(\s+\u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u062a\u063a\u0637\u064a \u0627\u0644\u062f\u062e\u0648\u0644 \u0648\u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a)/ }
+  ];
+  function cardTests() {
+    if (!document.querySelector(".pcard")) return;
+    fetch("/production.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (data) {
+        var counts = {};
+        var want = {};
+        CARD_TESTS.forEach(function (t) { want[t.id] = 1; });
+        var pending = Object.keys(want).map(function (pid) {
+          var e = (data.projects || {})[pid];
+          if (!e || !e.tests_source) return Promise.resolve();
+          var url = e.tests_source;
+          return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+            .then(function (d) { var n = pickTests(d); if (n) counts[pid] = n.total; })
+            .catch(function () {});
+        });
+        return Promise.all(pending).then(function () { applyCardTests(counts); });
+      })
+      .catch(function () { /* the committed figure stays */ });
+  }
+  function applyCardTests(counts) {
+    if (!Object.keys(counts).length) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue;
+      if (!v || v.length < 8) continue;
+      for (var i = 0; i < CARD_TESTS.length; i++) {
+        var t = CARD_TESTS[i];
+        var n = counts[t.id];
+        if (n == null) continue;
+        var m = v.match(t.re);
+        if (!m || Number(m[1]) === n) continue;
+        node.nodeValue = v.replace(t.re, n + m[2]);
+        if (node.parentElement) node.parentElement.setAttribute("data-live-tests-filled", t.id);
+        v = node.nodeValue;
+      }
+    }
+  }
+
   function start() {
     homeTests();
+    setTimeout(cardTests, 1200);
+    setTimeout(cardTests, 3500);
     var box = document.querySelector("[data-production]");
     if (!box) return;
     var id = box.getAttribute("data-project") || "";
