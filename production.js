@@ -257,7 +257,19 @@
   }
 
   // The test count is a number CI writes on every run, so read it instead of printing a copy.
-  function pickTests(d) {
+  // The GitHub contents API answers base64 rather than JSON; decode it so a repo status file
+  // can be the source too, which is the honest one while a deploy is waiting on a host cap.
+  function decodeContents(d) {
+    if (!d || d.encoding !== "base64" || typeof d.content !== "string") return d;
+    try {
+      var bin = atob(d.content.replace(/\s/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    } catch (e) { return null; }
+  }
+  function pickTests(raw) {
+    var d = decodeContents(raw);
     var t = d && (d.tests || (d.ci && d.ci.tests) || (d.data && d.data.ci && d.data.ci.tests));
     if (!t || t.total == null) return null;
     return { total: Number(t.total), passed: t.passed == null ? Number(t.total) : Number(t.passed) };

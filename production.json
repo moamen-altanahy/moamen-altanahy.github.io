@@ -171,8 +171,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "59 tests, 59 passing",
-     "evidence": "https://daftar-murex-xi.vercel.app/status.json"
+     "value": "61 tests, 61 passing",
+     "evidence": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status"
     },
     "coverage": {
      "status": "verified",
@@ -218,7 +218,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
    },
-   "tests_source": "https://daftar-murex-xi.vercel.app/status.json"
+   "tests_source": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status"
   },
   "accounting-budget-variance": {
    "verified": true,
@@ -243,8 +243,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "57 tests, 57 passing",
-     "evidence": "https://nyc-variance.vercel.app/status.json"
+     "value": "59 tests, 59 passing",
+     "evidence": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status"
     },
     "coverage": {
      "status": "verified",
@@ -289,7 +289,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-budget-variance.mp4"
    },
-   "tests_source": "https://nyc-variance.vercel.app/status.json"
+   "tests_source": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status"
   },
   "accounting-receivables-aging": {
    "verified": true,
@@ -314,8 +314,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "59 tests, 59 passing",
-     "evidence": "https://receivables-aging.vercel.app/status.json"
+     "value": "61 tests, 61 passing",
+     "evidence": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status"
     },
     "coverage": {
      "status": "verified",
@@ -359,7 +359,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-receivables-aging.mp4"
    },
-   "tests_source": "https://receivables-aging.vercel.app/status.json"
+   "tests_source": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status"
   },
   "accounting-hisabati-pro": {
    "verified": true,
@@ -383,8 +383,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "69 tests, 69 passing",
-     "evidence": "https://hisabati-pro.vercel.app/status.json"
+     "value": "71 tests, 71 passing",
+     "evidence": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status"
     },
     "coverage": {
      "status": "verified",
@@ -428,7 +428,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-hisabati-pro.mp4"
    },
-   "tests_source": "https://hisabati-pro.vercel.app/status.json"
+   "tests_source": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status"
   },
   "backend-orders-bookings-api": {
    "verified": true,
@@ -452,8 +452,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "101 tests, 101 passing",
-     "evidence": "https://django-orders-bookings-api.vercel.app/status.json"
+     "value": "125 tests, 125 passing",
+     "evidence": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status"
     },
     "coverage": {
      "status": "verified",
@@ -496,7 +496,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/backend-orders-bookings-api.mp4"
    },
-   "tests_source": "https://django-orders-bookings-api.vercel.app/status.json"
+   "tests_source": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status"
   },
   "data-olist-marketplace": {
    "verified": true,
