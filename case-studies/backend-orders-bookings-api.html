@@ -76,7 +76,7 @@ tokens that last fifteen minutes. Orders: create, list, filter, and change statu
 transitions are a table in <code>orders/services.py</code> and anything else is a 400 with the reason. Notifications:
 a row written and an email sent through a Celery task whenever an order is created or its status changes.
 Meta: a health route that checks the database, a status page carrying the nine production sections, and a
-guided demo that runs the refusals live.</p>
+guided walkthrough that runs the refusals live.</p>
 <h2>The hard parts</h2>
 <p><strong>The state machine had to be one table, not scattered checks.</strong> The first version checked transitions in
 the view, which meant a second endpoint would eventually forget. It is now <code>ALLOWED_TRANSITIONS</code> plus one
@@ -99,7 +99,7 @@ restored every table with identical row counts. The load test runs in the same w
 <h2>What is deliberately not there</h2>
 <p>No bookings model, though the service is named for orders and bookings: the orders side is real and
 tested, and a bookings model would be new work rather than a rename. No audit log yet, so that axis shows
-Pending with the reason. The guided demo writes one audit row tagged <code>demo</code> and reads it back, which
+Pending with the reason. The guided walkthrough writes one audit row tagged <code>demo</code> and reads it back, which
 proves the mechanism without touching a customer&#39;s order.</p>
 
 <hr>

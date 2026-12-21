@@ -59,7 +59,7 @@ footer.note a{color:var(--brand)}
 <div class="wrap">
 <article>
 
-<p><strong>Live.</strong> <a href="https://daftar-murex-xi.vercel.app">daftar-murex-xi.vercel.app</a> · <strong>Status.</strong> <a href="https://daftar-murex-xi.vercel.app/status">/status</a> · <strong>Guided walkthrough.</strong> <a href="https://daftar-murex-xi.vercel.app/demo">/demo</a> · <strong>Code.</strong> <a href="https://github.com/moamen-altanahy/daftar">github.com/moamen-altanahy/daftar</a></p>
+<p><strong>Live.</strong> <a href="https://daftar-murex-xi.vercel.app">daftar-murex-xi.vercel.app</a> · <strong>Status.</strong> <a href="https://daftar-murex-xi.vercel.app/status">/status</a> · <strong>Guided walkthrough.</strong> <a href="https://daftar-murex-xi.vercel.app">Open the app</a> · <strong>Code.</strong> <a href="https://github.com/moamen-altanahy/daftar">github.com/moamen-altanahy/daftar</a></p>
 <h2>The problem</h2>
 <p>A small shop keeps its books in a spreadsheet. Sales and cost of goods live in different tabs, VAT gets mixed into revenue, and the trial balance is a formula someone edits by hand. When a month looks wrong, nobody can say which entry moved the number.</p>
 <h2>What was built</h2>
@@ -71,7 +71,7 @@ footer.note a{color:var(--brand)}
 <ol>
 <li><strong>A report that disagreed with the ledger.</strong> An early version stored report totals for speed, and a cancelled entry left a stale number behind. Every report is now computed from posted lines inside one query, and a test posts, reverses and re-reads the reports to prove they agree.</li>
 <li><strong>A health check that measured the table, not the service.</strong> The health route ran COUNT, MIN and MAX over all 21,866 invoices on every call, which put p95 at 140.6 ms. It now runs a cheap liveness query and serves the register counts from a sixty-second cache; the number after the fix is on the status page.</li>
-<li><strong>An audit write that answered 201 and wrote nothing.</strong> The audit helper went through the read path, which does not commit, so the row was rolled back when the connection closed. The kit now takes a separate write path and every caller passes it, and the guided demo reads the row back to prove it landed.</li>
+<li><strong>An audit write that answered 201 and wrote nothing.</strong> The audit helper went through the read path, which does not commit, so the row was rolled back when the connection closed. The kit now takes a separate write path and every caller passes it, and the guided walkthrough reads the row back to prove it landed.</li>
 </ol>
 <h2>Results, measured</h2>
 <p>The status page at <code>https://daftar-murex-xi.vercel.app/status</code> carries the live figures and the link to the run that produced
