@@ -119,12 +119,12 @@ produced.</p>
 </thead>
 <tbody><tr>
 <td>Unit and integration tests</td>
-<td>33 passing</td>
-<td>jest, run 50279678731</td>
+<td>55 passing</td>
+<td>jest, run 50807692872</td>
 </tr>
 <tr>
 <td>End-to-end tests</td>
-<td>92 passing, 0 failing</td>
+<td>105 passing, 0 failing</td>
 <td>the suite against a live API with real Postgres and Redis</td>
 </tr>
 <tr>
@@ -134,17 +134,17 @@ produced.</p>
 </tr>
 <tr>
 <td>Load</td>
-<td>p95 38.9 ms at 300 requests, 0 errors</td>
+<td>p95 37.5 ms at 300 requests, 0 errors</td>
 <td>the load test in the same run</td>
 </tr>
 <tr>
 <td>Throughput</td>
 <td>1,119 requests/second on the health route</td>
-<td>the same run</td>
+<td>an earlier run of the same load test</td>
 </tr>
 <tr>
 <td>Backup</td>
-<td>164,979-byte dump, restored into a scratch database, row counts compared table by table</td>
+<td>165,118-byte dump, restored into a scratch database, row counts compared table by table</td>
 <td>the restore drill in the same run</td>
 </tr>
 <tr>
@@ -153,7 +153,7 @@ produced.</p>
 <td><code>docs/DECISIONS.md</code></td>
 </tr>
 </tbody></table>
-<p>Run: <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50279678731</a></p>
+<p>Run: <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872</a></p>
 <h2>What is deliberately not there</h2>
 <ul>
 <li>No managed database backups on the hosting tier: the backup story is a scheduled export plus the
@@ -181,8 +181,8 @@ so that a visitor can try to break it.</li>
 المعاملة، والاختبارات تُشعل التزاحم فعليًا)، وتقريب الخصم والضريبة بحيث يساوي مجموع السطور إجمالي
 الفاتورة بالقرش.</p>
 <p><strong>أرقام مقاسة في خط الإنتاج.</strong> 55 اختبار وحدة وتكامل، و105 اختبار شامل ناجح، وتغطية 73.4% من
-التعليمات، وزمن استجابة p95 يساوي 38.9 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية
-بحجم 164,979 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
+التعليمات، وزمن استجابة p95 يساوي 37.5 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية
+بحجم 165,118 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
 </div>
 
 </article>
