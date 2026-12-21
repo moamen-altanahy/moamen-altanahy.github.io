@@ -33,13 +33,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "160 tests, 160 passing",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432",
+     "kind": "tests",
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "coverage": {
      "status": "verified",
-     "value": "77.14% of lines, 73.4% of statements, 43.51% of branches",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432",
+     "kind": "coverage",
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "ci_cd": {
      "status": "verified",
@@ -58,13 +60,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 33.5 ms at 300 requests, 0 errors",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432",
+     "kind": "performance",
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Health opens a connection and answers 503 when the database is down; restore drill 10 of 10 tables from a 165,113-byte dump",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432",
+     "kind": "drill",
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "docs": {
      "status": "verified",
@@ -106,13 +110,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "46 tests, 46 passing",
-     "evidence": "https://vat-invoicing.vercel.app/status.json"
+     "evidence": "https://vat-invoicing.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://vat-invoicing.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "90.67% of statements and of lines, 81.92% of branches",
-     "evidence": "https://vat-invoicing.vercel.app/status.json"
+     "evidence": "https://vat-invoicing.vercel.app/status.json",
+     "kind": "coverage",
+     "source": "https://vat-invoicing.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -130,8 +136,9 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 17.1 ms at 200 requests, 0 errors",
-     "evidence": "https://vat-invoicing.vercel.app/status.json"
+     "evidence": "https://vat-invoicing.vercel.app/status.json",
+     "kind": "performance",
+     "source": "https://vat-invoicing.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -173,13 +180,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "61 tests, 61 passing",
-     "evidence": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status"
+     "evidence": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status",
+     "kind": "tests",
+     "source": "https://daftar-murex-xi.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "82.4% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json",
+     "kind": "coverage",
+     "source": "https://daftar-murex-xi.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -197,13 +206,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 121.5 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json",
+     "kind": "performance",
+     "source": "https://daftar-murex-xi.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50807028292"
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50807028292",
+     "kind": "drill",
+     "source": "https://daftar-murex-xi.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -245,13 +256,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "59 tests, 59 passing",
-     "evidence": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status"
+     "evidence": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status",
+     "kind": "tests",
+     "source": "https://nyc-variance.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "81.9% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json",
+     "kind": "coverage",
+     "source": "https://nyc-variance.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -269,13 +282,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 85.8 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json",
+     "kind": "performance",
+     "source": "https://nyc-variance.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50807030242"
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50807030242",
+     "kind": "drill",
+     "source": "https://nyc-variance.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -316,13 +331,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "61 tests, 61 passing",
-     "evidence": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status"
+     "evidence": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status",
+     "kind": "tests",
+     "source": "https://receivables-aging.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "81.9% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json",
+     "kind": "coverage",
+     "source": "https://receivables-aging.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -339,13 +356,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 116.9 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json",
+     "kind": "performance",
+     "source": "https://receivables-aging.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 5 of 5 tables restored with identical row counts from a 6,588,143-byte dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50807034791"
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50807034791",
+     "kind": "drill",
+     "source": "https://receivables-aging.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -385,13 +404,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "71 tests, 71 passing",
-     "evidence": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status"
+     "evidence": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status",
+     "kind": "tests",
+     "source": "https://hisabati-pro.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "84.9% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json",
+     "kind": "coverage",
+     "source": "https://hisabati-pro.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -408,13 +429,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 96.3 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json",
+     "kind": "performance",
+     "source": "https://hisabati-pro.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50807038242"
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50807038242",
+     "kind": "drill",
+     "source": "https://hisabati-pro.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -454,13 +477,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "125 tests, 125 passing",
-     "evidence": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status"
+     "evidence": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status",
+     "kind": "tests",
+     "source": "https://django-orders-bookings-api.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "93.3% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json",
+     "kind": "coverage",
+     "source": "https://django-orders-bookings-api.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -477,13 +502,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 64.2 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json"
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json",
+     "kind": "performance",
+     "source": "https://django-orders-bookings-api.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50807316247"
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50807316247",
+     "kind": "drill",
+     "source": "https://django-orders-bookings-api.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -518,8 +545,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "66 tests, 66 passing",
-     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -545,8 +573,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/actions/runs/50415384898"
+     "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/actions/runs/50415384898",
+     "kind": "drill",
+     "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -582,8 +611,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "58 tests, 58 passing",
-     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -609,8 +639,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/actions/runs/50415400449"
+     "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/actions/runs/50415400449",
+     "kind": "drill",
+     "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -646,8 +677,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "46 tests, 46 passing",
-     "evidence": "https://branch-sales-vs-target.vercel.app/status.json"
+     "evidence": "https://branch-sales-vs-target.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -673,8 +705,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409"
+     "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409",
+     "kind": "drill",
+     "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -710,8 +743,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "61 tests, 61 passing",
-     "evidence": "https://telco-churn-prediction-gules.vercel.app/status.json"
+     "evidence": "https://telco-churn-prediction-gules.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -737,8 +771,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/actions/runs/50415378331"
+     "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/actions/runs/50415378331",
+     "kind": "drill",
+     "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "docs": {
      "status": "verified",
@@ -778,8 +813,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "65 tests, 65 passing",
-     "evidence": "https://zaafaran-restaurant.vercel.app/status.json"
+     "evidence": "https://zaafaran-restaurant.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -805,8 +841,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50416208519"
+     "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50416208519",
+     "kind": "drill",
+     "source": "https://moamen-altanahy.github.io/zaafaran-restaurant/status.json"
     },
     "docs": {
      "status": "verified",
@@ -843,13 +880,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "66 tests, 66 passing",
-     "evidence": "https://lamsa-salon-delta.vercel.app/status.json"
+     "evidence": "https://lamsa-salon-delta.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "70.4% of lines over 8 files",
-     "evidence": "https://lamsa-salon-delta.vercel.app/status"
+     "evidence": "https://lamsa-salon-delta.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -867,13 +906,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 28.6 ms over 200 requests, 0 errors",
-     "evidence": "https://lamsa-salon-delta.vercel.app/status"
+     "evidence": "https://lamsa-salon-delta.vercel.app/status",
+     "kind": "performance",
+     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483"
+     "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483",
+     "kind": "drill",
+     "source": "https://moamen-altanahy.github.io/lamsa-salon/status.json"
     },
     "docs": {
      "status": "verified",
@@ -910,8 +951,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "50 tests, 50 passing",
-     "evidence": "https://lyaqati.vercel.app/status.json"
+     "evidence": "https://lyaqati.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -934,13 +976,15 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 25.2 ms over 200 requests, 0 errors",
-     "evidence": "https://lyaqati.vercel.app/status"
+     "evidence": "https://lyaqati.vercel.app/status",
+     "kind": "performance",
+     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50416214646"
+     "evidence": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50416214646",
+     "kind": "drill",
+     "source": "https://moamen-altanahy.github.io/lyaqati/status.json"
     },
     "docs": {
      "status": "verified",
@@ -974,8 +1018,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "86 tests, 86 passing",
-     "evidence": "https://sakana-search.vercel.app/status.json"
+     "evidence": "https://sakana-search.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://moamen-altanahy.github.io/sakana-search/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1001,8 +1046,9 @@
     },
     "monitoring": {
      "status": "verified",
-     "value": "The pipeline runs the restore drill and compares row counts table by table; the health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143"
+     "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143",
+     "kind": "drill",
+     "source": "https://moamen-altanahy.github.io/sakana-search/status.json"
     },
     "docs": {
      "status": "verified",
@@ -1042,8 +1088,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "44 tests, 44 passing",
-     "evidence": "https://noor-sales-analysis.vercel.app/status.json"
+     "evidence": "https://noor-sales-analysis.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://noor-sales-analysis.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1107,8 +1154,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "37 tests, 37 passing",
-     "evidence": "https://coach-analyzer.vercel.app/status.json"
+     "evidence": "https://coach-analyzer.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://coach-analyzer.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1172,13 +1220,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "37 tests, 37 passing",
-     "evidence": "https://bazaar-el-nil.vercel.app/status.json"
+     "evidence": "https://bazaar-el-nil.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "81.83% of statements and lines",
-     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
+     "kind": "coverage",
+     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1197,8 +1247,9 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 35.7 ms over 200 requests, 0 errors",
-     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
+     "kind": "performance",
+     "source": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -1240,8 +1291,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "30 tests, 30 passing",
-     "evidence": "https://pricing-feasibility.vercel.app/status.json"
+     "evidence": "https://pricing-feasibility.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://pricing-feasibility.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1305,8 +1357,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "37 tests, 37 passing",
-     "evidence": "https://multi-channel-orders-inventory.vercel.app/status.json"
+     "evidence": "https://multi-channel-orders-inventory.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1366,8 +1419,9 @@
     },
     "tests": {
      "status": "verified",
-     "value": "86 tests, 86 passing",
-     "evidence": "https://dukkan-tan.vercel.app/status.json"
+     "evidence": "https://dukkan-tan.vercel.app/status.json",
+     "kind": "tests",
+     "source": "https://dukkan-tan.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1433,13 +1487,15 @@
     },
     "tests": {
      "status": "verified",
-     "value": "44 tests, 44 passing",
-     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+     "kind": "tests",
+     "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "coverage": {
      "status": "verified",
-     "value": "80.51% of statements and lines",
-     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+     "kind": "coverage",
+     "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1457,8 +1513,9 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 31.8 ms over 200 requests, 0 errors",
-     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
+     "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+     "kind": "performance",
+     "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "monitoring": {
      "status": "pending",
