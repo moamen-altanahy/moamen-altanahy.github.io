@@ -76,7 +76,10 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures."
+   "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures.",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
+   }
   },
   "vat-invoicing-aging": {
    "verified": true,
@@ -207,7 +210,10 @@
      "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
     }
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers."
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
+   }
   },
   "accounting-budget-variance": {
    "verified": true,
@@ -273,6 +279,9 @@
      "value": "321 budget lines across nine fiscal years, plus empty-year and malformed-line cases in the tests",
      "evidence": "https://github.com/moamen-altanahy/nyc-variance/blob/main/app/seed.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
    }
   },
   "accounting-receivables-aging": {
@@ -338,6 +347,9 @@
      "value": "54,011 orders from a real 2018 marketplace register, plus empty-register and invalid-terms cases in the tests",
      "evidence": "https://github.com/moamen-altanahy/receivables-aging/blob/main/app/seed.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
    }
   },
   "accounting-hisabati-pro": {
@@ -403,6 +415,9 @@
      "value": "A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment covered by tests",
      "evidence": "https://github.com/moamen-altanahy/hisabati-pro/blob/main/app/main.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
    }
   },
   "backend-orders-bookings-api": {
@@ -467,6 +482,9 @@
      "status": "pending",
      "note": "the API has no seed script yet; the suite creates its own fixtures"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
    }
   },
   "data-olist-marketplace": {
@@ -525,6 +543,9 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 98,207 real Olist orders",
      "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/scripts/seed-aggregates.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/data-olist-marketplace.mp4"
    }
   },
   "data-online-retail": {
@@ -583,6 +604,9 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 1,021,526 clean rows from the UCI online retail dataset",
      "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/scripts/seed-aggregates.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/data-online-retail.mp4"
    }
   },
   "data-branch-vs-target": {
@@ -641,6 +665,9 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: Rossmann store sales aggregated per branch and month",
      "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/scripts/seed-aggregates.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/data-branch-vs-target.mp4"
    }
   },
   "data-telco-churn": {
@@ -699,6 +726,9 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 7,043 IBM Telco customers scored by the exported model",
      "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/scripts/seed-aggregates.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/data-telco-churn.mp4"
    }
   },
   "web-zaafaran": {
@@ -950,6 +980,9 @@
      "value": "910 short-stay listings built from the 24,553-row public dataset",
      "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/scripts/seed.js"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/web-sakana.mp4"
    }
   },
   "data-noor-sales-analysis": {
@@ -1323,6 +1356,9 @@
      "value": "a starter catalogue per shop, with the empty-shop state as the default",
      "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/dukkan/seed.py"
     }
+   },
+   "video": {
+    "url": "https://moamen-altanahy.github.io/demos/ecom-dukkan.mp4"
    }
   },
   "ecom-noor-store": {
