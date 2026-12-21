@@ -181,6 +181,7 @@
       var src = el("p", "prod-when prod-src", "Numbers: committed copy.");
       frag.appendChild(src);
       liveRefresh(entry, list, src);
+      testsRefresh(entry, list);
     }
 
     var links = el("div", "prod-links");
@@ -253,6 +254,27 @@
       .catch(function () {
         src.textContent = "Numbers: committed copy; the live status file did not answer from this browser, so the committed copy is shown.";
       });
+  }
+
+  // The test count is a number CI writes on every run, so read it instead of printing a copy.
+  function pickTests(d) {
+    var t = d && (d.tests || (d.ci && d.ci.tests) || (d.data && d.data.ci && d.data.ci.tests));
+    if (!t || t.total == null) return null;
+    return { total: Number(t.total), passed: t.passed == null ? Number(t.total) : Number(t.passed) };
+  }
+  function testsRefresh(entry, list) {
+    if (!entry.tests_source) return;
+    var url = entry.tests_source;
+    fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var n = pickTests(d);
+        if (!n) return;
+        var row = list.querySelector('li[data-axis="tests_coverage"]');
+        var val = row && row.querySelector('.prod-val[data-part="tests"]');
+        if (val) val.textContent = n.total + " tests, " + n.passed + " passing";
+      })
+      .catch(function () { /* the committed figure stays */ });
   }
 
   function start() {

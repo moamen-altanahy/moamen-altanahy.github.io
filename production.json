@@ -33,7 +33,7 @@
     },
     "tests": {
      "status": "verified",
-     "value": "160 tests passed, 0 failed (25 unit, 30 integration, 105 end to end)",
+     "value": "160 tests, 160 passing",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50774790792"
     },
     "coverage": {
@@ -104,7 +104,7 @@
     },
     "tests": {
      "status": "verified",
-     "value": "46 tests passed, 0 failed (36 unit, 10 end to end)",
+     "value": "46 tests, 46 passing",
      "evidence": "https://vat-invoicing.vercel.app/status.json"
     },
     "coverage": {
@@ -146,7 +146,8 @@
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
     }
    },
-   "build_note": "The numbers come from run 50741333579 on commit 32747d6, and the live status file the rows cite serves that same run, so the deployment and the numbers agree. An earlier committed run, 50589312316 on 03e0cba, carried 90.67% of statements too but a p95 of 21.4 ms at 200 requests; this deployment measured 17.1 ms."
+   "build_note": "The numbers come from run 50741333579 on commit 32747d6, and the live status file the rows cite serves that same run, so the deployment and the numbers agree. An earlier committed run, 50589312316 on 03e0cba, carried 90.67% of statements too but a p95 of 21.4 ms at 200 requests; this deployment measured 17.1 ms.",
+   "tests_source": "https://vat-invoicing.vercel.app/status.json"
   },
   "accounting-small-store": {
    "verified": true,
@@ -170,8 +171,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "39 tests passed, 0 failed (21 unit, 18 end to end)",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
+     "value": "59 tests, 59 passing",
+     "evidence": "https://daftar-murex-xi.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -216,7 +217,8 @@
    "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
-   }
+   },
+   "tests_source": "https://daftar-murex-xi.vercel.app/status.json"
   },
   "accounting-budget-variance": {
    "verified": true,
@@ -241,8 +243,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "36 tests passed, 0 failed (19 unit, 17 end to end)",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
+     "value": "57 tests, 57 passing",
+     "evidence": "https://nyc-variance.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -286,7 +288,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-budget-variance.mp4"
-   }
+   },
+   "tests_source": "https://nyc-variance.vercel.app/status.json"
   },
   "accounting-receivables-aging": {
    "verified": true,
@@ -311,8 +314,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "40 tests passed, 0 failed (22 unit, 18 end to end)",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
+     "value": "59 tests, 59 passing",
+     "evidence": "https://receivables-aging.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -355,7 +358,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-receivables-aging.mp4"
-   }
+   },
+   "tests_source": "https://receivables-aging.vercel.app/status.json"
   },
   "accounting-hisabati-pro": {
    "verified": true,
@@ -379,8 +383,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "43 tests passed, 0 failed (26 unit, 17 end to end)",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
+     "value": "69 tests, 69 passing",
+     "evidence": "https://hisabati-pro.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -423,7 +427,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-hisabati-pro.mp4"
-   }
+   },
+   "tests_source": "https://hisabati-pro.vercel.app/status.json"
   },
   "backend-orders-bookings-api": {
    "verified": true,
@@ -447,8 +452,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "74 tests passed, 0 failed",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
+     "value": "101 tests, 101 passing",
+     "evidence": "https://django-orders-bookings-api.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -490,7 +495,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/backend-orders-bookings-api.mp4"
-   }
+   },
+   "tests_source": "https://django-orders-bookings-api.vercel.app/status.json"
   },
   "data-olist-marketplace": {
    "verified": true,
@@ -509,8 +515,9 @@
      "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/api/overview"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployed status page renders 0 tests and 0% coverage while the committed run reports 53 tests and 81.1% of lines; the committed run 50415384898 on commit d73e488 reports 53 tests and 81.1% of lines, and that run is green"
+     "status": "verified",
+     "value": "66 tests, 66 passing",
+     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -552,7 +559,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/data-olist-marketplace.mp4"
-   }
+   },
+   "tests_source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
   },
   "data-online-retail": {
    "verified": true,
@@ -571,8 +579,9 @@
      "evidence": "https://online-retail-sales-analysis-nine.vercel.app/api/summary"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415400449 on commit 479f8f3 is green and reports 45 tests, 45 passing"
+     "status": "verified",
+     "value": "58 tests, 58 passing",
+     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -614,7 +623,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/data-online-retail.mp4"
-   }
+   },
+   "tests_source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
   },
   "data-branch-vs-target": {
    "verified": true,
@@ -633,8 +643,9 @@
      "evidence": "https://branch-sales-vs-target.vercel.app/api/review"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415373409 on commit 5cb899f is green and reports 33 tests, 33 passing"
+     "status": "verified",
+     "value": "46 tests, 46 passing",
+     "evidence": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -676,7 +687,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/data-branch-vs-target.mp4"
-   }
+   },
+   "tests_source": "https://branch-sales-vs-target.vercel.app/status.json"
   },
   "data-telco-churn": {
    "verified": true,
@@ -695,8 +707,9 @@
      "evidence": "https://telco-churn-prediction-gules.vercel.app/api/summary"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415378331 on commit 91b2cc6 is green and reports 48 tests, 48 passing"
+     "status": "verified",
+     "value": "61 tests, 61 passing",
+     "evidence": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -738,7 +751,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/data-telco-churn.mp4"
-   }
+   },
+   "tests_source": "https://telco-churn-prediction-gules.vercel.app/status.json"
   },
   "web-zaafaran": {
    "verified": true,
@@ -761,8 +775,9 @@
      "evidence": "https://zaafaran-restaurant.vercel.app/api/menu"
     },
     "tests": {
-     "status": "pending",
-     "note": "the app's own status page reports this row as Pending because its fetch has a repo-slug bug, not because the run is missing: the committed run on commit ceac04e is green and reports 65 tests; the row fills itself once the lane fixes the slug"
+     "status": "verified",
+     "value": "65 tests, 65 passing",
+     "evidence": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -801,7 +816,8 @@
      "value": "the restaurant menu, tables and staff logins",
      "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/scripts/seed.js"
     }
-   }
+   },
+   "tests_source": "https://zaafaran-restaurant.vercel.app/status.json"
   },
   "web-lamsa-salon": {
    "verified": true,
@@ -825,8 +841,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "46 unit and 20 end-to-end tests passing",
-     "evidence": "https://lamsa-salon-delta.vercel.app/status"
+     "value": "66 tests, 66 passing",
+     "evidence": "https://lamsa-salon-delta.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -867,7 +883,8 @@
      "value": "stylists, services and working hours",
      "evidence": "https://github.com/moamen-altanahy/lamsa-salon/blob/main/scripts/seed.js"
     }
-   }
+   },
+   "tests_source": "https://lamsa-salon-delta.vercel.app/status.json"
   },
   "web-lyaqati": {
    "verified": true,
@@ -891,8 +908,8 @@
     },
     "tests": {
      "status": "verified",
-     "value": "34 unit and 16 end-to-end tests passing",
-     "evidence": "https://lyaqati.vercel.app/status"
+     "value": "50 tests, 50 passing",
+     "evidence": "https://lyaqati.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -933,7 +950,8 @@
      "value": "exercises, plans and signups",
      "evidence": "https://github.com/moamen-altanahy/lyaqati/blob/main/scripts/seed.js"
     }
-   }
+   },
+   "tests_source": "https://lyaqati.vercel.app/status.json"
   },
   "web-sakana": {
    "verified": true,
@@ -953,8 +971,9 @@
      "evidence": "https://sakana-search.vercel.app/api/listings"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415380143 on commit 92af311 is green and reports 33 tests, 33 passing"
+     "status": "verified",
+     "value": "86 tests, 86 passing",
+     "evidence": "https://sakana-search.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -996,7 +1015,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/web-sakana.mp4"
-   }
+   },
+   "tests_source": "https://sakana-search.vercel.app/status.json"
   },
   "data-noor-sales-analysis": {
    "verified": true,
@@ -1019,8 +1039,9 @@
      "evidence": "https://noor-sales-analysis.vercel.app/api/analysis"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283950432 on commit 36a47c9 is green and reports 44 tests, 44 passing"
+     "status": "verified",
+     "value": "44 tests, 44 passing",
+     "evidence": "https://noor-sales-analysis.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1059,7 +1080,8 @@
      "value": "2,388 real order lines from the 2025 sales file",
      "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/blob/main/app/seed.py"
     }
-   }
+   },
+   "tests_source": "https://noor-sales-analysis.vercel.app/status.json"
   },
   "data-coach-analyzer": {
    "verified": true,
@@ -1082,8 +1104,9 @@
      "evidence": "https://coach-analyzer.vercel.app/api/coaches"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50293739206 on commit 501c4db is green and reports 37 tests, 37 passing"
+     "status": "verified",
+     "value": "37 tests, 37 passing",
+     "evidence": "https://coach-analyzer.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1122,7 +1145,8 @@
      "value": "the scraped Premier League tables: 521 stints, 306 coaches, 51 clubs",
      "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/blob/main/scraper/scrape.py"
     }
-   }
+   },
+   "tests_source": "https://coach-analyzer.vercel.app/status.json"
   },
   "ecom-bazaar-el-nil": {
    "verified": true,
@@ -1147,7 +1171,7 @@
     "tests": {
      "status": "verified",
      "value": "37 tests, 37 passing",
-     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
+     "evidence": "https://bazaar-el-nil.vercel.app/status.json"
     },
     "coverage": {
      "status": "verified",
@@ -1189,7 +1213,8 @@
      "value": "products, delivery zones and discount codes",
      "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/blob/main/scripts/seed.js"
     }
-   }
+   },
+   "tests_source": "https://bazaar-el-nil.vercel.app/status.json"
   },
   "ecom-pricing-study": {
    "verified": true,
@@ -1212,8 +1237,9 @@
      "evidence": "https://pricing-feasibility.vercel.app/api/recipes"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283954093 on commit e42b111 is green and reports 29 tests, 29 passing"
+     "status": "verified",
+     "value": "30 tests, 30 passing",
+     "evidence": "https://pricing-feasibility.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1252,7 +1278,8 @@
      "value": "the CMO price series: 1,920 rows across 16 commodities",
      "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/blob/main/app/seed.py"
     }
-   }
+   },
+   "tests_source": "https://pricing-feasibility.vercel.app/status.json"
   },
   "ecom-orders-inventory": {
    "verified": true,
@@ -1275,8 +1302,9 @@
      "evidence": "https://multi-channel-orders-inventory.vercel.app/api/orders"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283938938 on commit 3f29521 is green and reports 35 tests, 35 passing"
+     "status": "verified",
+     "value": "37 tests, 37 passing",
+     "evidence": "https://multi-channel-orders-inventory.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1315,7 +1343,8 @@
      "value": "real UCI retail orders across the sales channels",
      "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/blob/main/db/seed.mjs"
     }
-   }
+   },
+   "tests_source": "https://multi-channel-orders-inventory.vercel.app/status.json"
   },
   "ecom-dukkan": {
    "verified": true,
@@ -1334,8 +1363,9 @@
      "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
     },
     "tests": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50385002805 on commit b7c9ec8 is green and reports 86 tests, 86 passing"
+     "status": "verified",
+     "value": "86 tests, 86 passing",
+     "evidence": "https://dukkan-tan.vercel.app/status.json"
     },
     "coverage": {
      "status": "pending",
@@ -1377,7 +1407,8 @@
    },
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/ecom-dukkan.mp4"
-   }
+   },
+   "tests_source": "https://dukkan-tan.vercel.app/status.json"
   },
   "ecom-noor-store": {
    "verified": true,
@@ -1442,7 +1473,8 @@
      "value": "a starter store, products and chart of accounts",
      "evidence": "https://github.com/moamen-altanahy/noor-store/blob/main/backend/seed.py"
     }
-   }
+   },
+   "tests_source": "https://moamenaltanahy.pythonanywhere.com/status.json"
   }
  }
 }
