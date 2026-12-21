@@ -65,6 +65,56 @@
     return n;
   }
 
+  var liveAxes = [];
+
+  function hostOf(url) { return String(url || "").replace(/^https?:\/\//, "").split("/")[0]; }
+  function fmtDrill(d) {
+    var dr = d && d.drill;
+    if (!dr || dr.dumpBytes == null) return null;
+    return "Restore drill " + (dr.tablesMatched != null ? dr.tablesMatched + " of " + dr.tablesCompared + " tables from a " : "") +
+      Number(dr.dumpBytes).toLocaleString("en-US") + "-byte dump";
+  }
+  function shapeOf(j) {
+    if (j && j.data && j.data.ci) return j.data.ci;
+    if (j && j.data && (j.data.tests || j.data.load || j.data.coverage)) return j.data;
+    return j;
+  }
+  function fmtKind(kind, j) {
+    var d = shapeOf(j);
+    if (!d) return null;
+    if (kind === "tests") return fmtTests(d.tests);
+    if (kind === "coverage") return fmtCov(d.coverage);
+    if (kind === "performance") return fmtPerf(d.load);
+    if (kind === "drill") return fmtDrill(d);
+    return null;
+  }
+  // Every number on the page comes from the project's own status file at load. A source that
+  // does not answer leaves the cell saying so, because a stored figure that looks right is the
+  // one thing worse than no figure at all.
+  function fillLiveAxes() {
+    var pending = liveAxes.slice();
+    liveAxes = [];
+    if (!pending.length) return;
+    var bySource = {};
+    pending.forEach(function (a) { (bySource[a.source] = bySource[a.source] || []).push(a); });
+    Object.keys(bySource).forEach(function (src) {
+      fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) {
+          bySource[src].forEach(function (a) {
+            var v = fmtKind(a.kind, j);
+            if (v) a.node.textContent = v;
+            else a.node.textContent = "not read: " + hostOf(src) + " answered without that figure";
+          });
+        })
+        .catch(function () {
+          bySource[src].forEach(function (a) {
+            a.node.textContent = "not read: " + hostOf(src) + " did not answer from this browser";
+          });
+        });
+    });
+  }
+
   function stateOf(axis) {
     if (!axis) return "pending";
     if (axis.status === "not_applicable") return "na";
@@ -96,8 +146,10 @@
 
     if (state === "verified") {
       parts.forEach(function (p) {
-        var v = el("span", "prod-val", p.axis.value || "Done");
+        var live = p.axis.kind && p.axis.source;
+        var v = el("span", "prod-val", live ? "reading from the source\u2026" : (p.axis.value || "Done"));
         v.setAttribute("data-part", p.key);
+        if (live) liveAxes.push({ node: v, kind: p.axis.kind, source: p.axis.source });
         body.appendChild(v);
         var ev = el("a", "prod-ev", parts.length > 1 ? "Evidence: " + p.key.replace(/_/g, " ") : "Evidence");
         ev.href = p.axis.evidence;
@@ -173,12 +225,13 @@
     var axes = entry.axes || {};
     ITEMS.forEach(function (item) { list.appendChild(row(item, axes, entry)); });
     frag.appendChild(list);
+    fillLiveAxes();
 
     // Live refresh: read the project's own status.json at page load and, for rows that are
     // already verified, show the number it serves right now. The committed copy stays as the
     // fallback, and the line under the list says which one answered.
     if (entry.status_url) {
-      var src = el("p", "prod-when prod-src", "Numbers: committed copy.");
+      var src = el("p", "prod-when prod-src", "Numbers: reading from the project\u2019s own status file.");
       frag.appendChild(src);
       liveRefresh(entry, list, src);
       testsRefresh(entry, list);
@@ -263,11 +316,11 @@
         var host = url.replace(/^https?:\/\//, "").split("/")[0];
         var when = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         src.textContent = used
-          ? "Numbers read live from " + host + " at " + when + "; the committed copy is the fallback."
-          : "Numbers: committed copy; the live status file answered but carries no test, coverage or load figure.";
+          ? "Numbers read live from " + host + " at " + when + "."
+          : "The status file at " + host + " answered but carried no figure for the cells above.";
       })
       .catch(function () {
-        src.textContent = "Numbers: committed copy; the live status file did not answer from this browser, so the committed copy is shown.";
+        src.textContent = "Could not read " + host + " from this browser; the cells above say so instead of showing a stored figure.";
       });
   }
 
