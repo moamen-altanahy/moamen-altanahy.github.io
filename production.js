@@ -248,6 +248,18 @@
           span.textContent = v;
           used++;
         });
+        // The evidence link is the run, and the run id changes with every build, so follow the
+        // id the live status file cites instead of leaving a stale one beside the figure.
+        var runId = st.runId || (st.ci && st.ci.runId);
+        if (runId) {
+          var evs = list.querySelectorAll("a.prod-ev");
+          for (var i = 0; i < evs.length; i++) {
+            var href = evs[i].getAttribute("href") || "";
+            if (/\/actions\/runs\/\d+$/.test(href)) {
+              evs[i].href = href.replace(/\/actions\/runs\/\d+$/, "/actions/runs/" + runId);
+            }
+          }
+        }
         var host = url.replace(/^https?:\/\//, "").split("/")[0];
         var when = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         src.textContent = used
