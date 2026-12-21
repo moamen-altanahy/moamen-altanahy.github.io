@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21",
+ "updated_at": "2026-12-20",
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
   "database_api",
@@ -76,10 +76,7 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures.",
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/erp-sales-purchasing-accounting.mp4"
-   }
+   "build_note": "The numbers come from run 50612239381 on commit 569caca, written into the repository's committed status file (status.generated.ts). The live endpoint serves run 50560296954, and the commit that deployment was built from is 98d2ef4; it already reports the same 149 tests and the same coverage, with p95 28.8 ms at 300 requests and a 158,879-byte dump, so the file is ahead of the deployment only in its load and dump figures."
   },
   "vat-invoicing-aging": {
    "verified": true,
@@ -210,10 +207,7 @@
      "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
     }
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-small-store.mp4"
-   }
+   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers."
   },
   "accounting-budget-variance": {
    "verified": true,
@@ -279,9 +273,6 @@
      "value": "321 budget lines across nine fiscal years, plus empty-year and malformed-line cases in the tests",
      "evidence": "https://github.com/moamen-altanahy/nyc-variance/blob/main/app/seed.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-budget-variance.mp4"
    }
   },
   "accounting-receivables-aging": {
@@ -347,9 +338,6 @@
      "value": "54,011 orders from a real 2018 marketplace register, plus empty-register and invalid-terms cases in the tests",
      "evidence": "https://github.com/moamen-altanahy/receivables-aging/blob/main/app/seed.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-receivables-aging.mp4"
    }
   },
   "accounting-hisabati-pro": {
@@ -415,9 +403,6 @@
      "value": "A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment covered by tests",
      "evidence": "https://github.com/moamen-altanahy/hisabati-pro/blob/main/app/main.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/accounting-hisabati-pro.mp4"
    }
   },
   "backend-orders-bookings-api": {
@@ -482,9 +467,6 @@
      "status": "pending",
      "note": "the API has no seed script yet; the suite creates its own fixtures"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/backend-orders-bookings-api.mp4"
    }
   },
   "data-olist-marketplace": {
@@ -543,9 +525,6 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 98,207 real Olist orders",
      "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/scripts/seed-aggregates.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-olist-marketplace.mp4"
    }
   },
   "data-online-retail": {
@@ -604,9 +583,6 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 1,021,526 clean rows from the UCI online retail dataset",
      "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/scripts/seed-aggregates.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-online-retail.mp4"
    }
   },
   "data-branch-vs-target": {
@@ -665,9 +641,6 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: Rossmann store sales aggregated per branch and month",
      "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/scripts/seed-aggregates.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-branch-vs-target.mp4"
    }
   },
   "data-telco-churn": {
@@ -726,9 +699,6 @@
      "value": "the published pipeline artifact loaded into the dashboard tables: 7,043 IBM Telco customers scored by the exported model",
      "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/scripts/seed-aggregates.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/data-telco-churn.mp4"
    }
   },
   "web-zaafaran": {
@@ -795,7 +765,7 @@
   },
   "web-lamsa-salon": {
    "verified": true,
-   "verified_at": "2026-12-20T02:30:00Z",
+   "verified_at": "2026-12-21T09:30:00Z",
    "app": {
     "url": "https://lamsa-salon-delta.vercel.app"
    },
@@ -814,17 +784,17 @@
     },
     "tests": {
      "status": "verified",
-     "value": "33 unit and 20 end-to-end tests passing",
+     "value": "46 unit and 20 end-to-end tests passing",
      "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the app's own status page reports coverage as Pending: the coverage step reported no table in this run",
+     "status": "verified",
+     "value": "70.4% of lines over 8 files",
      "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "ci_cd": {
      "status": "verified",
-     "value": "The run behind the committed numbers is green: run 50416211483 on commit 2fdb973",
+     "value": "The run behind the committed numbers is green: run 50738908766 on commit 3230256",
      "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483"
     },
     "staging": {
@@ -838,7 +808,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 30.3 ms over 200 requests, 0 errors",
+     "value": "p95 28.6 ms over 200 requests, 0 errors",
      "evidence": "https://lamsa-salon-delta.vercel.app/status"
     },
     "monitoring": {
@@ -980,9 +950,6 @@
      "value": "910 short-stay listings built from the 24,553-row public dataset",
      "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/scripts/seed.js"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/web-sakana.mp4"
    }
   },
   "data-noor-sales-analysis": {
@@ -1111,7 +1078,7 @@
   },
   "ecom-bazaar-el-nil": {
    "verified": true,
-   "verified_at": "2026-12-20T02:30:00Z",
+   "verified_at": "2026-12-21T09:30:00Z",
    "app": {
     "url": "https://bazaar-el-nil.vercel.app"
    },
@@ -1135,7 +1102,7 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "81.79% of statements and lines",
+     "value": "81.83% of statements and lines",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "ci_cd": {
@@ -1155,7 +1122,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 29.1 ms over 200 requests, 0 errors",
+     "value": "p95 35.7 ms over 200 requests, 0 errors",
      "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json"
     },
     "monitoring": {
@@ -1356,14 +1323,11 @@
      "value": "a starter catalogue per shop, with the empty-shop state as the default",
      "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/dukkan/seed.py"
     }
-   },
-   "video": {
-    "url": "https://moamen-altanahy.github.io/demos/ecom-dukkan.mp4"
    }
   },
   "ecom-noor-store": {
    "verified": true,
-   "verified_at": "2026-12-20T02:30:00Z",
+   "verified_at": "2026-12-21T09:30:00Z",
    "app": {
     "url": "https://moamenaltanahy.pythonanywhere.com"
    },
@@ -1387,7 +1351,7 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "80.64% of statements and lines",
+     "value": "80.51% of statements and lines",
      "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "ci_cd": {
@@ -1406,7 +1370,7 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 47.2 ms over 200 requests, 0 errors",
+     "value": "p95 31.8 ms over 200 requests, 0 errors",
      "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json"
     },
     "monitoring": {
