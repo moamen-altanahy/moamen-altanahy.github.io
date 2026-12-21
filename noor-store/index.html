@@ -709,7 +709,7 @@ renderCats(); renderProducts(); updateCartUI(); renderDash();
 </script>
 <script>
 (function(){
-  var KEY='noorDemoState.v1';
+  var KEY='noorStoreState.v1';
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
   function restore(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(!s||typeof s!=='object')return; for(var k in s){ if(Object.prototype.hasOwnProperty.call(s,k)) state[k]=s[k]; } }catch(e){} }
   restore();
