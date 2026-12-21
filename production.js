@@ -360,6 +360,8 @@
   // element cannot survive there. Match the sentence and swap only the number it carries; a
   // sentence that does not match is left exactly as written.
   var CARD_TESTS = [
+    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+end-to-end checks passing)/, field: "e2e" },
+    { id: "erp-sales-purchasing-accounting", re: /(\d+)(\s+\u0641\u062d\u0635\u064b\u0627 \u0634\u0627\u0645\u0644\u064b\u0627 \u0646\u0627\u062c\u062d\u064b\u0627)/, field: "e2e" },
     { id: "vat-invoicing-aging", re: /(\d+)(\s+tests against a real PostgreSQL)/ },
     { id: "vat-invoicing-aging", re: /(\d+)(\s+\u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0639\u0644\u0649 PostgreSQL \u062d\u0642\u064a\u0642\u064a)/ },
     { id: "backend-orders-bookings-api", re: /(\d+)(\s+tests cover login, permissions)/ },
@@ -379,7 +381,7 @@
           var url = e.tests_source;
           return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-            .then(function (d) { var n = pickTests(d); if (n) counts[pid] = n.total; })
+            .then(function (d) { var n = pickTests(d); if (n) counts[pid] = n; })
             .catch(function () {});
         });
         return Promise.all(pending).then(function () { applyCardTests(counts); });
@@ -395,7 +397,9 @@
       if (!v || v.length < 8) continue;
       for (var i = 0; i < CARD_TESTS.length; i++) {
         var t = CARD_TESTS[i];
-        var n = counts[t.id];
+        var rec = counts[t.id];
+        if (!rec) continue;
+        var n = t.field === "e2e" ? rec.e2e : rec.total;
         if (n == null) continue;
         var m = v.match(t.re);
         if (!m || Number(m[1]) === n) continue;
