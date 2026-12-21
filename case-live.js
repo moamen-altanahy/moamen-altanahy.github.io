@@ -10,6 +10,7 @@
 
   function hostOf(u) { return String(u || "").replace(/^https?:\/\//, "").split("/")[0]; }
   function shape(j) {
+    if (j && j.ci) return j.ci;
     if (j && j.data && j.data.ci) return j.data.ci;
     if (j && j.data && (j.data.tests || j.data.load || j.data.coverage)) return j.data;
     return j;
