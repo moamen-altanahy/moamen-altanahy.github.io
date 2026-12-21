@@ -12,9 +12,20 @@ h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacin
      margin: 7pt 0 2.3pt 0; padding-bottom: 1.6pt; border-bottom: 0.9pt solid #000; }
 p { margin: 0 0 2.4pt 0; }
 p.tight { margin-bottom: 1.2pt; }
+.u { white-space: nowrap; }
 ul { margin: 0 0 2.4pt 0; padding-left: 14pt; }
 li { margin: 0 0 1pt 0; }
 """
+
+
+import re as _re
+URL_RE = _re.compile(r"(?<![\w/.-])((?:https?://)?(?:[A-Za-z0-9-]+\.)+(?:com|io|app|dev|org|net|ai|co)(?:/[A-Za-z0-9\-._~%!$&'()*+,;=:@/?#\[\]]*)?)")
+
+def linkify(html):
+    """Keep every URL on one line: never let the renderer break a link in half."""
+    def mark(m):
+        return '<span class="u">%s</span>' % m.group(1)
+    return URL_RE.sub(mark, html)
 
 def render(cv):
     h = []
@@ -34,7 +45,7 @@ def render(cv):
             elif kind == "ul":
                 h.append("<ul>%s</ul>" % "".join("<li>%s</li>" % i for i in block[1]))
     h.append("</body></html>")
-    return "".join(h)
+    return linkify("".join(h))
 
 SHARED_EXP = {
     "heading": "Experience",
