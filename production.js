@@ -289,6 +289,23 @@
       .catch(function () { /* the committed figure stays */ });
   }
 
+  // A figure badge on the page that quotes the test count: the committed number is the
+  // fallback, and the project's own status file replaces it when it answers.
+  function testsBadge(entry) {
+    if (!entry.tests_source) return;
+    var nodes = document.querySelectorAll("[data-live-tests]");
+    if (!nodes.length) return;
+    var url = entry.tests_source;
+    fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var n = pickTests(d);
+        if (!n) return;
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = n.total;
+      })
+      .catch(function () { /* the committed figure stays */ });
+  }
+
   function start() {
     var box = document.querySelector("[data-production]");
     if (!box) return;
@@ -301,6 +318,7 @@
         if (!entry || entry.verified !== true) return;
         styled();
         render(box, entry);
+        testsBadge(entry);
       })
       .catch(function () { /* leave the block hidden */ });
   }
