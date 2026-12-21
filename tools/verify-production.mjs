@@ -155,6 +155,44 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   if (!/href="mailto:|href="#contact"/.test(html)) fail(id, "the case study page has no contact link");
 }
 
+// Every project page must reach its case study, and the case study must come back to the page.
+// Every project page must also carry its walkthrough video. A new page cannot ship without them.
+const SITE = "https://moamen-altanahy.github.io/";
+function siteRel(url) {
+  if (!url) return null;
+  if (url.startsWith(SITE)) return url.slice(SITE.length);
+  if (url.startsWith("/")) return url.slice(1);
+  return null;
+}
+for (const [id, entry] of Object.entries(doc.projects)) {
+  if (entry.verified !== true) continue;
+  const repRel = siteRel(entry.report);
+  if (!repRel) { fail(id, "the entry has no report page URL, so nothing links the project page to its case study"); continue; }
+  const repFile = path.join(ROOT, repRel);
+  if (!existsSync(repFile)) { fail(id, `the report page is not in the repo: ${repRel}`); continue; }
+  const repHtml = await readFile(repFile, "utf8");
+  const cs = entry.case_study && entry.case_study.url;
+  if (!cs) fail(id, "no case study URL in the entry, so the page has no case study to link");
+  else if (!repHtml.includes(cs)) fail(id, `the report page does not link its case study: ${repRel}`);
+  const vid = entry.video && entry.video.url;
+  if (!vid) fail(id, "no walkthrough video in the entry, so the page has no video link");
+  else if (!repHtml.includes(vid)) fail(id, `the report page does not link its walkthrough video: ${repRel}`);
+  const csRel = siteRel(cs);
+  if (csRel && existsSync(path.join(ROOT, csRel))) {
+    const csHtml = await readFile(path.join(ROOT, csRel), "utf8");
+    if (!csHtml.includes(entry.report.startsWith(SITE) ? entry.report : SITE + repRel)) {
+      fail(id, "the case study does not link back to its own report page");
+    }
+  }
+}
+
+// The homepage cards are built from projects.json, so the case study link has to be there too:
+// a card that waits for production.json to load can otherwise reach nothing.
+for (const project of projectsJson.projects || []) {
+  if (!project.links || !project.links.caseStudy) fail(project.id, "projects.json carries no links.caseStudy, so its card cannot link the case study");
+  if (!project.links || !project.links.report) fail(project.id, "projects.json carries no links.report, so its card cannot reach the report page");
+}
+
 // No test count may be written into a card unless the project's verified entry carries it.
 const numbersIn = (text) => (String(text).match(/(\d{1,4})\s*(?:tests?|اختبار)/gi) || []);
 for (const project of projectsJson.projects || []) {
