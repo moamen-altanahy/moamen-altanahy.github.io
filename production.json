@@ -17,7 +17,7 @@
  "projects": {
   "erp-sales-purchasing-accounting": {
    "verified": true,
-   "verified_at": "2026-12-21T14:00:00Z",
+   "verified_at": "2026-12-21T14:40:00Z",
    "app": {
     "url": "https://erp-accounting-two.vercel.app"
    },
@@ -34,12 +34,12 @@
     "tests": {
      "status": "verified",
      "value": "160 tests, 160 passing",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
     },
     "coverage": {
      "status": "verified",
      "value": "77.14% of lines, 73.4% of statements, 43.51% of branches",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
     },
     "ci_cd": {
      "status": "verified",
@@ -58,13 +58,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 37.5 ms at 300 requests, 0 errors",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
+     "value": "p95 33.5 ms at 300 requests, 0 errors",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Health opens a connection and answers 503 when the database is down; restore drill 10 of 10 tables from a 165,118-byte dump",
-     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50807692872"
+     "value": "Health opens a connection and answers 503 when the database is down; restore drill 10 of 10 tables from a 165,113-byte dump",
+     "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432"
     },
     "docs": {
      "status": "verified",
@@ -77,7 +77,7 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "Numbers come from run 50807692872 on commit 6106242, written into the app's own status file. The deployment serving the app answers /api/status with the same figures, and the page reads them there.",
+   "build_note": "Numbers come from run 50816312432 on commit 5c47b57, written into the app's own status file. The deployment serving the app answers /api/status with the same figures, and the page reads them there.",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4"
    },
@@ -178,8 +178,8 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "76.3% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
+     "value": "82.4% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -197,13 +197,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 77.2 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/main/status.json"
+     "value": "p95 121.5 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json"
     },
     "monitoring": {
      "status": "verified",
      "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50419013558"
+     "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50807028292"
     },
     "docs": {
      "status": "verified",
@@ -250,8 +250,8 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "73.4% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
+     "value": "81.9% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -269,13 +269,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 89.7 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/main/status.json"
+     "value": "p95 85.8 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json"
     },
     "monitoring": {
      "status": "verified",
      "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521"
+     "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50807030242"
     },
     "docs": {
      "status": "verified",
@@ -321,8 +321,8 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "74.3% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
+     "value": "81.9% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -339,13 +339,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 130.3 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/main/status.json"
+     "value": "p95 116.9 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json"
     },
     "monitoring": {
      "status": "verified",
-     "value": "Restore drill: 4 of 4 tables restored with identical row counts from a 6.6 MB dump; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50384591390"
+     "value": "Restore drill: 5 of 5 tables restored with identical row counts from a 6,588,143-byte dump; health check reads the database and answers 503 when it is down",
+     "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50807034791"
     },
     "docs": {
      "status": "verified",
@@ -390,8 +390,8 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "78.3% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
+     "value": "84.9% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -408,13 +408,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 138.1 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/main/status.json"
+     "value": "p95 96.3 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json"
     },
     "monitoring": {
      "status": "verified",
      "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504"
+     "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50807038242"
     },
     "docs": {
      "status": "verified",
@@ -459,8 +459,8 @@
     },
     "coverage": {
      "status": "verified",
-     "value": "93.2% of statements, branches, functions and lines",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
+     "value": "93.3% of statements, branches, functions and lines",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -477,13 +477,13 @@
     },
     "performance": {
      "status": "verified",
-     "value": "p95 67 ms at 300 requests, 0 errors",
-     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/main/status.json"
+     "value": "p95 64.2 ms at 300 requests, 0 errors",
+     "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json"
     },
     "monitoring": {
      "status": "verified",
      "value": "Restore drill in the pipeline compares row counts table by table; health check reads the database and answers 503 when it is down",
-     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351"
+     "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50807316247"
     },
     "docs": {
      "status": "verified",
