@@ -22,7 +22,7 @@
 <p class="lead">Invoices with 14% Egyptian VAT, Arabic PDF output, partial payments, and an accounts-receivable aging report.<br><span dir="rtl">فواتير بضريبة قيمة مضافة ١٤٪، وملف PDF بالعربي، ومدفوعات جزئية، وتقرير أعمار مديونيات.</span></p>
 <div class="kpis">
 <div class="kpi"><div class="v">21 &rarr; <span data-live-tests>not read</span></div><div class="l">tests, before and after</div></div>
-<div class="kpi"><div class="v">4</div><div class="l">axes: errors, security, scale, tests</div></div>
+<div class="kpi"><div class="v"><span dir="ltr" data-live-tests>not read</span></div><div class="l">axes: errors, security, scale, tests</div></div>
 <div class="kpi"><div class="v">live</div><div class="l"><a href="https://vat-invoicing.vercel.app" rel="noopener">vat-invoicing.vercel.app</a><p><a class="btn" href="https://moamen-altanahy.github.io/videos/vat-invoicing-aging.mp4" rel="noopener"><span class="t" data-en="Watch the walkthrough" data-ar="شاهد الفيديو">Watch the walkthrough</span></a></p></div></div>
 </div>
 <h2>Error handling</h2><div class="axis"><p>Wrong requests get an answer they can act on instead of a generic failure.</p><ul><li>Every response carries X-Request-ID and error bodies repeat it.</li><li>A wrong method on a known path is a 405; a non-JSON body is a 415; an oversized body is a 413.</li><li>Database error codes are mapped: unique violation 409, foreign key 409, check violation 400, serialization failure 503.</li></ul></div>

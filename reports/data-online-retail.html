@@ -52,7 +52,7 @@ set(l.lang==='ar'?'ar':'en');})();
 <p class="lead">Analysis of a real retail dataset: cleaning, revenue and returns, RFM segments, cohorts and country filters, with an API and saved analyst notes.<br><span dir="rtl">تحليل مجموعة بيانات تجزئة حقيقية: تنظيف، وإيراد ومرتجعات، وتقسيم RFM، وأجيال العملاء، وفلاتر دول، مع API وملاحظات محفوظة.</span></p>
 <div class="kpis">
 <div class="kpi"><div class="v">9 &rarr; 17</div><div class="l">tests, before and after</div></div>
-<div class="kpi"><div class="v">4</div><div class="l">axes: errors, security, scale, tests</div></div>
+<div class="kpi"><div class="v"><span dir="ltr" data-live-tests>not read</span></div><div class="l">axes: errors, security, scale, tests</div></div>
 <div class="kpi"><div class="v">live</div><div class="l"><a href="https://online-retail-sales-analysis-nine.vercel.app" rel="noopener">online-retail-sales-analysis-nine.vercel.app</a></div></div>
 </div>
 <h2>Error handling</h2><div class="axis"><p>The API answers with a shape a client can handle, and writes are limited per address.</p><ul><li>X-Request-ID and X-Response-Time-ms on every response.</li><li>An unexpected error returns a fixed JSON body with the request id instead of an HTML error page.</li><li>Saving a note is limited to 20 per address per hour (429 after that).</li></ul></div>
