@@ -368,7 +368,11 @@
         var val = row && row.querySelector('.prod-val[data-part="tests"]');
         if (val) val.textContent = n.total + " tests, " + n.passed + " passing";
       })
-      .catch(function () { /* the committed figure stays */ });
+      .catch(function () {
+        var row = list.querySelector('li[data-axis="tests_coverage"]');
+        var val = row && row.querySelector('.prod-val[data-part="tests"]');
+        if (val) val.textContent = "not read: " + hostOf(url) + " did not answer";
+      });
   }
 
   // A figure badge on the page that quotes the test count: the committed number is the
@@ -387,7 +391,11 @@
         var e2e = document.querySelectorAll("[data-live-e2e]");
         if (n.e2e != null) for (var j = 0; j < e2e.length; j++) e2e[j].textContent = n.e2e;
       })
-      .catch(function () { /* the committed figure stays */ });
+      .catch(function () {
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = "not read";
+        var e2e = document.querySelectorAll("[data-live-e2e]");
+        for (var j = 0; j < e2e.length; j++) e2e[j].textContent = "not read";
+      });
   }
 
   // Numbers on any page (the homepage cards included) are filled from the project's own
@@ -439,6 +447,7 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (data) {
         var counts = {};
+        var failed = {};
         var want = {};
         CARD_TESTS.forEach(function (t) { want[t.id] = 1; });
         var pending = Object.keys(want).map(function (pid) {
@@ -447,15 +456,16 @@
           var url = e.tests_source;
           return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-            .then(function (d) { var n = pickTests(d); if (n) counts[pid] = n; })
-            .catch(function () {});
+            .then(function (d) { var n = pickTests(d); if (n) counts[pid] = n; else failed[pid] = hostOf(url); })
+            .catch(function () { failed[pid] = hostOf(url); });
         });
-        return Promise.all(pending).then(function () { applyCardTests(counts); });
+        return Promise.all(pending).then(function () { applyCardTests(counts, failed); });
       })
       .catch(function () { /* the committed figure stays */ });
   }
-  function applyCardTests(counts) {
-    if (!Object.keys(counts).length) return;
+  function applyCardTests(counts, failed) {
+    failed = failed || {};
+    if (!Object.keys(counts).length && !Object.keys(failed).length) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var node;
     while ((node = walker.nextNode())) {
@@ -463,6 +473,11 @@
       if (!v || v.length < 8) continue;
       for (var i = 0; i < CARD_TESTS.length; i++) {
         var t = CARD_TESTS[i];
+        if (failed[t.id]) {
+          var mf = v.match(t.re);
+          if (mf) { node.nodeValue = v.replace(t.re, mf[0] + " (not read from " + failed[t.id] + ")"); v = node.nodeValue; }
+          continue;
+        }
         var rec = counts[t.id];
         if (!rec) continue;
         var n = t.field === "e2e" ? rec.e2e : rec.total;
@@ -493,7 +508,12 @@
         render(box, entry);
         testsBadge(entry);
       })
-      .catch(function () { /* leave the block hidden */ });
+      .catch(function () {
+        var nodes = document.querySelectorAll("[data-live-tests]");
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = "not read";
+        var e2e = document.querySelectorAll("[data-live-e2e]");
+        for (var j = 0; j < e2e.length; j++) e2e[j].textContent = "not read";
+      });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

@@ -37,17 +37,30 @@
     }
   }
 
+  var src = "";
   fetch("/production.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (data) {
       var e = (data.projects || {})[id];
       if (!e) throw 0;
       var a = e.axes || {};
-      var src = (a.tests && a.tests.source) || e.status_url || e.tests_source;
+      src = (a.tests && a.tests.source) || e.status_url || e.tests_source;
       if (!src) throw 0;
       return fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (j) { apply(shape(j)); });
     })
-    .catch(function () { /* the last figures stay, each with its run */ });
+    .catch(function () {
+      var host = String(src || "").replace(/^https?:\/\//, "").split("/")[0] || "its source";
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var v = node.nodeValue, o = v;
+        v = v.replace(/\b\d+\s+tests passing\b/g, "tests not read from " + host);
+        v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, "line coverage not read from " + host);
+        v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, "branch coverage not read from " + host);
+        v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 not read from " + host);
+        if (v !== o) node.nodeValue = v;
+      }
+    });
 })();
