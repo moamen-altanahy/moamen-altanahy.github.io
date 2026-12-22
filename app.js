@@ -20,7 +20,7 @@
       archive_h:"The other projects",archive_note:"Eighteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",frontend:"Frontend",data:"Data analysis",backend:"Backend",erp:"ERP",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Analytics",docs:"API docs",case:"Case study",repo:"Code",
-      data_public:"Data: real public dataset",data_own:"",
+      data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
       src_public:"public dataset",src_own:"",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
@@ -43,7 +43,7 @@
       archive_h:"بقية المشاريع",archive_note:"ثمانية عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",frontend:"الواجهة الأمامية",data:"تحليل البيانات",backend:"تطوير الخلفية",erp:"أنظمة ERP",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"التحليلات",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
-      data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"",
+      data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}

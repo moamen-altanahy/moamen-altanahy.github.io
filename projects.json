@@ -111,8 +111,8 @@
    "id": "accounting-small-store",
    "field": "accounting",
    "name": {
-    "en": "Small Store Accounting System",
-    "ar": "نظام محاسبة لمحل صغير"
+    "en": "Daftar: Small Store Accounting System",
+    "ar": "دفتر: نظام محاسبة لمحل صغير"
    },
    "summary": {
     "en": "Double-entry bookkeeping for a small shop: every journal entry is checked for balance before it posts, then the trial balance, income statement and balance sheet are computed for any date you choose. It runs on 21,866 invoices from a real 2017 order register in Postgres, and its API answers with the first five rows so the books can be checked against the data they came from.",
