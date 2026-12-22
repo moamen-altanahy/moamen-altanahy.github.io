@@ -575,7 +575,7 @@
     },
     "security": {
      "status": "pending",
-     "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+     "note": "permissions on POST /api/state-notes and /api/audit (admin key), 10 writes per 10 minutes with a 429 carrying Retry-After, field-level validation, an append-only audit_log. Serving build 9654ae3; its public summary at /api/audit/summary answers 500, the fix is committed and waits for a deploy.",
      "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/docs/DECISIONS.md"
     },
     "performance": {
@@ -642,12 +642,12 @@
     },
     "staging": {
      "status": "verified",
-     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 7d702af",
+     "value": "staging runs 7d702af; production runs 0832411, rolled back on 22 December because the newer build answered 500 on /api/summary. Staging is one commit ahead of production until the next deploy.",
      "evidence": "https://online-retail-sales-analysis-stagin.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
-     "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+     "note": "permissions on the write and audit routes (admin key, constant-time compare), a 20-per-hour write limiter, field-level validation, and an append-only audit_log carrying the request id. The refusal and the audit row are proven by the end-to-end test. The public summary at /api/audit/summary is not on the serving build: it answers 404 after the rollback, and 500 on the two builds that carried it.",
      "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/docs/DECISIONS.md"
     },
     "performance": {
@@ -791,7 +791,7 @@
     },
     "security": {
      "status": "pending",
-     "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+     "note": "permissions on POST /api/audit (admin key), 20 writes per hour with a 429 carrying Retry-After and the rate-limit headers, field-level validation, an append-only audit_log. Serving build bc2f179; its public summary at /api/audit/summary answers 500, the fix is committed and waits for a deploy.",
      "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/docs/DECISIONS.md"
     },
     "performance": {
