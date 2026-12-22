@@ -65,7 +65,7 @@
    },
    "summary": {
     "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 145 tests across unit, integration and end-to-end against a real Postgres.",
-    "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها ١٢٩ اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
+    "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها ١٤٥ اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
    },
    "stack": [
     "Python",
