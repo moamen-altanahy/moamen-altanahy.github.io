@@ -449,7 +449,7 @@
    },
    "summary": {
     "en": "Contribution per unit and break-even at different prices, from listed seller prices and stated cost assumptions. Six products come back from the API with cost, price and break-even volume, computed from a 1,920-row CMO price series across 16 commodities, so the number a reader sees is the one the arithmetic gives.",
-    "ar": "مساهمة الوحدة ونقطة التعادل على أسعار مختلفة، من أسعار معلنة للم sellers وافتراضات تكلفة مكتوبة. ستة منتجات بترجع من الـAPI بتكلفة وسعر وحجم تعادل، محسوبين من سلسلة أسعار CMO بـ١٬٩٢٠ صف على ١٦ سلعة، فالرقم اللي القارئ بيشوفه هو اللي الحساب بيطلعه."
+    "ar": "مساهمة الوحدة ونقطة التعادل على أسعار مختلفة، من أسعار معلنة للبائعين وافتراضات تكلفة مكتوبة. ستة منتجات بترجع من الـAPI بتكلفة وسعر وحجم تعادل، محسوبين من سلسلة أسعار CMO بـ١٬٩٢٠ صف على ١٦ سلعة، فالرقم اللي القارئ بيشوفه هو اللي الحساب بيطلعه."
    },
    "stack": [
     "Python",
