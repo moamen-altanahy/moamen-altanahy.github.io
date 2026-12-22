@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21",
+ "updated_at": "2026-12-22",
  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
  "axes": [
   "database_api",
@@ -1079,8 +1079,8 @@
      "evidence": "https://sakana-search-staging.vercel.app/api/health"
     },
     "security": {
-     "status": "verified",
-     "value": "every add or remove in the shortlist writes a row in the audit log with the visitor id, and rate limits come from the environment",
+     "status": "pending",
+     "note": "the audit log and the per-visitor rate limits are described in the project's decisions file, but no security review has been done, so what backs the item is a document, not a review",
      "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/docs/DECISIONS.md"
     },
     "performance": {
@@ -1090,10 +1090,9 @@
      "source": "https://sakana-search.vercel.app/status.json"
     },
     "monitoring": {
-     "status": "verified",
-     "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143",
-     "kind": "drill",
-     "source": "https://sakana-search.vercel.app/status.json"
+     "status": "pending",
+     "note": "the health check and the request-id logs are live, but the link behind the item is a CI run, not a restore drill, so the backup half is not evidenced",
+     "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143"
     },
     "docs": {
      "status": "verified",
