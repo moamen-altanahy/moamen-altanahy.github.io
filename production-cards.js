@@ -47,6 +47,37 @@
     link.appendChild(b);
     link.appendChild(document.createTextNode(pend ? " done, " + pend + " pending - nine-item standard" : " done - nine-item standard"));
     box.appendChild(link);
+    var meta = document.createElement("span");
+    meta.className = "pcard-line pcard-meta";
+    meta.textContent = "numbers not read yet";
+    box.appendChild(meta);
+    var src = (entry.axes && entry.axes.tests && entry.axes.tests.source) || entry.status_url || entry.tests_source;
+    if (src) {
+      fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) {
+          var d = j && j.ci ? j.ci : (j && j.data && j.data.ci ? j.data.ci : (j && j.data && (j.data.tests || j.data.coverage || j.data.load) ? j.data : j));
+          var t = d && d.tests, c = d && d.coverage, l = d && d.load;
+          var bits = [];
+          if (t && t.total != null) bits.push(t.total + " tests");
+          if (c && c.lines != null) bits.push((Math.round(c.lines * 100) / 100) + "% lines");
+          if (l && l.p95Ms != null) bits.push("p95 " + (Math.round(l.p95Ms * 100) / 100) + " ms");
+          meta.textContent = bits.length ? bits.join(" · ") + " · " : "";
+          var st = document.createElement("a");
+          st.href = src.replace(/status\.json.*$/, "status");
+          st.textContent = "status";
+          st.target = "_blank"; st.rel = "noopener";
+          meta.appendChild(st);
+        })
+        .catch(function () {
+          meta.textContent = "numbers not read: " + String(src).replace(/^https?:\/\//, "").split("/")[0] + " did not answer · ";
+          var st = document.createElement("a");
+          st.href = src.replace(/status\.json.*$/, "status");
+          st.textContent = "status";
+          st.target = "_blank"; st.rel = "noopener";
+          meta.appendChild(st);
+        });
+    }
     return box;
   }
   function start(attempt) {
