@@ -557,8 +557,10 @@
      "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415384898 on commit d73e488 is green and reports 81.1% of lines"
+     "status": "verified",
+     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -567,8 +569,9 @@
      "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit f63499b",
+     "evidence": "https://olist-marketplace-sales-dashboard-s.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
@@ -576,8 +579,10 @@
      "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415384898 on commit d73e488 is green and reports p95 34.4 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status",
+     "kind": "performance",
+     "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -624,8 +629,10 @@
      "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415400449 on commit 479f8f3 is green and reports 75.2% of lines"
+     "status": "verified",
+     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -634,8 +641,9 @@
      "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 7d702af",
+     "evidence": "https://online-retail-sales-analysis-stagin.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
@@ -643,8 +651,10 @@
      "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415400449 on commit 479f8f3 is green and reports p95 1079.5 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status",
+     "kind": "performance",
+     "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -691,8 +701,10 @@
      "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415373409 on commit 5cb899f is green and reports 73.1% of lines"
+     "status": "verified",
+     "evidence": "https://branch-sales-vs-target.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -701,8 +713,9 @@
      "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit b46b311",
+     "evidence": "https://branch-sales-vs-target-staging.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
@@ -710,8 +723,10 @@
      "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415373409 on commit 5cb899f is green and reports p95 27 ms over 200 requests, 200 errors"
+     "status": "verified",
+     "evidence": "https://branch-sales-vs-target.vercel.app/status",
+     "kind": "performance",
+     "source": "https://branch-sales-vs-target.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -758,8 +773,10 @@
      "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415378331 on commit 91b2cc6 is green and reports 76.1% of lines"
+     "status": "verified",
+     "evidence": "https://telco-churn-prediction-gules.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -768,8 +785,9 @@
      "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 05720cf",
+     "evidence": "https://telco-churn-prediction-staging.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
@@ -777,8 +795,10 @@
      "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415378331 on commit 91b2cc6 is green and reports p95 48.4 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://telco-churn-prediction-gules.vercel.app/status",
+     "kind": "performance",
+     "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -829,8 +849,10 @@
      "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the app's own status page reports this row as Pending because its fetch has a repo-slug bug, not because the run is missing: the committed run on commit ceac04e is green and reports 65 tests; the row fills itself once the lane fixes the slug"
+     "status": "verified",
+     "evidence": "https://zaafaran-restaurant.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -839,8 +861,9 @@
      "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "the app reports no second deployment yet"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 4b4d1f8",
+     "evidence": "https://zaafaran-restaurant-staging.vercel.app/api/health"
     },
     "security": {
      "status": "pending",
@@ -848,8 +871,10 @@
      "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the app's own status page reports no load-test number for this deployment yet; the committed run measured p95 26.7 ms at 200 requests, and the row fills itself once the repo-slug bug is fixed"
+     "status": "verified",
+     "evidence": "https://zaafaran-restaurant.vercel.app/status",
+     "kind": "performance",
+     "source": "https://zaafaran-restaurant.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -1037,8 +1062,10 @@
      "source": "https://sakana-search.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415380143 on commit 92af311 is green and reports 100% of lines"
+     "status": "verified",
+     "evidence": "https://sakana-search.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://sakana-search.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1047,8 +1074,9 @@
      "source": "https://sakana-search.vercel.app/status.json"
     },
     "staging": {
-     "status": "pending",
-     "note": "there is no second deployment: one app, one database"
+     "status": "verified",
+     "value": "A second deployment of the same code, answering its health check as version 1.1.0 on commit 86b13c1",
+     "evidence": "https://sakana-search-staging.vercel.app/api/health"
     },
     "security": {
      "status": "verified",
@@ -1056,8 +1084,10 @@
      "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50415380143 on commit 92af311 is green and reports p95 26.6 ms over 300 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://sakana-search.vercel.app/status",
+     "kind": "performance",
+     "source": "https://sakana-search.vercel.app/status.json"
     },
     "monitoring": {
      "status": "verified",
@@ -1108,8 +1138,10 @@
      "source": "https://noor-sales-analysis.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283950432 on commit 36a47c9 is green and reports 86.1% of lines"
+     "status": "verified",
+     "evidence": "https://noor-sales-analysis.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://noor-sales-analysis.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1127,8 +1159,10 @@
      "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the load test reports its error counter equal to its request count, which is a broken harness, so no latency line is published until that is fixed"
+     "status": "verified",
+     "evidence": "https://noor-sales-analysis.vercel.app/status",
+     "kind": "performance",
+     "source": "https://noor-sales-analysis.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -1175,8 +1209,10 @@
      "source": "https://coach-analyzer.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50293739206 on commit 501c4db is green and reports 97.2% of lines"
+     "status": "verified",
+     "evidence": "https://coach-analyzer.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://coach-analyzer.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1194,8 +1230,10 @@
      "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50293739206 on commit 501c4db is green and reports p95 17.5 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://coach-analyzer.vercel.app/status",
+     "kind": "performance",
+     "source": "https://coach-analyzer.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -1314,8 +1352,10 @@
      "source": "https://pricing-feasibility.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283954093 on commit e42b111 is green and reports 88.7% of lines"
+     "status": "verified",
+     "evidence": "https://pricing-feasibility.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://pricing-feasibility.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1333,8 +1373,10 @@
      "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the load test reports its error counter equal to its request count, which is a broken harness, so no latency line is published until that is fixed"
+     "status": "verified",
+     "evidence": "https://pricing-feasibility.vercel.app/status",
+     "kind": "performance",
+     "source": "https://pricing-feasibility.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -1381,8 +1423,10 @@
      "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283938938 on commit 3f29521 is green and reports 95.4% of lines"
+     "status": "verified",
+     "evidence": "https://multi-channel-orders-inventory.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1400,8 +1444,10 @@
      "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/blob/main/docs/DECISIONS.md"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50283938938 on commit 3f29521 is green and reports p95 30.0 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://multi-channel-orders-inventory.vercel.app/status",
+     "kind": "performance",
+     "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
@@ -1444,8 +1490,10 @@
      "source": "https://dukkan-tan.vercel.app/status.json"
     },
     "coverage": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50385002805 on commit b7c9ec8 is green and reports 85.6% of lines"
+     "status": "verified",
+     "evidence": "https://dukkan-tan.vercel.app/status",
+     "kind": "coverage",
+     "source": "https://dukkan-tan.vercel.app/status.json"
     },
     "ci_cd": {
      "status": "verified",
@@ -1463,8 +1511,10 @@
      "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/tests/test_security.py"
     },
     "performance": {
-     "status": "pending",
-     "note": "the deployment serving this page is behind its committed run, so the number waits for the next deploy; run 50385002805 on commit b7c9ec8 is green and reports p95 23.5 ms over 200 requests, 0 errors"
+     "status": "verified",
+     "evidence": "https://dukkan-tan.vercel.app/status",
+     "kind": "performance",
+     "source": "https://dukkan-tan.vercel.app/status.json"
     },
     "monitoring": {
      "status": "pending",
