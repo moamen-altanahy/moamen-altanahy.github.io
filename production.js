@@ -270,15 +270,16 @@
     return t.passed === t.total ? (t.passed + " tests, " + t.passed + " passing")
       : (t.total + " tests, " + t.passed + " passing");
   }
+  function r2(n) { return Math.round(Number(n) * 100) / 100; }
   function fmtCov(c) {
     if (!c || c.lines == null) return null;
-    var v = c.lines + "% of statements and lines";
-    if (c.branches != null && c.branches !== c.lines) v += ", " + c.branches + "% of branches";
+    var v = r2(c.lines) + "% of statements and lines";
+    if (c.branches != null && r2(c.branches) !== r2(c.lines)) v += ", " + r2(c.branches) + "% of branches";
     return v;
   }
   function fmtPerf(l) {
     if (!l || l.p95Ms == null) return null;
-    return "p95 " + l.p95Ms + " ms over " + (l.requests != null ? l.requests : "?") +
+    return "p95 " + r2(l.p95Ms) + " ms over " + (l.requests != null ? l.requests : "?") +
       " requests, " + (l.errors != null ? l.errors : "?") + " errors";
   }
   function liveRefresh(entry, list, src) {

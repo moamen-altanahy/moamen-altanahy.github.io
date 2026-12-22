@@ -1226,7 +1226,7 @@
     },
     "coverage": {
      "status": "verified",
-     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
+     "evidence": "https://bazaar-el-nil.vercel.app/status.json",
      "kind": "coverage",
      "source": "https://bazaar-el-nil.vercel.app/status.json"
     },
@@ -1247,7 +1247,7 @@
     },
     "performance": {
      "status": "verified",
-     "evidence": "https://moamen-altanahy.github.io/bazaar-el-nil/status.json",
+     "evidence": "https://bazaar-el-nil.vercel.app/status.json",
      "kind": "performance",
      "source": "https://bazaar-el-nil.vercel.app/status.json"
     },

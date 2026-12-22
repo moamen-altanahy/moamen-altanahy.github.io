@@ -23,9 +23,9 @@
     while ((node = walker.nextNode())) {
       var v = node.nodeValue, o = v;
       if (t && t.total != null) v = v.replace(/\b\d+\s+tests passing\b/g, t.total + " tests passing");
-      if (c && c.lines != null) v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, c.lines + "% line coverage");
-      if (c && c.branches != null) v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, c.branches + "% branch coverage");
-      if (l && l.p95Ms != null) v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 " + l.p95Ms + " ms");
+      if (c && c.lines != null) v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, (Math.round(c.lines*100)/100) + "% line coverage");
+      if (c && c.branches != null) v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, (Math.round(c.branches*100)/100) + "% branch coverage");
+      if (l && l.p95Ms != null) v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 " + (Math.round(l.p95Ms*100)/100) + " ms");
       if (run) v = v.replace(/\brun\s+\d{6,}\b/g, "run " + run);
       if (v !== o) node.nodeValue = v;
     }
