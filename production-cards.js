@@ -4,16 +4,29 @@
    The numbers beside the score are read from the project's own status file at load. */
 (function () {
   var ITEM_KEYS = [
-    ["database_api", "Database and API"],
-    ["tests_coverage", "Tests and coverage"],
-    ["ci_staging", "CI and staging"],
-    ["security", "Security and audit"],
-    ["performance", "Performance"],
-    ["monitoring", "Monitoring and restore"],
-    ["docs", "Documentation"],
-    ["seed_data", "Seed data"],
-    ["video_case_study", "Video and case study"]
+    ["database_api", "Database and API", "\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0640API"],
+    ["tests_coverage", "Tests and coverage", "\u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0648\u0627\u0644\u062a\u063a\u0637\u064a\u0629"],
+    ["ci_staging", "CI and staging", "\u0627\u0644\u0646\u0634\u0631 \u0627\u0644\u0622\u0644\u064a \u0648\u0628\u064a\u0626\u0629 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631"],
+    ["security", "Security and audit", "\u0627\u0644\u0623\u0645\u0627\u0646 \u0648\u0627\u0644\u062a\u062f\u0642\u064a\u0642"],
+    ["performance", "Performance", "\u0627\u0644\u0623\u062f\u0627\u0621"],
+    ["monitoring", "Monitoring and restore", "\u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629 \u0648\u0627\u0644\u0627\u0633\u062a\u0639\u0627\u062f\u0629"],
+    ["docs", "Documentation", "\u0627\u0644\u062a\u0648\u062b\u064a\u0642"],
+    ["seed_data", "Seed data", "\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0628\u062f\u0627\u064a\u0629"],
+    ["video_case_study", "Video and case study", "\u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0648\u062f\u0631\u0627\u0633\u0629 \u0627\u0644\u062d\u0627\u0644\u0629"]
   ];
+  var AR_NAME = {};
+  ITEM_KEYS.forEach(function (it) { AR_NAME[it[0]] = it[2]; });
+
+  /* The card is bilingual like the rest of the page: the two spans carry the same claim in
+     English and Arabic and the site's own lang rules show one of them. */
+  function bi(en, ar, cls) {
+    var box = document.createElement("span");
+    box.className = cls || "pcard-line";
+    var e = document.createElement("span"); e.className = "en"; e.textContent = en;
+    var a = document.createElement("span"); a.className = "ar"; a.setAttribute("dir", "rtl"); a.setAttribute("lang", "ar"); a.textContent = ar;
+    box.appendChild(e); box.appendChild(a);
+    return box;
+  }
   var CSS =
     ".pcard{margin:10px 0 0;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}" +
     ".pcard .pcard-dots{display:flex;gap:5px;align-items:center}" +
@@ -33,10 +46,9 @@
     box.className = "pcard";
 
     if (!rec) {
-      var none = document.createElement("span");
-      none.className = "pcard-line pcard-why";
-      none.textContent = auditOk ? "no audit score for this project" : "score not read: audit-scores.json did not answer";
-      box.appendChild(none);
+      box.appendChild(auditOk
+        ? bi("no audit score for this project", "\u0645\u0641\u064a\u0634 \u062f\u0631\u062c\u0629 \u0641\u064a \u0645\u0644\u0641 \u0627\u0644\u0645\u062f\u0642\u0642 \u0644\u0644\u0645\u0634\u0631\u0648\u0639 \u062f\u0647", "pcard-line pcard-why")
+        : bi("score not read: audit-scores.json did not answer", "\u0627\u0644\u062f\u0631\u062c\u0629 \u063a\u064a\u0631 \u0645\u0642\u0631\u0648\u0621\u0629: \u0645\u0644\u0641 \u0627\u0644\u0645\u062f\u0642\u0642 \u0645\u0627\u0631\u062f\u0651\u0634", "pcard-line pcard-why"));
     }
     if (rec) {
       var row = document.createElement("div");
@@ -50,21 +62,25 @@
       });
       box.appendChild(row);
 
+      var pend = (rec.pending || []).length;
       var link = document.createElement("a");
       link.className = "pcard-line";
       link.href = entry.report || "#";
       var b = document.createElement("b");
       b.textContent = rec.score + " of " + rec.of;
-      link.appendChild(b);
-      var pend = (rec.pending || []).length;
-      link.appendChild(document.createTextNode(pend ? " done, " + pend + " pending - independent audit" : " done - independent audit"));
+      var en = document.createElement("span"); en.className = "en";
+      en.appendChild(b);
+      en.appendChild(document.createTextNode(pend ? " done, " + pend + " pending - independent audit" : " done - independent audit"));
+      var ar = document.createElement("span"); ar.className = "ar"; ar.setAttribute("dir", "rtl"); ar.setAttribute("lang", "ar");
+      ar.textContent = rec.score + " \u0645\u0646 " + rec.of + (pend ? "\u060c \u0648" + pend + " \u0644\u0633\u0647" : "") + " - \u0645\u0631\u0627\u062c\u0639\u0629 \u0645\u0633\u062a\u0642\u0644\u0629";
+      link.appendChild(en); link.appendChild(ar);
       box.appendChild(link);
 
       if (pend) {
-        var why = document.createElement("span");
-        why.className = "pcard-line pcard-why";
-        why.textContent = "Waiting on: " + rec.pending.map(function (k) { return String(k).replace(/_/g, " "); }).join(", ");
-        box.appendChild(why);
+        box.appendChild(bi(
+          "Waiting on: " + rec.pending.map(function (k) { return String(k).replace(/_/g, " "); }).join(", "),
+          "\u0627\u0644\u0645\u0633\u062a\u0646\u064a: " + rec.pending.map(function (k) { return AR_NAME[k] || String(k).replace(/_/g, " "); }).join("\u060c "),
+          "pcard-line pcard-why"));
       }
     }
 
