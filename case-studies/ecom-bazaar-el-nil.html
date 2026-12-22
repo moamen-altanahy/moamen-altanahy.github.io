@@ -55,7 +55,7 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>['Stock has to be checked at quote time and again at order time, because a quote can sit in a browser for an hour.', 'Discount codes and free-delivery thresholds interact: the order in which they apply changes the total, so the rule is written once and tested against the boundaries.', 'The handler is plain http on a serverless function, so every piece of Express-like behaviour (body limits, content types, error shapes) is written by hand.']</p>
 <h2>Result</h2>
 <p>Measured on the deployment itself, from the run the status page links to:</p>
-<ul><li><strong>37 tests passing</strong> (28 unit/integration, 9 end-to-end), 0 failing.</li><li><strong>81.7% line coverage</strong>, 74.1% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.3 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283934290 on commit 9f176683b2, 2026-12-18T11:16:57.663Z.</li></ul>
+<ul><li><strong>37 tests passing</strong> (28 unit/integration, 9 end-to-end), 0 failing.</li><li><strong>81.83% line coverage</strong>, 74.1% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.3 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283934290 on commit 9f176683b2, 2026-12-18T11:16:57.663Z.</li></ul>
 <p>These numbers are written by CI into <code>status.json</code> and rendered at <code>/status</code>; none of them is typed by hand.</p>
 <hr>
 <p>Numbers in this case study come from the status page of the live deployment (<code>/status</code>), which is written by the CI pipeline from the real test, coverage and load runs.</p>
