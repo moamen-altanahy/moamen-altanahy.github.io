@@ -114,8 +114,11 @@ produced.</p>
 spreadsheet export are answered inside the app. A data-quality report runs 30 checks, and each problem it
 finds carries a severity and an approved, audited fix. Dashboards cover sales, purchasing, profitability,
 inventory, customers and collections. ABC and RFM sit beside true margin, anomaly detection and late-payment
-analysis, and the forecasts (demand, stockout probability, expected collections, late-payment probability)
-are interpretable models, each scored against a baseline on a time-ordered split.</p>
+analysis. Two forecasts are live: inventory demand, with its stockout probability, and weekly cash flow. Each is
+an interpretable model scored against a baseline on a time-ordered split, and each states what it cannot do.
+There is no sales forecast yet.</p>
+<p>The analytics page is <a href="https://erp-accounting-two.vercel.app/analytics">the live /analytics page</a>,
+and it opens with the public demo account, so a visitor can look before asking for access.</p>
 <p>What each metric means, where its numbers come from and what each model cannot do are written down in
 <code>docs/ANALYTICS.md</code> and served by the app at <code>GET /api/analytics/catalog</code>. The layer is
 read-only: it never writes to the books. Its routes have not been load-tested yet, so the p95 on this page is
@@ -195,8 +198,8 @@ so that a visitor can try to break it.</li>
 <p><strong>طبقة التحليلات.</strong> فوق نفس قاعدة البيانات طبقة تحليلات للقراءة فقط، فالأسئلة اللي كانت محتاجة تصدير
 لشيت بقت بتتجاوب جوّه النظام. تقرير جودة البيانات بيشغّل 30 فحصًا، وكل مشكلة بتظهر بدرجة خطورتها وبإصلاح معتمد
 ومسجّل. واللوحات بتغطي المبيعات والمشتريات والربحية والمخزون والعملاء والتحصيلات. وجنب هامش الربح الحقيقي وكشف
-الشذوذ وتحليل التأخر في السداد، فيه ABC وRFM، والتوقعات (الطلب، واحتمال نفاده من المخزون، والتحصيلات المتوقعة،
-واحتمال التأخر في السداد) موديلات قابلة للتفسير، وكل واحد منها مقاس مقابل خط أساس على تقسيم زمني.</p>
+الشذوذ وتحليل التأخر في السداد، فيه ABC وRFM، وتوقّعان شغالان: الطلب على المخزون مع احتمال النفاد، والتدفق النقدي الأسبوعي. وكل واحد موديل قابل للتفسير مقاس مقابل خط أساس على تقسيم زمني وبيقول حدوده. وتوقّع المبيعات لسه مش موجود.</p>
+<p>صفحة التحليلات هي <a href="https://erp-accounting-two.vercel.app/analytics">/analytics المباشرة</a>، وبتفتح بحساب العرض العام، فالزائر يشوف قبل ما يطلب وصول.</p>
 <p>معنى كل مؤشر ومصدر أرقامه وحدود كل موديل مكتوبة في <code>docs/ANALYTICS.md</code>، والنظام بيقدّمها على
 <code>GET /api/analytics/catalog</code>. الطبقة للقراءة فقط ومش بتكتب في الدفاتر. ومسارات التحليلات لسه ما
 اتعملهاش اختبار حمل، فالـp95 اللي في الصفحة دي بتاع مسار الصحة.</p>
