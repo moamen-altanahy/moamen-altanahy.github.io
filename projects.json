@@ -509,10 +509,6 @@
    "links": {
     "repo": "https://github.com/moamen-altanahy/dukkan",
     "app": "https://dukkan-tan.vercel.app",
-    "loginNote": {
-     "en": "Account: liveda6a4cba / verify-pass-2026",
-     "ar": "حساب للدخول: liveda6a4cba / verify-pass-2026"
-    },
     "caseStudy": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html",
     "report": "https://moamen-altanahy.github.io/reports/ecom-dukkan.html"
    },
