@@ -8,6 +8,10 @@
 (function () {
   "use strict";
 
+  /* The score comes from the independent audit file at /audit-scores.json and from nothing
+     else. It is read once at load; if it does not answer, no score is shown anywhere. */
+  var AUDIT = null;
+
   /* The nine items in the order he fixed them. A row that comes from more than one stored
      axis is verified only when every part is verified, so a merged row never hides a part
      that is still missing. */
@@ -127,15 +131,31 @@
     return "pending";
   }
 
+  /* The item's state is the audit's, not ours: done in the audit file is the only thing that
+     draws a tick. The audit's own word for anything else is what the row shows. */
+  function auditState(entry, key) {
+    var rec = entry && entry.__audit;
+    if (!rec || !rec.items) return null;
+    var v = rec.items[key];
+    if (v == null) return null;
+    return v === "done" ? "verified" : "pending";
+  }
+  function auditReason(entry) {
+    var rec = entry && entry.__audit;
+    if (!rec) return "the independent audit file does not list this project, so no score is shown";
+    return "the independent audit is still waiting on this item";
+  }
+
   function row(item, axes, entry) {
     if (item.special === "media") return mediaRow(item, entry);
 
     var parts = (item.parts || [item.key]).map(function (k) {
       return { key: k, axis: axes[k] || null };
     });
+    var audited = entry && entry.__audit ? (auditState(entry, item.key) || "pending") : null;
     var states = parts.map(function (p) { return stateOf(p.axis); });
-    var state = states.every(function (s) { return s === "verified"; }) ? "verified"
-      : states.every(function (s) { return s === "na"; }) ? "na" : "pending";
+    var state = audited || (states.every(function (s) { return s === "verified"; }) ? "verified"
+      : states.every(function (s) { return s === "na"; }) ? "na" : "pending");
 
     var li = el("li", "is-" + state);
     li.setAttribute("data-axis", item.key);
@@ -149,10 +169,21 @@
     name.appendChild(ar);
     body.appendChild(name);
 
+    // Audited as waiting: the audit's word, and the reason, instead of the stored axes.
+    if (audited && audited !== "verified") {
+      body.appendChild(el("span", "prod-val muted", "Pending"));
+      body.appendChild(el("span", "prod-note", auditReason(entry)));
+      li.appendChild(body);
+      return li;
+    }
+
     // Each part is drawn as it stands, so a row that is half done still shows the half that is
     // real, with its live number, and says Pending only about the part that is pending.
     parts.forEach(function (p) {
       var st = stateOf(p.axis);
+      // The audit is the reference: a row it counts as done is not split back into stored
+      // axes, so a part the old record still calls pending cannot contradict the tick above.
+      if (audited === "verified" && st !== "verified" && st !== "na") return;
       if (st === "verified") {
         var live = p.axis.kind && p.axis.source;
         var v = el("span", "prod-val", live ? "reading from the source\u2026" : (p.axis.value || "Done"));
@@ -179,7 +210,8 @@
   function mediaRow(item, entry) {
     var video = entry && entry.video && entry.video.url;
     var study = entry && entry.case_study && entry.case_study.url;
-    var state = video && study ? "verified" : "pending";
+    var audited = entry && entry.__audit ? (auditState(entry, item.key) || "pending") : null;
+    var state = audited || (video && study ? "verified" : "pending");
     var li = el("li", "is-" + state);
     li.setAttribute("data-axis", item.key);
     li.appendChild(el("span", "prod-mark", state === "verified" ? "\u2713" : "\u00b7"));
@@ -204,7 +236,8 @@
       body.appendChild(a2);
     } else {
       body.appendChild(el("span", "prod-val muted", "Pending"));
-      body.appendChild(el("span", "prod-note", !video && !study ? "Neither the video nor the case study is published yet" : !video ? "The case study is published, the video is not" : "The video is published, the case study is not"));
+      body.appendChild(el("span", "prod-note", audited && audited !== "verified" ? auditReason(entry)
+        : !video && !study ? "Neither the video nor the case study is published yet" : !video ? "The case study is published, the video is not" : "The video is published, the case study is not"));
     }
     li.appendChild(body);
     return li;
@@ -220,6 +253,23 @@
     h.appendChild(hAr);
     frag.appendChild(h);
 
+    var rec = entry.__audit;
+    if (rec) {
+      var sc = el("p", "prod-when prod-score");
+      var strong = el("b", null, rec.score + " of " + rec.of);
+      sc.appendChild(strong);
+      sc.appendChild(document.createTextNode(" from the independent audit" +
+        (rec.checked_at ? ", checked " + String(rec.checked_at).replace("T", " ").slice(0, 16) : "") + "." +
+        ((rec.pending && rec.pending.length) ? " Waiting on: " + rec.pending.map(function (k) { return String(k).replace(/_/g, " "); }).join(", ") + "." : "")));
+      var scAr = el("span", "prod-ar", "\u0645\u0631\u0627\u062c\u0639\u0629 \u0645\u0633\u062a\u0642\u0644\u0629: " + rec.score + " \u0645\u0646 " + rec.of);
+      scAr.setAttribute("dir", "rtl");
+      scAr.setAttribute("lang", "ar");
+      sc.appendChild(document.createTextNode(" "));
+      sc.appendChild(scAr);
+      frag.appendChild(sc);
+    } else {
+      frag.appendChild(el("p", "prod-when prod-score", "The independent audit file does not list this project, so no score is shown."));
+    }
     frag.appendChild(el("p", "prod-when",
       "Checked against the live deployment" + (entry.verified_at ? " on " + entry.verified_at.slice(0, 10) : "") +
       ". Every value links to the evidence behind it."));
@@ -499,11 +549,18 @@
     if (!box) return;
     var id = box.getAttribute("data-project") || "";
     if (!id) return;
-    fetch("/production.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (data) {
+    Promise.all([
+      fetch("/production.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+      fetch("/audit-scores.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ])
+      .then(function (both) {
+        var data = both[0], aj = both[1];
+        AUDIT = {};
+        var list = (aj && aj.projects) || [];
+        for (var i = 0; i < list.length; i++) if (list[i] && list[i].id) AUDIT[list[i].id] = list[i];
         var entry = (data.projects || {})[id];
         if (!entry || entry.verified !== true) return;
+        entry.__audit = AUDIT[id] || null;
         styled();
         render(box, entry);
         testsBadge(entry);

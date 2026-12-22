@@ -1,0 +1,596 @@
+{
+  "generated_at": "2026-12-22T18:06:00+02:00",
+  "source": "independent live audit, /api/status and /api/health of each app",
+  "totals": {
+    "done": 161,
+    "staged": 35,
+    "pending": 2,
+    "cells": 198
+  },
+  "projects": [
+    {
+      "id": "erp-sales-purchasing-accounting",
+      "name": "ERP",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "performance"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "waiting",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 226,
+      "coverage": "81.1%",
+      "demo": "https://erp-accounting-two.vercel.app",
+      "run": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "vat-invoicing-aging",
+      "name": "VAT invoicing",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "security",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "waiting",
+        "performance": "done",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 48,
+      "coverage": "91.0%",
+      "demo": "https://vat-invoicing.vercel.app",
+      "run": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50948094175",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "accounting-receivables-aging",
+      "name": "Receivables aging",
+      "score": 9,
+      "of": 9,
+      "pending": [],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 68,
+      "coverage": "83.4%",
+      "demo": "https://receivables-aging.vercel.app",
+      "run": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50948138404",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "d92c9449ebad6fa83a605bcfd88bc14c26ff3345"
+    },
+    {
+      "id": "backend-orders-bookings-api",
+      "name": "Orders and Bookings API",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "performance"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "waiting",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 145,
+      "coverage": "94.5%",
+      "demo": "https://django-orders-bookings-api.vercel.app",
+      "run": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/51029734691",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "aa78dba389dcdb203ee58660d4194279108e27ea"
+    },
+    {
+      "id": "data-olist-marketplace",
+      "name": "Olist dashboard",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "security"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "waiting",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 66,
+      "coverage": "81.0%",
+      "demo": "https://olist-marketplace-sales-dashboard.vercel.app",
+      "run": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/actions/runs/51061510377",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "9654ae388adac33151e65af8a58aedfd5bad20bc"
+    },
+    {
+      "id": "accounting-small-store",
+      "name": "Daftar",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "performance"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "waiting",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 63,
+      "coverage": "82.9%",
+      "demo": "https://daftar-murex-xi.vercel.app",
+      "run": "https://github.com/moamen-altanahy/daftar/actions/runs/50948143713",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "a6e3eebb7b2cd31e249a3835fc27f59b91cb3aff"
+    },
+    {
+      "id": "accounting-budget-variance",
+      "name": "NYC variance",
+      "score": 9,
+      "of": 9,
+      "pending": [],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 66,
+      "coverage": "83.0%",
+      "demo": "https://nyc-variance.vercel.app",
+      "run": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50948133762",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "f6a370bab5d0b46ba81d80eadd4f021417f5ec08"
+    },
+    {
+      "id": "accounting-hisabati-pro",
+      "name": "Hisabati Pro",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "seed_data"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "waiting",
+        "video_case_study": "done"
+      },
+      "tests": 80,
+      "coverage": "86.1%",
+      "demo": "https://hisabati-pro.vercel.app",
+      "run": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50948129790",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "868c4be9e9b62055428b6d96db6ea99920157204"
+    },
+    {
+      "id": "web-zaafaran",
+      "name": "Zaafaran",
+      "score": 9,
+      "of": 9,
+      "pending": [],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 65,
+      "coverage": "75.4%",
+      "demo": "https://zaafaran-restaurant.vercel.app",
+      "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50936895107",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "7c2c52bbb5caeada8c59c397f911c7a82a50c81f",
+      "note": "Read-only API: no write routes, so an audit log has nothing to record; security is headers plus rate limits, both read live."
+    },
+    {
+      "id": "web-lamsa-salon",
+      "name": "Lamsa salon",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "ci_staging"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 66,
+      "coverage": "70.5%",
+      "demo": "https://lamsa-salon-delta.vercel.app",
+      "run": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50771766610",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "673912307484c2b583598a69bc4a8c85e861e368"
+    },
+    {
+      "id": "web-sakana",
+      "name": "Sakana",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "security"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "waiting",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 86,
+      "coverage": "81.4%",
+      "demo": "https://sakana-search.vercel.app",
+      "run": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50771268606",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "d803831c8abfe46d8f9373922cecdebf665562c5"
+    },
+    {
+      "id": "web-lyaqati",
+      "name": "Lyaqati",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "ci_staging"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 50,
+      "coverage": "78.8%",
+      "demo": "https://lyaqati.vercel.app",
+      "run": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50771770117",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "1dd355701a805f3a59d426e6b0ceb5386cd8c1ac"
+    },
+    {
+      "id": "data-online-retail",
+      "name": "Online retail",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "security",
+        "performance"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "waiting",
+        "performance": "waiting",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 58,
+      "coverage": "75.7%",
+      "demo": "https://online-retail-sales-analysis-nine.vercel.app",
+      "run": "https://github.com/moamen-altanahy/online-retail-sales-analysis/actions/runs/51061502728",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "0832411de8f7fee93df356911b6a0b0e8d001b29"
+    },
+    {
+      "id": "data-branch-vs-target",
+      "name": "Branch vs target",
+      "score": 9,
+      "of": 9,
+      "pending": [],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 46,
+      "coverage": "74.9%",
+      "demo": "https://branch-sales-vs-target.vercel.app",
+      "run": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/51061973002",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "0f5df4f975b5b86f57e298735559a12e204c7fc5"
+    },
+    {
+      "id": "data-telco-churn",
+      "name": "Telco churn",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "security"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "waiting",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 61,
+      "coverage": "78.7%",
+      "demo": "https://telco-churn-prediction-gules.vercel.app",
+      "run": "https://github.com/moamen-altanahy/telco-churn-prediction/actions/runs/51049724406",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "bc2f179ccf5a10272549ade2df5a93d3004e53d1"
+    },
+    {
+      "id": "data-noor-sales-analysis",
+      "name": "Noor sales analysis",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 44,
+      "coverage": "79.5%",
+      "demo": "https://noor-sales-analysis.vercel.app",
+      "run": "https://github.com/moamen-altanahy/noor-sales-analysis/actions/runs/50749592215",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "data-coach-analyzer",
+      "name": "Coach Analyzer",
+      "score": 6,
+      "of": 9,
+      "pending": [
+        "database_api",
+        "monitoring",
+        "seed_data"
+      ],
+      "items": {
+        "database_api": "pending",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "waiting",
+        "video_case_study": "done"
+      },
+      "tests": 37,
+      "coverage": "97.2%",
+      "demo": "https://coach-analyzer.vercel.app",
+      "run": "https://github.com/moamen-altanahy/coach-analyzer-api/actions/runs/50741600541",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "ecom-bazaar-el-nil",
+      "name": "Bazaar El-Nil",
+      "score": 5,
+      "of": 9,
+      "pending": [
+        "security",
+        "performance",
+        "monitoring",
+        "docs"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "waiting",
+        "performance": "waiting",
+        "monitoring": "waiting",
+        "docs": "waiting",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 37,
+      "coverage": "81.8%",
+      "demo": "https://bazaar-el-nil.vercel.app",
+      "run": "https://github.com/moamen-altanahy/bazaar-el-nil/actions/runs/50751904529",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": "eb071a3e31f8"
+    },
+    {
+      "id": "ecom-pricing-study",
+      "name": "Pricing study",
+      "score": 5,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "security",
+        "performance",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "waiting",
+        "performance": "waiting",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 30,
+      "coverage": "81.4%",
+      "demo": "https://pricing-feasibility.vercel.app",
+      "run": "https://github.com/moamen-altanahy/pricing-feasibility/actions/runs/50751671186",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "ecom-orders-inventory",
+      "name": "Orders and Inventory",
+      "score": 4,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "security",
+        "performance",
+        "monitoring",
+        "seed_data"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "waiting",
+        "performance": "waiting",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "waiting",
+        "video_case_study": "done"
+      },
+      "tests": 37,
+      "coverage": "93.2%",
+      "demo": "https://multi-channel-orders-inventory.vercel.app",
+      "run": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/actions/runs/50747035213",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "ecom-dukkan",
+      "name": "Dukkan",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "performance",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "waiting",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 86,
+      "coverage": "82.5%",
+      "demo": "https://dukkan-tan.vercel.app",
+      "run": "https://github.com/moamen-altanahy/dukkan/actions/runs/50947808322",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    },
+    {
+      "id": "ecom-noor-store",
+      "name": "Noor Store",
+      "score": 6,
+      "of": 9,
+      "pending": [
+        "database_api",
+        "ci_staging",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "pending",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "waiting",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 44,
+      "coverage": "77.9%",
+      "demo": "https://moamenaltanahy.pythonanywhere.com",
+      "run": "https://github.com/moamen-altanahy/noor-store/actions/runs/50946718171",
+      "checked_at": "2026-12-22T17:47:00+02:00",
+      "deployed_commit": null
+    }
+  ]
+}
