@@ -109,6 +109,17 @@ total to the cent. The end-to-end suite asserts the exact expected figures (subt
 promise. This one queries the database and pings the cache on every call and answers 503 when either
 fails, and the public status page shows the same measurement next to the numbers the pipeline
 produced.</p>
+<h2>The analytics layer</h2>
+<p>A read-only analytics layer now sits on top of the same database, so the questions that used to need a
+spreadsheet export are answered inside the app. A data-quality report runs 30 checks, and each problem it
+finds carries a severity and an approved, audited fix. Dashboards cover sales, purchasing, profitability,
+inventory, customers and collections. ABC and RFM sit beside true margin, anomaly detection and late-payment
+analysis, and the forecasts (demand, stockout probability, expected collections, late-payment probability)
+are interpretable models, each scored against a baseline on a time-ordered split.</p>
+<p>What each metric means, where its numbers come from and what each model cannot do are written down in
+<code>docs/ANALYTICS.md</code> and served by the app at <code>GET /api/analytics/catalog</code>. The layer is
+read-only: it never writes to the books. Its routes have not been load-tested yet, so the p95 on this page is
+the health route.</p>
 <h2>Results, measured in CI</h2>
 <table>
 <thead>
@@ -181,6 +192,14 @@ so that a visitor can try to break it.</li>
 الترويسات (أُصلح ويغطيه اختبار)، والبيع الزائد عند تزاحم فواتير على آخر قطعة (قفل صف داخل نفس
 المعاملة، والاختبارات تُشعل التزاحم فعليًا)، وتقريب الخصم والضريبة بحيث يساوي مجموع السطور إجمالي
 الفاتورة بالقرش.</p>
+<p><strong>طبقة التحليلات.</strong> فوق نفس قاعدة البيانات طبقة تحليلات للقراءة فقط، فالأسئلة اللي كانت محتاجة تصدير
+لشيت بقت بتتجاوب جوّه النظام. تقرير جودة البيانات بيشغّل 30 فحصًا، وكل مشكلة بتظهر بدرجة خطورتها وبإصلاح معتمد
+ومسجّل. واللوحات بتغطي المبيعات والمشتريات والربحية والمخزون والعملاء والتحصيلات. وجنب هامش الربح الحقيقي وكشف
+الشذوذ وتحليل التأخر في السداد، فيه ABC وRFM، والتوقعات (الطلب، واحتمال نفاده من المخزون، والتحصيلات المتوقعة،
+واحتمال التأخر في السداد) موديلات قابلة للتفسير، وكل واحد منها مقاس مقابل خط أساس على تقسيم زمني.</p>
+<p>معنى كل مؤشر ومصدر أرقامه وحدود كل موديل مكتوبة في <code>docs/ANALYTICS.md</code>، والنظام بيقدّمها على
+<code>GET /api/analytics/catalog</code>. الطبقة للقراءة فقط ومش بتكتب في الدفاتر. ومسارات التحليلات لسه ما
+اتعملهاش اختبار حمل، فالـp95 اللي في الصفحة دي بتاع مسار الصحة.</p>
 <p><strong>أرقام مقاسة في خط الإنتاج.</strong> 55 اختبار وحدة وتكامل، و105 اختبار شامل ناجح، وتغطية 73.4% من
 التعليمات، وزمن استجابة p95 يساوي 33.5 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية
 بحجم 165,118 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
@@ -192,6 +211,6 @@ so that a visitor can try to break it.</li>
   <p class="back">Every figure on this page was produced by the pipeline run or by the live status endpoint, and both are linked above.</p>
   <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
 </footer>
-<script src="/case-live.js?v=2" data-project="erp-sales-purchasing-accounting"></script>
+<script src="/case-live.js?v=3" data-project="erp-sales-purchasing-accounting"></script>
 </body>
 </html>
