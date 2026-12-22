@@ -424,10 +424,10 @@
               if (!n) return;
               groups[pid].forEach(function (node) { node.textContent = n.total; });
             })
-            .catch(function () { /* the committed figure stays */ });
+            .catch(function () { groups[pid].forEach(function (node) { node.textContent = "not read"; }); });
         });
       })
-      .catch(function () { /* the committed figure stays */ });
+      .catch(function () { /* production.json did not answer: the markers keep their text */ });
   }
 
   // The homepage card summaries are rendered from projects.json with textContent, so a marker
@@ -475,7 +475,7 @@
         var t = CARD_TESTS[i];
         if (failed[t.id]) {
           var mf = v.match(t.re);
-          if (mf) { node.nodeValue = v.replace(t.re, mf[0] + " (not read from " + failed[t.id] + ")"); v = node.nodeValue; }
+          if (mf) { node.nodeValue = v.replace(t.re, "not read from " + failed[t.id] + mf[2]); v = node.nodeValue; }
           continue;
         }
         var rec = counts[t.id];

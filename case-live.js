@@ -28,6 +28,7 @@
       if (c && c.lines != null) v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, (Math.round(c.lines*100)/100) + "% line coverage");
       if (c && c.branches != null) v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, (Math.round(c.branches*100)/100) + "% branch coverage");
       if (l && l.p95Ms != null) v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 " + (Math.round(l.p95Ms*100)/100) + " ms");
+      if (l && l.p95Ms != null) v = v.replace(/\b\d+(?:\.\d+)?\s*ms p95\b/g, (Math.round(l.p95Ms*100)/100) + " ms p95");
       if (l && l.p95Ms != null) v = v.replace(/p95\s+\u064a\u0633\u0627\u0648\u064a\s+\d+(?:\.\d+)?\s*\u0645\u0644\u0644\u064a\s+\u062b\u0627\u0646\u064a\u0629/g, "p95 \u064a\u0633\u0627\u0648\u064a " + (Math.round(l.p95Ms*100)/100) + " \u0645\u0644\u0644\u064a \u062b\u0627\u0646\u064a\u0629");
       if (t && t.unit != null && t.integration != null) v = v.replace(/\b\d+(\s+\u0627\u062e\u062a\u0628\u0627\u0631\s+\u0648\u062d\u062f\u0629\s+\u0648\u062a\u0643\u0627\u0645\u0644)/g, (t.unit + t.integration) + "$1");
       if (t && t.e2e != null) v = v.replace(/\b\d+(\s+\u0627\u062e\u062a\u0628\u0627\u0631\s+\u0634\u0627\u0645\u0644)/g, t.e2e + "$1");
@@ -72,6 +73,7 @@
         v = v.replace(/\b\d+(?:\.\d+)?% line coverage\b/g, "line coverage not read from " + host);
         v = v.replace(/\b\d+(?:\.\d+)?% branch coverage\b/g, "branch coverage not read from " + host);
         v = v.replace(/\bp95\s+\d+(?:\.\d+)?\s*ms\b/g, "p95 not read from " + host);
+        v = v.replace(/\b\d+(?:\.\d+)?\s*ms p95\b/g, "p95 not read from " + host);
         v = v.replace(/p95\s+\u064a\u0633\u0627\u0648\u064a\s+\d+(?:\.\d+)?/g, "p95 \u063a\u064a\u0631 \u0645\u0642\u0631\u0648\u0621 \u0645\u0646 " + host);
         v = v.replace(/\b\d+(\s+\u0627\u062e\u062a\u0628\u0627\u0631\s+\u0648\u062d\u062f\u0629\s+\u0648\u062a\u0643\u0627\u0645\u0644)/g, "\u0627\u062e\u062a\u0628\u0627\u0631\s+\u0648\u062d\u062f\u0629\s+\u0648\u062a\u0643\u0627\u0645\u0644 \u063a\u064a\u0631 \u0645\u0642\u0631\u0648\u0621 \u0645\u0646 " + host);
         v = v.replace(/\b\d+(\s+\u0627\u062e\u062a\u0628\u0627\u0631\s+\u0634\u0627\u0645\u0644)/g, "\u0627\u062e\u062a\u0628\u0627\u0631 \u0634\u0627\u0645\u0644 \u063a\u064a\u0631 \u0645\u0642\u0631\u0648\u0621 \u0645\u0646 " + host);
