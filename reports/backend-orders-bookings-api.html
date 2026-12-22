@@ -22,7 +22,7 @@
 <p class="lead">A REST service for orders and bookings: accounts with roles, a fixed status flow, a notification on every change, and a request budget per user.<br><span dir="rtl">خدمة REST للطلبات والحجوزات: حسابات بأدوار، ومسار حالات ثابت، وإشعار مع كل تغيير، وحد لعدد الطلبات لكل مستخدم.</span></p>
 <div class="kpis">
 <div class="kpi"><div class="v">51 &rarr; 74</div><div class="l">tests, before and after</div></div>
-<div class="kpi"><div class="v">4</div><div class="l">axes: errors, security, scale, tests</div></div>
+<div class="kpi"><div class="v"><span dir="ltr" data-live-tests>not read</span></div><div class="l">axes: errors, security, scale, tests</div></div>
 <div class="kpi"><div class="v">live</div><div class="l"><a href="https://django-orders-bookings-api.vercel.app" rel="noopener">django-orders-bookings-api.vercel.app</a></div></div>
 </div>
 <h2>Error handling</h2><div class="axis"><p>A failure now says what went wrong and carries an id that points to the log line for it.</p><ul><li>Every response carries X-Request-ID; a 500 repeats it in the body.</li><li>An unhandled exception returns a fixed JSON body instead of leaking internals.</li><li>List filters are validated: a wrong status is a 400, not an empty list that reads as "no orders".</li></ul></div>
