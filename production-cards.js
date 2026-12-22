@@ -28,10 +28,16 @@
     st.id = "pcard-css"; st.textContent = CSS;
     document.head.appendChild(st);
   }
-  function build(entry, rec) {
+  function build(entry, rec, auditOk) {
     var box = document.createElement("div");
     box.className = "pcard";
 
+    if (!rec) {
+      var none = document.createElement("span");
+      none.className = "pcard-line pcard-why";
+      none.textContent = auditOk ? "no audit score for this project" : "score not read: audit-scores.json did not answer";
+      box.appendChild(none);
+    }
     if (rec) {
       var row = document.createElement("div");
       row.className = "pcard-dots";
@@ -108,6 +114,7 @@
     ]).then(function (both) {
       var projects = (both[0] && both[0].projects) || {};
       var audit = {};
+      var auditOk = !!(both[1] && both[1].projects);
       var list = (both[1] && both[1].projects) || [];
       for (var i = 0; i < list.length; i++) if (list[i] && list[i].id) audit[list[i].id] = list[i];
       var any = false;
@@ -133,7 +140,7 @@
         });
         if (!entry || entry.verified !== true) return;
         any = true;
-        card.appendChild(build(entry, audit[entry.__id] || null));
+        card.appendChild(build(entry, audit[entry.__id] || null, auditOk));
       });
       if (any) styled();
     }).catch(function () {});

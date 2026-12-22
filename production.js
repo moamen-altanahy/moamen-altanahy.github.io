@@ -142,6 +142,7 @@
   }
   function auditReason(entry) {
     var rec = entry && entry.__audit;
+    if (rec === undefined) return "the independent audit file did not answer, so no score and no item state is shown";
     if (!rec) return "the independent audit file does not list this project, so no score is shown";
     return "the independent audit is still waiting on this item";
   }
@@ -152,10 +153,9 @@
     var parts = (item.parts || [item.key]).map(function (k) {
       return { key: k, axis: axes[k] || null };
     });
-    var audited = entry && entry.__audit ? (auditState(entry, item.key) || "pending") : null;
-    var states = parts.map(function (p) { return stateOf(p.axis); });
-    var state = audited || (states.every(function (s) { return s === "verified"; }) ? "verified"
-      : states.every(function (s) { return s === "na"; }) ? "na" : "pending");
+    var hasAudit = !!(entry && entry.__audit !== undefined);
+    var audited = hasAudit ? (auditState(entry, item.key) || "pending") : null;
+    var state = hasAudit ? audited : "pending";
 
     var li = el("li", "is-" + state);
     li.setAttribute("data-axis", item.key);
@@ -169,8 +169,8 @@
     name.appendChild(ar);
     body.appendChild(name);
 
-    // Audited as waiting: the audit's word, and the reason, instead of the stored axes.
-    if (audited && audited !== "verified") {
+    // Not verified by the audit: its word, and the reason, instead of the stored axes.
+    if (!hasAudit || audited !== "verified") {
       body.appendChild(el("span", "prod-val muted", "Pending"));
       body.appendChild(el("span", "prod-note", auditReason(entry)));
       li.appendChild(body);
@@ -210,8 +210,9 @@
   function mediaRow(item, entry) {
     var video = entry && entry.video && entry.video.url;
     var study = entry && entry.case_study && entry.case_study.url;
-    var audited = entry && entry.__audit ? (auditState(entry, item.key) || "pending") : null;
-    var state = audited || (video && study ? "verified" : "pending");
+    var hasAudit = !!(entry && entry.__audit !== undefined);
+    var audited = hasAudit ? (auditState(entry, item.key) || "pending") : null;
+    var state = hasAudit ? audited : "pending";
     var li = el("li", "is-" + state);
     li.setAttribute("data-axis", item.key);
     li.appendChild(el("span", "prod-mark", state === "verified" ? "\u2713" : "\u00b7"));
@@ -236,7 +237,7 @@
       body.appendChild(a2);
     } else {
       body.appendChild(el("span", "prod-val muted", "Pending"));
-      body.appendChild(el("span", "prod-note", audited && audited !== "verified" ? auditReason(entry)
+      body.appendChild(el("span", "prod-note", !hasAudit || audited !== "verified" ? auditReason(entry)
         : !video && !study ? "Neither the video nor the case study is published yet" : !video ? "The case study is published, the video is not" : "The video is published, the case study is not"));
     }
     li.appendChild(body);
@@ -254,7 +255,9 @@
     frag.appendChild(h);
 
     var rec = entry.__audit;
-    if (rec) {
+    if (rec === undefined) {
+      frag.appendChild(el("p", "prod-when prod-score", "The independent audit file did not answer, so no score is shown."));
+    } else if (rec) {
       var sc = el("p", "prod-when prod-score");
       var strong = el("b", null, rec.score + " of " + rec.of);
       sc.appendChild(strong);
@@ -555,12 +558,15 @@
     ])
       .then(function (both) {
         var data = both[0], aj = both[1];
-        AUDIT = {};
-        var list = (aj && aj.projects) || [];
-        for (var i = 0; i < list.length; i++) if (list[i] && list[i].id) AUDIT[list[i].id] = list[i];
+        AUDIT = null;
+        var list = (aj && aj.projects) || null;
+        if (list) {
+          AUDIT = {};
+          for (var i = 0; i < list.length; i++) if (list[i] && list[i].id) AUDIT[list[i].id] = list[i];
+        }
         var entry = (data.projects || {})[id];
         if (!entry || entry.verified !== true) return;
-        entry.__audit = AUDIT[id] || null;
+        entry.__audit = AUDIT ? (AUDIT[id] || null) : undefined;
         styled();
         render(box, entry);
         testsBadge(entry);
