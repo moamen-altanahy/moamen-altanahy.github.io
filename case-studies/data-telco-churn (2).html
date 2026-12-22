@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Churn Analysis: Telco: a case study | Moamen Altanahy</title>
+<meta name="description" content="A churn analysis of 7,043 customers with a live retention-offer scenario: contacted customers, saved customers, cost, and net profit, with every scenario saved in a real database.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Customer Churn Analysis: Telco: a case study">
+<meta property="og:description" content="The rebuild of the ERP, what broke, what fixed it, and the numbers measured in the pipeline.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/data-telco-churn.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note p{margin:0 0 6px}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Customer Churn Analysis: Telco</h1>
+    <div class="links">
+      <a class="primary" href="https://telco-churn-prediction-gules.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://telco-churn-prediction-gules.vercel.app/status" rel="noopener">Status page</a>
+      <a href="https://github.com/moamen-altanahy/telco-churn-prediction" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/videos/data-telco-churn.mp4">Walkthrough video</a>
+      <a href="https://moamen-altanahy.github.io/reports/data-telco-churn.html">What changed, axis by axis</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+<p><strong>What it is.</strong> A churn analysis of the IBM Telco dataset with a working offer scenario: how many customers are likely to leave, and whether a retention offer pays for itself at a given cost and success rate.</p>
+<h2>The question</h2>
+<p>How many customers will leave, and does it pay to chase them? Most churn decks stop at a percentage. The decision needs the other half: what the offer costs, how many of the contacted customers it saves, and whether the difference is positive.</p>
+<h2>What it does</h2>
+<p>It shows the churn picture for 7,043 customers, then lets a visitor change three inputs: the cost of the offer, the share of contacted customers it saves, and the risk threshold above which a customer is contacted. The scenario is computed on the spot and shows contacted customers, saved customers, cost, saved revenue and net profit, and the visitor can save a named scenario. Saved scenarios are rows in PostgreSQL in the <code>campaign_scenarios</code> table, with the date and the inputs, so the page keeps a history instead of one number.</p>
+<h2>The data and the numbers it reports</h2>
+<p>1,869 of the 7,043 customers left, which is 26.5%. With the default inputs on the live page, an offer costing 20 per contact and saving 30% of the customers it reaches, at a threshold of 0.5, the app contacts 1,409 customers, saves 486 of them, and reports net profit of 51,487.26 with 57,727.26 of revenue preserved. The page also reports the best threshold for those inputs, 0.05.</p>
+<h2>What it deliberately does not do</h2>
+<p>It does not promise the model is right about any one customer, and it does not invent an accuracy figure: the score it reports is measured against the data it has. The rate limiter counts per warm instance, backups are the CI restore drill rather than a managed service, and cold starts are inside the measured p95.</p>
+<hr>
+<div class="ar-block" dir="rtl" lang="ar">
+<h2>النسخة العربية</h2>
+<p><strong>ما هو.</strong> تحليل تسرّب عملاء على بيانات IBM Telco، ومعه سيناريو عرض يعمل فعليًا: كم عميلًا يُتوقع رحيله، وهل يكسب العرض تكلفته عند تكلفة ونسبة نجاح معيّنة.</p>
+<p><strong>السؤال.</strong> كم عميلًا سيرحل، وهل يستحق الأمر ملاحقتهم؟ معظم العروض تتوقف عند نسبة مئوية. والقرار يحتاج النصف الآخر: كم يكلّف العرض، وكم عميلًا ينقذ من الذين تواصلت معهم، وهل الفرق موجب.</p>
+<p><strong>ما يفعله.</strong> يعرض صورة التسرّب لـ٧٬٠٤٣ عميلًا، ثم يترك للزائر ثلاثة مدخلات: تكلفة العرض، ونسبة من ينقذهم من المتواصَل معهم، وحدّ الخطر الذي فوقه يُتواصل مع العميل. والسيناريو يُحسب في اللحظة ويعرض المتواصَل معهم والمنقذين والتكلفة والإيراد المنقذ وصافي الربح، ويمكن حفظ سيناريو باسمه. والسيناريوهات المحفوظة صفوف في PostgreSQL في جدول campaign_scenarios بالتاريخ والمدخلات، فتحتفظ الصفحة بتاريخ لا برقم واحد.</p>
+<p><strong>البيانات والأرقام.</strong> رحل ١٬٨٦٩ من ٧٬٠٤٣ عميلًا، أي ٢٦٫٥٪. وبالمدخلات الافتراضية على الصفحة الحية، عرض بتكلفة ٢٠ لكل تواصل وينقذ ٣٠٪ ممن يصلهم، عند حدّ ٠٫٥، يتواصل التطبيق مع ١٬٤٠٩ عميلًا وينقذ ٤٨٦ منهم، ويبلّغ عن صافي ربح ٥١٬٤٨٧٫٢٦ مع إيراد محفوظ ٥٧٬٧٢٧٫٢٦. وتعرض الصفحة كذلك أفضل حدّ لهذه المدخلات: ٠٫٠٥.</p>
+<p><strong>ما لا يفعله بقصد.</strong> لا يزعم أن النموذج محقّ في عميل بعينه، ولا يخترع رقم دقة: النتيجة التي يبلّغ عنها مقاسة على البيانات التي لديه. وحدّ الطلبات لكل نسخة دافئة، والنسخ الاحتياطي اختبار استعادة في التكامل المستمر لا خدمة مُدارة، والإقلاع البارد داخل الـp95 المقاس.</p>
+</div>
+</article>
+</div>
+<footer class="note">
+  <p class="back">Every figure on this page was produced by the pipeline run or by the live status endpoint, and both are linked above.</p>
+  <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
+</footer>
+<script src="/case-live.js?v=2" data-project="data-telco-churn" defer></script>
+</body>
+</html>
