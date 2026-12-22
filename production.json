@@ -35,15 +35,13 @@
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
      "kind": "tests",
-     "source": "https://erp-accounting-two.vercel.app/api/status",
-     "value": "226 tests passing (69 unit, 40 integration, 117 end to end), 0 failing, from run 51033819695"
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "coverage": {
      "status": "verified",
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
      "kind": "coverage",
-     "source": "https://erp-accounting-two.vercel.app/api/status",
-     "value": "81.06% of lines and 54.5% of branches, from the same run"
+     "source": "https://erp-accounting-two.vercel.app/api/status"
     },
     "ci_cd": {
      "status": "verified",
