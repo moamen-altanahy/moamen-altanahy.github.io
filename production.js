@@ -269,10 +269,18 @@
   }
 
 
+  // The total and the split are one claim: a reader who sees "160 tests" should also see how
+  // they divide, because a suite that is half end to end proves something different.
   function fmtTests(t) {
     if (!t || t.total == null) return null;
-    return t.passed === t.total ? (t.passed + " tests, " + t.passed + " passing")
+    var head = t.passed === t.total ? (t.passed + " tests, " + t.passed + " passing")
       : (t.total + " tests, " + t.passed + " passing");
+    var parts = [];
+    if (t.unit != null) parts.push(t.unit + " unit");
+    if (t.integration != null && t.integration !== 0) parts.push(t.integration + " integration");
+    if (t.e2e != null) parts.push(t.e2e + " end to end");
+    if (parts.length < 2) return head;
+    return head + " (" + parts.join(", ") + ")";
   }
   function r2(n) { return Math.round(Number(n) * 100) / 100; }
   function fmtCov(c) {
