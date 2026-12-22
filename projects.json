@@ -509,6 +509,10 @@
    "links": {
     "repo": "https://github.com/moamen-altanahy/dukkan",
     "app": "https://dukkan-tan.vercel.app",
+    "loginNote": {
+     "en": "Sign in with the guest account: guest / Guest-2026-Dukkan (read-only: adding products, sales or stock is refused, and the shop resets to its starter catalogue)",
+     "ar": "بيانات الدخول: guest / Guest-2026-Dukkan (للقراءة فقط: إضافة منتجات أو مبيعات أو مخزون بترفض، والمحل بيرجع لكتالوج البداية)"
+    },
     "caseStudy": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html",
     "report": "https://moamen-altanahy.github.io/reports/ecom-dukkan.html"
    },
