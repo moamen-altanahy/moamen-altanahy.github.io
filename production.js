@@ -87,6 +87,10 @@
     if (kind === "coverage") return fmtCov(d.coverage);
     if (kind === "performance") return fmtPerf(d.load);
     if (kind === "drill") return fmtDrill(d);
+    if (kind === "run") {
+      if (!d.runId) return null;
+      return "Run " + d.runId + (d.commit ? " on commit " + String(d.commit).slice(0, 7) : "") + " is the one these figures come from";
+    }
     return null;
   }
   // Every number on the page comes from the project's own status file at load. A source that
