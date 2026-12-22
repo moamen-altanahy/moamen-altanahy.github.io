@@ -38,8 +38,8 @@
     "ar": "أعمار الديون وأولويات التحصيل"
    },
    "summary": {
-    "en": "Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.",
-    "ar": "فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا."
+    "en": "Who owes what and for how long: aging buckets per customer, outstanding balances, DSO, and a ranked list of who to call first. It runs on 54,011 orders from a real 2018 marketplace register in Postgres, 1,233 of them still open, and the 97.72% collection rate it reports is computed from those rows, not typed into the page.",
+    "ar": "مين مديون بكام ومن إمتى: أعمار الديون لكل عميل، والأرصدة المستحقة، ومدة التحصيل، وقائمة مرتبة بمين تكلمه الأول. شغال على ٥٤٬٠١١ طلب من سجل سوق حقيقي لسنة ٢٠١٨ على Postgres، منهم ١٬٢٣٣ لسه مفتوحين، ونسبة التحصيل ٩٧٫٧٢٪ محسوبة من الصفوف دي مش مكتوبة في الصفحة."
    },
    "stack": [
     "Python",
@@ -63,8 +63,8 @@
     "ar": "واجهة برمجية للطلبات والحجوزات"
    },
    "summary": {
-    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and the test suite covers login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.",
-    "ar": "واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، واختبارات تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة."
+    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 129 tests across unit, integration and end-to-end against a real Postgres.",
+    "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها ١٢٩ اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
    },
    "stack": [
     "Python",
@@ -90,8 +90,8 @@
     "ar": "لوحة مبيعات سوق Olist الإلكتروني"
    },
    "summary": {
-    "en": "A sales dashboard built on 97,910 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site's database.",
-    "ar": "لوحة مبيعات مبنية على 97,910 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع."
+    "en": "A sales dashboard on 98,207 real Olist orders from the public Brazilian marketplace dataset: revenue, states, late deliveries and payments, with filters that recompute every figure rather than hiding rows. 74 categories, 27 states and 20 months come from Postgres, and a visitor can leave a note on a state that is saved to the site's own database.",
+    "ar": "لوحة مبيعات على ٩٨٬٢٠٧ طلب حقيقي من داتا Olist البرازيلية العامة: الإيراد، والولايات، والتوصيل المتأخر، والمدفوعات، بفلاتر بتعيد حساب كل رقم مش بتخفي صفوف. ٧٤ تصنيف و٢٧ ولاية و٢٠ شهر جايين من Postgres، والزائر يقدر يكتب ملاحظة على ولاية وتتحفظ في قاعدة بيانات الموقع نفسه."
    },
    "stack": [
     "Python",
@@ -114,8 +114,8 @@
     "ar": "نظام محاسبة لمحل صغير"
    },
    "summary": {
-    "en": "Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.",
-    "ar": "قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ."
+    "en": "Double-entry bookkeeping for a small shop: every journal entry is checked for balance before it posts, then the trial balance, income statement and balance sheet are computed for any date you choose. It runs on 21,866 invoices from a real 2017 order register in Postgres, and its API answers with the first five rows so the books can be checked against the data they came from.",
+    "ar": "دفتر مزدوج لمحل صغير: كل قيد بيتفحص إنه متوازن قبل ما يتسجل، وبعدها ميزان المراجعة وقائمة الدخل والميزانية العمومية لأي تاريخ تختاره. شغال على ٢١٬٨٦٦ فاتورة من سجل طلبات حقيقي لسنة ٢٠١٧ على Postgres، والـAPI بيرجّع أول خمس صفوف عشان تراجع الدفاتر على نفس الداتا اللي جت منها."
    },
    "stack": [
     "Python",
@@ -139,8 +139,8 @@
     "ar": "الموازنة مقابل الفعلي: تحليل الانحرافات"
    },
    "summary": {
-    "en": "Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.",
-    "ar": "ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية."
+    "en": "Six months of budget against actuals, line by line: favorable and unfavorable variances, materiality flags, and the largest adverse items ranked so the first thing you read is where the money went wrong. It runs on 321 budget lines across nine fiscal years in Postgres and reports a 2.83% variance from its own API.",
+    "ar": "ستة شهور من الموازنة مقابل الفعلي، بند بند: فروق موجبة وسالبة، وعلامات للأهمية النسبية، وأكبر البنود المعاكسة مرتبة عشان أول حاجة تقراها تكون فين الفلوس اختلفت. شغال على ٣٢١ بند موازنة على تسع سنوات مالية في Postgres، والـAPI بتاعه بيرجّع فرق ٢٫٨٣٪."
    },
    "stack": [
     "Python",
@@ -164,8 +164,8 @@
     "ar": "حسابي برو للمحاسبة"
    },
    "summary": {
-    "en": "Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.",
-    "ar": "لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية."
+    "en": "An Arabic accounting dashboard: sales and purchase invoices, 14% VAT computed per line, partial payments against a running balance, overdue alerts, a ledger, and the financial reports that follow from them. It is a browser app with no build step, and its starter dataset loads on demand, so a new account opens on a real set of books instead of an empty screen.",
+    "ar": "لوحة محاسبة عربية: فواتير بيع وشراء، ضريبة ١٤٪ محسوبة على كل سطر، مدفوعات جزئية بتراقب الرصيد، تنبيهات للمتأخر، دفتر أستاذ، والتقارير المالية اللي بتطلع منهم. تطبيق في المتصفح من غير خطوة بناء، وداتا البداية بتتحمل عند الطلب، عشان الحساب الجديد يفتح على دفاتر حقيقية مش على شاشة فاضية."
    },
    "stack": [
     "HTML",
@@ -193,8 +193,8 @@
     "ar": "مطعم زعفران: المنيو وسلة الطلب"
    },
    "summary": {
-    "en": "Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.",
-    "ar": "منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ."
+    "en": "A restaurant menu with a cart that totals as you add, opening hours that block ordering when the kitchen is closed, and an order message ready to copy. 27 dishes come from Postgres through its API, so the menu is data the page reads, not text baked into it, and a price change is a row, not a deploy.",
+    "ar": "منيو مطعم بعربة بتحسب الإجمالي أول ما تضيف، ومواعيد عمل بتمنع الطلب لما المطبخ يكون مقفول، ورسالة طلب جاهزة للنسخ. ٢٧ طبق جايين من Postgres عن طريق الـAPI، فالمنيو داتا الصفحة بتقراها مش نص مدفون فيها، وتغيير السعر صف في الجدول مش نشر جديد."
    },
    "stack": [
     "HTML",
@@ -218,8 +218,8 @@
     "ar": "كوافير لمسة: حجز المواعيد"
    },
    "summary": {
-    "en": "Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.",
-    "ar": "مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها."
+    "en": "Booking slots generated from each stylist's working hours and each service's length, with double-booking prevention and a page to edit or cancel a booking. 10 services and 3 stylists are served from Postgres, and the slot logic runs against those records, so a change to working hours moves the slots with it.",
+    "ar": "مواعيد بتتولد من ساعات عمل كل كوافير وطول كل خدمة، مع منع الحجز المكرر وصفحة لتعديل الحجز أو إلغائه. ١٠ خدمات و٣ كوافير بيتخدموا من Postgres، ومنطق المواعيد بيشتغل على السجلات دي، فتغيير ساعات العمل بيحرك المواعيد معاه."
    },
    "stack": [
     "HTML",
@@ -243,8 +243,8 @@
     "ar": "سكنى: بحث ومقارنة العقارات"
    },
    "summary": {
-    "en": "Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.",
-    "ar": "عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات."
+    "en": "Property search with combined filters, sorting, favourites and a side-by-side comparison of up to three listings. 910 short-stay listings built from a 24,553-row public dataset are served from Postgres twelve at a time, so the filters page through real inventory instead of a fixed set of rows.",
+    "ar": "بحث عن عقارات بفلاتر مجتمعة، وترتيب، ومفضلة، ومقارنة جنب لجنب لحد ثلاثة إعلانات. ٩١٠ إعلان إقامة قصيرة مبنيين من داتا عامة بـ٢٤٬٥٥٣ صف بيتخدموا من Postgres، اتناشر في الصفحة، فالفلاتر بتتصفح مخزون حقيقي مش مجموعة صفوف ثابتة."
    },
    "stack": [
     "HTML",
@@ -268,8 +268,8 @@
     "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
    },
    "summary": {
-    "en": "Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.",
-    "ar": "صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن."
+    "en": "An Arabic right-to-left landing page with a working calorie calculator, a monthly and yearly pricing toggle, an FAQ and light and dark modes. 876 exercises, 17 muscles and 12 equipment types come from Postgres, and the calculator works from those records rather than a hard-coded list.",
+    "ar": "صفحة هبوط عربية من اليمين للشمال، فيها حاسبة سعرات شغالة، وتبديل بين السعر الشهري والسنوي، وأسئلة متكررة، ووضع فاتح وداكن. ٨٧٦ تمرين و١٧ عضلة و١٢ نوع معدات جايين من Postgres، والحاسبة بتشتغل على السجلات دي مش على قائمة مدفونة في الكود."
    },
    "stack": [
     "HTML",
@@ -293,8 +293,8 @@
     "ar": "تحليل مبيعات التجارة الإلكترونية: Online Retail II"
    },
    "summary": {
-    "en": "Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most; the live app lets a visitor write a note on any month, saved in the site's database.",
-    "ar": "تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم، مع تطبيق حيّ يتيح للزائر كتابة ملاحظة على أي شهر تُحفظ في قاعدة بيانات الموقع."
+    "en": "Two years of public transaction data cleaned and turned into answers: what sells, where, who comes back, and which customers matter most. 5,853 customer rows over 25 months are served from Postgres, and a note a visitor leaves on any month is stored in the site's database and comes back on the next visit.",
+    "ar": "سنتين من داتا معاملات عامة متنضفة ومتحولة لإجابات: إيه اللي بيتباع، وفين، ومين بيرجع، ومين أهم عميل. ٥٬٨٥٣ صف عميل على ٢٥ شهر بيتخدموا من Postgres، وأي ملاحظة يكتبها الزائر على شهر بتتحفظ في قاعدة بيانات الموقع وترجع تاني في الزيارة اللي بعدها."
    },
    "stack": [
     "Python",
@@ -319,8 +319,8 @@
     "ar": "مبيعات الفروع مقابل المستهدف: مراجعة شهرية"
    },
    "summary": {
-    "en": "One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook; a visitor can pin a branch target and it is stored in the site's database and applied to the branch table.",
-    "ar": "مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية، ويتيح للزائر تثبيت هدف لفرع يُحفظ في قاعدة بيانات الموقع ويُطبَّق على جدول الفروع."
+    "en": "A monthly review of which branch is under target and which category is dragging it down, computed across 1,115 branches and served from Postgres. A visitor can pin a branch target, it is stored in the database and applied to the branch table on the spot, so the review is something you change rather than something you read.",
+    "ar": "مراجعة شهرية لمين تحت المستهدف من الفروع وإيه التصنيف اللي بيشده لتحت، محسوبة على ١٬١١٥ فرع ومتخدّمة من Postgres. الزائر يقدر يثبّت مستهدف لفرع، فيتحفظ في قاعدة البيانات ويتطبق على جدول الفروع في نفس اللحظة، فالمراجعة حاجة تغيرها مش حاجة تقراها."
    },
    "stack": [
     "Python",
@@ -344,8 +344,8 @@
     "ar": "تحليل فقدان العملاء: شركة اتصالات"
    },
    "summary": {
-    "en": "Churn classifier on IBM's public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns.",
-    "ar": "نموذج تصنيف لفقدان العملاء على مجموعة بيانات IBM العامة (Telco)، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة."
+    "en": "A churn classifier on IBM's public Telco dataset with a leakage audit, a baseline to beat, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns. 7,043 customers scored by the exported model are in Postgres, and the summary endpoint answers with 3 contract types, 5 tenure bands and 10 churn drivers.",
+    "ar": "مصنّف تسرّب عملاء على داتا IBM Telco العامة، مع مراجعة تسريب، وخط أساسي لازم تتغلب عليه، ومقارنة موديلات، وحد قرار مبني على التكلفة، وحاسبة سيناريوهات محفوظة لحملات الاحتفاظ. ٧٬٠٤٣ عميل متقيّمين بالموديل المصدّر موجودين في Postgres، ونقطة الملخص بترجّع ٣ أنواع عقود و٥ فئات مدة و١٠ أسباب للتسرّب."
    },
    "stack": [
     "Python",
@@ -369,8 +369,8 @@
     "ar": "تحليل بيانات مبيعات متجر نور"
    },
    "summary": {
-    "en": "Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard; the live app also lets a visitor note why a month moved, saved in the site's database.",
-    "ar": "تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة، مع تطبيق حيّ يتيح للزائر تدوين سبب تحرك أي شهر في قاعدة بيانات الموقع."
+    "en": "A year of store orders cleaned and turned into KPIs, charts and recommendations, delivered three ways: a written report, an Excel workbook and a dashboard. 2,388 real order lines are in Postgres, the analysis endpoint answers with 12 months, 11 cities and 25 products, and a visitor can note why a month moved.",
+    "ar": "سنة من طلبات متجر متنضفة ومتحولة لمؤشرات ورسوم وتوصيات، بتتسلّم بتلات طرق: تقرير مكتوب، وملف Excel، ولوحة. ٢٬٣٨٨ سطر طلب حقيقي في Postgres، ونقطة التحليل بترجّع ١٢ شهر و١١ مدينة و٢٥ منتج، والزائر يقدر يكتب سبب حركة أي شهر."
    },
    "stack": [
     "Python",
@@ -394,8 +394,8 @@
     "ar": "Coach Analyzer: مدربو الدوري الإنجليزي"
    },
    "summary": {
-    "en": "Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.",
-    "ar": "مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية."
+    "en": "Premier League managers and their stints, scraped from a public source, stored in SQLite and analysed with pandas: 521 stints across 306 coaches and 51 clubs, served by an Express API with charts, 25 coaches to a page, so a reader can compare tenures on the numbers rather than on reputation.",
+    "ar": "مدربو الدوري الإنجليزي وفتراتهم، مسحوبة من مصدر عام ومخزّنة في SQLite ومحللة بـpandas: ٥٢١ فترة لـ٣٠٦ مدرب على ٥١ نادي، بتتخدم من Express API مع رسوم، ٢٥ مدرب في الصفحة، عشان القارئ يقارن الفترات بالأرقام مش بالسمعة."
    },
    "stack": [
     "Python",
@@ -423,8 +423,8 @@
     "ar": "بازار النيل: متجر إلكتروني مصغر"
    },
    "summary": {
-    "en": "Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.",
-    "ar": "رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه."
+    "en": "The full purchase journey: a catalog with variants and stock, a saved cart, discount codes, shipping zones, checkout and order tracking. 31 products, 5 categories and 5 delivery zones are served from Postgres, and stock is checked against those records at checkout, so an order cannot sell what the shelf does not have.",
+    "ar": "رحلة شراء كاملة: كتالوج بمتغيرات ومخزون، وعربة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه. ٣١ منتج و٥ تصنيفات و٥ مناطق شحن بيتخدموا من Postgres، والمخزون بيتفحص على السجلات دي وقت الطلب، فالطلب مش بيبيع حاجة مش موجودة على الرف."
    },
    "stack": [
     "HTML",
@@ -448,8 +448,8 @@
     "ar": "دراسة تسعير وجدوى منتج"
    },
    "summary": {
-    "en": "Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.",
-    "ar": "هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة."
+    "en": "Contribution per unit and break-even at different prices, from listed seller prices and stated cost assumptions. Six products come back from the API with cost, price and break-even volume, computed from a 1,920-row CMO price series across 16 commodities, so the number a reader sees is the one the arithmetic gives.",
+    "ar": "مساهمة الوحدة ونقطة التعادل على أسعار مختلفة، من أسعار معلنة للم sellers وافتراضات تكلفة مكتوبة. ستة منتجات بترجع من الـAPI بتكلفة وسعر وحجم تعادل، محسوبين من سلسلة أسعار CMO بـ١٬٩٢٠ صف على ١٦ سلعة، فالرقم اللي القارئ بيشوفه هو اللي الحساب بيطلعه."
    },
    "stack": [
     "Python",
@@ -473,8 +473,8 @@
     "ar": "الطلبات والمخزون متعدد القنوات"
    },
    "summary": {
-    "en": "Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.",
-    "ar": "دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC."
+    "en": "Order lifecycle from creation to return, with protection against posting the same stock movement twice, weekly reports and ABC classification. 60 orders from a real public retail dataset are served from Postgres, and the stock ledger stays balanced as orders move through the flow.",
+    "ar": "دورة حياة الطلب من الإنشاء للمرتجع، مع حماية من تسجيل حركة مخزون مرتين، وتقارير أسبوعية، وتصنيف ABC. ٦٠ طلب من داتا تجزئة عامة حقيقية بيتخدموا من Postgres، ودفتر المخزون بيفضل متوازن والطلبات بتتحرك في المسار."
    },
    "stack": [
     "Node.js",
@@ -498,8 +498,8 @@
     "ar": "دكان: نظام إدارة متجر صغير"
    },
    "summary": {
-    "en": "Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.",
-    "ar": "تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV."
+    "en": "An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout validates stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries. A starter catalogue loads per shop and the empty-shop state is the default, so a new shop opens on real books rather than a blank page.",
+    "ar": "تطبيق متجر عربي من اليمين للشمال، ووراه دفتر مزدوج: الكاشير بيتأكد من المخزون قبل ما يبيع، والمرتجعات بترجع في الدفاتر، والتقارير وتصدير CSV بيطلعوا من نفس القيود. كتالوج بداية بيتحمل لكل محل وحالة المحل الفاضي هي الافتراضية، فالمحل الجديد بيفتح على دفاتر حقيقية مش على صفحة فاضية."
    },
    "stack": [
     "Python",
@@ -527,8 +527,8 @@
     "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
    },
    "summary": {
-    "en": "Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.",
-    "ar": "متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات."
+    "en": "An Arabic store with cart and checkout where every order becomes an invoice and a revenue entry and moves stock, plus a KPI dashboard built from those entries. A starter store, products and chart of accounts load on demand, so the accounting is real from the first order rather than bolted on afterwards.",
+    "ar": "متجر عربي بعربة وإتمام طلب، وكل طلب بيتحول لفاتورة وقيد إيراد وبيحرك المخزون، ولوحة مؤشرات مبنية على القيود دي. متجر بداية ومنتجات ودليل حسابات بيتحملوا عند الطلب، فالمحاسبة حقيقية من أول طلب مش مركّبة بعد كده."
    },
    "stack": [
     "Python",
