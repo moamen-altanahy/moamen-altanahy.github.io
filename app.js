@@ -19,7 +19,7 @@
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
       archive_h:"The other projects",archive_note:"Eighteen more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",frontend:"Frontend",data:"Data analysis",backend:"Backend",erp:"ERP",
-      live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",docs:"API docs",case:"Case study",repo:"Code",
+      live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Analytics",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"",
       src_public:"public dataset",src_own:"",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
@@ -42,7 +42,7 @@
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"ثمانية عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",frontend:"الواجهة الأمامية",data:"تحليل البيانات",backend:"تطوير الخلفية",erp:"أنظمة ERP",
-      live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
+      live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"التحليلات",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
@@ -80,6 +80,7 @@
       var cs=L.caseStudy||(prod[p.id]&&prod[p.id].case_study&&prod[p.id].case_study.url);
       if(cs)acts.appendChild(link(cs,"",T[lang].case));
       if(L.repo)acts.appendChild(link(L.repo,"",T[lang].repo));
+      if(L.analytics)acts.appendChild(link(L.analytics,"",T[lang].analytics));
       if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
       if(acts.children.length)c.appendChild(acts);
       if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.className="login";c.appendChild(nt);}
