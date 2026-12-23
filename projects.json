@@ -64,8 +64,8 @@
     "ar": "واجهة برمجية للطلبات والحجوزات"
    },
    "summary": {
-    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs unit, integration and end-to-end checks against a real Postgres; the current count is on the app's status page: https://django-orders-bookings-api.vercel.app/status",
-    "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها اختبارات وحدة وتكامل وشامل على Postgres حقيقي، والعدد الحالي على صفحة الحالة: https://django-orders-bookings-api.vercel.app/status"
+    "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 145 tests across unit, integration and end-to-end against a real Postgres.",
+    "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها ١٤٥ اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
    },
    "stack": [
     "Python",
@@ -540,7 +540,11 @@
     "app": "https://moamenaltanahy.pythonanywhere.com",
     "repo": "https://github.com/moamen-altanahy/noor-store",
     "caseStudy": "https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html",
-    "report": "https://moamen-altanahy.github.io/reports/data-noor-store.html"
+    "report": "https://moamen-altanahy.github.io/reports/data-noor-store.html",
+    "loginNote": {
+     "en": "Sign-in required: the app opens at its login page, so there is no open demo.",
+     "ar": "الدخول بحساب: التطبيق بيفتح على صفحة تسجيل الدخول، فمفيش نسخة تجريبية مفتوحة."
+    }
    },
    "data": "own",
    "flagship": false
