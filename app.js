@@ -106,6 +106,6 @@
   });
   apply();
   var loadProd=fetch("production.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{projects:{}};}).then(function(j){prod=(j&&j.projects)||{};}).catch(function(){prod={};});
-  fetch("projects.json?v=33",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
+  fetch("projects.json?v=34",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
     .catch(function(){/* keep the static HTML list in place */});
 })();
