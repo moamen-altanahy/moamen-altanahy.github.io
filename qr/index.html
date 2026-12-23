@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efec">
+  <meta name="description" content="أنشئ رمز QR لموقعك وحمّله كصورة PNG عالية الدقة. Create and download a high-resolution QR code for your website.">
+  <title>رمز QR لموقعك | Your website QR code</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #251f21;
+      --secondary: #585254;
+      --teal: #176b5d;
+      --teal-dark: #105448;
+      --line: #ded8d5;
+      --ground: #f4efec;
+      --surface: #ffffff;
+      --error: #a32727;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--ground); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      color: var(--ink);
+      background: var(--ground);
+      font-family: Tahoma, Arial, system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    .qr-page {
+      width: min(100%, 560px);
+      margin: 0 auto;
+    }
+    .qr-card {
+      padding: 24px 20px;
+      background: var(--surface);
+      border: 1px solid rgba(37, 31, 33, 0.06);
+      border-radius: 22px;
+      box-shadow: 0 10px 34px rgba(37, 31, 33, 0.08);
+    }
+    .qr-kicker {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 7vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .qr-lede {
+      margin: 10px 0 0;
+      color: var(--secondary);
+      font-size: 15px;
+    }
+    .qr-lede-en {
+      margin: 3px 0 0;
+      color: var(--secondary);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .qr-form { margin-top: 24px; }
+    .qr-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .qr-input {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid #aaa3a0;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 16px;
+      text-align: left;
+    }
+    .qr-input:focus-visible,
+    .qr-button:focus-visible {
+      outline: 3px solid rgba(23, 107, 93, 0.28);
+      outline-offset: 3px;
+    }
+    .qr-hint {
+      margin: 7px 0 0;
+      color: var(--secondary);
+      font-size: 13px;
+    }
+    .qr-button {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 18px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--teal);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .qr-button:hover { background: var(--teal-dark); }
+    .qr-button:disabled { cursor: wait; opacity: 0.72; }
+    .qr-button-en {
+      display: block;
+      margin-top: 1px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .qr-privacy {
+      margin: 16px 0 0;
+      padding: 11px 12px;
+      border-inline-start: 3px solid var(--teal);
+      border-radius: 4px;
+      color: var(--secondary);
+      background: #f5f8f7;
+      font-size: 13px;
+    }
+    .qr-privacy-en {
+      display: block;
+      margin-top: 3px;
+      direction: ltr;
+      text-align: left;
+    }
+    .qr-status {
+      min-height: 24px;
+      margin: 13px 0 0;
+      color: var(--error);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .qr-result {
+      margin-top: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .qr-ready {
+      margin: 0 0 12px;
+      color: var(--teal-dark);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .qr-preview {
+      display: block;
+      width: min(100%, 360px);
+      height: auto;
+      margin: 0 auto;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      image-rendering: pixelated;
+    }
+    .qr-target-label {
+      margin: 12px 0 4px;
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .qr-target {
+      margin: 0;
+      color: var(--ink);
+      direction: ltr;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      text-align: center;
+    }
+    .qr-file-note {
+      margin: 8px 0 0;
+      color: var(--secondary);
+      font-size: 12px;
+    }
+    .qr-footer {
+      margin: 16px 2px 0;
+      color: var(--secondary);
+      font-size: 12px;
+      text-align: center;
+    }
+    @media (min-width: 600px) {
+      body { display: grid; place-items: center; padding: 32px 20px; }
+      .qr-card { padding: 34px 36px; border-radius: 24px; }
+      .qr-form { margin-top: 28px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .qr-button { transition: background-color 140ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <main class="qr-page">
+    <section class="qr-card" aria-labelledby="page-title">
+      <p class="qr-kicker">رمز QR لموقعك <span lang="en" dir="ltr">· Your QR code</span></p>
+      <h1 id="page-title">أنشئ رمز QR لموقعك</h1>
+      <p class="qr-lede">اكتب رابط الموقع، ثم حمّل صورة الرمز مباشرة.</p>
+      <p class="qr-lede-en" lang="en" dir="ltr">Enter your website link and download the QR image.</p>
+
+      <form class="qr-form" id="qr-form" novalidate>
+        <label class="qr-label" for="destination">رابط الموقع <span lang="en" dir="ltr">/ Website URL</span></label>
+        <input class="qr-input" id="destination" name="destination" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" required aria-describedby="url-hint">
+        <p class="qr-hint" id="url-hint">أدخل الرابط كاملًا، بما فيه <span dir="ltr">https://</span>.</p>
+        <button class="qr-button" id="generate-button" type="submit">
+          أنشئ رمز QR وحمّله
+          <span class="qr-button-en" lang="en" dir="ltr">Generate and download PNG</span>
+        </button>
+      </form>
+
+      <p class="qr-privacy">
+        الرابط لا يُرسل لأي جهة. إنشاء الرمز يتم داخل هذا المتصفح فقط.
+        <span class="qr-privacy-en" lang="en">Your link is not sent anywhere. The QR is created in this browser only.</span>
+      </p>
+      <p class="qr-status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="qr-result" id="result" aria-live="polite" hidden>
+        <p class="qr-ready">تم إنشاء الرمز <span lang="en" dir="ltr">· QR ready</span></p>
+        <img class="qr-preview" id="qr-preview" alt="رمز QR الذي أنشأته / Generated QR code">
+        <p class="qr-target-label">الرابط المشفّر داخل الرمز <span lang="en" dir="ltr">/ Link encoded in the QR</span></p>
+        <p class="qr-target" id="target"></p>
+        <p class="qr-file-note">صورة PNG عالية الدقة جاهزة <span lang="en" dir="ltr">· High-resolution PNG ready</span></p>
+      </section>
+
+      <p class="qr-footer">لا نحفظ الروابط أو نرسلها إلى خادم.</p>
+    </section>
+  </main>
+
+  <!-- qrcode-generator 1.4.4, MIT; the bundled qrcode.js retains its copyright and license header. -->
+  <script src="./qrcode.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById('qr-form');
+      const input = document.getElementById('destination');
+      const button = document.getElementById('generate-button');
+      const status = document.getElementById('status');
+      const result = document.getElementById('result');
+      const preview = document.getElementById('qr-preview');
+      const target = document.getElementById('target');
+      const pixelsPerModule = 16;
+      const quietZoneModules = 4;
+
+      function showError(message) {
+        status.textContent = message;
+        result.hidden = true;
+      }
+
+      function normalizeUrl(raw) {
+        let parsed;
+        try {
+          parsed = new URL(raw.trim());
+        } catch (_) {
+          throw new Error('أدخل رابطًا كاملًا وصحيحًا يبدأ بـ https:// أو http://. / Enter a complete link beginning with https:// or http://.');
+        }
+        if ((parsed.protocol !== 'https:' && parsed.protocol !== 'http:') || !parsed.hostname) {
+          throw new Error('استخدم رابط موقع يبدأ بـ https:// أو http://. / Use a website link starting with https:// or http://.');
+        }
+        if (parsed.username || parsed.password) {
+          throw new Error('احذف اسم المستخدم وكلمة المرور من الرابط. / Remove any username and password from the link.');
+        }
+        return parsed.href;
+      }
+
+      function buildPngDataUrl(url) {
+        if (typeof window.qrcode !== 'function') {
+          throw new Error('تعذّر تحميل أداة إنشاء الرمز. أعد تحميل الصفحة. / QR generator did not load. Reload the page.');
+        }
+        const qr = window.qrcode(0, 'M');
+        qr.addData(url, 'Byte');
+        qr.make();
+
+        const moduleCount = qr.getModuleCount();
+        const totalModules = moduleCount + quietZoneModules * 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = totalModules * pixelsPerModule;
+        canvas.height = totalModules * pixelsPerModule;
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) throw new Error('تعذّر إنشاء الصورة. / Could not create the image.');
+
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = '#000000';
+        for (let row = 0; row < moduleCount; row += 1) {
+          for (let col = 0; col < moduleCount; col += 1) {
+            if (qr.isDark(row, col)) {
+              context.fillRect(
+                (col + quietZoneModules) * pixelsPerModule,
+                (row + quietZoneModules) * pixelsPerModule,
+                pixelsPerModule,
+                pixelsPerModule
+              );
+            }
+          }
+        }
+        return { dataUrl: canvas.toDataURL('image/png'), width: canvas.width };
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        status.textContent = '';
+        result.hidden = true;
+
+        let url;
+        try {
+          url = normalizeUrl(input.value);
+          button.disabled = true;
+          const output = buildPngDataUrl(url);
+          preview.src = output.dataUrl;
+          target.textContent = url;
+          result.hidden = false;
+
+          const download = document.createElement('a');
+          download.href = output.dataUrl;
+          download.download = 'qr-code.png';
+          download.style.display = 'none';
+          document.body.appendChild(download);
+          download.click();
+          download.remove();
+          status.textContent = `تم إنشاء صورة PNG عالية الدقة بحجم ${output.width} × ${output.width} بكسل. / High-resolution ${output.width} × ${output.width} px PNG created.`;
+        } catch (error) {
+          const message = typeof error?.message === 'string' ? error.message : '';
+          if (message.includes('Data too long') || message.includes('code length overflow')) {
+            showError('الرابط طويل جدًا لرمز QR. استخدم رابطًا أقصر. / This link is too long for a QR code. Use a shorter link.');
+          } else if (message.includes('تعذّر') || message.includes('أدخل') || message.includes('استخدم') || message.includes('احذف')) {
+            showError(message);
+          } else {
+            showError('تعذّر إنشاء الرمز. تأكد من الرابط أو جرّب رابطًا أقصر. / Could not create the QR. Check the link or try a shorter one.');
+          }
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
