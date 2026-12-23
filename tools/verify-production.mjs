@@ -4,7 +4,7 @@
    Exit 1 on any problem. Nothing in the file is trusted until this passes. */
 
 import { readFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -176,6 +176,33 @@ for (const [id, entry] of Object.entries(doc.projects)) {
   const html = await readFile(file, "utf8");
   if (!/href="https:\/\/moamen-altanahy\.github\.io\/"/.test(html)) fail(id, "the case study page has no link back to the portfolio");
   if (!/href="mailto:|href="#contact"/.test(html)) fail(id, "the case study page has no contact link");
+}
+
+// Every report page must give the visitor a way back to the portfolio and a way to reach him.
+// The line is drawn by production.js on any page that carries a project block, so the page has to
+// load that script, and the script has to carry both links.
+const prodSource = await readFile(path.join(ROOT, "production.js"), "utf8");
+const navBlock = prodSource.match(/function nav\(\)[\s\S]*?\n  \}/);
+if (!navBlock) fail("production.js", "the back-and-contact line is gone, so a report page has no way back to the portfolio");
+else {
+  if (!/https:\/\/moamen-altanahy\.github\.io\//.test(navBlock[0])) fail("production.js", "the back-and-contact line carries no link to the portfolio");
+  if (!/mailto:/.test(navBlock[0])) fail("production.js", "the back-and-contact line carries no contact link");
+}
+if (!/querySelector\("\[data-production\]"\)[\s\S]{0,400}?nav\(\)/.test(prodSource)) {
+  fail("production.js", "the back-and-contact line is not tied to a page that carries a project block");
+}
+for (const project of projectsJson.projects || []) {
+  const rep = project.links && project.links.report;
+  if (!rep) continue;
+  const PREFIX = "https://moamen-altanahy.github.io/";
+  const rel = rep.startsWith(PREFIX) ? rep.slice(PREFIX.length) : rep.startsWith("/") ? rep.slice(1) : null;
+  if (!rel) { fail(project.id, "the report URL is not on this site, so it cannot be checked"); continue; }
+  let file = path.join(ROOT, rel);
+  if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, "index.html");
+  if (!existsSync(file)) { warn(project.id, `the report page is not in the repo clone, so its back-and-contact line is unchecked: ${rel}`); continue; }
+  const html = await readFile(file, "utf8");
+  if (!/src="\/production\.js/.test(html)) fail(project.id, `the report page does not load production.js, so it draws no back-and-contact line: ${rel}`);
+  if (!/data-production/.test(html)) fail(project.id, `the report page carries no project block, so the back-and-contact line never draws: ${rel}`);
 }
 
 // Every project page must reach its case study, and the case study must come back to the page.
