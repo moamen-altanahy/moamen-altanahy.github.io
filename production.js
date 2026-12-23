@@ -36,6 +36,10 @@
     ".prod ol.prod-items{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;counter-reset:item}" +
     ".prod ol.prod-items li{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:10px 12px;border:1px solid #e4ecee;border-radius:11px;background:#f8fbfb}" +
     ".prod ol.prod-items li .prod-mark{width:20px;height:20px;border-radius:50%;text-align:center;font-size:12px;line-height:20px;font-weight:700}" +
+    ".report-nav{margin:34px 0 10px;padding-top:14px;border-top:1px solid #d7dee2;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:.86rem;color:#52636d}" +
+    ".report-nav a{color:#0f766e;text-decoration:none;margin-right:14px}" +
+    ".report-nav a:hover{text-decoration:underline}" +
+    ".report-nav .ar{display:block;margin-top:6px;direction:rtl}" +
     ".prod li.is-verified .prod-mark{background:#0f766e;color:#fff}" +
     ".prod li.is-pending{border-style:dashed;background:#fcfcfc}" +
     ".prod li.is-pending .prod-mark{background:#fff;color:#8a979e;border:1px solid #c9d4d8}" +
@@ -544,6 +548,40 @@
     }
   }
 
+
+  /* A visitor who lands on a report page from a search result needs the way back and a way to
+     reach him, on the page itself. Same two links the case studies carry. */
+  function nav() {
+    if (document.getElementById("report-nav")) return;
+    var f = document.createElement("footer");
+    f.id = "report-nav";
+    f.className = "report-nav";
+    var back = document.createElement("a");
+    back.href = "https://moamen-altanahy.github.io/";
+    back.rel = "noopener";
+    back.textContent = "\u2190 Back to the portfolio";
+    f.appendChild(back);
+    var contact = document.createElement("a");
+    contact.href = "mailto:moamen2006computer@gmail.com";
+    contact.textContent = "Contact";
+    f.appendChild(contact);
+    var ar = document.createElement("span");
+    ar.className = "ar";
+    ar.setAttribute("dir", "rtl");
+    ar.setAttribute("lang", "ar");
+    var backAr = document.createElement("a");
+    backAr.href = "https://moamen-altanahy.github.io/";
+    backAr.rel = "noopener";
+    backAr.textContent = "\u2190 \u0631\u062c\u0648\u0639 \u0644\u0644\u0628\u0648\u0631\u062a\u0641\u0648\u0644\u064a\u0648";
+    var contactAr = document.createElement("a");
+    contactAr.href = "mailto:moamen2006computer@gmail.com";
+    contactAr.textContent = "\u062a\u0648\u0627\u0635\u0644";
+    ar.appendChild(backAr);
+    ar.appendChild(contactAr);
+    f.appendChild(ar);
+    document.body.appendChild(f);
+  }
+
   function start() {
     homeTests();
     setTimeout(cardTests, 1200);
@@ -552,6 +590,7 @@
     if (!box) return;
     var id = box.getAttribute("data-project") || "";
     if (!id) return;
+    nav();
     Promise.all([
       fetch("/production.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }),
       fetch("/audit-scores.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
