@@ -234,7 +234,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
    },
-   "tests_source": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status"
+   "tests_source": "https://daftar-murex-xi.vercel.app/status.json"
   },
   "accounting-budget-variance": {
    "verified": true,
@@ -310,7 +310,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-budget-variance.mp4"
    },
-   "tests_source": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status"
+   "tests_source": "https://nyc-variance.vercel.app/status.json"
   },
   "accounting-receivables-aging": {
    "verified": true,
@@ -385,7 +385,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-receivables-aging.mp4"
    },
-   "tests_source": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status"
+   "tests_source": "https://receivables-aging.vercel.app/status.json"
   },
   "accounting-hisabati-pro": {
    "verified": true,
@@ -459,7 +459,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-hisabati-pro.mp4"
    },
-   "tests_source": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status"
+   "tests_source": "https://hisabati-pro.vercel.app/status.json"
   },
   "backend-orders-bookings-api": {
    "verified": true,
@@ -532,7 +532,7 @@
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/backend-orders-bookings-api.mp4"
    },
-   "tests_source": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status"
+   "tests_source": "https://django-orders-bookings-api.vercel.app/status.json"
   },
   "data-olist-marketplace": {
    "verified": true,
