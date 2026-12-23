@@ -67,10 +67,17 @@
     }
     .qr-form { margin-top: 24px; }
     .qr-label {
-      display: block;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
       margin-bottom: 8px;
       font-size: 15px;
       font-weight: 700;
+    }
+    .qr-label-en {
+      color: var(--secondary);
+      font-size: 14px;
+      font-weight: 600;
     }
     .qr-input {
       display: block;
@@ -141,7 +148,9 @@
       color: var(--error);
       font-size: 14px;
       font-weight: 600;
+      text-align: center;
     }
+    .qr-status.is-success { color: var(--teal-dark); }
     .qr-result {
       margin-top: 14px;
       padding-top: 18px;
@@ -210,8 +219,8 @@
       <p class="qr-lede-en" lang="en" dir="ltr">Enter your website link and download the QR image.</p>
 
       <form class="qr-form" id="qr-form" novalidate>
-        <label class="qr-label" for="destination">رابط الموقع <span lang="en" dir="ltr">/ Website URL</span></label>
-        <input class="qr-input" id="destination" name="destination" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" required aria-describedby="url-hint">
+        <label class="qr-label" for="destination"><span>رابط الموقع</span><span class="qr-label-en" lang="en" dir="ltr">Website URL</span></label>
+        <input class="qr-input" id="destination" name="destination" type="url" dir="ltr" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" required aria-describedby="url-hint">
         <p class="qr-hint" id="url-hint">أدخل الرابط كاملًا، بما فيه <span dir="ltr">https://</span>.</p>
         <button class="qr-button" id="generate-button" type="submit">
           أنشئ رمز QR وحمّله
@@ -248,10 +257,13 @@
       const result = document.getElementById('result');
       const preview = document.getElementById('qr-preview');
       const target = document.getElementById('target');
-      const pixelsPerModule = 16;
+      const targetPngPixels = 2400;
+      const maxPixelsPerModule = 40;
+      const minPixelsPerModule = 8;
       const quietZoneModules = 4;
 
       function showError(message) {
+        status.classList.remove('is-success');
         status.textContent = message;
         result.hidden = true;
       }
@@ -282,6 +294,10 @@
 
         const moduleCount = qr.getModuleCount();
         const totalModules = moduleCount + quietZoneModules * 2;
+        const pixelsPerModule = Math.max(
+          minPixelsPerModule,
+          Math.floor(Math.min(maxPixelsPerModule, targetPngPixels / totalModules))
+        );
         const canvas = document.createElement('canvas');
         canvas.width = totalModules * pixelsPerModule;
         canvas.height = totalModules * pixelsPerModule;
@@ -309,6 +325,7 @@
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         status.textContent = '';
+        status.classList.remove('is-success');
         result.hidden = true;
 
         let url;
@@ -327,6 +344,7 @@
           document.body.appendChild(download);
           download.click();
           download.remove();
+          status.classList.add('is-success');
           status.textContent = `تم إنشاء صورة PNG عالية الدقة بحجم ${output.width} × ${output.width} بكسل. / High-resolution ${output.width} × ${output.width} px PNG created.`;
         } catch (error) {
           const message = typeof error?.message === 'string' ? error.message : '';
