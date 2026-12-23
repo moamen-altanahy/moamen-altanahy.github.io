@@ -63,6 +63,15 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>Measured on the deployment itself, from the run the status page links to:</p>
 <ul><li><strong>46 tests passing</strong> (36 unit/integration, 10 end-to-end), 0 failing.</li><li><strong>90.67% line coverage</strong>, 81.8% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>18.2 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283927059 on commit 7c3e26e95c, 2026-12-18T11:16:52.619Z.</li></ul>
 <p>These numbers are written by CI into <code>status.json</code> and rendered at <code>/status</code>; none of them is typed by hand.</p>
+<h2>Cold start, measured</h2>
+<p>The invoice list and the aging report are the two routes a visitor meets first, so each was measured on its own: <code>/api/invoices</code> and <code>/api/reports/aging?as_of=YYYY-MM-DD</code>.</p>
+<ul>
+<li><strong>Warm, 30 sequential requests each.</strong> <code>/api/invoices</code>: p50 175 ms and a p95 of 195 ms (min 155, max 197). <code>/api/reports/aging</code>: p50 174 ms and a p95 of 203 ms (min 148, max 221).</li>
+<li><strong>Cold, the first request after about 13 minutes idle, two rounds.</strong> <code>/api/invoices</code>: 1,826 ms and 1,688 ms, median 1,757 ms. <code>/api/reports/aging</code>: 1,758 ms and 1,838 ms, median 1,798 ms.</li>
+<li><strong>No cold p95 is published.</strong> Two samples cannot produce a percentile; the four cold values sit between 1.69 s and 1.84 s.</li>
+<li><strong>The penalty is paid per container, not per route.</strong> Both routes share one warm container, so in each round only the first request was slow: the second, whichever route it hit, answered in 179&ndash;184 ms.</li>
+</ul>
+<p>Basis: curl against the public URLs from a cloud sandbox, <code>time_starttransfer</code> as latency with <code>time_total</code> confirming nothing streamed after; four rounds about 13 minutes apart, one request per route per round, order flipped between rounds, responses carrying <code>x-vercel-cache: MISS</code> and <code>age: 0</code>. That is function time plus that sandbox's network round trip, not a measurement from Egypt.</p>
 <hr>
 <p>Numbers in this case study come from the status page of the live deployment (<code>/status</code>), which is written by the CI pipeline from the real test, coverage and load runs.</p>
 </article>
