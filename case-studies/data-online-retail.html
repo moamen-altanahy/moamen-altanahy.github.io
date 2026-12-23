@@ -62,6 +62,11 @@ footer.note a{color:var(--brand)}
 <p>A shop owner with two years of invoice lines wants three answers and usually gets them as a screenshot: what did I really earn, who comes back, and where does the money concentrate. A screenshot cannot be filtered, cannot be re-run, and nobody can say whether it was taken before or after the cleaning step.</p>
 <h2>What it does</h2>
 <p>A pipeline cleans the raw file once and writes the aggregates; the service serves them and the page is a thin client over the API. Visitors can leave a note against the analysis and set a target, and those rows live in PostgreSQL in the <code>retail_notes</code> table, created and written by the app itself.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The cleaning runs once in a pipeline that records what it drops: 5,649 non-product rows, 34,042 exact duplicates and 6,154 rows with a zero or negative price, so a figure can be traced to a rule.</li>
+  <li>Notes and targets are rows in PostgreSQL in retail_notes, written by the app, instead of living in a screenshot.</li>
+</ul>
 <h2>The data and the numbers it reports</h2>
 <p>From 1,067,371 raw rows the pipeline keeps 1,021,526: it drops 5,649 non-product rows, 34,042 exact duplicates and 6,154 rows with a zero or negative price. On what is left it reports gross revenue of 19,656,735.77 against 716,715.97 of returns, so net revenue is 18,940,019.80 across 39,523 orders from 5,853 customers, with 7,409 cancelled invoices counted separately and 11,188,009 units sold. Repeat customers account for 72.3% of orders, the average invoice is 497.35, and the top tenth of customers carry 63.9% of revenue.</p>
 <h2>What it deliberately does not do</h2>

@@ -62,6 +62,11 @@ footer.note a{color:var(--brand)}
 <p>How many customers will leave, and does it pay to chase them? Most churn decks stop at a percentage. The decision needs the other half: what the offer costs, how many of the contacted customers it saves, and whether the difference is positive.</p>
 <h2>What it does</h2>
 <p>It shows the churn picture for 7,043 customers, then lets a visitor change three inputs: the cost of the offer, the share of contacted customers it saves, and the risk threshold above which a customer is contacted. The scenario is computed on the spot and shows contacted customers, saved customers, cost, saved revenue and net profit, and the visitor can save a named scenario. Saved scenarios are rows in PostgreSQL in the <code>campaign_scenarios</code> table, with the date and the inputs, so the page keeps a history instead of one number.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The churn picture is paired with a working offer scenario: cost, share saved and risk threshold are inputs, and the page shows contacted, saved, cost, saved revenue and net profit.</li>
+  <li>Saved scenarios are rows in PostgreSQL in campaign_scenarios with the date and the inputs, so the page keeps a history instead of one number.</li>
+</ul>
 <h2>The data and the numbers it reports</h2>
 <p>1,869 of the 7,043 customers left, which is 26.5%. With the default inputs on the live page, an offer costing 20 per contact and saving 30% of the customers it reaches, at a threshold of 0.5, the app contacts 1,409 customers, saves 486 of them, and reports net profit of 51,487.26 with 57,727.26 of revenue preserved. The page also reports the best threshold for those inputs, 0.05.</p>
 <h2>What it deliberately does not do</h2>

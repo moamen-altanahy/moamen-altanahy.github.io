@@ -53,6 +53,11 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>A small imported-goods store: catalogue, delivery zones, discount codes, stock checks and orders whose totals are always recomputed on the server.</p>
 <h2>What was hard</h2>
 <p>['Stock has to be checked at quote time and again at order time, because a quote can sit in a browser for an hour.', 'Discount codes and free-delivery thresholds interact: the order in which they apply changes the total, so the rule is written once and tested against the boundaries.', 'The handler is plain http on a serverless function, so every piece of Express-like behaviour (body limits, content types, error shapes) is written by hand.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Stock is checked at quote time and again at order time, because a quote can sit in a browser for an hour.</li>
+  <li>Discount codes and free-delivery thresholds are applied by one rule, written once and tested, because the order they apply in changes the total.</li>
+</ul>
 <h2>Result</h2>
 <p>Measured on the deployment itself, from the run the status page links to:</p>
 <ul><li><strong>37 tests passing</strong> (28 unit/integration, 9 end-to-end), 0 failing.</li><li><strong>81.83% line coverage</strong>, 74.1% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.3 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283934290 on commit 9f176683b2, 2026-12-18T11:16:57.663Z.</li></ul>

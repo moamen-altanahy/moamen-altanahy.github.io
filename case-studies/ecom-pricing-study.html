@@ -53,6 +53,11 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>Turns commodity cost series into a pricing decision: cost build-up, break-even, margin at each price point and a sensitivity table for the three inputs that move profit most.</p>
 <h2>What was hard</h2>
 <p>['The break-even and margin calculations have to hold at the boundaries: zero waste, a cost above the price, and a scenario where every unit loses money.', 'The sensitivity table moves three inputs at once, so the model is written once and called with a grid instead of being duplicated per cell.', 'Saved scenarios have to survive a page reload on a host whose filesystem is ephemeral, which is why they live in the database, not in a file.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Break-even and margin hold at the boundaries: zero waste, a cost above the price, and a scenario where every unit loses money.</li>
+  <li>The sensitivity table moves three inputs at once from one model called with a grid, instead of three copies of the arithmetic.</li>
+</ul>
 <h2>Result</h2>
 <p>A pricing page where the margin, break-even and sensitivity all come from one tested model over the current cost series. The measured test count, coverage and response time are on the live /status page.</p>
 <hr>

@@ -127,6 +127,12 @@ the health route.</p>
 <p>A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw.</p>
 <p><a href="https://erp-accounting-two.vercel.app/analytics" target="_blank" rel="noopener">Open the analytics</a></p>
 <p><strong>Safety line.</strong> The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The crash on the first request is fixed: the response-time header is set before the headers go out, not in a finish handler that throws ERR_HTTP_HEADERS_SENT on Node 22.</li>
+  <li>Stock, double entry and rounding each have a test behind them, including overselling under concurrent invoices on the last unit.</li>
+  <li>The analytics layer is read-only and never writes to the books; its routes are not load-tested yet, and the page says so instead of quoting a figure.</li>
+</ul>
 <h2>Results, measured in CI</h2>
 <table>
 <thead>

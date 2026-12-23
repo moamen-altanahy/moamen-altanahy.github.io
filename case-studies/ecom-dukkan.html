@@ -53,6 +53,12 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>A small shop's day: catalogue, invoices, returns, stock movements, profit reports and a backup/restore, each shop isolated with its own database file and its own audit trail.</p>
 <h2>What was hard</h2>
 <p>["Isolation had to be real: each shop is a separate SQLite file and a user can only reach their own, so a bug in one route cannot leak another shop's books.", 'Invoices, returns and stock have to agree after a restore, so the backup is validated before it replaces anything and the previous state is kept.', 'The Arabic interface and the audit log had to work on a serverless host whose filesystem is read-only except /tmp.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Each shop is a separate SQLite file and a user can only reach their own, so a bug in one route cannot leak another shop's books.</li>
+  <li>The backup is validated before it replaces anything and the previous state is kept, so invoices, returns and stock agree after a restore.</li>
+  <li>The Arabic interface and the audit log work on a serverless host whose filesystem is read-only except /tmp.</li>
+</ul>
 <h2>Result</h2>
 <p>Measured on the deployment itself, from the run the status page links to:</p>
 <ul><li><strong>86 tests passing</strong> (78 unit/integration, 8 end-to-end), 0 failing.</li><li><strong>83.5% line coverage</strong>, 84.7% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>27.2 ms p95</strong> over 200 requests at concurrency 10, 0 failed and 0 rate-limited.</li><li>Run 50283943260 on commit 8d66e5db34, 2026-12-18T11:17:04.335160+00:00.</li></ul>

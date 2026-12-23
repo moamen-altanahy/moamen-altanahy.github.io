@@ -93,6 +93,12 @@ are fixed, and there is now a test that fails if the counter ever contradicts it
 CI&quot; was a sentence, not a fact. It now runs a real postgres service, migrates, seeds three orders, dumps,
 restores into a scratch database and compares row counts table by table. The status page reads that
 result instead of describing it.</p>
+<h2>What changed</h2>
+<ul>
+  <li>Status transitions are one table, ALLOWED_TRANSITIONS, plus one function instead of checks inside the view, so the rule is testable without HTTP and a second endpoint cannot forget it.</li>
+  <li>The status page is written by CI from the runner's own output, after a counter that could publish “31 tests, 31 passed, 1 failed” was fixed.</li>
+  <li>The load test and the restore drill run in the same workflow, so the figures on the page and the run it links are the same run.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>From the run the status page links to: 129 tests passing, 93.5% line coverage, and a restore drill that
 restored every table with identical row counts. The load test runs in the same workflow: 300 requests, p95 64.4 ms, no errors, and that step is green in the run the page links to.</p>

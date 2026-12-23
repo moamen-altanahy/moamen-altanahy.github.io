@@ -74,6 +74,11 @@ footer.note a{color:var(--brand)}
 <li><strong>Ranking that hid the worst line.</strong> Sorting by absolute variance alone buried a small agency that was 40% over. The ranking now combines amount and percentage, and a test asserts the order for a fixture where the two disagree.</li>
 <li><strong>A note that could be lost.</strong> Notes were written to a file first, which does not survive a redeploy. They are rows in PostgreSQL now, keyed to the agency, year and account.</li>
 </ol>
+<h2>What changed</h2>
+<ul>
+  <li>The ranking combines absolute variance and percentage, so a small agency 40% over can no longer hide behind a large number; a test asserts the order on a fixture where the two disagree.</li>
+  <li>Notes are rows in PostgreSQL keyed to the agency, year and account, instead of a file that did not survive a redeploy.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>The status page at <code>https://nyc-variance.vercel.app/status</code> carries the live figures and the link to the run that produced
 them: the test count and the coverage the runner printed, the last CI run, the measured p95 from the

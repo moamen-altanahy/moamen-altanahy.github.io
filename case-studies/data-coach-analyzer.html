@@ -53,6 +53,12 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>Answers questions about Premier League manager careers: stint lengths, caretaker share, club stability and cohort survival, computed by SQL on every request.</p>
 <h2>What was hard</h2>
 <p>['The scraper has to normalise club names across decades (sponsor names, renames) before any aggregate means anything.', 'Several statistics need a median over a windowed set, which SQLite does not have as a function; each is computed with ROW_NUMBER over the partition.', 'Every sort key has to come from a whitelist, because ORDER BY cannot be a bound parameter and user text must never reach the SQL.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Club names are normalised across decades, sponsor names and renames included, before any aggregate is computed.</li>
+  <li>Medians over a windowed set are computed with ROW_NUMBER, because SQLite has no median function.</li>
+  <li>Every sort key comes from a whitelist, because ORDER BY cannot be a bound parameter and user text must never reach the SQL.</li>
+</ul>
 <h2>Result</h2>
 <p>Measured on the deployment itself, from the run the status page links to:</p>
 <ul><li><strong>37 tests passing</strong> (27 unit/integration, 10 end-to-end), 0 failing.</li><li><strong>97.2% line coverage</strong>, 90.3% branch coverage, measured by the runner with the exclusions written in the config.</li><li><strong>13.9 ms p95</strong> over 200 requests at concurrency 10, 85 failed and 0 rate-limited.</li><li>Run 50282436726 on commit cb0a586316, 2026-12-18T11:07:35.695Z.</li></ul>

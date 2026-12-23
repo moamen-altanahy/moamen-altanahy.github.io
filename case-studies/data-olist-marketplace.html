@@ -87,6 +87,13 @@ read, which is what makes the status page worth reading.</li>
 <li><strong>An audit write that failed silently.</strong> The first version called a helper this app does not have;
 the error was logged and swallowed. The end-to-end suite now fails when the row is missing.</li>
 </ol>
+<h2>What changed</h2>
+<ul>
+  <li>The aggregates come from SQL over the fact tables instead of a cube.json computed in Python on every request, and a test reimplements the old computation and compares both for four filter combinations.</li>
+  <li>An unknown state answers 400 with the list of valid states instead of silently widening to all.</li>
+  <li>The health check checks the database and reports the row count it read, so it can fail.</li>
+  <li>The end-to-end suite fails when the audit row is missing, after the first version logged the error and swallowed it.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>Every number is written by this project&#39;s own pipeline and shown on its status page: test count,
 coverage, the p95 of the load test, the restore drill&#39;s table comparison, and the live database check

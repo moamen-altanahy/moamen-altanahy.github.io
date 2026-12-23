@@ -74,6 +74,11 @@ footer.note a{color:var(--brand)}
 <li><strong>The health check was the slowest endpoint.</strong> It summed 54,011 orders on every call and put p95 at 304.6 ms, worse than the reports it was meant to watch. It now does a liveness query and caches the register totals for a minute.</li>
 <li><strong>Aging that drifted with the clock.</strong> Buckets computed from &#39;today&#39; gave different answers in tests run at different hours. The as-of date is an explicit parameter, defaulted to the newest invoice date, so the same data always produces the same buckets.</li>
 </ol>
+<h2>What changed</h2>
+<ul>
+  <li>The health check no longer sums 54,011 orders on every call: it runs a liveness query and caches the register totals for a minute, which took p95 down from 304.6 ms.</li>
+  <li>Aging takes an explicit as-of date, defaulted to the newest invoice date, so the same data produces the same buckets at any hour.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>The status page at <code>https://receivables-aging.vercel.app/status</code> carries the live figures and the link to the run that produced
 them: the test count and the coverage the runner printed, the last CI run, the measured p95 from the

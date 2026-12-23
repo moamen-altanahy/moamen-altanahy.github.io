@@ -61,6 +61,12 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>boundary; a test pins the totals of a mixed basket including a zero-quantity line and a large one.</p>
 <ol><li><strong>A health check that could not fail.</strong> It now runs <code>select 1</code> on every call and answers 503 with</li></ol>
 <p>the failing dependency named, which is what makes the status page worth reading.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The write path runs inside one transaction and the conflict rule is a database constraint, so two visitors writing at once cannot both win.</li>
+  <li>Money is stored as numeric and rounded once, at the boundary.</li>
+  <li>The health check runs select 1 on every call and answers 503 when the database does not answer.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>Every number below is written by this project's own pipeline and shown on its status page; none of them is typed into this document.</p>
 <p>| Measure | Where it comes from | | --- | --- | | Tests, unit and end to end | the CI run named on the status page | | Coverage | the coverage report of that run | | p95 response time | the load test in that run | | Backup restore | the restore drill in that run, table by table | | Security | per-route staff check, write rate limit, security headers, request id |</p>

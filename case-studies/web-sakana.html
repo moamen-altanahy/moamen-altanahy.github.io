@@ -63,6 +63,12 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>hundreds of queries. The medians are computed once into <code>districts</code> and cached in process; a page now costs two queries.</p>
 <ol><li><strong>CORS was open.</strong> The API answered every origin, so any site could read the catalogue through a</li></ol>
 <p>visitor's browser. It now echoes only the app's own origin and localhost, with a test for both.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The filter parser and the SQL fall back to the same sort clause, so a bad parameter can no longer return a different order than the UI claims; a test asserts the fallback.</li>
+  <li>District medians are computed once per page instead of once per row.</li>
+  <li>CORS echoes only the app's own origin and localhost, with a test for both.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>| Measure | Number | Where it comes from | | --- | --- | --- | | Tests | see <code>/status</code> | the CI run | | Coverage | see <code>/status</code> | the coverage report | | p95 response time | see <code>/status</code> | the load test | | Backup restore | 3 tables, counts compared | the restore drill in CI | | Security | per-route limits, security headers, CORS allowlist, audit log | <code>docs/DECISIONS.md</code> |</p>
 <h2>What is deliberately not there</h2>

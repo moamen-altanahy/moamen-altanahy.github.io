@@ -53,6 +53,11 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>An online store where placing an order writes the invoice and the double-entry journal in the same transaction, so the books and the shop can never disagree.</p>
 <h2>What was hard</h2>
 <p>['Posting an order had to write the invoice, the stock movement and the double-entry journal inside one transaction, so a failure anywhere leaves nothing behind.', 'The admin pages and the storefront share one database and one session model, so permissions had to be enforced per route rather than per page.', 'The free host runs one process with SQLite, which makes concurrency a design constraint rather than an afterthought.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Posting an order writes the invoice, the stock movement and the double-entry journal inside one transaction, so a failure anywhere leaves nothing behind.</li>
+  <li>The admin pages and the storefront share one database and one session model, so permissions hold in both.</li>
+</ul>
 <h2>Result</h2>
 <p>A store where the shop and the books are the same rows, so the reports cannot drift from the orders. The measured test count, coverage and response time are on the live /status page.</p>
 <hr>

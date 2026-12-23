@@ -62,6 +62,11 @@ footer.note a{color:var(--brand)}
 <p>Head office asks one question every month: which branches missed their target, and by how much. The answer normally arrives as a spreadsheet screenshot that cannot be filtered by month, cannot be re-run, and does not survive a change in the target.</p>
 <h2>What it does</h2>
 <p>The service serves one month at a time: for June 2015 it returns 1,115 branches with actual sales, target, variance, attainment and a status of hit, near or missed, and the page renders that as a table sorted by the weakest performers. A visitor can set a target for a branch, and those targets are rows in PostgreSQL in the <code>branch_targets</code> table, so a review can be reopened later with the same numbers.</p>
+<h2>What changed</h2>
+<ul>
+  <li>The monthly review is served from the database one month at a time, not as a screenshot: June 2015 returns 1,115 branches with actual sales, target, variance, attainment and a hit/near/missed status.</li>
+  <li>A target a visitor sets is a row in PostgreSQL in branch_targets, so a review can be reopened later with the same numbers.</li>
+</ul>
 <h2>The data and the numbers it reports</h2>
 <p>For June 2015 the branches sold 207,275,140 against a target of 199,586,103.30, which is 103.8% attainment and 5.0% growth. Of the 1,115 branches, 873 hit the target, 207 came near it and 34 finished below 90% of it. The weakest ten are listed with their attainment: the bottom branch reached 67.6% of a 173,967.15 target with 117,672 of sales, a gap of 56,295.15.</p>
 <h2>What it deliberately does not do</h2>

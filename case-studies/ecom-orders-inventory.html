@@ -53,6 +53,11 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>Keeps stock correct across sales channels: orders reserve stock, cancellations return it, and the dashboard shows revenue, units and low-stock items per channel.</p>
 <h2>What was hard</h2>
 <p>['Reserving stock has to be atomic with creating the order, so the row is locked in the same transaction and the quantity is checked inside it.', 'Cancelling an order has to return exactly the stock it took, which means the movement history is the source of truth rather than a running total.', 'The dataset is a real retail file with returns, missing customer ids and negative quantities; the seed has to keep those cases instead of cleaning them away.']</p>
+<h2>What changed</h2>
+<ul>
+  <li>Reserving stock is atomic with creating the order: the row is locked in the same transaction and the quantity is checked inside it.</li>
+  <li>Cancelling an order returns exactly the stock it took, because the movement history is the source of truth.</li>
+</ul>
 <h2>Result</h2>
 <p>An inventory that cannot oversell under concurrent orders, with a dashboard that shows what each channel actually sold. The measured test count, coverage and response time are on the live /status page.</p>
 <hr>

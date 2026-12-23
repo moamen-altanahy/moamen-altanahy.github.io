@@ -75,6 +75,12 @@ footer.note a{color:var(--brand)}
 <li><strong>A health route that did not exist.</strong> The deployment answered 404 on /api/health, so nothing could check it. It now reports the database check and answers 503 when the database does not answer; the first build of it failed on the live URL with a name error that only the live check caught.</li>
 <li><strong>Per-user isolation.</strong> Every query is filtered by the signed-in user, and a test signs in as two users and asserts neither can read the other&#39;s invoices.</li>
 </ol>
+<h2>What changed</h2>
+<ul>
+  <li>All money is integer piastres with half-up rounding in one place, so a figure no longer rounds differently in different reports; the .5 cases are covered by a test.</li>
+  <li>The deployment answers /api/health: it reports the database check and answers 503 when the database does not answer.</li>
+  <li>Every query is filtered by the signed-in user, and a test signs in as two users and asserts neither can read the other's invoices.</li>
+</ul>
 <h2>Results, measured</h2>
 <p>The status page at <code>https://hisabati-pro.vercel.app/status</code> carries the live figures and the link to the run that produced
 them: the test count and the coverage the runner printed, the last CI run, the measured p95 from the
