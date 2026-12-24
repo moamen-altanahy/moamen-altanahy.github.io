@@ -1,0 +1,111 @@
+(function(){
+  var prod={};
+  var T={
+    en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
+      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 23 live projects, all online.",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 23 projects",
+      flag_kicker:"Main project",
+      flag_name:"ERP: Sales, Purchasing and Accounting",
+      flag_num:"A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface.",
+      flag_stack:"NestJS · TypeScript · PostgreSQL · React · Tailwind",
+      flag_open:"Open the live app",flag_code:"Code on GitHub",
+      f_accounting:"Accounting",f_accounting_d:"Bookkeeping and double-entry, general ledger, trial balance, financial statements, AP/AR aging, VAT and tax compliance, budget vs actual. Excel, QuickBooks and SAP ERP.",
+      f_web:"Web development",f_web_d:"Sites and web apps in React, Next.js, JavaScript and TypeScript, HTML and CSS, on REST APIs in Django, FastAPI, Express and NestJS, with PostgreSQL, JWT roles and permissions, Docker and automated tests. Arabic RTL.",
+      f_app:"App development",f_app_d:"Mobile apps in React Native: screens, navigation, forms and API integration, built on the same APIs as the web apps.",
+      f_data:"Data analysis",f_data_d:"SQL with joins, CTEs and window functions, Python with pandas and scikit-learn, Power BI, Tableau and Cognos, RFM segmentation, churn models and dashboards.",
+      f_ecommerce:"E-commerce",f_ecommerce_d:"Online stores built end to end: catalogue, cart, orders, inventory and checkout, pricing and feasibility studies, and multi-channel order and stock systems wired to live accounting.",
+      featured:"Featured project",
+      projects_h:"Featured projects",
+      projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
+      archive_h:"The other projects",archive_note:"Nineteen more, same standard: each one opens a working page or its code.",
+      all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",appdev:"App development",
+      live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",docs:"API docs",case:"Case study",repo:"Code",
+      data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
+      src_public:"public dataset",src_own:"",
+      contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
+      footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
+    ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_certs:"الشهادات",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
+      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٣ مشروعًا منشورًا على الإنترنت.",
+      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الاثنين والعشرين",
+      flag_kicker:"المشروع الرئيسي",
+      flag_name:"نظام ERP للمبيعات والمشتريات والمحاسبة",
+      flag_num:"نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء ومرتجعات وإشعارات دائنة ومخزون بمتوسط التكلفة ومدفوعات وقيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار.",
+      flag_stack:"NestJS · TypeScript · PostgreSQL · React · Tailwind",
+      flag_open:"افتح التطبيق المباشر",flag_code:"الكود على GitHub",
+      f_accounting:"المحاسبة",f_accounting_d:"مسك الدفاتر والقيد المزدوج، ودفتر الأستاذ، وميزان المراجعة، والقوائم المالية، وتقادم العملاء والموردين، وضريبة القيمة المضافة والامتثال الضريبي، والموازنة مقابل الفعلي. Excel وQuickBooks وSAP ERP.",
+      f_web:"تطوير المواقع",f_web_d:"مواقع وتطبيقات ويب بـReact وNext.js وJavaScript وTypeScript وHTML وCSS، على واجهات REST بـDjango وFastAPI وExpress وNestJS، مع PostgreSQL وصلاحيات JWT وDocker واختبارات آلية، ودعم العربية من اليمين لليسار.",
+      f_app:"تطوير التطبيقات",f_app_d:"تطبيقات موبايل بـReact Native: شاشات وتنقل ونماذج وربط بواجهات الـAPI نفسها التي تستخدمها تطبيقات الويب.",
+      f_data:"تحليل البيانات",f_data_d:"SQL بالـ joins وCTEs والدوال النافذية، وPython بـ pandas وscikit-learn، وPower BI وTableau وCognos، وتقسيم RFM، ونماذج التنبؤ بفقدان العملاء، ولوحات المعلومات.",
+      f_ecommerce:"التجارة الإلكترونية",f_ecommerce_d:"متاجر إلكترونية مبنية من الصفر: كتالوج وسلة وطلبات ومخزون ودفع، ودراسات تسعير وجدوى، وأنظمة طلبات ومخزون متعددة القنوات مرتبطة بمحاسبة لحظية.",
+      featured:"مشروع مختار",
+      projects_h:"مشاريع مختارة",
+      projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
+      archive_h:"بقية المشاريع",archive_note:"تسعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
+      all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",appdev:"تطوير التطبيقات",
+      live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
+      data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
+      src_public:"بيانات عامة",src_own:"",
+      contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
+      footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
+  };
+  var FIELDS=["accounting","ecom","data","web","appdev"];
+  var lang="en",filter="all",projects=[];
+  try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s;else if((navigator.language||"").toLowerCase().indexOf("ar")===0)lang="ar";}catch(e){}
+  var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")lang=q;
+
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function link(href,cls,text){var a=el("a",cls,text);a.href=href;a.rel="noopener";return a;}
+  function primary(p){var L=p.links||{};return L.app||L.report||L.live||L.repo||"#";}
+
+  function renderFilters(){
+    var box=document.getElementById("filters");box.textContent="";
+    ["all"].concat(FIELDS).forEach(function(f){
+      var b=el("button","chip",T[lang][f]);b.type="button";b.setAttribute("aria-pressed",String(filter===f));
+      b.onclick=function(){filter=f;renderFilters();renderGrid();renderArchive();};box.appendChild(b);
+    });
+  }
+  function shown(){return projects.filter(function(p){return filter==="all"||p.field===filter;});}
+  function cardNode(p){
+      var c=el("article","card");
+      c.appendChild(el("span","tag",T[lang][p.field]+(p.flagship?" \u00b7 "+T[lang].featured:"")));
+      c.appendChild(el("h3",null,p.name[lang]));
+      c.appendChild(el("p",null,p.summary[lang]));
+      var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
+      if(T[lang]["data_"+p.data])c.appendChild(el("p","src",T[lang]["data_"+p.data]));
+      var L=p.links||{},acts=el("div","acts");
+      if(L.app)acts.appendChild(link(L.app,"live",T[lang].app));
+      if(L.report)acts.appendChild(link(L.report,(L.app?"":"live"),T[lang].report));
+      else if(L.live)acts.appendChild(link(L.live,"live",T[lang].live));
+      if(L.docs)acts.appendChild(link(L.docs,"",T[lang].docs));
+      var cs=L.caseStudy||(prod[p.id]&&prod[p.id].case_study&&prod[p.id].case_study.url);
+      if(cs)acts.appendChild(link(cs,"",T[lang].case));
+      if(L.repo)acts.appendChild(link(L.repo,"",T[lang].repo));
+      if(L.analytics){var an=link(L.analytics,"",T[lang].analytics);an.target="_blank";acts.appendChild(an);}
+      if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
+      if(acts.children.length)c.appendChild(acts);
+      if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.className="login";c.appendChild(nt);}
+      return c;
+  }
+  function renderGrid(){
+    var g=document.getElementById("grid");if(!g||!projects.length)return;g.textContent="";
+    shown().filter(function(p){return p.flagship;}).forEach(function(p){g.appendChild(cardNode(p));});
+  }
+  function renderArchive(){
+    var g=document.getElementById("archive");if(!g||!projects.length)return;g.textContent="";
+    shown().filter(function(p){return !p.flagship&&!p.hero;}).forEach(function(p){g.appendChild(cardNode(p));});
+  }
+  function apply(){
+    var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+    document.title=T[lang].title;
+    document.querySelectorAll("[data-i18n]").forEach(function(n){var k=n.getAttribute("data-i18n");if(T[lang][k])n.textContent=T[lang][k];});
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang));});
+    renderFilters();renderGrid();renderArchive();
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("lang",lang);}catch(e){}apply();};
+  });
+  apply();
+  var loadProd=fetch("production.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{projects:{}};}).then(function(j){prod=(j&&j.projects)||{};}).catch(function(){prod={};});
+  fetch("projects.json?v=34",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
+    .catch(function(){/* keep the static HTML list in place */});
+})();
