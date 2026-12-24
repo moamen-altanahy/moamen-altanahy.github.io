@@ -600,7 +600,8 @@
     "app": "https://tahsil-nine.vercel.app",
     "docs": "https://tahsil-nine.vercel.app/docs",
     "caseStudy": "https://github.com/moamen-altanahy/tahsil/blob/main/docs/CASE-STUDY.md",
-    "repo": "https://github.com/moamen-altanahy/tahsil"
+    "repo": "https://github.com/moamen-altanahy/tahsil",
+    "report": "https://moamen-altanahy.github.io/reports/app-tahsil.html"
    },
    "data": "own",
    "flagship": false

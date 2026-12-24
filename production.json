@@ -1605,6 +1605,78 @@
     }
    },
    "tests_source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+  },
+  "app-tahsil": {
+   "verified": false,
+   "app": {
+    "url": "https://tahsil-nine.vercel.app"
+   },
+   "report": "/reports/app-tahsil.html",
+   "status_url": "https://tahsil-nine.vercel.app/api/status",
+   "case_study": {
+    "url": "https://github.com/moamen-altanahy/tahsil/blob/main/docs/CASE-STUDY.md"
+   },
+   "staging": {
+    "url": "https://tahsil-staging.vercel.app",
+    "health_url": "https://tahsil-staging.vercel.app/api/health"
+   },
+   "axes": {
+    "database_api": {
+     "status": "verified",
+     "value": "PostgreSQL behind the API: the route, the balances, the receipts and the manager summary are all read from it, and no customer or invoice lives inside the page",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/db.py"
+    },
+    "tests": {
+     "status": "verified",
+     "kind": "tests",
+     "source": "https://tahsil-nine.vercel.app/api/status",
+     "evidence": "https://tahsil-nine.vercel.app/api/status"
+    },
+    "coverage": {
+     "status": "verified",
+     "kind": "coverage",
+     "source": "https://tahsil-nine.vercel.app/api/status",
+     "evidence": "https://tahsil-nine.vercel.app/status"
+    },
+    "ci_cd": {
+     "status": "verified",
+     "kind": "run",
+     "source": "https://tahsil-nine.vercel.app/api/status",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/actions/runs/51666549430"
+    },
+    "staging": {
+     "status": "verified",
+     "value": "a staging deployment of its own on its own Postgres (ep-wild-night, not the production host), built from the same commit as production so a change can be tried against a copy of the book before it reaches the real one",
+     "evidence": "https://tahsil-staging.vercel.app/api/health"
+    },
+    "security": {
+     "status": "verified",
+     "value": "a rep signs in with a code and gets a token, the summary and the audit log are manager-only, writes are rate limited, a photo must be a small image, and every payment leaves an audit row with the actor, the IP and the request id",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/tests/test_security.py"
+    },
+    "performance": {
+     "status": "verified",
+     "kind": "performance",
+     "source": "https://tahsil-nine.vercel.app/api/status",
+     "evidence": "https://tahsil-nine.vercel.app/status"
+    },
+    "monitoring": {
+     "status": "verified",
+     "value": "a health route that opens the database, JSON logs with a request id on every line, and a restore drill in CI that dumps the database, restores it into a scratch one and compares every table",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/scripts/backup-restore-drill.mjs"
+    },
+    "docs": {
+     "status": "verified",
+     "value": "architecture, decisions, runbook, API docs and a bilingual case study",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/tree/main/docs"
+    },
+    "seed_data": {
+     "status": "verified",
+     "value": "a wholesaler's book with 12 customers and 16 invoices spread across every aging bucket, plus the cases that break naive code: an invoice already settled, a partial payment, an overpayment attempt, a duplicate retry and a customer who refuses to pay",
+     "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
+    }
+   },
+   "tests_source": "https://tahsil-nine.vercel.app/api/status"
   }
  }
 }
