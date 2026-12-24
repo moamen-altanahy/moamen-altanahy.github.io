@@ -3,7 +3,7 @@
   {
    "id": "erp-sales-purchasing-accounting",
    "hero": true,
-   "field": "erp",
+   "field": "web",
    "name": {
     "en": "ERP for sales, purchasing and accounting, with a data-analytics layer",
     "ar": "ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات"
@@ -58,7 +58,7 @@
   },
   {
    "id": "backend-orders-bookings-api",
-   "field": "backend",
+   "field": "web",
    "name": {
     "en": "Orders and Bookings API",
     "ar": "واجهة برمجية للطلبات والحجوزات"
@@ -159,7 +159,7 @@
   },
   {
    "id": "accounting-hisabati-pro",
-   "field": "erp",
+   "field": "accounting",
    "name": {
     "en": "Hisabati Pro Accounting System",
     "ar": "حسابي برو للمحاسبة"
@@ -188,7 +188,7 @@
   },
   {
    "id": "web-zaafaran",
-   "field": "frontend",
+   "field": "web",
    "name": {
     "en": "Zaafaran Restaurant: Menu and Order Cart",
     "ar": "مطعم زعفران: المنيو وسلة الطلب"
@@ -213,7 +213,7 @@
   },
   {
    "id": "web-lamsa-salon",
-   "field": "frontend",
+   "field": "web",
    "name": {
     "en": "Lamsa Salon: Appointment Booking",
     "ar": "كوافير لمسة: حجز المواعيد"
@@ -238,7 +238,7 @@
   },
   {
    "id": "web-sakana",
-   "field": "frontend",
+   "field": "web",
    "name": {
     "en": "Sakana: Property Search and Compare",
     "ar": "سكنى: بحث ومقارنة العقارات"
@@ -263,7 +263,7 @@
   },
   {
    "id": "web-lyaqati",
-   "field": "frontend",
+   "field": "web",
    "name": {
     "en": "Lyaqati: Fitness App Landing Page",
     "ar": "ليّاقتي: صفحة هبوط لتطبيق لياقة"
@@ -418,7 +418,7 @@
   },
   {
    "id": "ecom-bazaar-el-nil",
-   "field": "frontend",
+   "field": "ecom",
    "name": {
     "en": "Bazaar El-Nil: Mini Online Store",
     "ar": "بازار النيل: متجر إلكتروني مصغر"
@@ -443,7 +443,7 @@
   },
   {
    "id": "ecom-pricing-study",
-   "field": "data",
+   "field": "ecom",
    "name": {
     "en": "Product Pricing and Feasibility Study",
     "ar": "دراسة تسعير وجدوى منتج"
@@ -468,7 +468,7 @@
   },
   {
    "id": "ecom-orders-inventory",
-   "field": "backend",
+   "field": "ecom",
    "name": {
     "en": "Multi-channel Orders and Inventory",
     "ar": "الطلبات والمخزون متعدد القنوات"
@@ -493,7 +493,7 @@
   },
   {
    "id": "ecom-dukkan",
-   "field": "erp",
+   "field": "ecom",
    "name": {
     "en": "Dukkan: Small-Store Management System",
     "ar": "دكان: نظام إدارة متجر صغير"
@@ -522,7 +522,7 @@
   },
   {
    "id": "ecom-noor-store",
-   "field": "erp",
+   "field": "ecom",
    "name": {
     "en": "Noor Store: Online Store with Live Accounting",
     "ar": "متجر نور: متجر إلكتروني بمحاسبة لحظية"
