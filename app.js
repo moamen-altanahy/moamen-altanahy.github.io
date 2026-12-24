@@ -18,7 +18,7 @@
       projects_h:"Featured projects",
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
       archive_h:"The other projects",archive_note:"Nineteen more, same standard: each one opens a working page or its code.",
-      all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",app:"App development",
+      all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",appdev:"App development",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
       src_public:"public dataset",src_own:"",
@@ -41,14 +41,14 @@
       projects_h:"مشاريع مختارة",
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"تسعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
-      all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",app:"تطوير التطبيقات",
+      all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",appdev:"تطوير التطبيقات",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
-  var FIELDS=["accounting","ecom","data","web","app"];
+  var FIELDS=["accounting","ecom","data","web","appdev"];
   var lang="en",filter="all",projects=[];
   try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s;else if((navigator.language||"").toLowerCase().indexOf("ar")===0)lang="ar";}catch(e){}
   var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")lang=q;
