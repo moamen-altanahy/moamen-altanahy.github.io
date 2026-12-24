@@ -543,7 +543,7 @@
     "report": "https://moamen-altanahy.github.io/reports/data-noor-store.html",
     "loginNote": {
      "en": "Demo account, read-only: guest@noorstore.app / noor-guest-4K9T7Q. It opens the store with its 11 products, orders and ledger, and every write is refused, so the demo stays as it is for the next visitor.",
-     "ar": "حساب تجريبي للقراءة فقط: guest@noorstore.app / noor-guest-4K9T7Q. بيفتح المتجر بمنتجاته الـ11 وأوردراته وقيوده، وأي تعديل بيترفض، فالديمو بيفضل زي ما هو للزائر اللي بعده."
+     "ar": "حساب تجريبي للقراءة فقط: guest@noorstore.app / noor-guest-4K9T7Q. بيفتح المتجر بمنتجاته الـ11 وأوردراته وقيوده، وأي تعديل بيترفض، فالمتجر يفضل زي ما هو للزائر اللي بعده."
     }
    },
    "data": "own",
