@@ -1676,7 +1676,7 @@
      "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
     }
    },
-   "tests_source": "https://tahsil-nine.vercel.app/api/status",
+   "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/tahsil/main/status.json",
    "verified_at": "2026-12-24T22:26:08Z",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/app-tahsil.mp4"
