@@ -157,10 +157,61 @@ WEB = {
     ],
 }
 
+
+ECOMMERCE = {
+    "file": "Moamen_Altanahy_CV_ecommerce",
+    "title": "Moamen Altanahy - E-commerce Developer CV",
+    "subtitle": "E-commerce Developer | Remote, available immediately",
+    "contact": CONTACT,
+    "sections": [
+        {"heading": "Summary", "blocks": [("p", "E-commerce developer with about two and a half years of hands-on project work in online stores, and two years with HTML, CSS, JavaScript and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds the whole purchase journey, from a catalog with variants and stock, a saved cart, discount codes and shipping zones through checkout and order tracking, and puts the books behind the shop, so every order becomes an invoice, moves stock and shows up in the dashboard.")]},
+        {"heading": "Skills", "blocks": [
+            ("pt", "<b>Storefront:</b> Catalog and variants, Stock checks at checkout, Saved cart, Discount codes, Shipping zones, Checkout, Order tracking, Returns"),
+            ("pt", "<b>Store operations:</b> Order lifecycle, Multi-channel orders, Inventory ledger, ABC classification, Weekly reports, Product pricing and break-even, KPI dashboards"),
+            ("p", "<b>Tools:</b> HTML, CSS, JavaScript, Python, Flask, FastAPI, Node.js, PostgreSQL, SQLite, Microsoft Excel"),
+        ]},
+        SHARED_EXP,
+        {"heading": "Projects", "blocks": [
+            ("pt", "<b>Bazaar El-Nil: Mini Online Store</b> - The full purchase journey: catalog with variants and stock, a saved cart, discount codes, shipping zones, checkout and order tracking. 31 products, 5 categories and 5 delivery zones come from Postgres, and stock is checked at checkout. moamen-altanahy.github.io/bazaar-el-nil"),
+            ("pt", "<b>Noor Store: Online Store with Live Accounting</b> - An Arabic store with cart and checkout where every order becomes an invoice and a revenue entry and moves stock, plus a KPI dashboard built from those entries (Python, Flask, SQLite). moamenaltanahy.pythonanywhere.com"),
+            ("pt", "<b>Dukkan: Small-Store Management System</b> - An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout checks stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries (Python, SQLite). dukkan-tan.vercel.app"),
+            ("pt", "<b>Multi-channel Orders and Inventory</b> - Order lifecycle from creation to return, with protection against posting the same stock movement twice, weekly reports and ABC classification, on 60 orders from a public retail dataset in Postgres (Node.js, PostgreSQL). multi-channel-orders-inventory.vercel.app"),
+            ("p", "<b>Product Pricing and Feasibility Study</b> - Contribution per unit and break-even at different prices, from listed seller prices and stated cost assumptions, computed from a 1,920-row price series across 16 commodities (Python, FastAPI). pricing-feasibility.vercel.app"),
+        ]},
+        EDU, CERTS, LANGS,
+    ],
+}
+
+APPS = {
+    "file": "Moamen_Altanahy_CV_app_development",
+    "title": "Moamen Altanahy - App Developer CV",
+    "subtitle": "App Developer | Remote, available immediately",
+    "contact": CONTACT,
+    "sections": [
+        {"heading": "Summary", "blocks": [("p", "App developer with about two and a half years of hands-on project work, and two years with JavaScript, Python and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds phone apps as installable web apps: they open from the home screen, keep working with no signal and sync in the background, capture a photo and a location at the counter, and never record the same payment twice when a request is re-sent.")]},
+        {"heading": "Skills", "blocks": [
+            ("pt", "<b>App:</b> Installable web app (PWA), Home-screen install, Service worker, Offline-first caching, Background sync, App shell, Responsive phone layout"),
+            ("pt", "<b>Device and data:</b> Camera photo capture, GPS location, Offline queue, Idempotent requests, Audit trail, Role permissions"),
+            ("p", "<b>Tools:</b> JavaScript, HTML, CSS, Python, FastAPI, uvicorn, PostgreSQL, SQLite, Git"),
+        ]},
+        SHARED_EXP,
+        {"heading": "Project", "blocks": [
+            ("pt", "<b>Tahsil: field collections for receivables, offline on a phone</b> - A collector's app for receivables with a summary screen for the manager, on one Postgres database. The day's route is ordered by how late the money is and how much of it there is; the payment is recorded at the counter with a photo of the receipt and the GPS point, and the receipt can be shared before the rep leaves the shop. It opens from the home screen, keeps working with no signal and syncs in the background (Python, FastAPI, PostgreSQL, PWA). tahsil-nine.vercel.app"),
+            ("ul", [
+                "A retry cannot collect twice: every payment carries an id the phone generates once, the database has a unique index on it, and a repeated request is answered with the existing row.",
+                "The route is a rule, not a habit: the aging bucket decides the order, the amount orders inside the bucket, and a test pins it.",
+                "The money moves in one transaction: the payment row and the invoice's new paid balance are written together, so the balance can never disagree with the receipts.",
+            ]),
+            ("p", "<span style=\"font-size:9pt\">Scope: an installable web app, not a native iOS or Android build. No SMS to customers, no accounting-package integration, one wholesaler's book per deployment. Test count, coverage and measured latency: tahsil-nine.vercel.app/status</span>"),
+        ]},
+        EDU, CERTS, LANGS,
+    ],
+}
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cv")
 TMP = tempfile.mkdtemp(prefix="cvbuild-")
 os.makedirs(OUT, exist_ok=True)
-for cv in (ACCOUNTING, DATA, WEB):
+for cv in (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS):
     html_path = os.path.join(TMP, cv["file"] + ".html")
     pdf_path = os.path.join(OUT, cv["file"] + ".pdf")
     open(html_path, "w", encoding="utf-8").write(render(cv))
