@@ -1607,7 +1607,7 @@
    "tests_source": "https://moamenaltanahy.pythonanywhere.com/status.json"
   },
   "app-tahsil": {
-   "verified": false,
+   "verified": true,
    "app": {
     "url": "https://tahsil-nine.vercel.app"
    },
@@ -1676,7 +1676,11 @@
      "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
     }
    },
-   "tests_source": "https://tahsil-nine.vercel.app/api/status"
+   "tests_source": "https://tahsil-nine.vercel.app/api/status",
+   "verified_at": "2026-12-24T22:26:08Z",
+   "video": {
+    "url": "https://moamen-altanahy.github.io/videos/app-tahsil.mp4"
+   }
   }
  }
 }
