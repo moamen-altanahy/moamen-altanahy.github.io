@@ -575,6 +575,35 @@
    },
    "data": "own",
    "flagship": false
+  },
+  {
+   "id": "app-tahsil",
+   "field": "app",
+   "name": {
+    "en": "Tahsil: field collections for receivables, offline on a phone",
+    "ar": "تحصيل: تحصيل ميداني للمديونيات، شغال بدون إنترنت على الموبايل"
+   },
+   "summary": {
+    "en": "A collector's app for receivables. The day's route is ordered by how late the money is and how much of it there is; the payment is recorded at the counter with a photo of the receipt and the GPS point, and the receipt can be shared before the rep leaves the shop. It is an installable web app that opens from the home screen, keeps working with no signal and syncs in the background, and a retry can never collect the same payment twice. The manager gets the day's collections by method, the worst debtors and an audit trail.",
+    "ar": "تطبيق لمندوب التحصيل: خط سير اليوم مرتب حسب تأخر المبلغ وحجمه، والدفعة تتسجل عند العميل بصورة إيصال ونقطة GPS، والإيصال يتشارك قبل ما المندوب يمشي من المحل. تطبيق ويب قابل للتثبيت بيفتح من الشاشة الرئيسية، وشغال بدون شبكة وبيزامن في الخلفية، وإعادة المحاولة مستحيل تحصل نفس الدفعة مرتين. والمدير بيشوف تحصيل اليوم حسب طريقة الدفع وأسوأ المديونين وسجل تدقيق."
+   },
+   "stack": [
+    "Python",
+    "uvicorn",
+    "PostgreSQL",
+    "SQLite",
+    "PWA",
+    "Service worker",
+    "JavaScript"
+   ],
+   "links": {
+    "app": "https://tahsil-nine.vercel.app",
+    "docs": "https://tahsil-nine.vercel.app/docs",
+    "caseStudy": "https://github.com/moamen-altanahy/tahsil/blob/main/docs/CASE-STUDY.md",
+    "repo": "https://github.com/moamen-altanahy/tahsil"
+   },
+   "data": "own",
+   "flagship": false
   }
  ]
 }

@@ -2,8 +2,8 @@
   var prod={};
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
-      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 22 live projects, all online.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 22 projects",
+      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 23 live projects, all online.",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 23 projects",
       flag_kicker:"Main project",
       flag_name:"ERP: Sales, Purchasing and Accounting",
       flag_num:"A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface.",
@@ -17,15 +17,15 @@
       featured:"Featured project",
       projects_h:"Featured projects",
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
-      archive_h:"The other projects",archive_note:"Eighteen more, same standard: each one opens a working page or its code.",
-      all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",
+      archive_h:"The other projects",archive_note:"Nineteen more, same standard: each one opens a working page or its code.",
+      all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",app:"App development",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
       src_public:"public dataset",src_own:"",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_certs:"الشهادات",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
-      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٢ مشروعًا منشورًا على الإنترنت.",
+      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٣ مشروعًا منشورًا على الإنترنت.",
       cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الاثنين والعشرين",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"نظام ERP للمبيعات والمشتريات والمحاسبة",
@@ -40,15 +40,15 @@
       featured:"مشروع مختار",
       projects_h:"مشاريع مختارة",
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
-      archive_h:"بقية المشاريع",archive_note:"ثمانية عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
-      all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",
+      archive_h:"بقية المشاريع",archive_note:"تسعة عشر مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
+      all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",app:"تطوير التطبيقات",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
       footer:"مؤمن الطناحي. مصر. عمل عن بعد فقط.",title:"مؤمن الطناحي | معرض الأعمال",loadfail:"تعذر تحميل قائمة المشاريع."}
   };
-  var FIELDS=["accounting","ecom","data","web"];
+  var FIELDS=["accounting","ecom","data","web","app"];
   var lang="en",filter="all",projects=[];
   try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s;else if((navigator.language||"").toLowerCase().indexOf("ar")===0)lang="ar";}catch(e){}
   var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")lang=q;
