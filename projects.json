@@ -578,7 +578,7 @@
   },
   {
    "id": "app-tahsil",
-   "field": "app",
+   "field": "appdev",
    "name": {
     "en": "Tahsil: field collections for receivables, offline on a phone",
     "ar": "تحصيل: تحصيل ميداني للمديونيات، شغال بدون إنترنت على الموبايل"
