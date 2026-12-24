@@ -69,3 +69,14 @@ html[dir=rtl] .flag-kicker{letter-spacing:0;text-transform:none}
 .archive .amore{display:flex;gap:10px;font-size:.85rem}
 .archive .amore a{color:var(--brand-d);text-decoration:none}
 .archive .amore a:hover{text-decoration:underline}
+
+/* mobile: keep the section links reachable instead of hiding them */
+@media(max-width:560px){
+.bar{flex-wrap:wrap;padding-bottom:6px}
+.nav{order:3;width:100%;display:flex;gap:14px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;padding:6px 0 2px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto}
+}
+/* CV page: keep text off the screen edges (the page's own style zeroes the horizontal padding) */
+main.cv{padding:34px 20px 10px}
+@media print{main.cv{padding:0}}
