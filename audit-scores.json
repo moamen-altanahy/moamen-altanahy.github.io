@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T09:00:00+02:00",
+ "generated_at": "2026-12-25T08:59:18+02:00",
  "source": "independent live audit: /api/status, /api/health and the live demo of each app",
  "totals": {
   "done": 178,
@@ -28,11 +28,11 @@
    "demo": "https://erp-accounting-two.vercel.app",
    "demo_live": true,
    "demo_status": 200,
-   "tests": 243,
+   "tests": 245,
    "coverage": "81.76%",
-   "run": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51740694175",
-   "deployed_commit": "436f50f",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "run": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51743157322",
+   "deployed_commit": "1e0adb4",
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "vat-invoicing-aging",
@@ -60,7 +60,7 @@
    "coverage": "90.89%",
    "run": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/51302118396",
    "deployed_commit": "08d4adb",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "accounting-receivables-aging",
@@ -86,7 +86,7 @@
    "coverage": "84.3%",
    "run": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/51512912875",
    "deployed_commit": "84ea83f",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "backend-orders-bookings-api",
@@ -114,7 +114,7 @@
    "coverage": "94.7%",
    "run": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/51248447563",
    "deployed_commit": "4ba8a79",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "data-olist-marketplace",
@@ -168,7 +168,7 @@
    "coverage": "84.0%",
    "run": "https://github.com/moamen-altanahy/daftar/actions/runs/51737598147",
    "deployed_commit": "3be10ae",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "accounting-budget-variance",
@@ -194,7 +194,7 @@
    "coverage": "84.0%",
    "run": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/51561988315",
    "deployed_commit": "539416b",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "accounting-hisabati-pro",
@@ -222,7 +222,7 @@
    "coverage": "86.8%",
    "run": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/51248450954",
    "deployed_commit": "650004c",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "web-zaafaran",
@@ -250,7 +250,7 @@
    "coverage": "76.05%",
    "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/51516873766",
    "deployed_commit": "1e224b8",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "web-lamsa-salon",
@@ -278,7 +278,7 @@
    "coverage": "71.55%",
    "run": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/51516877573",
    "deployed_commit": "bbbb57c",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "web-sakana",
@@ -304,7 +304,7 @@
    "coverage": "80.72%",
    "run": "https://github.com/moamen-altanahy/sakana-search/actions/runs/51736129033",
    "deployed_commit": "e9bf307",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "web-lyaqati",
@@ -332,7 +332,7 @@
    "coverage": "79.08%",
    "run": "https://github.com/moamen-altanahy/lyaqati/actions/runs/51513310512",
    "deployed_commit": "5646fec",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "data-online-retail",
@@ -441,7 +441,7 @@
    "coverage": "79.83%",
    "run": "https://github.com/moamen-altanahy/noor-sales-analysis/actions/runs/51250265820",
    "deployed_commit": "ff7f0ae",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "data-coach-analyzer",
@@ -471,7 +471,7 @@
    "coverage": "89.79%",
    "run": "https://github.com/moamen-altanahy/coach-analyzer-api/actions/runs/51562751199",
    "deployed_commit": "f216684",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "ecom-bazaar-el-nil",
@@ -501,7 +501,7 @@
    "coverage": "81.66%",
    "run": "https://github.com/moamen-altanahy/bazaar-el-nil/actions/runs/51302220031",
    "deployed_commit": "1a54c8f",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "ecom-pricing-study",
@@ -532,7 +532,7 @@
    "coverage": "82.54%",
    "run": "https://github.com/moamen-altanahy/pricing-feasibility/actions/runs/51270872811",
    "deployed_commit": "4e15323",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "ecom-orders-inventory",
@@ -563,7 +563,7 @@
    "coverage": "89.0%",
    "run": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/actions/runs/51302316015",
    "deployed_commit": "71078bd",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "ecom-dukkan",
@@ -592,7 +592,7 @@
    "coverage": "82.64%",
    "run": "https://github.com/moamen-altanahy/dukkan/actions/runs/51518066073",
    "deployed_commit": "a96f626",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "ecom-noor-store",
@@ -622,7 +622,7 @@
    "coverage": "78.23%",
    "run": "https://github.com/moamen-altanahy/noor-store/actions/runs/51564810710",
    "deployed_commit": "697ea2d",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   },
   {
    "id": "app-tahsil",
@@ -648,7 +648,7 @@
    "coverage": "80.1%",
    "run": "https://github.com/moamen-altanahy/tahsil/actions/runs/51677268970",
    "deployed_commit": "fccb415",
-   "checked_at": "2026-12-25T08:50:18+02:00"
+   "checked_at": "2026-12-25T08:59:18+02:00"
   }
  ]
 }
