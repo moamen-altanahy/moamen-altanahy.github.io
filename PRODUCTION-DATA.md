@@ -132,7 +132,7 @@ logs only, and the note says why.
 and its evidence is the run URL that shows the drill. Where no drill has run, the badge note says
 health and logs only, never backup.
 
-**Database axis.** He has ordered a real database and API on all 22 projects. Where a project's data
+**Database axis.** He has ordered a real database and API on all 23 projects. Where a project's data
 is still a JSON file served straight to the page, the database axis stays pending until the lane says
 the data comes from the database. Do not mark it verified because a schema file exists.
 

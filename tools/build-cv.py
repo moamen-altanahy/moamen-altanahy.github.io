@@ -83,7 +83,7 @@ ACCOUNTING = {
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 22 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 23 live projects.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
@@ -109,7 +109,7 @@ DATA = {
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 22 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 23 live projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
