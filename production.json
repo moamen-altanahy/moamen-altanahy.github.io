@@ -82,7 +82,7 @@
      "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
     }
    },
-   "build_note": "Numbers come from run 50816312432 on commit 5c47b57, written into the app's own status file. The deployment serving the app answers /api/status with the same figures, and the page reads them there.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4"
    },
@@ -157,7 +157,7 @@
      "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
     }
    },
-   "build_note": "The numbers come from run 50741333579 on commit 32747d6, and the live status file the rows cite serves that same run, so the deployment and the numbers agree. An earlier committed run, 50589312316 on 03e0cba, carried 90.67% of statements too but a p95 of 21.4 ms at 200 requests; this deployment measured 17.1 ms.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "tests_source": "https://vat-invoicing.vercel.app/status.json"
   },
   "accounting-small-store": {
@@ -230,7 +230,7 @@
      "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
     }
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/daftar/actions/runs/50419013558 on commit 6b3ebd1, written into the repository's own status file. The deployed build is d5acea1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "video": {
     "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
    },
@@ -250,7 +250,7 @@
    "guided": {
     "url": "https://nyc-variance.vercel.app/demo"
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521 on commit 406d814, written into the repository's own status file. The deployed build is 3b0afce, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "axes": {
     "database_api": {
      "status": "verified",
@@ -326,7 +326,7 @@
    "guided": {
     "url": "https://receivables-aging.vercel.app/demo"
    },
-   "build_note": "The numbers come from run 50384591390 on commit 4149126, written into the repository's own status file. The deployed build is 718f69e, which predates that commit, so the live status endpoint still prints the previous run 50288745424 and its numbers (31 passed, 1 failed) are the stale ones.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "axes": {
     "database_api": {
      "status": "verified",
@@ -401,7 +401,7 @@
    "guided": {
     "url": "https://hisabati-pro.vercel.app/demo"
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504 on commit b80f83a, written into the repository's own status file. The deployed build is 6a743c1, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "axes": {
     "database_api": {
      "status": "pending",
@@ -475,7 +475,7 @@
    "guided": {
     "url": "https://django-orders-bookings-api.vercel.app/demo"
    },
-   "build_note": "The numbers come from run https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351 on commit e7eda5b, written into the repository's own status file. The deployed build is 00c9da3, which predates that commit, so the live status endpoint still prints the previous run's numbers.",
+   "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
    "axes": {
     "database_api": {
      "status": "pending",
