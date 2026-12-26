@@ -88,6 +88,10 @@ CERTS = {
     "heading": "Certificates",
     "blocks": [("p", "Certificates completed in 2026 from Saylor Academy, Cognitive Class, HP LIFE, SAP Learning, Kaggle, Cisco, freeCodeCamp and others. Full list with verification links: moamen-altanahy.github.io/certificates")],
 }
+SELECTED_CERT = {
+    "heading": "Certificates",
+    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026; 60 hours; final exam 100%).")] + CERTS["blocks"],
+}
 LANGS = {
     "heading": "Languages",
     "blocks": [("p", "Arabic - native | English - Professional working proficiency | French - upper-intermediate")],
@@ -96,6 +100,7 @@ CONTACT = ["+20 103 473 1274 | moamen2006computer@gmail.com",
            "linkedin.com/in/moamen-altanahy-383903421 | moamen-altanahy.github.io | github.com/moamen-altanahy"]
 
 ACCOUNTING = {
+    "compact": True,
     "file": "Moamen_Altanahy_CV_accounting",
     "title": "Moamen Altanahy - Accountant and Bookkeeper CV",
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
@@ -117,7 +122,7 @@ ACCOUNTING = {
             ("pt", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first. receivables-aging.vercel.app"),
             ("p", "<b>Dukkan</b> - Arabic grocery-store system: double-entry ledger, checkout with stock validation, returns, reports and CSV export (Python, SQLite). dukkan-tan.vercel.app"),
         ]},
-        EDU, CERTS, LANGS,
+        EDU, SELECTED_CERT, LANGS,
     ],
 }
 
@@ -143,7 +148,7 @@ DATA = {
             ("pt", "<b>Noor Store Sales Analysis</b> - A year of store orders cleaned into KPIs, charts and recommendations, delivered as a report, an Excel workbook and a dashboard (pandas, FastAPI). noor-sales-analysis.vercel.app"),
             ("p", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first (SQL, PostgreSQL). receivables-aging.vercel.app"),
         ]},
-        EDU, CERTS, LANGS,
+        EDU, SELECTED_CERT, LANGS,
     ],
 }
 
@@ -172,7 +177,7 @@ WEB = {
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Arabic menu with a cart that totals automatically, opening hours that block ordering when closed, and a copy-ready order message. moamen-altanahy.github.io/zaafaran-restaurant"),
             ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and side-by-side comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
         ]},
-        EDU, CERTS, LANGS,
+        EDU, SELECTED_CERT, LANGS,
     ],
 }
 
