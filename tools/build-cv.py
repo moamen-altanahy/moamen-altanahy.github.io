@@ -18,6 +18,13 @@ li { margin: 0 0 1pt 0; }
 """
 
 
+COMPACT_CSS = """
+body { line-height: 1.235; }
+h2 { margin: 5.6pt 0 2pt 0; }
+li { margin: 0; }
+p { margin: 0 0 2pt 0; }
+"""
+
 import re as _re
 URL_RE = _re.compile(r"(?<![\w/.-])((?:https?://)?(?:[A-Za-z0-9-]+\.)+(?:com|io|app|dev|org|net|ai|co)(?:/[A-Za-z0-9\-._~%!$&'()*+,;=:@/?#\[\]]*)?)")
 
@@ -29,7 +36,8 @@ def linkify(html):
 
 def render(cv):
     h = []
-    h.append("<!doctype html><html><head><meta charset='utf-8'><title>%s</title><style>%s</style></head><body>" % (cv["title"], CSS))
+    extra = COMPACT_CSS if cv.get("compact") else ""
+    h.append("<!doctype html><html><head><meta charset='utf-8'><title>%s</title><style>%s%s</style></head><body>" % (cv["title"], CSS, extra))
     h.append("<h1>Moamen Altanahy</h1>")
     h.append("<div class='sub'>%s</div>" % cv["subtitle"])
     for c in cv["contact"]:
@@ -58,6 +66,16 @@ SHARED_EXP = {
         ("p", "<b>Research Volunteer, United Animal Rescue of Canada</b> - Remote, Dec 2026"),
         ("ul", [
             "Checked 15 Alberta animal-rescue organisations against the Canada Revenue Agency registry and recorded service area, contacts, funding and a dated source link for each.",
+        ]),
+    ],
+}
+
+WEB_EXP = {
+    "heading": "Experience",
+    "blocks": SHARED_EXP["blocks"] + [
+        ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote, 2026"),
+        ("ul", [
+            "Website audit for Community Harvest Project, covering navigation, mobile, accessibility and donation paths, delivered as a prioritized gap report.",
         ]),
     ],
 }
@@ -131,6 +149,7 @@ DATA = {
 
 WEB = {
     "file": "Moamen_Altanahy_CV_web_development",
+    "compact": True,
     "title": "Moamen Altanahy - Web Developer CV",
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
@@ -143,7 +162,7 @@ WEB = {
             ("pt", "<b>Databases:</b> PostgreSQL, SQL"),
             ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, Automated Testing"),
         ]},
-        SHARED_EXP,
+        WEB_EXP,
         {"heading": "Projects", "blocks": [
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, React, PostgreSQL). Live test and coverage figures: erp-accounting-two.vercel.app/status"),
             ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits (Django, PostgreSQL, Docker). Live test and coverage figures: django-orders-bookings-api.vercel.app/status"),
