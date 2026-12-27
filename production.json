@@ -230,7 +230,7 @@
           "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
         }
       },
-      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 50419013558 on commit 6b3ebd1; the deployment answering now reports commit 3be10ae.",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
       },
@@ -250,7 +250,7 @@
       "guided": {
         "url": "https://nyc-variance.vercel.app/demo"
       },
-      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384584521 on commit 406d814; the deployment answering now reports commit 539416b.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -326,7 +326,7 @@
       "guided": {
         "url": "https://receivables-aging.vercel.app/demo"
       },
-      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384591390 on commit 4149126; the deployment answering now reports commit 84ea83f.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -401,7 +401,7 @@
       "guided": {
         "url": "https://hisabati-pro.vercel.app/demo"
       },
-      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384598504 on commit b80f83a; the deployment answering now reports commit 650004c.",
       "axes": {
         "database_api": {
           "status": "pending",
@@ -475,7 +475,7 @@
       "guided": {
         "url": "https://django-orders-bookings-api.vercel.app/demo"
       },
-      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384602351 on commit e7eda5b; the deployment answering now reports commit 4ba8a79.",
       "axes": {
         "database_api": {
           "status": "pending",

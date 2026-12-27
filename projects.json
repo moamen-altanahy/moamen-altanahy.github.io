@@ -54,7 +54,8 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-receivables-aging.html"
       },
       "data": "public",
-      "flagship": true
+      "flagship": true,
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384591390 on commit 4149126; the deployment answering now reports commit 84ea83f."
     },
     {
       "id": "backend-orders-bookings-api",
@@ -81,7 +82,8 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html"
       },
       "data": "own",
-      "flagship": true
+      "flagship": true,
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384602351 on commit e7eda5b; the deployment answering now reports commit 4ba8a79."
     },
     {
       "id": "data-olist-marketplace",
@@ -130,7 +132,8 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-small-store.html"
       },
       "data": "public",
-      "flagship": false
+      "flagship": false,
+      "build_note": "Numbers from the repository's own status file, written by CI run 50419013558 on commit 6b3ebd1; the deployment answering now reports commit 3be10ae."
     },
     {
       "id": "accounting-budget-variance",
@@ -155,7 +158,8 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-budget-variance.html"
       },
       "data": "public",
-      "flagship": false
+      "flagship": false,
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384584521 on commit 406d814; the deployment answering now reports commit 539416b."
     },
     {
       "id": "accounting-hisabati-pro",
@@ -184,7 +188,8 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"
       },
       "data": "own",
-      "flagship": false
+      "flagship": false,
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384598504 on commit b80f83a; the deployment answering now reports commit 650004c."
     },
     {
       "id": "web-zaafaran",
@@ -198,9 +203,11 @@
         "ar": "منيو مطعم بعربة بتحسب الإجمالي أول ما تضيف، ومواعيد عمل بتمنع الطلب لما المطبخ يكون مقفول، ورسالة طلب جاهزة للنسخ. ٢٧ طبق جايين من Postgres عن طريق الـAPI، فالمنيو داتا الصفحة بتقراها مش نص مدفون فيها، وتغيير السعر صف في الجدول مش نشر جديد."
       },
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "app": "https://moamen-altanahy.github.io/zaafaran-restaurant/",
@@ -223,9 +230,11 @@
         "ar": "مواعيد بتتولد من ساعات عمل كل كوافير وطول كل خدمة، مع منع الحجز المكرر وصفحة لتعديل الحجز أو إلغائه. ١٠ خدمات و٣ كوافير بيتخدموا من Postgres، ومنطق المواعيد بيشتغل على السجلات دي، فتغيير ساعات العمل بيحرك المواعيد معاه."
       },
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "app": "https://moamen-altanahy.github.io/lamsa-salon/",
@@ -248,9 +257,11 @@
         "ar": "بحث عن عقارات بفلاتر مجتمعة، وترتيب، ومفضلة، ومقارنة جنب لجنب لحد ثلاثة إعلانات. ٩١٠ إعلان إقامة قصيرة مبنيين من داتا عامة بـ٢٤٬٥٥٣ صف بيتخدموا من Postgres، اتناشر في الصفحة، فالفلاتر بتتصفح مخزون حقيقي مش مجموعة صفوف ثابتة."
       },
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "app": "https://sakana-search.vercel.app",
@@ -273,9 +284,11 @@
         "ar": "صفحة هبوط عربية من اليمين للشمال، فيها حاسبة سعرات شغالة، وتبديل بين السعر الشهري والسنوي، وأسئلة متكررة، ووضع فاتح وداكن. ٨٧٦ تمرين و١٧ عضلة و١٢ نوع معدات جايين من Postgres، والحاسبة بتشتغل على السجلات دي مش على قائمة مدفونة في الكود."
       },
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "app": "https://moamen-altanahy.github.io/lyaqati/",
@@ -428,9 +441,11 @@
         "ar": "رحلة شراء كاملة: كتالوج بمتغيرات ومخزون، وعربة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه. ٣١ منتج و٥ تصنيفات و٥ مناطق شحن بيتخدموا من Postgres، والمخزون بيتفحص على السجلات دي وقت الطلب، فالطلب مش بيبيع حاجة مش موجودة على الرف."
       },
       "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "app": "https://moamen-altanahy.github.io/bazaar-el-nil/",
@@ -478,9 +493,11 @@
         "ar": "دورة حياة الطلب من الإنشاء للمرتجع، مع حماية من تسجيل حركة مخزون مرتين، وتقارير أسبوعية، وتصنيف ABC. ٦٠ طلب من داتا تجزئة عامة حقيقية بيتخدموا من Postgres، ودفتر المخزون بيفضل متوازن والطلبات بتتحرك في المسار."
       },
       "stack": [
+        "TypeScript",
         "Node.js",
         "PostgreSQL",
-        "JavaScript"
+        "Jest",
+        "Playwright"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html",
