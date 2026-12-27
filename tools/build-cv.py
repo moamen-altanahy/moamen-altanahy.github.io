@@ -90,7 +90,7 @@ CERTS = {
 }
 SELECTED_CERT = {
     "heading": "Certificates",
-    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026; 60 hours; final exam 100%).")] + CERTS["blocks"],
+    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026; 60 hours); Skills Transcript for the same internship, grade A (Excellent), document WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
 }
 LANGS = {
     "heading": "Languages",
