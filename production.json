@@ -1734,6 +1734,71 @@
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/lean-impact-community-harvest.mp4"
       }
+    },
+    "ux-audit-tool": {
+      "verified": true,
+      "verified_at": "2026-12-27T13:45:00Z",
+      "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ux-audit-tool.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ux-audit-tool.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL holds every run, finding, rate-limit counter, error and audit-log row behind the API; the list endpoint reads them back as JSON",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/api/v1/audits"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "the second deployment waits on the engine host: a staging copy without the audit engine cannot run an audit either, so it would be a page that lies"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits counted in the database with Retry-After, an admin surface behind a token, a guard that refuses private and loopback targets, security headers with a content security policy, and an append-only audit log",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/docs"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "Indexed cache lookup so a repeated URL returns the stored report instead of a new fetch, plus p50 and p95 end-to-end latency computed from the stored runs and served at /api/v1/metrics",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "Structured JSON logs carrying the request id, an errors table as the error tracker, /api/v1/health that returns 200 only when the database and the engine answer, and a restore drill that restored a dump into a second database and matched row counts and checksums table by table",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/blob/main/docs/runbook.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, the decision record, the API reference and the runbook, plus the in-app API reference at /docs",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A seed script that writes realistic runs, and two fixture pages (one failing, one clean) that exercise every rule, alongside stored failed runs and the rate-limit cases the tests cover",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/blob/main/scripts/seed.mjs"
+        }
+      }
     }
   }
 }

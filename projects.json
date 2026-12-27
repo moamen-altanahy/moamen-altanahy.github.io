@@ -626,6 +626,37 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html",
         "report": "https://moamen-altanahy.github.io/reports/lean-impact-community-harvest.html"
       }
+    },
+    {
+      "id": "ux-audit-tool",
+      "field": "web",
+      "name": {
+        "en": "Accessibility and UX audit tool: a URL in, a scored report out",
+        "ar": "أداة فحص الوصول وتجربة المستخدم: رابط يدخل وتقرير بنتيجة يخرج"
+      },
+      "summary": {
+        "en": "The hand-written review of the Community Harvest site turned into software: paste a URL and the tool fetches the page, measures it against eleven accessibility and UX rules (contrast computed from the two colours, alt text, form labels, heading order, link purpose, tap targets, zoom block, duplicate ids, error association, keyboard traps), scores it out of 100, stores the run in PostgreSQL and prints a report where every finding carries the element, the measured value and the fix. Pointed at the same site it found the same classes the review found by hand, and a clean reference page scores 98, so it is not simply returning red.",
+        "ar": "المراجعة اللي كتبتها بإيدي لموقع Community Harvest بقت أداة: تحط رابط، الأداة تجيب الصفحة وتقيسها على حداشر قاعدة وصول وتجربة مستخدم (تباين محسوب من اللونين، نص بديل، تسميات الحقول، ترتيب العناوين، غرض الرابط، حجم هدف اللمس، منع التكبير، تكرار المعرّفات، ربط رسائل الخطأ، الفخاخ بالكيبورد)، وتطلع نتيجة من ١٠٠، وتخزّن التشغيل في قاعدة بيانات، وتطبع تقرير كل ملاحظة فيه العنصر والقيمة المقاسة والإصلاح. على نفس الموقع طلعت نفس الفئات اللي لقيتها باليد، وصفحة مرجعية نضيفة أخدت ٩٨، يعني مش بترجع أحمر لكل حاجة."
+      },
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Spring Boot",
+        "Java 21",
+        "Jest",
+        "Playwright",
+        "GitHub Actions"
+      ],
+      "links": {
+        "app": "https://ux-audit-tool-xi.vercel.app",
+        "docs": "https://ux-audit-tool-xi.vercel.app/docs",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/ux-audit-tool.html",
+        "repo": "https://github.com/moamen-altanahy/ux-audit-tool",
+        "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html"
+      },
+      "data": "own",
+      "flagship": true
     }
   ]
 }
