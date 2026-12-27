@@ -1737,7 +1737,7 @@
     },
     "ux-audit-tool": {
       "verified": true,
-      "verified_at": "2026-12-27T13:45:00Z",
+      "verified_at": "2026-12-27T14:20:00Z",
       "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/ux-audit-tool.mp4"
@@ -1755,19 +1755,19 @@
           "status": "verified",
           "kind": "tests",
           "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
-          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
         },
         "coverage": {
           "status": "verified",
           "kind": "coverage",
           "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
-          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
         },
         "ci_cd": {
           "status": "verified",
           "kind": "run",
           "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
-          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52117436776"
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
         },
         "staging": {
           "status": "pending",

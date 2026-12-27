@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:05:00+02:00",
+  "generated_at": "2026-12-27T16:20:00+02:00",
   "source": "independent live audit: /api/status, /api/health and the live demo of each app",
   "totals": {
     "done": 186,
@@ -673,10 +673,10 @@
       "demo_live": true,
       "demo_status": 200,
       "tests": 126,
-      "coverage": "90.3%",
-      "run": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52118434374",
-      "deployed_commit": "d56e066",
-      "checked_at": "2026-12-27T14:05:00+02:00"
+      "coverage": "90.02%",
+      "run": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975",
+      "deployed_commit": "47f66cd",
+      "checked_at": "2026-12-27T16:20:00+02:00"
     }
   ]
 }
