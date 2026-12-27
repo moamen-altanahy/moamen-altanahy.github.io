@@ -1754,8 +1754,8 @@
         "tests": {
           "status": "verified",
           "kind": "tests",
-          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
-          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json"
         },
         "coverage": {
           "status": "verified",
@@ -1798,7 +1798,9 @@
           "value": "A seed script that writes realistic runs, and two fixture pages (one failing, one clean) that exercise every rule, alongside stored failed runs and the rate-limit cases the tests cover",
           "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/blob/main/scripts/seed.mjs"
         }
-      }
+      },
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json"
     }
   }
 }
