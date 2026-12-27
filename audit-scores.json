@@ -3,8 +3,8 @@
   "source": "independent live audit: /api/status, /api/health and the live demo of each app",
   "totals": {
     "done": 186,
-    "staged": 0,
-    "pending": 30,
+    "staged": 27,
+    "pending": 3,
     "cells": 216
   },
   "projects": [
