@@ -9,15 +9,17 @@
         "ar": "ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات"
       },
       "summary": {
-        "en": "A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw. The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document. NestJS API, React, PostgreSQL, 226 tests in total, and the live copy runs on a hosted PostgreSQL database.",
-        "ar": "نظام ERP كامل (فواتير، مخزون، قيد مزدوج بالقرش، صلاحيات، واجهة عربية RTL) وفوقه طبقة تحليل للقراءة فقط: تنظيف وجودة بيانات بـ٣٠ فحصاً وإصلاحات معتمدة، وداشبوردات مبيعات ومشتريات وربحية ومخزون وتحصيل، وتصنيف ABC وRFM وتحليل تأخر السداد، وتوقّعات أسبوعية للطلب والتدفق النقدي — كل نموذج مقارن بخط أساس ومقاس على بيانات لم يرها. النماذج لا تُنشئ قيداً ولا تحرّك مخزوناً ولا تغيّر حالة فاتورة، وإصلاح جودة البيانات لا يلمس مستنداً مرحّلاً. واجهة برمجة NestJS وReact وPostgreSQL، و226 اختبارًا إجمالًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة."
+        "en": "A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw. The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document. NestJS API, React, PostgreSQL, 226 tests in total, and the live copy runs on a hosted PostgreSQL database. A Spring Boot service in Java (services/reporting-java, JUnit tests, its own CI job) reads the same PostgreSQL database.",
+        "ar": "نظام ERP كامل (فواتير، مخزون، قيد مزدوج بالقرش، صلاحيات، واجهة عربية RTL) وفوقه طبقة تحليل للقراءة فقط: تنظيف وجودة بيانات بـ٣٠ فحصاً وإصلاحات معتمدة، وداشبوردات مبيعات ومشتريات وربحية ومخزون وتحصيل، وتصنيف ABC وRFM وتحليل تأخر السداد، وتوقّعات أسبوعية للطلب والتدفق النقدي — كل نموذج مقارن بخط أساس ومقاس على بيانات لم يرها. النماذج لا تُنشئ قيداً ولا تحرّك مخزوناً ولا تغيّر حالة فاتورة، وإصلاح جودة البيانات لا يلمس مستنداً مرحّلاً. واجهة برمجة NestJS وReact وPostgreSQL، و226 اختبارًا إجمالًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. خدمة Spring Boot بلغة Java تقرأ نفس قاعدة PostgreSQL."
       },
       "stack": [
         "NestJS",
         "TypeScript",
         "PostgreSQL",
         "React",
-        "Tailwind"
+        "Tailwind",
+        "Java",
+        "Spring Boot"
       ],
       "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
       "links": {
