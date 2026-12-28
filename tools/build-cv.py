@@ -165,7 +165,7 @@ WEB = {
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
             ("pt", "<b>Backend:</b> Node.js, Express, NestJS, Django, Django REST Framework, FastAPI, REST APIs, JWT"),
             ("pt", "<b>Databases:</b> PostgreSQL, SQL"),
-            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, pytest, TypeScript, Java, Spring Boot"),
+            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, pytest, JavaScript, TypeScript, Java, Spring Boot"),
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [

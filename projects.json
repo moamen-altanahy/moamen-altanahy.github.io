@@ -15,6 +15,7 @@
       "stack": [
         "NestJS",
         "TypeScript",
+        "JavaScript",
         "PostgreSQL",
         "React",
         "Tailwind",
@@ -46,6 +47,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "FastAPI",
         "PostgreSQL"
       ],
@@ -72,6 +74,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "Django",
         "PostgreSQL",
         "Celery",
@@ -101,6 +104,7 @@
       "stack": [
         "Python",
         "TypeScript",
+        "JavaScript",
         "FastAPI"
       ],
       "links": {
@@ -125,6 +129,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "FastAPI",
         "PostgreSQL"
       ],
@@ -151,6 +156,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "FastAPI",
         "PostgreSQL"
       ],
@@ -207,6 +213,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -234,6 +241,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -261,6 +269,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -288,6 +297,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -315,6 +325,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "pandas",
         "FastAPI"
       ],
@@ -341,6 +352,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "pandas",
         "FastAPI"
       ],
@@ -366,6 +378,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "scikit-learn",
         "FastAPI"
       ],
@@ -391,6 +404,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "pandas",
         "FastAPI"
       ],
@@ -416,6 +430,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "pandas",
         "SQLite",
         "Node.js",
@@ -445,6 +460,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -472,6 +488,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "FastAPI",
         "PostgreSQL"
       ],
@@ -497,6 +514,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Node.js",
         "PostgreSQL",
         "Jest",
@@ -524,6 +542,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "SQLite",
         "HTML"
       ],
@@ -553,6 +572,7 @@
       },
       "stack": [
         "Python",
+        "JavaScript",
         "Flask",
         "SQLite"
       ],
@@ -585,7 +605,8 @@
         "Express",
         "PostgreSQL",
         "React",
-        "PDFKit"
+        "PDFKit",
+        "JavaScript"
       ],
       "links": {
         "app": "https://vat-invoicing.vercel.app",
@@ -660,6 +681,7 @@
       },
       "stack": [
         "TypeScript",
+        "JavaScript",
         "Next.js",
         "PostgreSQL",
         "Spring Boot",
