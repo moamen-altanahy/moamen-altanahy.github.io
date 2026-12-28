@@ -110,7 +110,7 @@ ACCOUNTING = {
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
-            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), QuickBooks, SAP ERP (Payables, Receivables, Closing), SQL, Python"),
+            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), QuickBooks, SAP ERP (Payables, Receivables, Closing), SQL, Python, JavaScript"),
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
@@ -136,7 +136,7 @@ DATA = {
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
-            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards)"),
+            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), JavaScript"),
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
@@ -165,7 +165,7 @@ WEB = {
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
             ("pt", "<b>Backend:</b> Node.js, Express, NestJS, Django, Django REST Framework, FastAPI, REST APIs, JWT"),
             ("pt", "<b>Databases:</b> PostgreSQL, SQL"),
-            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, pytest, JavaScript, TypeScript, Java, Spring Boot"),
+            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, pytest, Java, Spring Boot"),
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [
