@@ -1812,8 +1812,8 @@
         "url": "https://mizan-recon.vercel.app/case-study"
       },
       "report": "https://mizan-recon.vercel.app/case-study",
-      "status_url": "https://mizan-recon.vercel.app/status.json",
-      "tests_source": "https://mizan-recon.vercel.app/status.json",
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
       "axes": {
         "database_api": {
@@ -1824,26 +1824,26 @@
         "tests": {
           "status": "verified",
           "kind": "tests",
-          "evidence": "https://mizan-recon.vercel.app/status.json",
-          "source": "https://mizan-recon.vercel.app/status.json"
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
         },
         "coverage": {
           "status": "verified",
           "kind": "coverage",
-          "evidence": "https://mizan-recon.vercel.app/status.json",
-          "source": "https://mizan-recon.vercel.app/status.json"
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
         },
         "ci_cd": {
           "status": "verified",
           "kind": "run",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/actions",
-          "source": "https://mizan-recon.vercel.app/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
         },
         "performance": {
           "status": "verified",
           "kind": "performance",
-          "evidence": "https://mizan-recon.vercel.app/status.json",
-          "source": "https://mizan-recon.vercel.app/status.json"
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
         },
         "staging": {
           "status": "pending",
