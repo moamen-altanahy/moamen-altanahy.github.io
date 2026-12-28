@@ -118,7 +118,7 @@ analysis. Two forecasts are live: inventory demand, with its stockout probabilit
 an interpretable model scored against a baseline on a time-ordered split, and each states what it cannot do.
 There is no sales forecast yet.</p>
 <p>The analytics page is <a href="https://erp-accounting-two.vercel.app/analytics">the live /analytics page</a>,
-and it opens with the public demo account, so a visitor can look before asking for access.</p>
+and it opens with the public walkthrough account, so a visitor can look before asking for access.</p>
 <p>What each metric means, where its numbers come from and what each model cannot do are written down in
 <code>docs/ANALYTICS.md</code> and served by the app at <code>GET /api/analytics/catalog</code>. The layer is
 read-only: it never writes to the books. Its routes have not been load-tested yet, so the p95 on this page is
