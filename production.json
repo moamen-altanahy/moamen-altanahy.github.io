@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-28T17:15:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1801,6 +1801,73 @@
       },
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
       "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json"
+    },
+    "bank-reconciliation-mizan": {
+      "verified": true,
+      "verified_at": "2026-12-28T17:15:00Z",
+      "app": {
+        "url": "https://mizan-recon.vercel.app"
+      },
+      "case_study": {
+        "url": "https://mizan-recon.vercel.app/case-study"
+      },
+      "report": "https://mizan-recon.vercel.app/case-study",
+      "status_url": "https://mizan-recon.vercel.app/status.json",
+      "tests_source": "https://mizan-recon.vercel.app/status.json",
+      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "The reconciliation API reads and writes a hosted PostgreSQL database",
+          "evidence": "https://mizan-recon.vercel.app/api/runs/run-sample-2026-q3"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "evidence": "https://mizan-recon.vercel.app/status.json",
+          "source": "https://mizan-recon.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "evidence": "https://mizan-recon.vercel.app/status.json",
+          "source": "https://mizan-recon.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/actions",
+          "source": "https://mizan-recon.vercel.app/status.json"
+        },
+        "performance": {
+          "status": "verified",
+          "kind": "performance",
+          "evidence": "https://mizan-recon.vercel.app/status.json",
+          "source": "https://mizan-recon.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "one project, production only: there is no separate staging deployment of this app"
+        },
+        "security": {
+          "status": "pending",
+          "note": "input validation with row-level errors, security headers, request ids, per-IP rate limits and an optional API key for writes, but no audit log and no independent security review yet"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "a health endpoint and request ids exist; no restore drill has been tried on this database, so the backup half of the item is not evidenced"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "README, docs/ARCHITECTURE.md, docs/API.md, data/SEEDED_DISCREPANCIES.md",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
+        }
+      }
     }
   }
 }

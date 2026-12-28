@@ -699,6 +699,34 @@
       },
       "data": "own",
       "flagship": true
+    },
+    {
+      "id": "bank-reconciliation-mizan",
+      "field": "accounting",
+      "name": {
+        "en": "Bank reconciliation: the statement, the ledger and collections, with every difference explained",
+        "ar": "مطابقة البنك: كشف البنك ودفتر المبيعات والتحصيل، وكل فرق مفسّر"
+      },
+      "summary": {
+        "en": "A reconciliation workspace for the work accountants do at month end. It takes a bank statement, a sales ledger and a payments export, matches them line by line, and classifies every difference into one of 17 types: bank fees deducted before deposit, rounding of a few cents, overpayments and underpayments, the same invoice collected twice, a statement line that appears twice, payments that reach the bank days late, money received for an invoice the ledger does not have, collections that never appear on the statement, batched payouts, one transfer covering several invoices, receipts with no reference, unidentified receipts and debits, unrecorded bank charges, and invoices past due with no payment. Each finding carries the reason in plain English and the accounting action that closes it, with the three source records side by side. Every bank line ends up matched or explained, so the summary can report what is left unaccounted (zero in the sample). FastAPI over a hosted PostgreSQL, CSV upload with row-level validation errors, request ids and rate limits, 90 automated tests run on SQLite and on a real PostgreSQL in CI with 93% coverage, and 60,000 records reconciled in under a second. The sample quarter is synthetic and labelled as such everywhere.",
+        "ar": "مساحة عمل للمطابقة البنكية، وهي الشغل اللي المحاسب بيعمله آخر الشهر. بتاخد كشف البنك ودفتر المبيعات وتقرير التحصيل، وتطابقهم سطر بسطر، وتصنّف كل فرق في واحد من ١٧ نوع: رسوم بياخدها مزود الدفع قبل الإيداع، فرق تقريب بسيط، دفعة زايدة أو ناقصة، فاتورة اتحصّلت مرتين، سطر متكرر في الكشف، دفعة وصلت البنك متأخرة، فلوس اتدفعت على فاتورة مش موجودة في الدفتر، تحصيل مش ظاهر في الكشف، إيداع مجمّع لعدة دفعات، تحويل واحد بيسدد كذا فاتورة، إيصال من غير مرجع، إيداع أو خصم مجهول، مصاريف بنك مش مسجلة، وفاتورة مستحقة من غير دفعة. وكل فرق معاه السبب مكتوب بوضوح والإجراء المحاسبي اللي يقفله، ومعاه الثلاث سجلات جنب بعض. وكل سطر في البنك بينتهي إما مطابق أو مفسّر، فالمخلص يقدر يقول المتبقي غير مبرّر (صفر في العينة). FastAPI على PostgreSQL مستضافة، ورفع CSV بتحقق سطر بسطر، وrequest id وحدود معدل الطلبات، و٩٠ اختبار آلي بتشتغل على SQLite وعلى PostgreSQL حقيقي في CI بتغطية ٩٣٪، و٦٠ ألف سجل بيتم مطابقتهم في أقل من ثانية. بيانات العينة مُصنّعة ومكتوب ده في كل مكان."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "GitHub Actions",
+        "pytest",
+        "HTML/CSS/JS"
+      ],
+      "links": {
+        "app": "https://mizan-recon.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/bank-reconciliation",
+        "caseStudy": "https://mizan-recon.vercel.app/case-study",
+        "report": "https://mizan-recon.vercel.app/case-study"
+      },
+      "data": "own",
+      "flagship": false
     }
   ]
 }
