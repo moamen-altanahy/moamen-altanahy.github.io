@@ -1,9 +1,9 @@
 import json, os, subprocess, sys, tempfile
 
 CSS = """
-@page { size: A4; margin: 14.5mm 15mm 12mm 15mm; }
+@page { size: A4; margin: 13mm 15mm 11mm 15mm; }
 * { box-sizing: border-box; }
-body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10pt; line-height: 1.28; color: #000; margin: 0; }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 9.8pt; line-height: 1.24; color: #000; margin: 0; }
 h1 { font-size: 21pt; font-weight: 700; margin: 0 0 3pt 0; letter-spacing: -0.2pt; }
 .sub { font-size: 11.3pt; margin: 0 0 7pt 0; }
 .contact { font-size: 9.3pt; margin: 0; }
@@ -17,6 +17,12 @@ ul { margin: 0 0 2.4pt 0; padding-left: 14pt; }
 li { margin: 0 0 1pt 0; }
 """
 
+
+TIGHT_CSS = """
+body { line-height: 1.22; }
+p { margin: 0 0 1.9pt 0; }
+h2 { margin: 5.4pt 0 1.9pt 0; }
+"""
 
 COMPACT_CSS = """
 body { line-height: 1.235; }
@@ -36,7 +42,7 @@ def linkify(html):
 
 def render(cv):
     h = []
-    extra = COMPACT_CSS if cv.get("compact") else ""
+    extra = COMPACT_CSS + TIGHT_CSS
     h.append("<!doctype html><html><head><meta charset='utf-8'><title>%s</title><style>%s%s</style></head><body>" % (cv["title"], CSS, extra))
     h.append("<h1>Moamen Altanahy</h1>")
     h.append("<div class='sub'>%s</div>" % cv["subtitle"])
@@ -110,7 +116,7 @@ ACCOUNTING = {
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
-            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), QuickBooks, SAP ERP (Payables, Receivables, Closing), SQL, Python, JavaScript"),
+            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), QuickBooks, SAP ERP (Payables, Receivables, Closing), SQL, Python, JavaScript, Java, Spring Boot"),
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
@@ -121,6 +127,7 @@ ACCOUNTING = {
             ("pt", "<b>Budget vs Actual</b> - Six months of budget against actuals with materiality flags and the largest adverse variances. nyc-variance.vercel.app"),
             ("pt", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first. receivables-aging.vercel.app"),
             ("p", "<b>Dukkan</b> - Arabic grocery-store system: double-entry ledger, checkout with stock validation, returns, reports and CSV export (Python, SQLite). dukkan-tan.vercel.app"),
+            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
@@ -136,7 +143,7 @@ DATA = {
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
-            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), JavaScript"),
+            ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), JavaScript, Java, Spring Boot"),
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
@@ -147,6 +154,7 @@ DATA = {
             ("pt", "<b>Coach Analyzer</b> - Premier League manager data scraped from a public source, stored in SQLite, analysed with pandas and served by an API with charts (pandas, SQLite, Node.js). coach-analyzer.vercel.app"),
             ("pt", "<b>Noor Store Sales Analysis</b> - A year of store orders cleaned into KPIs, charts and recommendations, delivered as a report, an Excel workbook and a dashboard (pandas, FastAPI). noor-sales-analysis.vercel.app"),
             ("p", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first (SQL, PostgreSQL). receivables-aging.vercel.app"),
+            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
@@ -161,11 +169,11 @@ WEB = {
     "sections": [
         {"heading": "Summary", "blocks": [("p", "Web developer with about two and a half years of hands-on project work in web development, and two years with HTML, CSS, JavaScript, Python and SQL. Business information systems background, plus 50+ certificates in web development, Python, SQL, containers and Git, including HTML, CSS and JavaScript essentials, and a proctored Saylor CS302 Software Engineering certificate (89%). Builds REST APIs and database-backed systems with Django, FastAPI, Express and NestJS, across 25 live projects.")]},
         {"heading": "Technical Skills", "blocks": [
-            ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL"),
+            ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
             ("pt", "<b>Backend:</b> Node.js, Express, NestJS, Django, Django REST Framework, FastAPI, REST APIs, JWT"),
             ("pt", "<b>Databases:</b> PostgreSQL, SQL"),
-            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, pytest, Java, Spring Boot"),
+            ("p", "<b>Tools and Testing:</b> Git, GitHub, Docker, GitHub Actions, Jest, Playwright, Java, Spring Boot"),
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [
@@ -176,6 +184,7 @@ WEB = {
             ("pt", "<b>Lamsa Salon Booking</b> - Booking slots generated from working hours and service length, double-booking prevention, edit and cancel. moamen-altanahy.github.io/lamsa-salon"),
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Arabic menu with a cart that totals automatically, opening hours that block ordering when closed, and a copy-ready order message. moamen-altanahy.github.io/zaafaran-restaurant"),
             ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and side-by-side comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
+            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
@@ -201,6 +210,7 @@ ECOMMERCE = {
             ("pt", "<b>Dukkan: Small-Store Management System</b> - An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout checks stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries (Python, SQLite). dukkan-tan.vercel.app"),
             ("pt", "<b>Multi-channel Orders and Inventory</b> - Order lifecycle from creation to return, with protection against posting the same stock movement twice, weekly reports and ABC classification, on 60 orders from a public retail dataset in Postgres (Node.js, PostgreSQL). multi-channel-orders-inventory.vercel.app"),
             ("p", "<b>Product Pricing and Feasibility Study</b> - Contribution per unit and break-even at different prices, from listed seller prices and stated cost assumptions, computed from a 1,920-row price series across 16 commodities (Python, FastAPI). pricing-feasibility.vercel.app"),
+            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
         EDU, CERTS, LANGS,
     ],
