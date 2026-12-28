@@ -1614,7 +1614,7 @@
       "report": "/reports/app-tahsil.html",
       "status_url": "https://tahsil-nine.vercel.app/status.json",
       "case_study": {
-        "url": "https://github.com/moamen-altanahy/tahsil/blob/main/docs/CASE-STUDY.md"
+        "url": "https://moamen-altanahy.github.io/case-studies/app-tahsil.html"
       },
       "staging": {
         "url": "https://tahsil-staging.vercel.app",
