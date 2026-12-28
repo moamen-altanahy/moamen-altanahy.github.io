@@ -2,8 +2,8 @@
   var prod={};
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
-      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 24 live projects, all online.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 24 projects",
+      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 25 live projects, all online.",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 25 projects",
       flag_kicker:"Main project",
       flag_name:"ERP: Sales, Purchasing and Accounting",
       flag_num:"A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface.",
@@ -25,7 +25,7 @@
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_certs:"الشهادات",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
-      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٤ مشروعًا منشورًا على الإنترنت.",
+      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٥ مشروعًا منشورًا على الإنترنت.",
       cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الأربعة والعشرين",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"نظام ERP للمبيعات والمشتريات والمحاسبة",
@@ -106,6 +106,6 @@
   });
   apply();
   var loadProd=fetch("production.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{projects:{}};}).then(function(j){prod=(j&&j.projects)||{};}).catch(function(){prod={};});
-  fetch("projects.json?v=34",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
+  fetch("projects.json?v=35",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
     .catch(function(){/* keep the static HTML list in place */});
 })();
