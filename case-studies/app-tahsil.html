@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tahsil: field collections for receivables, a case study | Moamen Altanahy</title>
+<meta name="description" content="A collector's app for receivables: a route ordered by how late the money is, a payment recorded at the counter with a photo and a location, and a retry that can never collect the same payment twice. An installable web app that works with no signal.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tahsil: field collections for receivables, a case study">
+<meta property="og:description" content="The problem, what was built, the three parts worth looking at, and the numbers measured in the pipeline.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/app-tahsil.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note p{margin:0 0 6px}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style></head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Tahsil: field collections for receivables</h1>
+    <div class="links">
+      <a class="primary" href="https://tahsil-nine.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://tahsil-nine.vercel.app/status" rel="noopener">Status page</a>
+      <a href="https://github.com/moamen-altanahy/tahsil" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/videos/app-tahsil.mp4">Walkthrough video</a>
+      <a href="https://moamen-altanahy.github.io/reports/app-tahsil.html">What changed, axis by axis</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+<p style="background:#f2f7f7;border:1px solid #dbe3e6;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#52635d">Every figure below is read at load from the project's own status file, the same file its status page shows, and the status page names the run that produced it.</p>
+
+<p><strong>Live.</strong> <a href="https://tahsil-nine.vercel.app">https://tahsil-nine.vercel.app</a> &middot;
+<strong>Status.</strong> <a href="https://tahsil-nine.vercel.app/status">https://tahsil-nine.vercel.app/status</a> &middot;
+<strong>Code.</strong> <a href="https://github.com/moamen-altanahy/tahsil">github.com/moamen-altanahy/tahsil</a></p>
+
+<h2>The problem</h2>
+<p>A wholesaler's collector starts the day with a printed statement and a phone. The statement is a week old, the phone has no app, and by the evening the office has a pile of receipts and a spreadsheet that someone has to retype. Money collected in a street with no signal is money the office cannot see until the rep is back.</p>
+
+<h2>What was built</h2>
+<p>A phone app for the collector and a summary for the manager, on one Postgres database. The route is ordered by how late the money is and how much of it there is, the payment is recorded at the counter with a photo and a location, and the receipt is shareable before the rep leaves the shop. If the network is down the payment waits on the phone and goes up on its own later. It installs from the browser to the home screen and opens without a store.</p>
+
+<h2>The hard parts</h2>
+<p><strong>A retry cannot collect twice.</strong> Every payment carries an identifier the phone generates once. The database has a unique index on it, and a repeat request is answered with the row that already exists. The phone can be closed, the queue can be re-sent, the connection can drop in the middle of a request, and the customer is charged once.</p>
+<p><strong>The route is a rule, not a habit.</strong> The aging bucket decides the order, the amount orders inside the bucket, and a test pins it, so a collector cannot quietly skip the ninety-day list.</p>
+<p><strong>The money moves in one transaction.</strong> The payment row and the invoice's new paid balance are written together, so the balance can never disagree with the receipts.</p>
+
+<h2>Results, measured</h2>
+<p>From the run the status page links to: 82 tests passing, 77.8% line coverage, a p95 of 163.5 ms, and a restore drill that compared 7 tables and matched 7. The figures on this page are rewritten from that file when it loads; the status page names the commit and the run.</p>
+
+<h2>What is deliberately not there</h2>
+<p>It is not a store app: it is an installable web app. It does not send SMS to customers, it does not integrate with an accounting package, and it is not a multi-tenant product: one wholesaler's book per deployment.</p>
+
+<h2>النسخة العربية</h2>
+<p><strong>المشكلة.</strong> مندوب التحصيل يبدأ يومه بكشف مطبوع وتليفون. الكشف قديم بأسبوع، والتليفون لا يحمل تطبيقاً، وفي آخر اليوم تصل المكتب فواتير وإيصالات وملف إكسل يحتاج من يعيد كتابته. والمال الذي يُحصَّل في شارع بلا شبكة لا يراه المكتب إلا بعد عودة المندوب.</p>
+<p><strong>ما بُني.</strong> تطبيق على تليفون المندوب وشاشة ملخص للمدير، على قاعدة Postgres واحدة. خط السير مرتب بقدم الدين ثم بالمبلغ، والدفعة تُسجَّل عند العميل بصورة وموقع، والإيصال جاهز للمشاركة قبل أن يغادر المندوب المحل. ولو انقطعت الشبكة تنتظر الدفعة على التليفون وتُرسل وحدها لاحقاً. ويتثبت من المتصفح على الشاشة الرئيسية ويفتح بدون متجر.</p>
+<p><strong>أصعب النقاط.</strong> إعادة الإرسال لا تحسب المبلغ مرتين: كل دفعة تحمل معرّفاً يولّده التليفون مرة واحدة، وعلى القاعدة فهرس فريد، وإعادة الإرسال تُجاب بالصف الموجود، فالعميل يُحسب مرة واحدة. والترتيب قاعدة لا عادة: شريحة التأخير تحدد الترتيب والمبلغ يرتب داخل الشريحة، واختبار يثبّت ذلك. والمال يتحرك في معاملة واحدة: صف الدفعة ورصيد الفاتورة الجديد يُكتبان معاً، فلا يختلف الرصيد عن الإيصالات.</p>
+<p><strong>الأرقام.</strong> من التشغيل الذي تربط إليه صفحة الحالة: 82 اختبار شاملة، وتغطية 77.8%، وp95 يساوي 163.5 مللي ثانية، واختبار استعادة قارن 7 جداول وطابق 7. الأرقام على هذه الصفحة تُقرأ من الملف عند التحميل، وصفحة الحالة تذكر الـcommit والتشغيل.</p>
+<p><strong>ما ليس موجوداً بقصد.</strong> ليس تطبيق متجر: هو تطبيق ويب قابل للتثبيت. لا يرسل رسائل للعملاء، ولا يتكامل مع برنامج محاسبة، ولا يعمل كمنتج متعدد الشركات: دفتر تاجر واحد لكل نسخة.</p>
+
+</article>
+</div>
+<footer class="note">
+  <p class="back">Every figure on this page was produced by the pipeline run or by the live status endpoint, and both are linked above.</p>
+  <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
+</footer>
+<script src="/case-live.js?v=1" data-project="app-tahsil" defer></script>
+</body>
+</html>
