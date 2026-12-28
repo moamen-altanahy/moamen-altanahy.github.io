@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-27T16:20:00+02:00",
+  "generated_at": "2026-12-28T19:29:32+02:00",
   "source": "independent live audit: /api/status, /api/health and the live demo of each app",
   "totals": {
-    "done": 186,
-    "staged": 27,
-    "pending": 3,
-    "cells": 216
+    "done": 191,
+    "staged": 28,
+    "pending": 6,
+    "cells": 225
   },
   "projects": [
     {
@@ -677,6 +677,37 @@
       "run": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975",
       "deployed_commit": "47f66cd",
       "checked_at": "2026-12-27T16:20:00+02:00"
+    },
+    {
+      "id": "bank-reconciliation-mizan",
+      "name": "Mizan: bank reconciliation",
+      "score": 5,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "security",
+        "monitoring",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "pending",
+        "performance": "done",
+        "monitoring": "pending",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://mizan-recon.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 90,
+      "coverage": "92.9%",
+      "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52341777367",
+      "deployed_commit": "7f74b0f",
+      "checked_at": "2026-12-28T19:29:32+02:00"
     }
   ]
 }
