@@ -1733,7 +1733,9 @@
       "report": "/reports/lean-impact-community-harvest.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/lean-impact-community-harvest.mp4"
-      }
+      },
+      "card_hidden": true,
+      "card_hidden_reason": "The review has not been sent to the charity or agreed with them yet, and there is no written approval on record, so its portfolio card is held back. The case study stays published at its own URL."
     },
     "ux-audit-tool": {
       "verified": true,
