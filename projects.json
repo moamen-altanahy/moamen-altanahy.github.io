@@ -69,8 +69,8 @@
         "ar": "واجهة برمجية للطلبات والحجوزات"
       },
       "summary": {
-        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 145 tests across unit, integration and end-to-end against a real Postgres.",
-        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها ١٤٥ اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
+        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 154 tests across unit, integration and end-to-end against a real Postgres.",
+        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها 154 اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
       },
       "stack": [
         "Python",
@@ -597,8 +597,8 @@
         "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
       },
       "summary": {
-        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite against a real PostgreSQL whose current count is on the app's status page: https://vat-invoicing.vercel.app/status, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
-        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة اختبارات آلية على PostgreSQL حقيقي عددها الحالي على صفحة الحالة: https://vat-invoicing.vercel.app/status، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
+        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite of 53 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
+        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة 53 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
       },
       "stack": [
         "Node.js",
@@ -646,27 +646,6 @@
       },
       "data": "own",
       "flagship": false
-    },
-    {
-      "id": "lean-impact-community-harvest",
-      "field": "web",
-      "name": {
-        "en": "Community Harvest Project: website review for Lean Impact Alliance",
-        "ar": "مراجعة موقع Community Harvest Project لصالح Lean Impact Alliance"
-      },
-      "summary": {
-        "en": "A volunteer web and UX review of a hunger-relief charity's public site: nine pages read in full on desktop and on a phone viewport, ten gaps recorded with a priority for each, measured contrast ratios and alt text, and five improvements ordered by cost, delivered as a written gap report. Nothing on the site was changed; the review is the deliverable.",
-        "ar": "مراجعة تطوّعية لتجربة المستخدم وواجهة موقع جمعية إغاثة: تسع صفحات قُرئت كاملة على سطح المكتب وعلى شاشة هاتف، وعشر فجوات مسجّلة بأولوية لكل واحدة، وقياس فعلي لتباين الألوان والنصوص البديلة، وخمس تحسينات مرتّبة حسب التكلفة، سُلّمت كتقرير فجوات مكتوب. لم يُغيَّر في الموقع شيء؛ المراجعة نفسها هي المُخرَج."
-      },
-      "stack": [
-        "Web UX review",
-        "Accessibility",
-        "Content structure"
-      ],
-      "links": {
-        "caseStudy": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html",
-        "report": "https://moamen-altanahy.github.io/reports/lean-impact-community-harvest.html"
-      }
     },
     {
       "id": "ux-audit-tool",
