@@ -95,11 +95,12 @@
         "ar": "لوحة مبيعات سوق Olist الإلكتروني"
       },
       "summary": {
-        "en": "A sales dashboard on 98,207 real Olist orders from the public Brazilian marketplace dataset: revenue, states, late deliveries and payments, with filters that recompute every figure rather than hiding rows. 74 categories, 27 states and 20 months come from Postgres, and a visitor can leave a note on a state that is saved to the site's own database.",
-        "ar": "لوحة مبيعات على ٩٨٬٢٠٧ طلب حقيقي من داتا Olist البرازيلية العامة: الإيراد، والولايات، والتوصيل المتأخر، والمدفوعات، بفلاتر بتعيد حساب كل رقم مش بتخفي صفوف. ٧٤ تصنيف و٢٧ ولاية و٢٠ شهر جايين من Postgres، والزائر يقدر يكتب ملاحظة على ولاية وتتحفظ في قاعدة بيانات الموقع نفسه."
+        "en": "A sales dashboard on 98,207 real Olist orders from the public Brazilian marketplace dataset: revenue, states, late deliveries and payments, with filters that recompute every figure rather than hiding rows. 74 categories, 27 states and 20 months come from Postgres, and a visitor can leave a note on a state that is saved to the site's own database. The dashboard's browser code is TypeScript: the API's real shapes, compiled to the files the app serves, type-checked and unit-tested in CI.",
+        "ar": "لوحة مبيعات على ٩٨٬٢٠٧ طلب حقيقي من داتا Olist البرازيلية العامة: الإيراد، والولايات، والتوصيل المتأخر، والمدفوعات، بفلاتر بتعيد حساب كل رقم مش بتخفي صفوف. ٧٤ تصنيف و٢٧ ولاية و٢٠ شهر جايين من Postgres، والزائر يقدر يكتب ملاحظة على ولاية وتتحفظ في قاعدة بيانات الموقع نفسه. كود المتصفح في اللوحة مكتوب بـTypeScript بأنواع الـAPI الحقيقية، ويُترجم إلى الملفات التي يخدمها التطبيق، مع فحص أنواع واختبارات وحدة في CI."
       },
       "stack": [
         "Python",
+        "TypeScript",
         "FastAPI"
       ],
       "links": {
