@@ -154,7 +154,11 @@
           var key = raw.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "");
           if (byReport[key]) entry = byReport[key];
         });
-        if (!entry || entry.verified !== true) return;
+        // A project whose production block is not verified still shows its score when the
+        // independent audit file lists it: the number comes from that file, and the items it
+        // leaves pending are named beside it. No audit entry means no score block at all.
+        if (!entry) return;
+        if (entry.verified !== true && !audit[entry.__id]) return;
         any = true;
         card.appendChild(build(entry, audit[entry.__id] || null, auditOk));
       });
