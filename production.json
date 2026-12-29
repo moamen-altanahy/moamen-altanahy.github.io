@@ -1816,7 +1816,7 @@
       "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html",
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
-      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
+      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push. The figures here come from the CI run at commit 55b7f0d; the deployment this page was built from is 48a081b.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -1866,7 +1866,7 @@
         },
         "seed_data": {
           "status": "verified",
-          "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
+          "value": "A deterministic quarter of invented records: 14 documented discrepancies, three CSVs and a generator script",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
         }
       },
