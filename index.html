@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moamen Altanahy | Portfolio</title>
-<meta name="description" content="Portfolio of Moamen Altanahy: 28 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta name="description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moamen Altanahy | Portfolio">
-<meta property="og:description" content="Portfolio of Moamen Altanahy: 28 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta property="og:description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta property="og:url" content="https://moamen-altanahy.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Moamen Altanahy | Portfolio">
-<meta name="twitter:description" content="Portfolio of Moamen Altanahy: 28 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta name="twitter:description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -84,7 +84,7 @@ html[dir=rtl] .field-lead{letter-spacing:0;text-transform:none}
 
   <section id="projects" class="wrap">
     <h2 class="section" data-i18n="projects_h">Featured projects</h2>
-    <p class="note"><span class="en">28 live projects you can open right now. Each one says where its data comes from.</span><span class="ar" dir="rtl">٢٨ مشروع حي تقدر تفتحهم دلوقتي. كل مشروع مكتوب فيه بياناته جاية منين.</span></p>
+    <p class="note"><span class="en">25 live projects you can open right now. Each one says where its data comes from.</span><span class="ar" dir="rtl">٢٥ مشروع حي تقدر تفتحهم دلوقتي. كل مشروع مكتوب فيه بياناته جاية منين.</span></p>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid">
         <article class="card" data-project="erp-sales-purchasing-accounting">
@@ -148,7 +148,7 @@ html[dir=rtl] .field-lead{letter-spacing:0;text-transform:none}
           </article>
     </div>
     <h2 class="section sub" data-i18n="archive_h">The other projects</h2>
-    <p class="note" data-i18n="archive_note">23 more, same standard: each one opens a working page or its code.</p>
+    <p class="note" data-i18n="archive_note">Twenty-three more, same standard: each one opens a working page or its code.</p>
     <div class="grid" id="archive">
         <article class="card" data-project="accounting-small-store">
             <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
@@ -382,7 +382,44 @@ html[dir=rtl] .field-lead{letter-spacing:0;text-transform:none}
             <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
             <div class="acts"><a class="live" rel="noopener" href="https://mizan-recon.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a><a rel="noopener" href="https://mizan-recon.vercel.app/case-study"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a><a rel="noopener" href="https://github.com/moamen-altanahy/bank-reconciliation"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://mizan-recon.vercel.app/case-study"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a></div>
           </article>
-        </div>
+        
+        <article class="card" data-project="accounting-fatoura">
+            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <h3><span class="en">Fatoura: an invoice email parsed, checked, written to a sheet and posted to the ledger</span><span class="ar" dir="rtl">فاتورة: إيميل الفاتورة يتفك ويتراجع ويتكتب في الشيت ويترحّل على الدفتر</span></h3>
+            <p><span class="en">An invoice arrives by email. The message and its PDF attachment are read, the vendor, invoice number, date, line items, VAT and total are pulled out, and seven checks run before anything is written: the fields are there, the arithmetic adds up, the line items match the net, the VAT rate matches Egypt's 14%, the vendor is known, the invoice is not a duplicate, and the date is not in the future. A clean invoice becomes a row in the sheet (a CSV that opens in Excel or imports into Google Sheets) and one journal entry: expense debit, VAT input debit, accounts payable credit. An invoice that does not add up is held with the arithmetic shown both ways and no journal entry at all. A resend is refused by a fingerprint of vendor and invoice number, so it cannot post twice. An unknown vendor posts to general purchases with a flag instead of stopping the books. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, and a trial balance the tests assert is level after every posting.</span><span class="ar" dir="rtl">الفاتورة بتيجي على الإيميل. الرسالة ومرفقها PDF بيتقروا، ويتطلع منهم المورد ورقم الفاتورة والتاريخ والبنود والضريبة والإجمالي، وبعدين سبع فحوص قبل أي كتابة: الحقول موجودة، والحساب مظبوط، والبنود بتساوي الصافي، ونسبة الضريبة ١٤٪، والمورد مسجل، والفاتورة مش مكررة، والتاريخ مش في المستقبل. الفاتورة السليمة بتتحول لصف في الشيت (ملف CSV بيفتح في Excel أو يتستورد في Google Sheets) وقيد واحد: مصروف مدين، وضريبة مشتريات مدينة، وحسابات دائنة. والفاتورة اللي حسابها مش مظبوط بتتوقف والحسابين معروضين ومفيش قيد خالص. والإعادة بتترفض ببصمة من المورد ورقم الفاتورة فمش ممكن تترحّل مرتين. والمورد غير المسجل بيترحّل على المشتريات العامة ومعاه تنبيه بدل ما يوقف الدفاتر. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، وميزان مراجعة الاختبارات بتأكد إنه متوازن بعد كل ترحيل.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pypdf</li><li>GitHub Actions</li><li>pytest</li><li>HTML/CSS/JS</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts">
+            <a class="live" rel="noopener" href="https://fatoura-invoices.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-fatoura.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/invoice-to-ledger"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+        <article class="card" data-project="app-wared-crm">
+            <span class="tag"><span class="en">App development</span><span class="ar" dir="rtl">تطوير التطبيقات</span></span>
+            <h3><span class="en">Wared: a Telegram, WhatsApp or web enquiry becomes a CRM record with an automatic reply</span><span class="ar" dir="rtl">وارد: استفسار من تليجرام أو واتساب أو الموقع يتحوّل لسجل عميل مع ردّ آلي</span></h3>
+            <p><span class="en">Freelance enquiries arrive in three places and all three are the same job. Three adapters read the documented payload of Telegram, the WhatsApp Cloud API and a web widget and produce one record. The handle is the identity, so a returning visitor updates their lead instead of creating a second one. The message is classified by rules that are written down and tested: language by script, service (accounting, ERP, web, data), intent (pricing, timeline, spam, general), and a budget only when a number carries a currency. It is scored, staged (qualified, new, needs_info, spam), and answered automatically in the language it was written in, quoting the real portfolio: the field of work, two projects that can be opened right now, the portfolio and GitHub links, and one qualifying question. A manual stage is never dragged backwards by a later message. Delivery is a stored state, never a claim: telegram, send_failed or queued_in_app. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI.</span><span class="ar" dir="rtl">استفسارات الشغل الحر بتوصل من تلات أماكن، والتلاتة نفس الشغل. تلات مُهايئات بتقرا شكل البيانات اللي كل مزود بيبعته — تليجرام، وواتساب كلاود، وصندوق الشات على الموقع — وتطلع سجل واحد. ومعرّف المحادثة هو الهوية، فالزائر اللي بيرجع بيحدّث سجله بدل ما يعمل سجل تاني. والرسالة بتتصنّف بقواعد مكتوبة وليها اختبارات: اللغة بالسكربت، والخدمة (محاسبة، ERP، ويب، بيانات)، والنية (سعر، ميعاد، سبام، عام)، والميزانية بس لما الرقم معاه عملة. وبتاخد تقييم ومرحلة (مؤهل، جديد، محتاج معلومات، سبام)، وبتترد عليها آليًا بنفس لغتها، والردّ بيقتبس البورتفوليو الحقيقي: مجال الشغل، ومشروعين يتفتحوا دلوقتي، ولينك البورتفوليو وGitHub، وسؤال واحد يوضّح المطلوب. والمرحلة اليدوية مش بترجع لورا بسبب رسالة جديدة. والتسليم حالة متخزنة مش ادعاء: telegram أو send_failed أو queued_in_app. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GitHub Actions</li><li>pytest</li><li>HTML/CSS/JS</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts">
+            <a class="live" rel="noopener" href="https://wared-crm.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/app-wared-crm.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/wared-chat-crm"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/app-wared-crm.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+        <article class="card" data-project="accounting-sabah">
+            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <h3><span class="en">Sabah: the morning report, computed from the trading rows and delivered at seven</span><span class="ar" dir="rtl">صباح: تقرير الصباح محسوب من صفوف التداول وبيتسلّم الساعة سبعة</span></h3>
+            <p><span class="en">One message at seven in the morning: what came in yesterday, what went out, and what does not add up. Sales and invoice count, expenses, net, and the amount actually deposited at the bank, split by channel and by branch - every figure computed from the trading rows, none stored. Then the day's discrepancies, each one naming the rows behind it: an expense with no receipt (vendor and amount), the same receipt number entered twice, an invoice that reached the till at zero, a bank deposit short of the till with the gap, and a trading day with no sales at all. The report is rendered in Arabic and English at generation time and stored with its delivery state, so the archive shows what was delivered, not a re-render. One row per date: regenerating replaces the stored copy instead of adding a second one. A real cron entry calls it at 05:00 UTC (07:00 Cairo). FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, over a month of 1,109 invoices and four planted problems that the rules find.</span><span class="ar" dir="rtl">رسالة واحدة الساعة سبعة الصبح: إيه اللي دخل إمبارح، وإيه اللي خرج، وإيه اللي مش مظبوط. المبيعات وعدد الفواتير، والمصروفات، والصافي، والمبلغ اللي اتدفع فعلاً في البنك، مقسوم بالقناة وبالفرع — كل رقم محسوب من صفوف التداول ومفيش رقم متخزن. وبعدين فروق اليوم، وكل فرق بيسمّي الصفوف اللي وراه: مصروف من غير إيصال (بالمورد والمبلغ)، ونفس رقم الإيصال متسجل مرتين، وفاتورة وصلت الخزنة بقيمة صفر، وإيداع بنكي ناقص عن الخزنة والفرق مكتوب، ويوم تداول مفيهوش مبيعات خالص. والتقرير بيتولّد بالعربي والإنجليزي وقت التوليد وبيتخزن مع حالة التسليم، فالأرشيف بيعرض اللي اتسلّم فعلًا مش إعادة توليد. وصف واحد لكل تاريخ: إعادة التوليد بتستبدل النسخة المتخزنة مش بتضيف تانية. وكرون حقيقي بينده الساعة ٥ بتوقيت UTC (٧ في القاهرة). FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، على شهر كامل فيه ١٠٩٩ فاتورة وأربع مشاكل مقصودة القواعد بتلاقيها.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Vercel Cron</li><li>GitHub Actions</li><li>pytest</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts">
+            <a class="live" rel="noopener" href="https://sabah-daily-report.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-sabah.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/sabah-daily-report"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-sabah.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+      </div>
   </section>
 
   <section id="contact" class="wrap contact">
@@ -396,7 +433,7 @@ html[dir=rtl] .field-lead{letter-spacing:0;text-transform:none}
   </section>
 </main>
 <footer class="wrap foot"><span data-i18n="footer">Moamen Altanahy. Egypt. Remote only.</span></footer>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 <script>(function(){var s=document.createElement("script");s.src="/production-cards.js?v=7";s.defer=true;document.body.appendChild(s);})();</script>
 <p class="links"><a href="https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4" rel="noopener">Watch the walkthrough</a></p><script src="/production.js?v=7" defer></script>
 </body>
