@@ -670,7 +670,8 @@
         "GitHub Actions"
       ],
       "links": {
-          "docs": "https://ux-audit-tool-xi.vercel.app/docs",
+        "app": "https://ux-audit-tool-xi.vercel.app",
+        "docs": "https://ux-audit-tool-xi.vercel.app/docs",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/ux-audit-tool.html",
         "repo": "https://github.com/moamen-altanahy/ux-audit-tool",
         "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html"
