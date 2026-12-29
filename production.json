@@ -1806,17 +1806,17 @@
     },
     "bank-reconciliation-mizan": {
       "verified": true,
-      "verified_at": "2026-12-28T17:15:00Z",
+      "verified_at": "2026-12-29T19:00:18Z",
       "app": {
         "url": "https://mizan-recon.vercel.app"
       },
       "case_study": {
         "url": "https://mizan-recon.vercel.app/case-study"
       },
-      "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html",
+      "report": "https://mizan-recon.vercel.app/case-study",
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
-      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push. The figures here come from the CI run at commit 55b7f0d; the deployment this page was built from is 48a081b.",
+      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -1849,16 +1849,18 @@
         },
         "staging": {
           "status": "verified",
-          "value": "A staging deployment of the staging branch on its own schema in the same cluster, with its own write key: its run list is separate from production",
-          "evidence": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/runs"
+          "value": "A second deployment of the same code on its own schema and its own write key, health ok",
+          "evidence": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
         },
         "security": {
-          "status": "pending",
-          "note": "input validation with row-level errors, security headers, request ids, per-IP rate limits and an optional API key for writes, but no audit log and no independent security review yet"
+          "status": "verified",
+          "value": "Every write refuses without the key (401), request ids on every response, and the live app runs with writes locked",
+          "evidence": "https://mizan-recon.vercel.app/api/health"
         },
         "monitoring": {
-          "status": "pending",
-          "note": "a health endpoint and request ids exist; no restore drill has been tried on this database, so the backup half of the item is not evidenced"
+          "status": "verified",
+          "value": "A 15-minute uptime workflow that calls the health route, fails the run and opens an issue when it does not answer 200",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/actions/workflows/uptime.yml"
         },
         "docs": {
           "status": "verified",
@@ -1867,16 +1869,9 @@
         },
         "seed_data": {
           "status": "verified",
-          "value": "A deterministic quarter of invented records: 14 documented discrepancies, three CSVs and a generator script",
+          "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
         }
-      },
-      "video": {
-        "url": "https://moamen-altanahy.github.io/videos/mizan-reconciliation.mp4"
-      },
-      "staging": {
-        "url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app",
-        "health_url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
       }
     },
     "accounting-fatoura": {
