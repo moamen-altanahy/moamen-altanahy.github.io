@@ -1813,7 +1813,7 @@
       "case_study": {
         "url": "https://mizan-recon.vercel.app/case-study"
       },
-      "report": "https://mizan-recon.vercel.app/case-study",
+      "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html",
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
@@ -1869,6 +1869,9 @@
           "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
         }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/mizan-reconciliation.mp4"
       }
     },
     "accounting-fatoura": {
