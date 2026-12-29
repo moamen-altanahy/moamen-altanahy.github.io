@@ -42,14 +42,15 @@
         "ar": "أعمار الديون وأولويات التحصيل"
       },
       "summary": {
-        "en": "Who owes what and for how long: aging buckets per customer, outstanding balances, DSO, and a ranked list of who to call first. It runs on 54,011 orders from a real 2018 marketplace register in Postgres, 1,233 of them still open, and the 97.72% collection rate it reports is computed from those rows, not typed into the page.",
-        "ar": "مين مديون بكام ومن إمتى: أعمار الديون لكل عميل، والأرصدة المستحقة، ومدة التحصيل، وقائمة مرتبة بمين تكلمه الأول. شغال على ٥٤٬٠١١ طلب من سجل سوق حقيقي لسنة ٢٠١٨ على Postgres، منهم ١٬٢٣٣ لسه مفتوحين، ونسبة التحصيل ٩٧٫٧٢٪ محسوبة من الصفوف دي مش مكتوبة في الصفحة."
+        "en": "Who owes what and for how long: aging buckets per customer, outstanding balances, DSO, and a ranked list of who to call first. It runs on 54,011 orders from a real 2018 marketplace register in Postgres, 1,233 of them still open, and the 97.72% collection rate it reports is computed from those rows, not typed into the page. The dashboard's browser code is TypeScript: the API's real shapes, compiled to the files the app serves, type-checked and unit-tested in CI.",
+        "ar": "مين مديون بكام ومن إمتى: أعمار الديون لكل عميل، والأرصدة المستحقة، ومدة التحصيل، وقائمة مرتبة بمين تكلمه الأول. شغال على ٥٤٬٠١١ طلب من سجل سوق حقيقي لسنة ٢٠١٨ على Postgres، منهم ١٬٢٣٣ لسه مفتوحين، ونسبة التحصيل ٩٧٫٧٢٪ محسوبة من الصفوف دي مش مكتوبة في الصفحة. كود المتصفح في اللوحة مكتوب بـTypeScript بأنواع الـAPI الحقيقية، ويُترجم إلى الملفات التي يخدمها التطبيق، مع فحص أنواع واختبارات وحدة في CI."
       },
       "stack": [
         "Python",
         "JavaScript",
         "FastAPI",
-        "PostgreSQL"
+        "PostgreSQL",
+        "TypeScript"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
