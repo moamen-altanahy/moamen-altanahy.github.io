@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T18:00:00+02:00",
+  "generated_at": "2026-12-29T21:00:18+02:00",
   "source": "independent live audit: /api/status, /api/health and the live demo of each app",
   "totals": {
-    "done": 209,
-    "staged": 31,
-    "pending": 12,
+    "done": 213,
+    "staged": 30,
+    "pending": 9,
     "cells": 252
   },
   "projects": [
@@ -681,33 +681,28 @@
     {
       "id": "bank-reconciliation-mizan",
       "name": "Mizan: bank reconciliation",
-      "score": 5,
+      "score": 9,
       "of": 9,
-      "pending": [
-        "ci_staging",
-        "security",
-        "monitoring",
-        "video_case_study"
-      ],
+      "pending": [],
       "items": {
         "database_api": "done",
         "tests_coverage": "done",
-        "ci_staging": "waiting",
-        "security": "pending",
+        "ci_staging": "done",
+        "security": "done",
         "performance": "done",
-        "monitoring": "pending",
+        "monitoring": "done",
         "docs": "done",
         "seed_data": "done",
-        "video_case_study": "pending"
+        "video_case_study": "done"
       },
       "demo": "https://mizan-recon.vercel.app",
       "demo_live": true,
       "demo_status": 200,
-      "tests": 90,
-      "coverage": "92.9%",
-      "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52341777367",
-      "deployed_commit": "7f74b0f",
-      "checked_at": "2026-12-28T19:29:32+02:00"
+      "tests": 95,
+      "coverage": "92.3%",
+      "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52590215139",
+      "deployed_commit": "fa0eacd",
+      "checked_at": "2026-12-29T21:00:18+02:00"
     },
     {
       "id": "accounting-fatoura",
