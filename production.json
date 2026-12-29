@@ -1848,8 +1848,9 @@
           "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
         },
         "staging": {
-          "status": "pending",
-          "note": "one project, production only: there is no separate staging deployment of this app"
+          "status": "verified",
+          "value": "A staging deployment of the staging branch on its own schema in the same cluster, with its own write key: its run list is separate from production",
+          "evidence": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/runs"
         },
         "security": {
           "status": "pending",
@@ -1872,6 +1873,10 @@
       },
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/mizan-reconciliation.mp4"
+      },
+      "staging": {
+        "url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
       }
     },
     "accounting-fatoura": {
