@@ -2,8 +2,8 @@
   var prod={};
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
-      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. 28 live projects, all online.",
-      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all 28 projects",
+      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. {n} live projects, all online.",
+      cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all {n} projects",
       flag_kicker:"Main project",
       flag_name:"ERP: Sales, Purchasing and Accounting",
       flag_num:"A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface.",
@@ -17,7 +17,7 @@
       featured:"Featured project",
       projects_h:"Featured projects",
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
-      archive_h:"The other projects",archive_note:"23 more, same standard: each one opens a working page or its code.",
+      archive_h:"The other projects",archive_note:"{m} more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",appdev:"App development",
       live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
@@ -25,8 +25,8 @@
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_certs:"الشهادات",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
-      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ ٢٨ مشروعًا منشورًا على الإنترنت.",
-      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد المشاريع الثمانية والعشرين",
+      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ {n} مشروعًا منشورًا على الإنترنت.",
+      cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد كل المشاريع ({n})",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"نظام ERP للمبيعات والمشتريات والمحاسبة",
       flag_num:"نظام ERP متعدد الشركات لنشاط تجاري: فواتير بيع وشراء ومرتجعات وإشعارات دائنة ومخزون بمتوسط التكلفة ومدفوعات وقيود يومية بالقيد المزدوج مع ميزان المراجعة والميزانية والتدفق النقدي وصلاحيات حسب الدور وسجل نشاط، بواجهة عربية من اليمين لليسار.",
@@ -40,7 +40,7 @@
       featured:"مشروع مختار",
       projects_h:"مشاريع مختارة",
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
-      archive_h:"بقية المشاريع",archive_note:"ثلاثة وعشرون مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
+      archive_h:"بقية المشاريع",archive_note:"{m} مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",appdev:"تطوير التطبيقات",
       live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
@@ -94,10 +94,21 @@
     var g=document.getElementById("archive");if(!g||!projects.length)return;g.textContent="";
     shown().filter(function(p){return !p.flagship&&!p.hero;}).forEach(function(p){g.appendChild(cardNode(p));});
   }
+  function counts(){
+    var cards=document.querySelectorAll("article.card");
+    var n=projects.length||cards.length;
+    var m=projects.length?projects.filter(function(p){return !p.flagship&&!p.hero;}).length:document.querySelectorAll("#archive article.card").length;
+    return {n:n,m:m};
+  }
+  function fillNumbers(text){
+    var c=counts();
+    var out=String(text).replace(/\{n\}/g,c.n).replace(/\{m\}/g,c.m);
+    return lang==="ar"?out.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];}):out;
+  }
   function apply(){
     var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
     document.title=T[lang].title;
-    document.querySelectorAll("[data-i18n]").forEach(function(n){var k=n.getAttribute("data-i18n");if(T[lang][k])n.textContent=T[lang][k];});
+    document.querySelectorAll("[data-i18n]").forEach(function(n){var k=n.getAttribute("data-i18n");if(T[lang][k])n.textContent=fillNumbers(T[lang][k]);});
     document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang));});
     renderFilters();renderGrid();renderArchive();
   }
@@ -106,6 +117,6 @@
   });
   apply();
   var loadProd=fetch("production.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{projects:{}};}).then(function(j){prod=(j&&j.projects)||{};}).catch(function(){prod={};});
-  fetch("projects.json?v=35",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
+  fetch("projects.json?v=36",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){projects=j.projects;return loadProd.then(function(){renderGrid();renderArchive();});})
     .catch(function(){/* keep the static HTML list in place */});
 })();
