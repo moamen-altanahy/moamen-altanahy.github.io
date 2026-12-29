@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T18:00:00Z",
+  "updated_at": "2026-12-29T19:22:50+00:00",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1739,7 +1739,7 @@
     },
     "ux-audit-tool": {
       "verified": true,
-      "verified_at": "2026-12-27T14:20:00Z",
+      "verified_at": "2026-12-29T19:22:50+00:00",
       "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/ux-audit-tool.mp4"
@@ -1756,14 +1756,14 @@
         "tests": {
           "status": "verified",
           "kind": "tests",
-          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
-          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52592360085"
         },
         "coverage": {
           "status": "verified",
           "kind": "coverage",
-          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
-          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52592360085"
         },
         "ci_cd": {
           "status": "verified",
@@ -1772,8 +1772,9 @@
           "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
         },
         "staging": {
-          "status": "pending",
-          "note": "the second deployment waits on the engine host: a staging copy without the audit engine cannot run an audit either, so it would be a page that lies"
+          "status": "verified",
+          "value": "CI deploys production from main and staging from the staging branch on every green run; staging runs on its own Neon database, so a change is exercised against real data before it reaches production",
+          "evidence": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app/api/v1/health"
         },
         "security": {
           "status": "verified",
@@ -1792,7 +1793,7 @@
         },
         "docs": {
           "status": "verified",
-          "value": "Architecture, the decision record, the API reference and the runbook, plus the in-app API reference at /docs",
+          "value": "Architecture, the decision record, the API reference and the runbook, plus the in-app API reference at /docs, and the audit engine's own README: a Spring Boot service with a Dockerfile, 35 JUnit tests in CI and one command to self-host, which a CI job boots to prove it returns the same findings as the TypeScript engine the deployed app runs",
           "evidence": "https://ux-audit-tool-xi.vercel.app/docs"
         },
         "seed_data": {
@@ -1802,7 +1803,12 @@
         }
       },
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
-      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json"
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
+      "staging": {
+        "url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app/api/v1/health"
+      },
+      "build_note": "Numbers from the CI run on d644287; the deployment serving the app is built from dab37c6, and CI also proves the Spring Boot engine returns the same findings as the TypeScript engine the app runs"
     },
     "bank-reconciliation-mizan": {
       "verified": true,
