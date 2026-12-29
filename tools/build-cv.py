@@ -120,6 +120,7 @@ ACCOUNTING = {
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
+            ("pt", "<b>Accounts Receivable Workbook (Excel)</b> - Cash application, aging buckets and the exception list before month-end: 60 customers, 300 invoices, 243 receipts, all live formulas. moamen-altanahy.github.io/case-studies/accounting-ar-workbook.html"),
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, PostgreSQL, React). erp-accounting-two.vercel.app"),
             ("pt", "<b>VAT Invoicing and Receivables Aging</b> - 14% VAT on the invoice subtotal, gapless invoice numbers, partial payments, Arabic PDF invoices and aging buckets at any date (React, Node.js, PostgreSQL). vat-invoicing.vercel.app"),
             ("pt", "<b>Hisabati Pro</b> - Arabic accounting app: sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports. hisabati-pro.vercel.app"),
