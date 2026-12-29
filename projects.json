@@ -815,6 +815,35 @@
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html",
         "report": "https://moamen-altanahy.github.io/reports/lean-impact-community-harvest.html"
       }
+    },
+    {
+      "id": "yoho-protocol-bot",
+      "field": "web",
+      "name": {
+        "en": "YoHo protocol bot: a client deliverable, and the toolkit that found the protocol",
+        "ar": "بوت بروتوكول YoHo: شغل عميل، ومعه الطقم اللي جاب البروتوكول"
+      },
+      "summary": {
+        "en": "A Python bot delivered to a client that connects to a room in a mobile app over the app's own TCP/TLS protocol with no emulator and no phone in the loop: it scans the room list, filters it, joins a room, stays a set time, leaves and retries, with exponential backoff and jitter, a heartbeat that decides when a session is dead, and one clear log line per event. Every opcode, field name and result code lives in a JSON map, so the client's real protocol values go in without touching the code. Beside it, the toolkit that produced those values: a recording relay, a pcap converter, a Frida hook over the app's socket calls and its cipher, an analyzer that infers opcodes and writes a candidate map, and a server that speaks the same framing.",
+        "ar": "بوت بايثون اتسلّم لعميل، بيفتح اتصال TCP/TLS مباشر مع تطبيق موبايل على بروتوكوله هو، من غير محاكي ومن غير موبايل في النص: يعمل scan لقائمة الغرف، يفلترها، يدخل غرفة، يقعد فيها مدة، يخرج ويعيد المحاولة، مع backoff أُسّي وjitter وهارت-بيت بيقرر إمتى الجلسة ماتت، وسطر لوج واضح لكل حدث. كل أوب كود واسم حقل وقيمة كود في ملف JSON، فقيم العميل الحقيقية بتتحط من غير ما يتلمس الكود. ومعه الطقم اللي جاب القيم دي: بروكسي بيسجّل، ومحوّل pcap، وهوك Frida على سوكتات التطبيق وعلى تشفيره، ومحلل بيستنتج الأوب كودز ويكتب خريطة مرشّحة، وسيرفر بيتكلم نفس الفريمينج."
+      },
+      "stack": [
+        "Python 3.10+",
+        "JavaScript",
+        "asyncio",
+        "TLS sockets",
+        "struct",
+        "Frida",
+        "pcap",
+        "argparse",
+        "logging"
+      ],
+      "links": {
+        "repo": "https://github.com/moamen-altanahy/yoho-protocol-bot",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html",
+        "report": "https://moamen-altanahy.github.io/reports/yoho-protocol-bot.html"
+      },
+      "flagship": false
     }
   ]
 }

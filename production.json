@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T19:22:50+00:00",
+  "updated_at": "2026-12-30T00:00:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1915,6 +1915,64 @@
       },
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/accounting-sabah.html"
+      }
+    },
+    "yoho-protocol-bot": {
+      "verified": true,
+      "verified_at": "2026-12-30T00:00:00Z",
+      "report": "/reports/yoho-protocol-bot.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "not_applicable",
+          "note": "no database: the only state is a small JSON file of room cooldowns and the last join, written through a temporary file and an atomic rename"
+        },
+        "tests": {
+          "status": "pending",
+          "note": "the delivery carries no automated test suite; the flow is exercised by running it against the bundled server, and the recorded session on the case study is that run"
+        },
+        "coverage": {
+          "status": "pending",
+          "note": "no automated suite, so there is no coverage number to report"
+        },
+        "ci_cd": {
+          "status": "not_applicable",
+          "note": "the bot runs on the client's own Linux server; the repository carries no pipeline"
+        },
+        "staging": {
+          "status": "not_applicable",
+          "note": "nothing is hosted: the client runs it where they run their services"
+        },
+        "security": {
+          "status": "verified",
+          "value": "the device id and the token live only in config.json, which git ignores; the map ships with placeholders; the reader refuses a bad magic, an unexpected version and a payload over 32 MB, and the token never reaches a log line",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "one connection and one reader task, no polling: a frame is read by the length it declares, the scan runs on an interval, the dwell is a sleep, and a payload over 32 MB is refused before it is buffered",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/yoho/frames.py"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "one line per event with named fields, text or JSON lines, a rotating file at 5 MB with three backups, a heartbeat that raises a connection failure after the configured missed replies, and every failed session logged with its backoff delay",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/yoho/bot.py"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "README in Arabic and in English with the run steps and a systemd unit, CAPTURE.md with three routes to the protocol values, config.example.json, and the six client requirements mapped to the file that answers each",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the bundled server builds 120 rooms with a share of locked ones, refuses a share of joins with a result code, and drops the connection every N frames on command, so the whole flow runs with no credential",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/tools/mock_server.py"
+        }
       }
     }
   }
