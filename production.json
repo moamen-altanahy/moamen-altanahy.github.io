@@ -1690,44 +1690,44 @@
       "axes": {
         "database_api": {
           "status": "not_applicable",
-          "note": "A website review: there is no database and no API."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "tests": {
           "status": "not_applicable",
-          "note": "No automated tests: the deliverable is a written review, not an application."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "coverage": {
           "status": "not_applicable",
-          "note": "No code of ours runs, so there is no coverage figure."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "ci_cd": {
           "status": "not_applicable",
-          "note": "Nothing is built or deployed from this work."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "staging": {
           "status": "not_applicable",
-          "note": "No staging environment: the site reviewed belongs to the charity."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "security": {
           "status": "not_applicable",
-          "note": "Not a security review; the accessibility findings are in the case study."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "performance": {
           "status": "not_applicable",
-          "note": "No load test was run; the figures measured in the review are contrast ratios, not latency."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "monitoring": {
           "status": "not_applicable",
-          "note": "No service of ours to monitor."
-        },
-        "docs": {
-          "status": "verified",
-          "value": "The written review: ten gaps with a priority for each, five improvements ordered by cost, and the list of what was not tested",
-          "evidence": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
         },
         "seed_data": {
           "status": "not_applicable",
-          "note": "No dataset."
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "The review itself, page by page, with the finding, the page it was seen on and the fix",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
         }
       },
       "report": "/reports/lean-impact-community-harvest.html",
@@ -1819,10 +1819,10 @@
       "case_study": {
         "url": "https://mizan-recon.vercel.app/case-study"
       },
-      "report": "https://mizan-recon.vercel.app/case-study",
+      "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html",
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
       "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
-      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand.",
+      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand. The figures here come from CI run 21 on commit fa0eacd, and the deployment serves that same file, so the build is that commit fa0eacd or newer.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -1875,9 +1875,16 @@
         },
         "seed_data": {
           "status": "verified",
-          "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
+          "value": "A fixed quarter of records built by a generator, with 14 documented discrepancies, three CSVs and the generator script itself, all labelled on the page",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
         }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/mizan-reconciliation.mp4"
+      },
+      "staging": {
+        "url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
       }
     },
     "accounting-fatoura": {
