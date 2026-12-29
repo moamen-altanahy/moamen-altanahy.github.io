@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T19:29:32+02:00",
+  "generated_at": "2026-12-29T18:00:00+02:00",
   "source": "independent live audit: /api/status, /api/health and the live demo of each app",
   "totals": {
-    "done": 191,
-    "staged": 28,
-    "pending": 6,
-    "cells": 225
+    "done": 209,
+    "staged": 31,
+    "pending": 12,
+    "cells": 252
   },
   "projects": [
     {
@@ -708,6 +708,96 @@
       "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52341777367",
       "deployed_commit": "7f74b0f",
       "checked_at": "2026-12-28T19:29:32+02:00"
+    },
+    {
+      "id": "accounting-fatoura",
+      "name": "Fatoura: invoice inbox to ledger",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "performance",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://fatoura-invoices.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 40,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/invoice-to-ledger/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "app-wared-crm",
+      "name": "Wared: chat enquiries to CRM",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "performance",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://wared-crm.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 33,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/wared-chat-crm/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "accounting-sabah",
+      "name": "Sabah: the morning report",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "performance",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://sabah-daily-report.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 19,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/sabah-daily-report/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
     }
   ]
 }

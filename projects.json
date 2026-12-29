@@ -707,6 +707,91 @@
       },
       "data": "own",
       "flagship": false
+    },
+    {
+      "id": "accounting-fatoura",
+      "field": "accounting",
+      "name": {
+        "en": "Fatoura: an invoice email parsed, checked, written to a sheet and posted to the ledger",
+        "ar": "فاتورة: إيميل الفاتورة يتفك ويتراجع ويتكتب في الشيت ويترحّل على الدفتر"
+      },
+      "summary": {
+        "en": "An invoice arrives by email. The message and its PDF attachment are read, the vendor, invoice number, date, line items, VAT and total are pulled out, and seven checks run before anything is written: the fields are there, the arithmetic adds up, the line items match the net, the VAT rate matches Egypt's 14%, the vendor is known, the invoice is not a duplicate, and the date is not in the future. A clean invoice becomes a row in the sheet (a CSV that opens in Excel or imports into Google Sheets) and one journal entry: expense debit, VAT input debit, accounts payable credit. An invoice that does not add up is held with the arithmetic shown both ways and no journal entry at all. A resend is refused by a fingerprint of vendor and invoice number, so it cannot post twice. An unknown vendor posts to general purchases with a flag instead of stopping the books. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, and a trial balance the tests assert is level after every posting.",
+        "ar": "الفاتورة بتيجي على الإيميل. الرسالة ومرفقها PDF بيتقروا، ويتطلع منهم المورد ورقم الفاتورة والتاريخ والبنود والضريبة والإجمالي، وبعدين سبع فحوص قبل أي كتابة: الحقول موجودة، والحساب مظبوط، والبنود بتساوي الصافي، ونسبة الضريبة ١٤٪، والمورد مسجل، والفاتورة مش مكررة، والتاريخ مش في المستقبل. الفاتورة السليمة بتتحول لصف في الشيت (ملف CSV بيفتح في Excel أو يتستورد في Google Sheets) وقيد واحد: مصروف مدين، وضريبة مشتريات مدينة، وحسابات دائنة. والفاتورة اللي حسابها مش مظبوط بتتوقف والحسابين معروضين ومفيش قيد خالص. والإعادة بتترفض ببصمة من المورد ورقم الفاتورة فمش ممكن تترحّل مرتين. والمورد غير المسجل بيترحّل على المشتريات العامة ومعاه تنبيه بدل ما يوقف الدفاتر. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، وميزان مراجعة الاختبارات بتأكد إنه متوازن بعد كل ترحيل."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pypdf",
+        "GitHub Actions",
+        "pytest",
+        "HTML/CSS/JS"
+      ],
+      "links": {
+        "app": "https://fatoura-invoices.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/invoice-to-ledger",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html",
+        "report": "https://moamen-altanahy.github.io/reports/accounting-fatoura.html"
+      },
+      "data": "own",
+      "flagship": false
+    },
+    {
+      "id": "app-wared-crm",
+      "field": "appdev",
+      "name": {
+        "en": "Wared: a Telegram, WhatsApp or web enquiry becomes a CRM record with an automatic reply",
+        "ar": "وارد: استفسار من تليجرام أو واتساب أو الموقع يتحوّل لسجل عميل مع ردّ آلي"
+      },
+      "summary": {
+        "en": "Freelance enquiries arrive in three places and all three are the same job. Three adapters read the documented payload of Telegram, the WhatsApp Cloud API and a web widget and produce one record. The handle is the identity, so a returning visitor updates their lead instead of creating a second one. The message is classified by rules that are written down and tested: language by script, service (accounting, ERP, web, data), intent (pricing, timeline, spam, general), and a budget only when a number carries a currency. It is scored, staged (qualified, new, needs_info, spam), and answered automatically in the language it was written in, quoting the real portfolio: the field of work, two projects that can be opened right now, the portfolio and GitHub links, and one qualifying question. A manual stage is never dragged backwards by a later message. Delivery is a stored state, never a claim: telegram, send_failed or queued_in_app. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI.",
+        "ar": "استفسارات الشغل الحر بتوصل من تلات أماكن، والتلاتة نفس الشغل. تلات مُهايئات بتقرا شكل البيانات اللي كل مزود بيبعته — تليجرام، وواتساب كلاود، وصندوق الشات على الموقع — وتطلع سجل واحد. ومعرّف المحادثة هو الهوية، فالزائر اللي بيرجع بيحدّث سجله بدل ما يعمل سجل تاني. والرسالة بتتصنّف بقواعد مكتوبة وليها اختبارات: اللغة بالسكربت، والخدمة (محاسبة، ERP، ويب، بيانات)، والنية (سعر، ميعاد، سبام، عام)، والميزانية بس لما الرقم معاه عملة. وبتاخد تقييم ومرحلة (مؤهل، جديد، محتاج معلومات، سبام)، وبتترد عليها آليًا بنفس لغتها، والردّ بيقتبس البورتفوليو الحقيقي: مجال الشغل، ومشروعين يتفتحوا دلوقتي، ولينك البورتفوليو وGitHub، وسؤال واحد يوضّح المطلوب. والمرحلة اليدوية مش بترجع لورا بسبب رسالة جديدة. والتسليم حالة متخزنة مش ادعاء: telegram أو send_failed أو queued_in_app. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "GitHub Actions",
+        "pytest",
+        "HTML/CSS/JS"
+      ],
+      "links": {
+        "app": "https://wared-crm.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/wared-chat-crm",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/app-wared-crm.html",
+        "report": "https://moamen-altanahy.github.io/reports/app-wared-crm.html"
+      },
+      "data": "own",
+      "flagship": false
+    },
+    {
+      "id": "accounting-sabah",
+      "field": "accounting",
+      "name": {
+        "en": "Sabah: the morning report, computed from the trading rows and delivered at seven",
+        "ar": "صباح: تقرير الصباح محسوب من صفوف التداول وبيتسلّم الساعة سبعة"
+      },
+      "summary": {
+        "en": "One message at seven in the morning: what came in yesterday, what went out, and what does not add up. Sales and invoice count, expenses, net, and the amount actually deposited at the bank, split by channel and by branch - every figure computed from the trading rows, none stored. Then the day's discrepancies, each one naming the rows behind it: an expense with no receipt (vendor and amount), the same receipt number entered twice, an invoice that reached the till at zero, a bank deposit short of the till with the gap, and a trading day with no sales at all. The report is rendered in Arabic and English at generation time and stored with its delivery state, so the archive shows what was delivered, not a re-render. One row per date: regenerating replaces the stored copy instead of adding a second one. A real cron entry calls it at 05:00 UTC (07:00 Cairo). FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, over a month of 1,109 invoices and four planted problems that the rules find.",
+        "ar": "رسالة واحدة الساعة سبعة الصبح: إيه اللي دخل إمبارح، وإيه اللي خرج، وإيه اللي مش مظبوط. المبيعات وعدد الفواتير، والمصروفات، والصافي، والمبلغ اللي اتدفع فعلاً في البنك، مقسوم بالقناة وبالفرع — كل رقم محسوب من صفوف التداول ومفيش رقم متخزن. وبعدين فروق اليوم، وكل فرق بيسمّي الصفوف اللي وراه: مصروف من غير إيصال (بالمورد والمبلغ)، ونفس رقم الإيصال متسجل مرتين، وفاتورة وصلت الخزنة بقيمة صفر، وإيداع بنكي ناقص عن الخزنة والفرق مكتوب، ويوم تداول مفيهوش مبيعات خالص. والتقرير بيتولّد بالعربي والإنجليزي وقت التوليد وبيتخزن مع حالة التسليم، فالأرشيف بيعرض اللي اتسلّم فعلًا مش إعادة توليد. وصف واحد لكل تاريخ: إعادة التوليد بتستبدل النسخة المتخزنة مش بتضيف تانية. وكرون حقيقي بينده الساعة ٥ بتوقيت UTC (٧ في القاهرة). FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، على شهر كامل فيه ١٠٩٩ فاتورة وأربع مشاكل مقصودة القواعد بتلاقيها."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Vercel Cron",
+        "GitHub Actions",
+        "pytest"
+      ],
+      "links": {
+        "app": "https://sabah-daily-report.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/sabah-daily-report",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-sabah.html",
+        "report": "https://moamen-altanahy.github.io/reports/accounting-sabah.html"
+      },
+      "data": "own",
+      "flagship": false
     }
   ]
 }

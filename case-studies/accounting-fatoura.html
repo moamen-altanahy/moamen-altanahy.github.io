@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatoura: an invoice inbox that posts itself | Moamen Altanahy</title>
+<meta name="description" content="How an invoice email becomes a sheet row and a double-entry journal: the duplicate fingerprint, why an invoice that does not add up is held, the VAT check, and the four bugs found while building it.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fatoura: an invoice inbox that posts itself">
+<meta property="og:description" content="How an invoice email becomes a sheet row and a double-entry journal: the duplicate fingerprint, why an invoice that does not add up is held, the VAT check, and the four bugs found while building it.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Fatoura: an invoice inbox that posts itself</h1>
+    <div class="links">
+      <a class="primary" href="https://fatoura-invoices.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://fatoura-invoices.vercel.app/api/status" rel="noopener">Status page</a>
+      <a href="https://fatoura-invoices.vercel.app/docs" rel="noopener">API docs</a>
+      <a href="https://github.com/moamen-altanahy/invoice-to-ledger" rel="noopener">Code on GitHub</a>
+      <a href="../#projects">All projects</a>
+      <a href="mailto:moamen2006computer@gmail.com">Email</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+
+<p>Every small trading company has this job: supplier invoices arrive as PDFs in an inbox, somebody retypes the important numbers into a spreadsheet, and later somebody retypes the spreadsheet into the accounting program. Two hand-typed copies of the same document, and nothing that notices when they disagree.</p>
+<p>Fatoura takes the email itself as the input. One invoice goes in; a checked row in the sheet and one balanced journal entry come out; anything the pipeline could not accept is written down with its reason instead of being quietly skipped.</p>
+
+<h2>What happens to one email</h2>
+<table>
+<tr><th>Step</th><th>What it does</th></tr>
+<tr><td>1. Read</td><td>Splits the <code>.eml</code>, reads the body and every PDF or text attachment.</td></tr>
+<tr><td>2. Parse</td><td>Pulls the vendor, tax id, invoice number, date, currency, line items, subtotal, VAT rate and total. A field that is not on the document stays empty; it is never filled with a guess.</td></tr>
+<tr><td>3. Check</td><td>Seven checks: fields present, arithmetic, line items against the net, VAT rate, known vendor, duplicate, date not in the future. Each one reports pass or fail with the numbers it used.</td></tr>
+<tr><td>4. Write the sheet</td><td>One row per invoice, in the shape a spreadsheet expects, downloadable as CSV for Excel or Google Sheets.</td></tr>
+<tr><td>5. Post</td><td>One journal entry, three lines: expense debit, VAT input debit, accounts payable credit. The trial balance must come out level.</td></tr>
+</table>
+
+<h2>Four decisions that make it useful rather than a demo</h2>
+<p><strong>The duplicate check is a fingerprint, not a comparison.</strong> The first version compared vendor names as they were printed, so a resend with a trailing space in the vendor name passed as a new invoice. Duplicates are now a hash of the normalised vendor and invoice number, unique in the database, so a resend cannot post twice even if two emails arrive at the same moment.</p>
+<p><strong>An invoice that does not add up is held, not posted.</strong> Net plus VAT must equal the total. When it does not, the row is written to the sheet with the status held, the arithmetic is shown with both sides, and no journal entry exists. Posting a document whose own numbers disagree is how a ledger stops being trusted.</p>
+<p><strong>The VAT rate is checked against 14%, not assumed.</strong> Egyptian standard VAT is 14%; an invoice charging 10% posts, but it is flagged so a person decides whether it is a different supply or a supplier error.</p>
+<p><strong>An unknown vendor posts to general purchases and asks.</strong> Refusing the invoice would stop the books for a data problem. Instead it posts to <code>5000</code> with a flag, and the sheet shows which account it landed in.</p>
+
+<h2>What broke while building it</h2>
+<ul>
+<li><code>1,274.00</code> parsed as one thousand two hundred and seventy four piastres rather than EGP 1,274.00. Money is now an integer of piastres everywhere, and the parser handles both <code>1,274.00</code> and <code>1.274.000</code>.</li>
+<li>The ledger produced a zero-value VAT line for invoices with no VAT, which made the trial balance noisy. Zero lines are skipped.</li>
+<li>The demo inbox seeded itself twice on the first request of a cold start. The seed now checks a marker row inside the same transaction that writes it.</li>
+<li>The database path was read when the module was imported, so tests that switched database files kept writing to the first one. It is read per connection now.</li>
+</ul>
+
+<h2>The numbers</h2>
+<table>
+<tr><th>Measure</th><th>Value</th></tr>
+<tr><td>Sample invoices</td><td>8 emails, 8 PDFs, all generated by the repo's own script</td></tr>
+<tr><td>Invoices accepted</td><td>7 (one refused as a duplicate of an earlier email)</td></tr>
+<tr><td>Held instead of posted</td><td>1, arithmetic that does not add up</td></tr>
+<tr><td>Exceptions raised</td><td>5, each with the numbers behind it</td></tr>
+<tr><td>Automated tests</td><td>40, on SQLite in CI and on a real PostgreSQL</td></tr>
+<tr><td>Trial balance</td><td>Debits = credits after every posting, asserted by the tests</td></tr>
+</table>
+
+<h2>What it is not</h2>
+<ul>
+<li>Not a full accounting system: no period close, no bank reconciliation, no multi-currency, no tax filing.</li>
+<li>The inbox side is an adapter: an IMAP poller or any mail provider's webhook posting to <code>/api/ingest/upload</code>. The live demo replays stored <code>.eml</code> files, so no real mailbox is connected.</li>
+<li>Text-based PDFs only. A scanned invoice would need OCR, which is not in this version.</li>
+<li>The vendors, invoices and amounts are invented. No client data is used anywhere.</li>
+</ul>
+
+<hr>
+<div class="ar-block">
+<h2>بالعربي</h2>
+<p>كل شركة صغيرة عندها نفس الشغل: فواتير الموردين بتيجي PDF على الإيميل، حد بيكتب أرقامها في شيت، وبعدين حد تاني بيكتب الشيت في برنامج المحاسبة. نسختين مكتوبين بإيد من نفس المستند، ومفيش حاجة بتلاحظ لو الاتنين مختلفين.</p>
+<p>«فاتورة» بتاخد الإيميل نفسه كمدخل. فاتورة واحدة تدخل، ويطلع منها صف مراجَع في الشيت وقيد واحد متوازن في الدفتر، وأي حاجة المسار مش قادر يقبلها بتتكتب بسببها بدل ما تتخطى في صمت.</p>
+<p><strong>القرارت الأربعة:</strong> التكرار بيتكشف ببصمة من اسم المورد ورقم الفاتورة مش بمقارنة نص؛ والفاتورة اللي حسابها مش مظبوط بتتوقف ومبتترحّلش؛ ونسبة الضريبة بتتراجع على ١٤٪ ومش بتفترض؛ والمورد غير المسجل بيترحّل على حساب المشتريات العامة ومعاه تنبيه بدل ما الفاتورة تترفض وتوقف الدفاتر.</p>
+<p><strong>اللي اتكسر وأنا ببنيها:</strong> الأرقام اللي فيها فاصلة الألف كانت بتتقرأ غلط، فبقى الفلوس كلها أعداد صحيحة بالقروش؛ وسطر ضريبة بقيمة صفر كان بيبوّظ ميزان المراجعة فبقى بيتخطى؛ وصندوق البريد التجريبي كان بيتزرع مرتين في أول طلب فبقى فيه علامة داخل نفس المعاملة؛ ومسار قاعدة البيانات كان بيتقرأ وقت التحميل فبقى بيتقرأ مع كل اتصال.</p>
+<p><strong>الحدود:</strong> مش نظام محاسبة كامل (مفيش إقفال فترة ولا مطابقة بنك ولا عملات متعددة)، وجهة الوارد محوّل (IMAP أو ويب هوك) والديمو بيعيد تشغيل ملفات محفوظة، والـPDF لازم يكون نصي مش صورة ممسوحة، والموردين والفواتير والأرقام كلها متخيّلة.</p>
+</div>
+
+</article>
+<footer class="note"><p>Built by Moamen Altanahy · <a href="https://moamen-altanahy.github.io/">Portfolio</a> · <a href="https://github.com/moamen-altanahy/invoice-to-ledger">Code</a> · <a href="mailto:moamen2006computer@gmail.com">Email</a></p></footer>
+</div>
+</body>
+</html>

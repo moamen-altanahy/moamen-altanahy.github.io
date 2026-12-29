@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T17:15:00Z",
+  "updated_at": "2026-12-29T18:00:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1869,6 +1869,36 @@
           "value": "A deterministic synthetic quarter: 14 documented discrepancies, three CSVs and a generator script",
           "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
         }
+      }
+    },
+    "accounting-fatoura": {
+      "verified": false,
+      "note": "Live with a hosted PostgreSQL, automated tests and CI on SQLite and PostgreSQL. Not yet at the full standard: no walkthrough video and no staging deployment, so the block stays unverified until those exist.",
+      "app": {
+        "url": "https://fatoura-invoices.vercel.app"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html"
+      }
+    },
+    "app-wared-crm": {
+      "verified": false,
+      "note": "Live with a hosted PostgreSQL, automated tests and CI on SQLite and PostgreSQL. Not yet at the full standard: no walkthrough video and no staging deployment.",
+      "app": {
+        "url": "https://wared-crm.vercel.app"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/app-wared-crm.html"
+      }
+    },
+    "accounting-sabah": {
+      "verified": false,
+      "note": "Live with a hosted PostgreSQL, automated tests, CI and a real cron schedule. Not yet at the full standard: no walkthrough video and no staging deployment.",
+      "app": {
+        "url": "https://sabah-daily-report.vercel.app"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-sabah.html"
       }
     }
   }
