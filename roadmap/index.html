@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسار تعلّم الأتمتة: من الصفر لشغل حقيقي | مؤمن الطناحي</title>
+<meta name="description" content="مسار تعلّم أتمتة بالعربي والإنجليزي، مبني على تلات مشاريع شغالة: n8n وواجهات API والويب هوك وJSON والصلاحيات — بالترتيب اللي تحتاجه فعلاً، ومعاه الطريق المجاني للشهادة.">
+<meta property="og:title" content="مسار تعلّم الأتمتة — Learning automation">
+<meta property="og:description" content="n8n، APIs، webhooks، JSON، auth — بالترتيب اللي تحتاجه، على تلات أنظمة شغالة.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.7}
+.wrap{max-width:840px;margin:0 auto;padding:24px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:840px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 8px;font-size:1.55rem;line-height:1.3}
+header.top p{margin:0;opacity:.92;font-size:.95rem}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:9px;padding:6px 11px;text-decoration:none;font-size:.85rem}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:20px}
+h2{margin:0 0 6px;font-size:1.2rem}
+h3{margin:22px 0 4px;font-size:1.02rem}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-inline-start:22px}
+li{margin-bottom:6px}
+.muted{color:var(--mut);font-size:.9rem}
+.step{border-inline-start:3px solid var(--brand);padding:2px 0 2px 12px;margin:18px 0}
+html[dir=rtl] .step{border-inline-start:0;border-inline-end:3px solid var(--brand);padding:2px 12px 2px 0}
+.step .why{font-size:.88rem;color:var(--mut)}
+.ex{background:#f2f7f7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0}
+.done{font-size:.88rem;color:#15803d;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:#f2f7f7}
+a{color:var(--brand)}
+code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.9em}
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.langbar button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:.82rem;cursor:pointer}
+.langbar button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.en{direction:ltr;text-align:left}
+[hidden]{display:none !important}
+footer{max-width:840px;margin:16px auto 40px;padding:0 20px;color:var(--mut);font-size:.85rem}
+footer a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">مسار التعلّم · Learning track</p>
+    <h1>الأتمتة: من الصفر لشغل حقيقي على أنظمة شغالة</h1>
+    <p>مبني على تلات مشاريع منشورة: فاتورة، وارد، وصباح. الترتيب ده هو ترتيب الحاجة، مش ترتيب كتاب.</p>
+    <div class="links">
+      <a href="../#projects">كل المشاريع</a>
+      <a href="https://fatoura-invoices.vercel.app">فاتورة</a>
+      <a href="https://wared-crm.vercel.app">وارد</a>
+      <a href="https://sabah-daily-report.vercel.app">صباح</a>
+    </div>
+    <div class="langbar"><button id="btn-ar" class="on" type="button">العربية</button><button id="btn-en" type="button">English</button></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="ar">
+<h2>إزاي تتبع المسار</h2>
+<p class="muted">ست خطوات. كل خطوة ليها تمرين صغير على نظام شغّال بالفعل، ومقياس واضح إنك خلصتها. الوقت المكتوب تقديري لو انت فاضي ليها.</p>
+
+<div class="step">
+<h3>١. JSON وشكل البيانات <span class="muted">(يوم واحد)</span></h3>
+<p class="why">ليه الأول؟ لأن كل حاجة بعد كده بتبعت بيانات بشكل JSON. لو الشكل مش واضح، كل اللي بعده هيبقى حفظ مش فهم.</p>
+<div class="ex">التمرين: افتح <a href="https://fatoura-invoices.vercel.app/api/sheet">فاتورة /api/sheet</a> وشوف الصفوف جاية إزاي. بعدها حوّل صف واحد بيدك لـJSON فيه المورد ورقم الفاتورة والصافي والضريبة والإجمالي، وخزنه في ملف.</div>
+<p class="done">خلصت لما تقدر تبص على أي JSON وتقول: الحقول إيه، وأنهي حقل رقم وأنهي نص، وأنهي حقل ممكن يكون ناقص.</p>
+</div>
+
+<div class="step">
+<h3>٢. واجهات API والطلبات <span class="muted">(يوم)</span></h3>
+<p class="why">الأتمتة بتتكلم مع أنظمة عن طريق واجهات. لازم تعرف تطلب وتقرا الرد وتفهم كود الحالة.</p>
+<div class="ex">التمرين: ابعت فاتورة نصية من التيرمنال:<br><code>curl -X POST https://fatoura-invoices.vercel.app/api/ingest/text -H 'Content-Type: application/json' -d '{"text":"Vendor: Delta Packaging\nInvoice No: DP-9001\nInvoice Date: 2026-12-29\nSubtotal: 500.00\nVAT 14%: 70.00\nTotal: 570.00"}'</code><br>وبعدها ابعت نفس الحاجة ناقصة حقل، وقارن الردين.</div>
+<p class="done">خلصت لما تفرّق بين 200 و400 و404 و429 من غير ما تسأل حد، وتعرف تجيب قيمة من جوّه رد JSON.</p>
+</div>
+
+<div class="step">
+<h3>٣. الويب هوك <span class="muted">(يوم)</span></h3>
+<p class="why">ده اللي بيخلي النظام يشتغل لوحده: مزود بيبعتلك حدث على لينك، مش انت اللي بتسأل كل شوية.</p>
+<div class="ex">التمرين: افتح <a href="https://wared-crm.vercel.app">وارد</a> وشوف قسم القنوات. ابعت شكل رسالة تليجرام على <code>/api/webhook/telegram</code> بأداة زي Postman أو curl، وشوف العميل ظهر في الجدول إزاي.</div>
+<p class="done">خلصت لما تعرف تفرّق بين ويب هوك وطلب عادي، وتعرف ليه المحوّل بيرفض إشعار تسليم مش رسالة.</p>
+</div>
+
+<div class="step">
+<h3>٤. n8n: تربط الخطوات <span class="muted">(٣ إلى ٤ أيام)</span></h3>
+<p class="why">بعد ما فهمت الشكل والطلب والحدث، الأداة بقت تفاصيل. n8n مجانية وكورساتها مجانية ومعاها شهادة وبادج.</p>
+<div class="ex">التمرين: ابني في n8n مسار: إيميل فيه مرفق ← عقدة HTTP Request تبعت النص على <code>/api/ingest/text</code> في فاتورة ← عقدة IF تتأكد إن الحالة posted ← إشعار في تليجرام أو إيميل. ده نفس مسار «فاتورة» بس بالعين.</div>
+<p class="done">خلصت لما المسار يشتغل على فاتورتين حقيقيتين، وواحدة منهم توقف لأن حسابها مش مظبوط، وتعرف تقول ليه.</p>
+</div>
+
+<div class="step">
+<h3>٥. الجدولة والمراقبة <span class="muted">(يوم)</span></h3>
+<p class="why">الأتمتة اللي محدش عارف هي شغالة ولا لأ مش أتمتة. الجدولة والمراقبة هما الفرق بين سكربت ونظام.</p>
+<div class="ex">التمرين: افتح <a href="https://sabah-daily-report.vercel.app/api/status">صباح /api/status</a> وشوف الفحوص وحالة التسليم. بعدها ابني في n8n مسار بـCron يومي بيجيب <code>/api/month</code> ويبعت ملخص.</div>
+<p class="done">خلصت لما تعرف تجاوب: إمتى اشتغل آخر مرة، وإيه حالته، وإيه اللي بيحصل لو فشل.</p>
+</div>
+
+<div class="step">
+<h3>٦. الصلاحيات والأسرار <span class="muted">(يوم)</span></h3>
+<p class="why">أي توكن بتحطه في مكان غلط بيبقى مشكلة أمنية. ده آخر خطوة لأنه مش هيبقى ليها معنى قبل ما يكون فيه حاجة شغالة تحميها.</p>
+<div class="ex">التمرين: خد التوكن بتاعك من أي خدمة، حطه في متغير بيئة مش في الكود، وشفّر مكانه في n8n Credentials. بعدها غيّره، وشوف إيه اللي وقف.</div>
+<p class="done">خلصت لما ميبقاش فيه أي مفتاح في أي ريبو ليك، وتعرف تفرّق بين مفتاح سري ومفتاح عام.</p>
+</div>
+</section>
+
+<section id="en" hidden class="en">
+<h2>How to follow this track</h2>
+<p class="muted">Six steps. Each one has a small exercise on a system that is already running, and a clear test for whether you are done. Times are estimates for a free day.</p>
+
+<div class="step">
+<h3>1. JSON and the shape of data <span class="muted">(one day)</span></h3>
+<p class="why">First because everything after it sends JSON. If the shape is fuzzy, the rest is memorising, not understanding.</p>
+<div class="ex">Exercise: open <a href="https://fatoura-invoices.vercel.app/api/sheet">Fatoura /api/sheet</a> and read how a row comes back. Then rewrite one row by hand as JSON: vendor, invoice number, net, VAT, total. Keep the file.</div>
+<p class="done">Done when you can look at any JSON and say what the fields are, which are numbers and which are text, and which can be missing.</p>
+</div>
+
+<div class="step">
+<h3>2. APIs and requests <span class="muted">(one day)</span></h3>
+<p class="why">Automation talks to systems through APIs. You need to send a request, read the answer, and understand the status code.</p>
+<div class="ex">Exercise: post an invoice from the terminal with the same curl call as the Arabic side, then post one with a field missing and compare the two answers.</div>
+<p class="done">Done when you can tell 200 from 400, 404 and 429 without asking anyone, and pull a value out of a JSON response.</p>
+</div>
+
+<div class="step">
+<h3>3. Webhooks <span class="muted">(one day)</span></h3>
+<p class="why">This is what makes a system run by itself: the provider pushes an event to your URL instead of you polling.</p>
+<div class="ex">Exercise: on <a href="https://wared-crm.vercel.app">Wared</a>, post a Telegram-shaped payload to <code>/api/webhook/telegram</code> and watch the lead appear in the CRM.</div>
+<p class="done">Done when you can explain the difference between a webhook and a normal request, and why the adapter refuses a delivery receipt.</p>
+</div>
+
+<div class="step">
+<h3>4. n8n: wiring the steps <span class="muted">(three to four days)</span></h3>
+<p class="why">Once the shape, the request and the event are clear, the tool is detail. n8n is free and its courses are free, with a certificate and a badge.</p>
+<div class="ex">Exercise: build a flow in n8n: an email with an attachment, an HTTP Request node posting the text to Fatoura, an IF node checking the status is posted, and a Telegram or email notification. It is the same pipeline as Fatoura, but visible.</div>
+<p class="done">Done when the flow runs on two real invoices, one of them is held because it does not add up, and you can say why.</p>
+</div>
+
+<div class="step">
+<h3>5. Scheduling and monitoring <span class="muted">(one day)</span></h3>
+<p class="why">Automation nobody can see is not automation. Scheduling and monitoring are the difference between a script and a system.</p>
+<div class="ex">Exercise: read <a href="https://sabah-daily-report.vercel.app/api/status">Sabah /api/status</a>, then build a daily Cron flow in n8n that reads <code>/api/month</code> and sends a summary.</div>
+<p class="done">Done when you can answer: when did it last run, what state is it in, and what happens when it fails.</p>
+</div>
+
+<div class="step">
+<h3>6. Auth and secrets <span class="muted">(one day)</span></h3>
+<p class="why">A token in the wrong place is a security problem. Last because it means nothing until there is something running to protect.</p>
+<div class="ex">Exercise: take a token, put it in an environment variable instead of the code, store it in n8n Credentials, then rotate it and see what breaks.</div>
+<p class="done">Done when no repository of yours holds a key, and you can tell a secret from a public identifier.</p>
+</div>
+</section>
+
+<section>
+<h2 id="cert-ar">الشهادة المجانية: إيه المتاح فعلاً</h2>
+<p class="muted">كل لينك هنا اتفتح واتأكد منه يوم ٢٩ ديسمبر ٢٠٢٦. المجاني يعني مجاني: مفيش كارت ولا رسوم.</p>
+<table>
+<tr><th>المصدر</th><th>إيه اللي بتاخده</th><th>الشرط</th></tr>
+<tr><td><a href="https://n8n.io/education/">n8n Academy</a></td><td>أربع كورسات مجانية، ولكل كورسة شهادة إتمام وبادج قابل للتحقق؛ ومسار Foundations (تلات كورسات) بيدّي شهادة وبادج للبرنامج</td><td>حساب مجاني على n8n</td></tr>
+<tr><td><a href="https://academy.make.com/">Make Academy</a></td><td>مسارات تعلّم مجانية ببادجات، منها بادج AI Agent Builder</td><td>حساب مجاني على Make</td></tr>
+<tr><td><a href="https://learn.zapier.com/">Zapier Academy</a></td><td>شهادة إتمام لكل كورس، ولينك يضيفها على LinkedIn</td><td>حساب Zapier مجاني</td></tr>
+</table>
+<p><strong>واحدة ما تتحاولش:</strong> «Postman API Fundamentals Student Expert» — اتأكدت منها النهاردة: الكورس اتوقف ومابقاش بيدّي بادج. أي حد بيقول غير كده قديم.</p>
+<p><strong>الخطوة اللي عليك انت بس:</strong> تعمل الحسابات المجانية دي باسمك (الشهادة بتطلع باسم صاحب الحساب، ومش ينفع أعملها أنا بدالك)، وتخلّص الكورسات. لما تخلص، ابعتلي الشهادات وأنا أضيفها على صفحة الشهادات في البورتفوليو بالتحقق بتاعها.</p>
+</section>
+
+<section class="en" dir="ltr">
+<h2>The free certificate route: what actually exists</h2>
+<p class="muted">Every link here was opened and checked on 29 December 2026. Free means free: no card, no fee.</p>
+<table>
+<tr><th>Source</th><th>What you get</th><th>What it needs</th></tr>
+<tr><td><a href="https://n8n.io/education/">n8n Academy</a></td><td>Four free courses; each gives a completion certificate and a verifiable badge. The Foundations path (three courses) gives a program certificate and badge.</td><td>A free n8n account</td></tr>
+<tr><td><a href="https://academy.make.com/">Make Academy</a></td><td>Free learning paths with badges, including the AI Agent Builder badge.</td><td>A free Make account</td></tr>
+<tr><td><a href="https://learn.zapier.com/">Zapier Academy</a></td><td>A certificate of completion per course, with a link to add it to LinkedIn.</td><td>A free Zapier account</td></tr>
+</table>
+<p><strong>One to skip:</strong> "Postman API Fundamentals Student Expert" — checked today: the course is discontinued and no longer issues badges. Anyone still recommending it is out of date.</p>
+<p><strong>The step that is yours alone:</strong> create those free accounts in your own name (the certificate carries the account holder's name, and I cannot sit them for you) and finish the courses. Send me the certificates and I will add them to the certificates page with their verification links.</p>
+</section>
+
+<section>
+<h2>ليه الترتيب ده بالذات</h2>
+<ul>
+<li><strong>JSON الأول</strong> لأنه لغة التواصل بين كل الأنظمة، ومش محتاج دورة عشان تفهمه، محتاج تمرين.</li>
+<li><strong>API بعده</strong> لأن أي أداة أتمتة بتشتغل برفع طلب وقراءة رد.</li>
+<li><strong>الويب هوك بعده</strong> لأنه اللحظة اللي النظام بيبقى فيها آلي فعلاً.</li>
+<li><strong>n8n بعدهم</strong> عشان الأداة تسرّع حاجة انت فاهمها، مش تبقى الحاجة نفسها.</li>
+<li><strong>الجدولة والمراقبة</strong> لأن ده اللي بيفرّق بين تجربة ونظام حد بيعتمد عليه.</li>
+<li><strong>الأسرار آخراً</strong> لأن حماية حاجة شغالة أسهل من حماية حاجة متخيّلة.</li>
+</ul>
+</section>
+</div>
+
+<footer>
+<p>مؤمن الطناحي · <a href="../">البورتفوليو</a> · <a href="https://github.com/moamen-altanahy">GitHub</a> · <a href="mailto:moamen2006computer@gmail.com">البريد</a></p>
+</footer>
+
+<script>
+(function(){
+  var ar=document.getElementById('ar'), en=document.getElementById('en');
+  var ba=document.getElementById('btn-ar'), be=document.getElementById('btn-en');
+  function show(lang){
+    var isAr = lang==='ar';
+    ar.hidden=!isAr; en.hidden=isAr;
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    ba.className = isAr ? 'on' : ''; be.className = isAr ? '' : 'on';
+    try { localStorage.setItem('roadmap_lang', lang); } catch(e) {}
+  }
+  ba.addEventListener('click', function(){ show('ar'); });
+  be.addEventListener('click', function(){ show('en'); });
+  var saved='ar';
+  try { var s=localStorage.getItem('roadmap_lang'); if (s==='ar'||s==='en') saved=s; } catch(e){}
+  show(saved);
+})();
+</script>
+</body>
+</html>
