@@ -127,10 +127,12 @@ printed the elapsed time. The run is described in the runbook, and the status pa
 stored runs, not from a claim.</p>
 
 <h2>What is still missing</h2>
-<p>The engine needs a host that keeps a JVM running, and that host is the one piece still open. Until
-it exists, the deployed site can open any stored run and print its full report, and the status page
-names the gap rather than hiding it. Everything the engine does is exercised by the test suite and by
-the walkthrough video against the real engine.</p>
+<p>The rules run inside the deployed app itself, in TypeScript, so a URL you paste is measured on the
+spot: the live site answers a real audit today, and the run is stored like any other. The Spring Boot
+service stays in the repository as the reference implementation, and CI boots it on every run to
+compare its findings with the TypeScript engine's on the same pages. What is still open is the second
+environment: staging has its own database, the separate deployment does not exist yet, and the status
+page says so rather than hiding it.</p>
 
 <hr>
 <div class="ar-block">
@@ -146,8 +148,10 @@ the walkthrough video against the real engine.</p>
 التحويلات وحجم الصفحة، وإن التحليل التقيل بيتشغّل في خدمة Java لوحدها عشان مايبطّأش الموقع، وإن حدود
 الطلبات لازم تكون في قاعدة البيانات عشان تفضل شغالة على السيرفرلس. والنسخة الاحتياطية اتجربت فعلاً:
 اتعمل استرجاع لقاعدة تانية ومقارنة صفوف وبصمات لكل جدول.</p>
-<p>الناقص حاجة واحدة: استضافة تشغّل محرّك Java. لحد ما تبقى موجودة، الموقع بيفتح أي تشغيل متخزّن
-ويطبع تقريره كامل، وصفحة الحالة بتقول الناقص بدل ما تخبّيه.</p>
+<p>القواعد بقت شغالة جوه الموقع نفسه بالـ TypeScript، فأي رابط تحطه بيتقاس على طول، والموقع بيدّي
+تقرير حقيقي النهاردة والتشغيل بيتخزّن زي أي تشغيل تاني. محرّك Java لسه في المستودع كمرجع، والـ CI
+بيشغّله مع كل تشغيل ويقارن نتايجه بنتايج نسخة TypeScript على نفس الصفحات. اللي لسه ناقص هو بيئة
+staging: ليها قاعدة بيانات لوحدها بس مفيش نشر مستقل لسه، وصفحة الحالة بتقول كده بدل ما تخبّيه.</p>
 </div>
 
 <p class="note">Built in December 2026. <a href="https://moamen-altanahy.github.io/">Back to the portfolio</a> · <a href="mailto:moamen2006computer@gmail.com">Email me</a></p>
