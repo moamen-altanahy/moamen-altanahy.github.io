@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounts receivable: aging, cash application and discrepancy review | Moamen Altanahy</title>
+<meta name="description" content="An Excel workbook that applies cash, ages the ledger and lists the exceptions an AR clerk must clear before month-end: 60 customers, 300 invoices, 243 receipts, every figure a live formula.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Accounts receivable: aging, cash application and discrepancy review">
+<meta property="og:description" content="An Excel workbook that applies cash, ages the ledger and lists the exceptions before month-end.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/accounting-ar-workbook.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note p{margin:0 0 6px}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Accounts receivable: aging, cash application and discrepancy review</h1>
+    <div class="links">
+      <a class="primary" href="https://moamen-altanahy.github.io/files/accounting-ar-aging.xlsx" download>Download the workbook</a>
+      <a href="https://moamen-altanahy.github.io/">Back to the portfolio</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+
+<p><strong>What it is.</strong> One Excel workbook, nine sheets, that does the three jobs an accounts-receivable or collections role repeats every month: apply the cash that came in, age what is still open, and explain every difference before the statements go out. 60 customer accounts, 300 sales invoices and 243 bank receipts, all driven by native formulas, with no result typed by hand.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Cash application.</strong> Every receipt is matched to its invoice with INDEX/MATCH, and its status is derived rather than typed: matched, partial, overpayment, unallocated, or an invoice that does not exist.</li>
+  <li><strong>Aging.</strong> The open balance of each invoice, its days overdue and its bucket (current, 1-30, 31-60, 61-90, 90+) all recalculate from a single as-of date. Change that date and every bucket, KPI and exception count moves with it.</li>
+  <li><strong>Customer matrix.</strong> A customer by bucket grid built with SUMIFS instead of a pivot table, so it refreshes itself, with each customer's share of total receivables and a duplicate-safe ranking.</li>
+  <li><strong>Dashboard.</strong> Total outstanding, invoices still open, unapplied cash, the current and 90+ shares of the book, DSO, customer credits, the bucket chart and the five largest exposures.</li>
+  <li><strong>Exception report.</strong> The list a clerk actually works from, each count a live formula: receipts with no invoice reference, receipts pointing at an invoice that does not exist, partial payments, overpayments, duplicate receipts, the 61-90 watch list, the 90+ escalation list, and a control check that the aging ties back to the ledger.</li>
+</ul>
+
+<h2>The numbers at the as-of date in the workbook (31 December 2026)</h2>
+<table>
+  <tr><th>Measure</th><th>Value</th></tr>
+  <tr><td>Total outstanding receivables</td><td>EGP 4,781,320.09</td></tr>
+  <tr><td>Invoices with an open balance</td><td>109</td></tr>
+  <tr><td>Unapplied or unmatched cash</td><td>EGP 607,647.42</td></tr>
+  <tr><td>Current share of the book</td><td>11.2%</td></tr>
+  <tr><td>90+ share of the book</td><td>28.0% (EGP 1,340,605.46)</td></tr>
+  <tr><td>Days sales outstanding</td><td>65.7 days</td></tr>
+  <tr><td>Customers with 90+ exposure</td><td>44</td></tr>
+  <tr><td>Receipts matched cleanly</td><td>75.3%</td></tr>
+</table>
+
+<h2>What the exception sheet finds in this book</h2>
+<table>
+  <tr><th>Exception</th><th>Count</th><th>What a clerk does</th></tr>
+  <tr><td>Receipts with no invoice reference</td><td>14</td><td>Ask for the remittance advice, then apply.</td></tr>
+  <tr><td>Receipts referencing an invoice that does not exist</td><td>8</td><td>Trace the receipt: a typo or the wrong customer account.</td></tr>
+  <tr><td>Partial payments</td><td>27</td><td>Chase the remaining balance on the statement.</td></tr>
+  <tr><td>Overpayments</td><td>11</td><td>Refund or carry forward as a credit note.</td></tr>
+  <tr><td>Duplicate receipts on one invoice</td><td>6</td><td>Confirm with the customer before refunding or crediting.</td></tr>
+  <tr><td>Invoices more than 90 days past due</td><td>44</td><td>Escalate to collections; check the customer is still trading.</td></tr>
+  <tr><td>Invoices 61-90 days past due</td><td>17</td><td>Watch list, call this week.</td></tr>
+</table>
+
+<h2>How it is built</h2>
+<p>INDEX/MATCH with IFERROR for the lookups, SUMIFS and COUNTIFS for the aging matrix and the exception counts, nested IF for the bucket logic, MAX for days overdue, VLOOKUP for the customer terms, RANK with COUNTIF for a ranking that does not break on ties, plus conditional formatting for the data bars and colour rules and a data validation on the inputs. Nothing on the dashboard is typed: every figure traces back to the invoice and receipt rows.</p>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>It is not an accounting system. There is no double entry, no general ledger and no journal: it reads an invoice ledger and a bank file, and it does not post anything back.</li>
+  <li>It does not connect to a bank or an ERP. The receipt file is imported by hand, as it would be in a small finance team.</li>
+  <li>It does not send statements or emails, and it does not handle foreign currency, withholding tax or credit insurance.</li>
+  <li>DSO here is the simple balance-over-credit-sales measure on this book, not a 365-day rolling figure from a full year of sales.</li>
+</ul>
+
+<h2>The data</h2>
+<p>Every customer, invoice and receipt in the workbook is invented for this piece. No client data is used, the customer names are made up, and the file is published so a reader can open it, change the as-of date and watch the numbers move.</p>
+
+<hr>
+<div class="ar-block" dir="rtl" lang="ar">
+<h2>النسخة العربية</h2>
+<p><strong>ما هو.</strong> ملف إكسل واحد بتسع أوراق يعمل الثلاث مهام التي يكرّرها مسؤول الذمم المدينة أو التحصيل كل شهر: ترحيل النقدية الواردة، وأعمار ما هو مفتوح، وتفسير كل فرق قبل خروج كشوف الحسابات. ستون عميلًا و300 فاتورة بيع و243 إيصال بنك، وكل شيء بمعادلات أصلية بلا نتيجة مكتوبة بيد.</p>
+<p><strong>ما يفعله.</strong> ترحيل النقدية: كل إيصال يُطابق فاتورته بـ INDEX/MATCH وحالته مشتقة لا مكتوبة (مطابق، جزئي، زيادة سداد، غير مُرحّل، فاتورة غير موجودة). الأعمار: رصيد كل فاتورة وأيام تأخرها وشريحتها (جاري، 1-30، 31-60، 61-90، أكثر من 90) تُحسب كلها من تاريخ واحد؛ غيّر التاريخ فتتغير كل الأشرطة والمؤشرات وأعداد الاستثناءات. مصفوفة العملاء: شبكة عميل × شريحة بـ SUMIFS بدل الجدول المحوري فتتحدث تلقائيًا، مع نسبة كل عميل من إجمالي الذمم وترتيب لا يتأثر بالتساوي. لوحة المؤشرات: إجمالي المستحق، والفواتير المفتوحة، والنقد غير المُرحّل، ونسبة الجاري ونسبة أكثر من 90 يومًا، ومدة التحصيل، وأرصدة دائنة للعملاء، ورسم الأشرطة، وأكبر خمسة تعرضات. تقرير الاستثناءات: القائمة التي يعمل منها الموظف فعلًا، وكل عدد فيها معادلة حيّة.</p>
+<p><strong>الأرقام عند تاريخ 31 ديسمبر 2026 داخل الملف.</strong> إجمالي الذمم المستحقة 4,781,320.09 جنيهًا، والفواتير ذات الرصيد المفتوح 109، والنقد غير المُرحّل 607,647.42 جنيهًا، ونسبة الجاري 11.2%، ونسبة أكثر من 90 يومًا 28.0% (1,340,605.46 جنيهًا)، ومدة التحصيل 65.7 يومًا، و44 عميلًا لديهم تعرض فوق 90 يومًا، و75.3% من الإيصالات طوبقت بلا استثناء.</p>
+<p><strong>ما يجده تقرير الاستثناءات في هذا الدفتر.</strong> 14 إيصالًا بلا مرجع فاتورة، و8 إيصالات تشير إلى فاتورة غير موجودة، و27 سدادًا جزئيًا، و11 زيادة سداد، و6 إيصالات مكررة على فاتورة واحدة، و44 فاتورة متأخرة أكثر من 90 يومًا، و17 بين 61 و90 يومًا، مع فحص ضبط أن أعمار الذمم تطابق إجمالي الدفتر.</p>
+<p><strong>ما لا يفعله.</strong> ليس نظام محاسبة: لا قيد مزدوج ولا دفتر عام ولا قيود يومية، بل يقرأ دفتر فواتير وملف بنك ولا يرحّل شيئًا بالمقابل. ولا يتصل ببنك أو نظام ERP: ملف الإيصالات يُستورد يدويًا كما يحدث في فريق مالي صغير. ولا يرسل كشوفًا ولا بريدًا، ولا يعالج عملات أجنبية ولا ضريبة خصم ولا تأمين ائتمان. ومدة التحصيل هنا هي الرصيد على المبيعات الآجلة في هذا الدفتر، لا رقم متدحرج على 365 يومًا.</p>
+<p><strong>البيانات.</strong> كل عميل وفاتورة وإيصال في الملف مُختلق لهذا العمل. لا تُستخدم بيانات أي عميل، والأسماء مُختلقة، والملف منشور ليفتحه القارئ ويغيّر التاريخ ويرى الأرقام تتحرك.</p>
+</div>
+
+</article>
+</div>
+<footer class="note">
+  <p class="back">Every figure on this page is read from the workbook itself at its as-of date of 31 December 2026, and the workbook is the download linked at the top.</p>
+  <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
+</footer>
+</body>
+</html>
