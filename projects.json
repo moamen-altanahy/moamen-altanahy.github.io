@@ -792,6 +792,29 @@
       },
       "data": "own",
       "flagship": false
+    },
+    {
+      "id": "lean-impact-community-harvest",
+      "name": {
+        "en": "Community Harvest Project: website review",
+        "ar": "مراجعة موقع Community Harvest"
+      },
+      "field": "web",
+      "flagship": false,
+      "summary": {
+        "en": "A read-only review of the Community Harvest Project site for Lean Impact Alliance: every page checked on a desktop browser and on a 390 by 844 phone viewport, each finding written against the page it was seen on, and the fixes ranked by what they cost and what they buy.",
+        "ar": "مراجعة قراءة فقط لموقع Community Harvest Project لصالح Lean Impact Alliance: كل صفحة اتفحصت على المتصفح وعلى شاشة موبايل ٣٩٠ في ٨٤٤، وكل ملاحظة مكتوبة على الصفحة اللي اتشافت فيها، والإصلاحات مرتبة حسب تكلفتها وفايدتها."
+      },
+      "stack": [
+        "Accessibility review",
+        "UX review",
+        "WCAG AA",
+        "390 px viewport"
+      ],
+      "links": {
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html",
+        "report": "https://moamen-altanahy.github.io/reports/lean-impact-community-harvest.html"
+      }
     }
   ]
 }
