@@ -47,7 +47,8 @@ footer.note a{color:var(--brand)}
     <p class="kick">Case study</p>
     <h1>NYC budget against actual</h1>
     <div class="links">
-      <a class="primary" href="https://nyc-variance.vercel.app" rel="noopener">Open the live app</a>
+      <a class="primary" href="https://nyc-variance.vercel.app/dashboard" rel="noopener">Open the dashboard</a>
+      <a href="https://nyc-variance.vercel.app" rel="noopener">Open the live app</a>
       <a href="https://nyc-variance.vercel.app/status" rel="noopener">Status page</a>
       <a href="https://nyc-variance.vercel.app/demo" rel="noopener">Guided walkthrough</a>
       <a href="https://github.com/moamen-altanahy/nyc-variance" rel="noopener">Code on GitHub</a>
@@ -66,6 +67,13 @@ footer.note a{color:var(--brand)}
 <p>A budget review over 55 agencies and nine fiscal years buries the lines that matter. A spreadsheet shows every line the same size, and the explanation for a variance lives in an email nobody can find next quarter.</p>
 <h2>What was built</h2>
 <p>A variance workbench: budget against actual spending ranked by amount and percentage together, a materiality flag, and a note recorded against a variance so the reason stays with the number. The invariant: the ranking is computed in SQL over the whole register, so the top of the list is always the real top.</p>
+<h2>The dashboard: capital budget against spend</h2>
+<p>The variance table answers "which agency line moved". The dashboard answers the other question a reader asks: where is the money, how much of it is actually spent, and which parts of the programme are behind. It reads New York City's capital projects reporting (62,354 published rows, 60,473 project-period facts after the extract) through the app's own API: a radial gauge of spend against the budget target, KPI tiles, a drill panel by borough and by category, a phase breakdown, a spend trend across the eleven published reports, and a table that follows the drill. Arabic and English, right to left when Arabic, dark, and animated between views.</p>
+<p>Every figure is a SQL aggregate in PostgreSQL behind <code>/api/dash/*</code>; the page ships no data file. A fiscal quarter the City did not publish in resolves to the latest report before it, and the page says which report it used instead of pretending. The same star schema is downloadable as CSV for Power BI Desktop, with a bilingual rebuild guide.</p>
+<p><a href="https://nyc-variance.vercel.app/dashboard">Open the dashboard</a> · <a href="https://nyc-variance.vercel.app/powerbi">Power BI export and rebuild guide</a> · <a href="https://nyc-variance.vercel.app/api/dash/meta">The API behind it</a></p>
+<video controls preload="metadata" playsinline style="width:100%;border-radius:12px;border:1px solid #dbe3e6;background:#070b14" src="https://moamen-altanahy.github.io/videos/nyc-dashboard.mp4"></video>
+<p style="font-size:.85rem;color:#52635d">25 seconds, recorded from the live dashboard: the overview, the gauge and tiles, a borough drill, the category and phase panels, the margin table, the English toggle, and the phone layout.</p>
+
 <h2>How it is put together</h2>
 <p>FastAPI on a Vercel Python function, PostgreSQL, one HTML page, CI on GitHub Actions. The detail is in <code>docs/ARCHITECTURE.md</code>, and every decision a reader would question is in
 <code>docs/DECISIONS.md</code>.</p>
