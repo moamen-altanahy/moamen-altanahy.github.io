@@ -93,18 +93,35 @@
       fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (j) {
-          var d = j && j.ci ? j.ci : (j && j.data && j.data.ci ? j.data.ci : (j && j.data && (j.data.tests || j.data.coverage || j.data.load) ? j.data : j));
+          var d = (j && j.data && (j.data.tests || j.data.coverage || j.data.load)) ? j.data
+            : (j && (j.tests || j.coverage || j.load) ? j
+            : (j && j.ci ? j.ci : (j && j.data && j.data.ci ? j.data.ci : j)));
           var t = d && d.tests, c = d && d.coverage, l = d && d.load;
           var bits = [];
           if (t && t.total != null) bits.push(t.total + " tests");
           if (c && c.lines != null) bits.push((Math.round(c.lines * 100) / 100) + "% lines");
           if (l && l.p95Ms != null) bits.push("p95 " + (Math.round(l.p95Ms * 100) / 100) + " ms");
+          var sha = j && j.commit ? String(j.commit).slice(0, 7) : "";
+          if (sha) bits.push("measured at " + sha);
           meta.textContent = bits.length ? bits.join(" · ") + " · " : "";
           var st = document.createElement("a");
-          st.href = src.replace(/status\.json.*$/, "status");
-          st.textContent = "status";
+          st.href = (j && j.runUrl) ? j.runUrl : src.replace(/status\.json.*$/, "status");
+          st.textContent = (j && j.runUrl) ? "run" : "status";
           st.target = "_blank"; st.rel = "noopener";
           meta.appendChild(st);
+          // The numbers belong to one commit. If the repository head has moved past it, the
+          // card says so rather than showing an older run as if it were the current one.
+          if (sha && entry.head_url) {
+            fetch(entry.head_url, { cache: "no-store" })
+              .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+              .then(function (h) {
+                var head = (h && (h.sha || (h.commit && h.commit.sha))) || "";
+                if (!head) return;
+                if (String(head).slice(0, 7) === sha) return;
+                meta.appendChild(document.createTextNode(" · the code has moved to " + String(head).slice(0, 7) + " since this run, so these numbers are older than the current commit"));
+              })
+              .catch(function () {});
+          }
         })
         .catch(function () {
           meta.textContent = "numbers not read: " + String(src).replace(/^https?:\/\//, "").split("/")[0] + " did not answer · ";
