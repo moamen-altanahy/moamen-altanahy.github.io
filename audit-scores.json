@@ -246,11 +246,11 @@
       "demo": "https://zaafaran-restaurant.vercel.app",
       "demo_live": true,
       "demo_status": 200,
-      "tests": 65,
-      "coverage": "76.05%",
-      "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/51516873766",
-      "deployed_commit": "1e224b8",
-      "checked_at": "2026-12-25T08:59:18+02:00"
+      "tests": 85,
+      "coverage": "57.79%",
+      "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52755414755",
+      "deployed_commit": "9d2daf4",
+      "checked_at": "2026-12-30T15:10:00+02:00"
     },
     {
       "id": "web-lamsa-salon",

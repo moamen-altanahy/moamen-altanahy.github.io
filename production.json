@@ -824,7 +824,7 @@
     },
     "web-zaafaran": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-30T13:10:00Z",
       "app": {
         "url": "https://zaafaran-restaurant.vercel.app"
       },
@@ -867,8 +867,7 @@
         },
         "security": {
           "status": "pending",
-          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
-          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/docs/DECISIONS.md"
+          "note": "the XSS hole in customer input is closed: the value is escaped where it enters the page and again where the kitchen ticket is printed. A per-change audit row is still not recorded, so this axis stays pending rather than being ticked on the strength of one fix"
         },
         "performance": {
           "status": "verified",
