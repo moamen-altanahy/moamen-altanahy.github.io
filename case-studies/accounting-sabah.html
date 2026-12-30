@@ -50,7 +50,10 @@ footer.note a{color:var(--brand)}
       <a href="https://sabah-daily-report.vercel.app/api/status" rel="noopener">Status page</a>
       <a href="https://sabah-daily-report.vercel.app/docs" rel="noopener">API docs</a>
       <a href="https://github.com/moamen-altanahy/sabah-daily-report" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/videos/accounting-sabah.mp4" rel="noopener">Walkthrough</a>
+      <a href="https://sabah-daily-report-git-staging-moamen2006computer-4194.vercel.app" rel="noopener">Staging</a>
       <a href="../#projects">All projects</a>
+      <a href="https://moamen-altanahy.github.io/reports/accounting-sabah.html">Engineering report</a>
       <a href="mailto:moamen2006computer@gmail.com">Email</a>
     </div>
   </div>
@@ -109,6 +112,10 @@ footer.note a{color:var(--brand)}
 <li>The trading data is generated from a fixed seed for one invented company; no client books are involved.</li>
 </ul>
 
+<h2>How it is checked</h2>
+<p>Every push runs the suite twice, once on SQLite and once against a real PostgreSQL 16: 20 tests, 90% of the application's lines covered. After the tests the same run dumps the database, restores the dump into a second database and compares all five tables row for row (5 of 5 matched, from a 100,741 byte dump). A second deployment of the same commit runs on its own Neon database, so a change is tried against a copy of the trading rows before it reaches the real one. The walkthrough was recorded from the live app: the month totals, a report as it was delivered, and the rows every figure is computed from.</p>
+<p><a href="https://moamen-altanahy.github.io/videos/accounting-sabah.mp4">Watch the walkthrough</a> · <a href="https://sabah-daily-report-git-staging-moamen2006computer-4194.vercel.app">Open the staging deployment</a></p>
+
 <hr>
 <div class="ar-block">
 <h2>بالعربي</h2>
@@ -117,6 +124,7 @@ footer.note a{color:var(--brand)}
 <p><strong>قواعد الفروق:</strong> مصروف من غير إيصال (بالاسم والمبلغ)، ونفس الإيصال متسجل أكتر من مرة، وفاتورة وصلت الخزنة بقيمة صفر، وإيداع البنك ناقص عن الخزنة والفرق مكتوب، ويوم مفيهوش مبيعات بيتقال عليه كده بدل ما يتطبع صفر مبسوط.</p>
 <p><strong>تلات قرارات:</strong> صف واحد لكل تاريخ — لو ولّدت التقرير مرتين بيتستبدل مش بيتضاف، وفيه فهرس فريد على التاريخ واختبار بيثبت ده. وحالة التسليم متخزنة مش مفترضة: telegram أو telegram_failed أو archive. والنسختين العربي والإنجليزي بيتولّدوا ويتخزنوا مع بعض، فاللي في الأرشيف هو اللي اتسلّم فعلًا.</p>
 <p><strong>اللي اتكسر:</strong> الفرق البنكي كان بيتحسب بس لو فيه إيداع؛ وكشف التكرار كان بالمورد والمبلغ فكان بيمسك تسليمين حقيقيين فبقى بالإيصال؛ واليوم المقفول كان بيتطبع صفر من غير تفسير؛ والتاريخ كان بياخد تاريخ السيرفر UTC فبقى الوظيفة تاخد «إمبارح» صراحة.</p>
+<p><strong>إزاي بتتراجع:</strong> كل دفعة بتشغّل الاختبارات مرتين، مرة على SQLite ومرة على PostgreSQL 16 حقيقي: ٢٠ اختبار وتغطية ٩٠٪ من سطور التطبيق. وبعد الاختبارات نفس التشغيل بياخد نسخة من الداتابيز ويرجعها في داتابيز تانية ويقارن الخمس جداول صف صف (٥ من ٥ متطابقين، من نسخة ١٠٠٧٤١ بايت). وفيه نشر تاني لنفس الكوميت على داتابيز Neon مستقلة، فأي تغيير بيتجرب على نسخة من صفوف البيع قبل ما يوصل للأصلية. والفيديو متصوّر من التطبيق الشغال: إجماليات الشهر، وتقرير زي ما اتبعت، والصفوف اللي كل رقم محسوب منها.</p>
 <p><strong>الحدود:</strong> مش نظام محاسبة (بيقرا صفوف مبيعات ومصروفات وإيداعات ومش بيرحّل قيود)، وتسليم تليجرام محتاج توكن بوت ومعرّف محادثة، والبيانات مولّدة لبذرة ثابتة لشركة متخيّلة.</p>
 </div>
 
