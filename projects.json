@@ -209,8 +209,8 @@
         "ar": "مطعم زعفران: الطلبات والتشغيل"
       },
       "summary": {
-        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 93 tests on green CI, 50 unit and 43 end-to-end (10 in a real browser, 33 against the API), and an XSS hole in customer input closed during the redesign.",
-        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و93 اختبارًا على تكامل مستمر أخضر: 50 وحدة و43 شاملًا (10 في متصفح حقيقي و33 على الـAPI)، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
+        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 93 tests on green CI: 50 unit, 33 end-to-end against the API and 10 in a real browser, and an XSS hole in customer input closed during the redesign.",
+        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و93 اختبارًا على تكامل مستمر أخضر: 50 وحدة، و33 شاملًا على الـAPI، و10 في متصفح حقيقي، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
       },
       "stack": [
         "TypeScript",
@@ -221,21 +221,10 @@
         "Playwright"
       ],
       "links": {
-        "app": "https://zaafaran-restaurant.vercel.app/?demo=1",
+        "app": "https://zaafaran-restaurant.vercel.app",
         "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html",
-        "report": "https://moamen-altanahy.github.io/reports/data-zaafaran-restaurant.html",
-        "demoNote": {
-          "en": "Try it puts you in your own demo session with orders already in it: order a dish, watch it reach the kitchen board, and open the end-of-day Z report. No signup, no real customer data, and nothing you do touches the shop's own orders. A reset clears your session, which expires after two hours anyway.",
-          "ar": "زر التجربة يدخلك جلسة خاصة بك فيها طلبات جاهزة: اطلب طبقا، شوفه على شاشة المطبخ، وافتح تقرير آخر اليوم (Z). بدون تسجيل، وبدون بيانات عملاء حقيقية، وكل اللي تعمله لا يمس طلبات المطعم نفسه. زر الإعادة يمسح جلستك، وهي تنتهي بعد ساعتين على أي حال."
-        },
-        "extra": [
-          {
-            "href": "https://moamen-altanahy.github.io/dashboards/zaafaran.html",
-            "en": "Open the dashboard",
-            "ar": "افتح لوحة البيانات"
-          }
-        ]
+        "report": "https://moamen-altanahy.github.io/reports/data-zaafaran-restaurant.html"
       },
       "data": "own",
       "flagship": false
