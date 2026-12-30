@@ -21,6 +21,7 @@ header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transf
 header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
 header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links button{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;background:none;font-family:inherit;font-size:.86rem;cursor:pointer}
 header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
 article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
 article h2{margin:26px 0 8px;font-size:1.15rem}
@@ -55,6 +56,7 @@ footer.note a{color:var(--brand)}
       <a href="../#projects">All projects</a>
       <a href="https://moamen-altanahy.github.io/reports/app-wared-crm.html">Engineering report</a>
       <a href="mailto:moamen2006computer@gmail.com">Email</a>
+      <button type="button" data-lang-toggle aria-pressed="false">العربية</button>
     </div>
   </div>
 </header>
@@ -109,7 +111,7 @@ footer.note a{color:var(--brand)}
 <p><a href="https://moamen-altanahy.github.io/videos/app-wared-crm.mp4">Watch the walkthrough</a> · <a href="https://wared-crm-git-staging-moamen2006computer-4194.vercel.app">Open the staging deployment</a></p>
 
 <hr>
-<div class="ar-block">
+<div class="ar-block" data-ar hidden>
 <h2>بالعربي</h2>
 <p>استفسارات الشغل الحر بتوصل من تلات أماكن: رسالة تليجرام، ورسالة واتساب، والصندوق الصغير على الموقع. والتلاتة نفس الشغل: تقرا الاستفسار، وتحدد هو عن إيه، وتكتبه في مكان مش هيضيع، وتردّ عليه والشخص لسه مركز معاك. اللي بيتأخر عادة هو الخطوة التالتة.</p>
 <p>«وارد» بياخد الرسالة زي ما هي، ويوحّدها، ويصنّفها، ويعمل أو يحدّث سجل عميل، ويكتب ردّ بنفس اللغة اللي الشخص كتب بيها.</p>
@@ -122,5 +124,6 @@ footer.note a{color:var(--brand)}
 </article>
 <footer class="note"><p>Built by Moamen Altanahy · <a href="https://moamen-altanahy.github.io/">Portfolio</a> · <a href="https://github.com/moamen-altanahy/wared-chat-crm">Code</a> · <a href="mailto:moamen2006computer@gmail.com">Email</a></p></footer>
 </div>
+<script src="/site-lang.js" defer></script>
 </body>
 </html>
