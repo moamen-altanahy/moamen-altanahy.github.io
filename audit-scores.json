@@ -853,11 +853,13 @@
         "seed_data": "done",
         "video_case_study": "done"
       },
-      "demo": null,
-      "demo_live": false,
+      "demo": "https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev",
+      "demo_live": true,
       "tests": 27,
       "run": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions",
-      "checked_at": "2026-12-30T18:20:00+02:00"
+      "checked_at": "2026-12-30T18:20:00+02:00",
+      "demo_status": 200,
+      "demo_note": "a free Codespaces session, temporary: sleeps after about 30 minutes idle and wakes on demand; GitHub shows a development-port warning before the Odoo login"
     }
   ]
 }
