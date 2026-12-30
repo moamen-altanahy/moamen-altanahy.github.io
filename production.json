@@ -1919,7 +1919,7 @@
     },
     "yoho-protocol-bot": {
       "verified": true,
-      "verified_at": "2026-12-30T05:47:00Z",
+      "verified_at": "2026-12-30T05:52:00Z",
       "report": "/reports/yoho-protocol-bot.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"
@@ -1936,18 +1936,18 @@
           "status": "verified",
           "kind": "tests",
           "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689197091"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
         },
         "coverage": {
           "status": "verified",
           "kind": "coverage",
           "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689197091"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
         },
         "ci_cd": {
           "status": "verified",
           "value": "a GitHub Actions workflow runs the suite on Python 3.10 and 3.12 on every push and pull request, measures coverage, keeps the report as an artifact, and publishes the numbers the card shows to a status branch, so the card reads them instead of storing them",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689197091"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
         },
         "staging": {
           "status": "not_applicable",
