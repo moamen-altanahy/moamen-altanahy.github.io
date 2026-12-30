@@ -209,8 +209,8 @@
         "ar": "مطعم زعفران: الطلبات والتشغيل"
       },
       "summary": {
-        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 44 Jest unit tests and 41 end-to-end tests (10 in a real browser, 31 against the API) on green CI, and an XSS hole in customer input closed during the redesign.",
-        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و44 اختبار Jest و41 اختبار شامل (10 في متصفح حقيقي و31 على الـAPI) على تكامل مستمر أخضر، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
+        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 87 tests on green CI, 46 unit and 41 end-to-end (10 in a real browser, 31 against the API), and an XSS hole in customer input closed during the redesign.",
+        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و87 اختبارًا على تكامل مستمر أخضر: 46 وحدة و41 شاملًا (10 في متصفح حقيقي و31 على الـAPI)، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
       },
       "stack": [
         "TypeScript",
