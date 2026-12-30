@@ -480,7 +480,7 @@ function heroSection() {
   const t = data.totals || {};
   const c = data.collections || {};
   const cats = (data.categories || []).filter((x) => x.revenue > 0);
-  const inv = (n) => `${n} ${u.invoiceWord}`;
+  const inv = (n) => `${n} ${n === 1 ? u.invoiceWordOne : u.invoiceWord}`;
   const tiles = [];
 
   let marginAction = null;
