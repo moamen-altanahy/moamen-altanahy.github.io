@@ -613,7 +613,8 @@ input { font-family: inherit; }
 
 /* ---------- footer ---------- */
 .footer {
-  margin-top: 20px;
+  margin-top: auto;
+  padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -702,3 +703,8 @@ input { font-family: inherit; }
   .tabs-inner button { flex: 0 0 auto; white-space: nowrap; }
   .hero-value { font-size: 24px; }
 }
+
+.hero-delta { font-size: 13px; font-weight: 900; margin-inline-start: 8px; white-space: nowrap; }
+.hero-delta.up { color: #34d399; }
+.hero-delta.down { color: #fb923c; }
+.hero-value-line { display: flex; align-items: baseline; flex-wrap: wrap; }
