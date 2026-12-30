@@ -38,7 +38,7 @@ const ICONS = {
 };
 
 const state = {
-  lang: localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en",
+  lang: localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar",
   tab: "overview",
   period: "90d",
   dataByPeriod: new Map(),
@@ -54,7 +54,6 @@ const state = {
   query: "",
   animKey: 0,
   replay: false,
-  expanded: false,
 };
 
 const app = document.getElementById("app");
@@ -470,87 +469,6 @@ function searchResults() {
 
 /* ---------------- render ---------------- */
 
-
-/* ---------------- first screen ---------------- */
-
-function heroSection() {
-  const data = state.data;
-  if (!data) return "";
-  const u = ui();
-  const t = data.totals || {};
-  const c = data.collections || {};
-  const cats = (data.categories || []).filter((x) => x.revenue > 0);
-  const inv = (n) => `${n} ${n === 1 ? u.invoiceWordOne : u.invoiceWord}`;
-  const ch = data.comparable === true && data.change ? data.change : null;
-  const delta = (v) => (ch && Number.isFinite(v) ? v : null);
-  const deltaHtml = (v) => {
-    const d = delta(v);
-    if (d === null || Math.abs(d) < 0.05) return "";
-    const up = d >= 0;
-    return `<span class="hero-delta ${up ? "up" : "down"}" title="${esc(u.heroVsPrev)}">${up ? "↑" : "↓"} ${Math.abs(d).toFixed(1)}%</span>`;
-  };
-  const tiles = [];
-
-  let marginAction = null;
-  const byMargin = cats.filter((x) => Number.isFinite(x.marginPct)).slice().sort((a, b) => a.marginPct - b.marginPct);
-  if (byMargin.length) {
-    marginAction = `${u.heroAction.thinnest}: ${T(byMargin[0].label)} · ${pct(byMargin[0].marginPct)}`;
-  }
-  tiles.push({
-    key: "margin", label: u.hero.margin, value: pct(t.marginPct), delta: deltaHtml(ch ? ch.marginPct : null),
-    meaning: u.heroMeaning.margin, action: marginAction,
-  });
-
-  let overdueAction = null;
-  const pr = (c.priorities || []).filter((x) => x.overdue > 0).sort((a, b) => b.overdue - a.overdue)[0];
-  if (pr) {
-    const dso = Number.isFinite(c.dso) && c.dso > 0 ? ` · ${u.dso} ${c.dso.toFixed(1)} ${u.daysShort}` : "";
-    overdueAction = `${u.heroAction.largestOverdue}: ${pr.customerName} · EGP ${fmt(pr.overdue)} · ${inv(pr.overdueInvoices)}${dso}`;
-  }
-  tiles.push({
-    key: "overdue", label: u.hero.overdue, value: `EGP ${fmt(c.overdue)}`,
-    sub: Number.isFinite(c.overdueCount) && c.overdueCount > 0 ? inv(c.overdueCount) : null,
-    meaning: u.heroMeaning.overdue, action: overdueAction,
-  });
-
-  let salesAction = null;
-  if (cats.length > 1) {
-    const byRev = cats.slice().sort((a, b) => b.revenue - a.revenue);
-    const best = byRev[0], worst = byRev[byRev.length - 1];
-    salesAction = `${u.heroAction.best}: ${T(best.label)} · EGP ${fmt(best.revenue)} — ${u.heroAction.worst}: ${T(worst.label)} · EGP ${fmt(worst.revenue)}`;
-  }
-  tiles.push({
-    key: "sales", label: u.hero.sales, value: `EGP ${fmt(t.revenue)}`, delta: deltaHtml(ch ? ch.revenue : null),
-    sub: Number.isFinite(t.invoiceCount) && t.invoiceCount > 0 ? inv(t.invoiceCount) : null,
-    meaning: u.heroMeaning.sales, action: salesAction,
-  });
-
-  const low = (data.stock || [])
-    .filter((x) => x.isActive !== false && x.reorderLevel > 0 && x.stockQty <= x.reorderLevel)
-    .sort((a, b) => (a.stockQty - a.reorderLevel) - (b.stockQty - b.reorderLevel));
-  const stockLine = low.length
-    ? `${u.heroStock}: ${low.length} ${u.heroAction.belowReorder} — ${u.heroStockHint} ${low.slice(0, 3).map((x) => `${fmt(x.stockQty)}/${fmt(x.reorderLevel)}`).join(" · ")}`
-    : null;
-
-  return `
-  <section class="hero" aria-label="${esc(u.heroKicker)}">
-    <div class="hero-grid">
-      ${tiles.map((x) => `
-        <article class="hero-card" data-hero="${x.key}">
-          <p class="hero-label">${esc(x.label)}</p>
-          <p class="hero-value-line" dir="ltr"><span class="hero-value">${esc(x.value)}</span>${x.delta || ""}</p>
-          ${x.sub ? `<p class="hero-sub">${esc(x.sub)}</p>` : ""}
-          <p class="hero-meaning">${esc(x.meaning)}</p>
-          ${x.action ? `<p class="hero-action"><span class="flip-ltr" style="display:inline-flex">${ICONS.arrow}</span> ${esc(x.action)}</p>` : ""}
-        </article>`).join("")}
-    </div>
-    ${stockLine ? `<p class="hero-stock">${esc(stockLine)}</p>` : ""}
-    <button type="button" class="hero-expand gold-pill" data-action="expand" aria-expanded="${state.expanded}">
-      ${esc(state.expanded ? u.heroCollapse : u.heroExpand)}
-    </button>
-  </section>`;
-}
-
 function render() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
@@ -603,18 +521,16 @@ function render() {
       </div>
     </header>
 
-    ${heroSection()}
-
-    ${state.expanded ? `<nav class="tabs" aria-label="${esc(u.sections)}">
+    <nav class="tabs" aria-label="${esc(u.sections)}">
       <div class="tabs-inner">
         ${TABS.map((id) => `
           <button type="button" data-action="tab" data-tab="${id}"
             aria-pressed="${state.tab === id}"
             class="${state.tab === id ? "gold-pill" : ""}">${esc(u.tabs[id])}</button>`).join("")}
       </div>
-    </nav>` : ""}
+    </nav>
 
-    ${state.expanded && view ? `
+    ${view ? `
     <div class="crumbs">
       ${(view.sel2 || view.sel3 || view.detailNode) ? `
         <button type="button" class="back-btn" data-action="back" aria-label="${esc(u.back)}">
@@ -667,7 +583,7 @@ function render() {
         <button type="button" class="retry-btn gold-pill" data-action="refresh">${esc(u.retry)}</button>
       </div>` : ""}
 
-    ${state.expanded && view ? `
+    ${view ? `
     <div class="main-grid">
       <div class="stage" id="stage">
         <svg class="connectors" id="connectors" aria-hidden="true"></svg>
@@ -850,10 +766,6 @@ function bindEvents(hits, view) {
         localStorage.setItem(LANG_KEY, state.lang);
         state.animKey++;
         render();
-      } else if (action === "expand") {
-        state.expanded = !state.expanded;
-        state.animKey++;
-        render();
       } else if (action === "replay") {
         state.animKey++;
         state.replay = true;
@@ -867,7 +779,6 @@ function bindEvents(hits, view) {
       } else if (action === "search-hit") {
         const hit = hits[Number(node.dataset.index)];
         if (hit) {
-          state.expanded = true;
           hit.go();
           state.query = "";
           state.animKey++;

@@ -484,7 +484,7 @@ const EXACT = {
   "الفواتير الملغاة مستبعدة من الإيراد والمستحقات.":
     "Cancelled invoices are excluded from revenue and receivables.",
   "لا مرتجعات مبيعات مسجلة لحد دلوقتي.": "No sales returns recorded so far.",
-  "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في شركة العرض لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة.":
+  "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في الشركة التجريبية لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة.":
     "The returns module exists in the ERP but no return has been recorded in the demo company so far, so the zero is real, not missing data.",
   "من وحدة مرتجعات المبيعات في ERP": "From the ERP sales returns module",
   "لا متبقيات للموردين.": "Nothing owed to suppliers.",
@@ -621,8 +621,8 @@ const TEMPLATES = [
   [/^آخر فحص (.+)$/, "Last checked $1"],
   [/^حتى ([^·]+)$/, "As of $1"],
   [/^([^·]+) ← ([^·]+)$/, "$1 → $2"],
-  [/^(.+) ← (.+) · شركة العرض$/,
-    "$1 → $2 · Nile Trading Co. (walkthrough company)"],
+  [/^(.+) ← (.+) · شركة النيل للتجارة \(بيانات تجريبية حية\)$/,
+    "$1 → $2 · Nile Trading Co. (live demo data)"],
   [/^(.+) ← (.+) · المشتريات بدون ضريبة$/, "$1 → $2 · purchases excl. VAT"],
   [/^(.+) ← (.+) · شامل الضريبة ما لم يُذكر غير كده$/,
     "$1 → $2 · incl. VAT unless stated otherwise"],
@@ -796,7 +796,7 @@ const TEMPLATES = [
   [/^\+(\d+) أسبوع$/, "+$1 week"],
   [/^(\d+)\/(\d+) جدول$/, "$1/$2 tables"],
   [/^تعمل · ([\d,.]+)ms$/, "Up · $1ms"],
-  [/^(.+) · شركة العرض$/, "$1 · Nile Trading Co. (walkthrough company)"],
+  [/^(.+) · شركة النيل للتجارة \(بيانات تجريبية حية\)$/, "$1 · Nile Trading Co. (live demo data)"],
   [/^(.+) · شامل الضريبة ما لم يُذكر غير كده$/, "$1 · incl. VAT unless stated otherwise"],
   [/^(.+) · المشتريات بدون ضريبة$/, "$1 · purchases excl. VAT"],
   [/^ميزانية حتى (.+) · قائمة دخل الفترة$/, "Balance sheet as of $1 · period income statement"],
