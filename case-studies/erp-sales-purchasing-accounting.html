@@ -3,10 +3,10 @@
 <head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ERP for a small trading company: case study | Moamen Altanahy</title>
-<meta name="description" content="How the ERP for a small trading company was rebuilt: invariants with tests behind them, a crash found and fixed, overselling under concurrency, rounding that agrees with the accountant, and the numbers the pipeline measured.">
+<title>ERP for sales, purchasing and accounting: case study | Moamen Altanahy</title>
+<meta name="description" content="A complete ERP for running a trading company, plus an analytics dashboard that reads its live data and shows it as an animated branching tree, from the headline numbers down to the invoice, the journal entry and the product.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ERP for a small trading company: case study">
+<meta property="og:title" content="ERP for sales, purchasing and accounting: case study">
 <meta property="og:description" content="The rebuild of the ERP, what broke, what fixed it, and the numbers measured in the pipeline.">
 <meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html">
 <meta name="theme-color" content="#0f766e">
@@ -46,7 +46,7 @@ footer.note a{color:var(--brand)}
 <header class="top">
   <div class="in">
     <p class="kick">Case study</p>
-    <h1>ERP for a small trading company</h1>
+    <h1>An ERP for sales, purchasing and accounting, with an interactive data-analytics dashboard</h1>
     <div class="links">
       <a class="primary" href="https://erp-accounting-two.vercel.app" rel="noopener">Open the live app</a>
       <a href="https://erp-accounting-two.vercel.app/status" rel="noopener">Status page</a>
@@ -58,83 +58,67 @@ footer.note a{color:var(--brand)}
 </header>
 <div class="wrap">
 <article>
-
 <p><strong>Live.</strong> <a href="https://erp-accounting-two.vercel.app">https://erp-accounting-two.vercel.app</a> · <strong>Status page.</strong> <a href="https://erp-accounting-two.vercel.app/status">/status</a> · <strong>Code.</strong> <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting</a></p>
-<p>An ERP for a trading company that sells on credit and keeps its books in the same system that
-issues the invoices: customers, suppliers, products, sales and purchase invoices, returns, stock
-movements, payments, double-entry accounting and the financial statements, in Arabic RTL, for more
-than one company, with roles that decide who may do what.</p>
-<h2>The problem</h2>
-<p>A small trading company usually keeps three records that disagree: an invoice file, a stock
-spreadsheet and an accountant&#39;s ledger. The disagreement is expensive in a specific way — stock is
-sold that is not there, a customer goes over their credit limit without anyone noticing, and the
-trial balance does not close at the end of the month, so someone spends two days finding the
-difference by hand. Off-the-shelf ERP is priced and shaped for a company ten times the size.</p>
-<h2>What it does</h2>
-<p>The invoice is the unit of work. Creating one reserves nothing; posting it is a single transaction
-that deducts stock, writes the double-entry journal, assigns the document number and records the
-activity — or none of that happens. Payments and returns adjust the invoice and the ledger together,
-and the trial balance, balance sheet, profit and loss, cash flow, aging and stock valuation are
-read from those entries rather than recomputed by hand.</p>
-<p>Invariants the system protects, each with a test behind it:</p>
+<h2>The idea</h2>
+<p>A complete ERP for running a trading company, plus an analytics dashboard that reads its live data and shows it as an animated branching tree, from the headline numbers down to the invoice, the journal entry and the product.</p>
+
+<h2>ERP modules</h2>
 <ul>
-<li>stock never goes negative, even when several invoices race for the last unit;</li>
-<li>an invoice cannot be posted twice, even when six requests arrive at once;</li>
-<li>every journal entry balances to the cent, and amounts are stored as numeric, never floats;</li>
-<li>a company can only ever see its own customers, invoices, accounts and backups.</li>
+<li>Dashboard</li>
+<li>Customers</li>
+<li>Suppliers</li>
+<li>Items</li>
+<li>Invoices</li>
+<li>Sales</li>
+<li>Collections</li>
+<li>Inventory and movements</li>
+<li>Chart of accounts</li>
+<li>Journal entries</li>
+<li>Financial reports</li>
+<li>Data analytics</li>
+<li>System status</li>
 </ul>
-<h2>How it is built</h2>
-<p>NestJS and TypeORM over PostgreSQL, Redis for the report cache, React and Vite with Tailwind for the
-Arabic RTL interface, Nginx in front, Docker Compose for the whole stack, and a serverless entry for
-the hosted deployment. Money is stored in numeric columns and rounded once, at the edge of the
-calculation. Row locks and a unique document sequence make the concurrency guarantees above hold
-under load. Architecture and the decision record live in <code>docs/ARCHITECTURE.md</code> and
-<code>docs/DECISIONS.md</code>.</p>
-<h2>The hard parts</h2>
-<p><strong>A crash on the first request, found by this rebuild.</strong> The response-time header was being set in
-the response&#39;s <code>finish</code> handler, after the headers had already gone out. On Node 22 that throws
-<code>ERR_HTTP_HEADERS_SENT</code>, and it throws inside an event handler, so it takes the whole process down.
-The fix wraps <code>writeHead</code> and sets the header before the response starts; the header is still there,
-and the process survives. It is now covered by an integration test that asserts the header exists on
-every response.</p>
-<p><strong>Overselling under concurrency.</strong> Four invoices racing for the last unit must produce exactly one
-posting and a stock of zero, never a negative number. The posting path takes a row lock on the
-product inside the same transaction as the journal entry, and the end-to-end suite fires the race for
-real and checks the outcome.</p>
-<p><strong>Rounding that has to agree with the accountant.</strong> A header discount has to be split across lines in
-proportion, tax computed on the discounted base, and the sum of the lines has to equal the invoice
-total to the cent. The end-to-end suite asserts the exact expected figures (subtotal 1000, discount
-100, tax 126.00, total 1026.00 on the reference invoice) rather than a tolerance.</p>
-<p><strong>Knowing whether it is healthy.</strong> A health endpoint that only returns <code>{&quot;status&quot;:&quot;ok&quot;}</code> is a
-promise. This one queries the database and pings the cache on every call and answers 503 when either
-fails, and the public status page shows the same measurement next to the numbers the pipeline
-produced.</p>
-<h2>The analytics layer</h2>
-<p>A read-only analytics layer now sits on top of the same database, so the questions that used to need a
-spreadsheet export are answered inside the app. A data-quality report runs 30 checks, and each problem it
-finds carries a severity and an approved, audited fix. Dashboards cover sales, purchasing, profitability,
-inventory, customers and collections. ABC and RFM sit beside true margin, anomaly detection and late-payment
-analysis. Two forecasts are live: inventory demand, with its stockout probability, and weekly cash flow. Each is
-an interpretable model scored against a baseline on a time-ordered split, and each states what it cannot do.
-There is no sales forecast yet.</p>
-<p>Beside the app sits a standalone dashboard, <a href="https://moamen-altanahy.github.io/erp-dashboard/">the ERP Analysis dashboard</a>, built to show the analytics layer without asking anyone to learn the ERP's menu first. It reads the same live API at page load and prints the fetch time and the source at the bottom. Its shape is a branching tree rather than a wall of charts: one KPI circle in the middle, glass cards joined to it by connectors, and a detail panel that opens with a trend line and the insights computed from the rows behind that card, so a reader can go from "profit is 39.9% of revenue" down to the category and the item that produced it.</p>
-<p>It carries ten tabs that mirror the ERP's own modules one for one: overview, profit by category and item, sales with returns, purchasing and suppliers, inventory with stock movements, customers with RFM segments and credit limits, collections with receivables aging, accounting with the chart of accounts and the three statements, data analytics with ABC, RFM, data quality, forecasts and true margin, and system status with tests, coverage, performance, backup restore, security and live health. Every figure on it is a share or a margin computed from the rows fetched at that moment, labelled with what it is a share of; the ERP holds no targets, so none are invented. A module whose fetch fails says it is unavailable instead of showing a substitute, a module that is genuinely empty shows a real zero, and the two forecasts are shown as ranges with their error margin rather than as recorded numbers. The company on screen is the seeded demonstration company, not a client's books. It is Arabic RTL and English LTR behind one toggle.</p>
-<p>The analytics page is <a href="https://erp-accounting-two.vercel.app/analytics">the live /analytics page</a>,
-and it opens with the public walkthrough account, so a visitor can look before asking for access.</p>
-<p>What each metric means, where its numbers come from and what each model cannot do are written down in
-<code>docs/ANALYTICS.md</code> and served by the app at <code>GET /api/analytics/catalog</code>. The layer is
-read-only: it never writes to the books. Its routes have not been load-tested yet, so the p95 on this page is
-the health route.</p>
-<h2>ERP for sales, purchasing and accounting, with a data-analytics layer</h2>
-<p>A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw.</p>
-<p><a href="https://erp-accounting-two.vercel.app/analytics" target="_blank" rel="noopener">Open the analytics</a></p>
-<p><strong>Safety line.</strong> The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document.</p>
-<h2>What changed</h2>
+
+<h2>What the system does</h2>
 <ul>
-  <li>The crash on the first request is fixed: the response-time header is set before the headers go out, not in a finish handler that throws ERR_HTTP_HEADERS_SENT on Node 22.</li>
-  <li>Stock, double entry and rounding each have a test behind them, including overselling under concurrent invoices on the last unit.</li>
-  <li>The analytics layer is read-only and never writes to the books; its routes are not load-tested yet, and the page says so instead of quoting a figure.</li>
+<li>Sales, purchase and return invoices, and credit notes</li>
+<li>Inventory at moving-average cost, and item movements</li>
+<li>Payments, collections, receivables and payables</li>
+<li>Double entry, journal entries and a trial balance</li>
+<li>A balance sheet, an income statement and a cash flow</li>
+<li>User permissions and an activity log</li>
+<li>An Arabic RTL interface and an English LTR one</li>
 </ul>
+
+<h2>What the dashboard adds</h2>
+<ul>
+<li>An executive view, profitability, and a breakdown by category and by product</li>
+<li>Analysis of sales, purchasing, inventory, customers and collections</li>
+<li>ABC, RFM, data quality, and sales and cash-flow forecasts</li>
+<li>Search, drill-down, replay and time ranges</li>
+<li>Arabic RTL and English LTR</li>
+<li>Live data from the API, with no targets and no invented numbers</li>
+</ul>
+<p><a href="https://moamen-altanahy.github.io/erp-dashboard/">Open the dashboard</a></p>
+
+<h2>Technologies</h2>
+<ul>
+<li>TypeScript in the ERP</li>
+<li>NestJS for the API and the back-end logic</li>
+<li>React for the ERP interface</li>
+<li>PostgreSQL for the data</li>
+<li>HTML, CSS and JavaScript for the dashboard</li>
+<li>SVG and CSS animations for the tree</li>
+<li>A REST API to connect them</li>
+<li>JWT and permissions</li>
+<li>Automated tests and CI</li>
+<li>Git, GitHub, GitHub Pages and Vercel</li>
+<li>Arabic RTL and English LTR</li>
+</ul>
+
+<h2>Fields</h2>
+<p>Accounting, business management and ERP, data analysis, back-end development, web front-end development, data visualization, software engineering.</p>
+
 <h2>Results, measured in CI</h2>
 <table>
 <thead>
@@ -181,47 +165,24 @@ the health route.</p>
 </tr>
 </tbody></table>
 <p>Run: <a href="https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51568089022">https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51568089022</a></p>
-<h2>What is deliberately not there</h2>
-<ul>
-<li>No managed database backups on the hosting tier: the backup story is a scheduled export plus the
-restore drill, which actually restores and compares row counts rather than claiming a backup.</li>
-<li>The rate limiter counts per warm instance on a serverless host, so the effective limit is per
-instance, not global. Written down in <code>docs/DECISIONS.md</code> instead of claimed as global.</li>
-<li>The e-invoice document follows the Egyptian Tax Authority structure but is not signed with the
-company&#39;s e-seal and not submitted to their portal: that needs the company&#39;s registered
-credentials, and the document says so in its own metadata.</li>
-<li>The seed data is generated and includes deliberately ugly cases (an empty company, a product with
-no stock, a product sold below cost, an overdue invoice, a cancelled invoice, a refused payment)
-so that a visitor can try to break it.</li>
-</ul>
 <hr>
 <div class="ar-block" dir="rtl" lang="ar"><h2>النسخة العربية</h2>
-<p>نظام ERP لشركة تجارة صغيرة: عملاء وموردون وأصناف وفواتير بيع وشراء ومرتجعات وحركات مخزون وتحصيلات
-ومحاسبة قيد مزدوج وقوائم مالية، بواجهة عربية من اليمين إلى اليسار، لأكثر من شركة، بصلاحيات تحدد من
-يفعل ماذا.</p>
-<p>وجنب التطبيق فيه لوحة تحليل مستقلة: <a href="https://moamen-altanahy.github.io/erp-dashboard/">لوحة ERP Analysis</a>، بتقرأ نفس الـAPI الحي وقت فتح الصفحة وبتطبع وقت الجلب والمصدر في آخرها. شكلها شجرة متفرعة: دايرة KPI في النص، وكروت زجاجية موصولة بيها، ولوحة تفاصيل بتفتح على رسم اتجاه ورؤى محسوبة من نفس الصفوف، فالقارئ ينزل من «الربح 39.9% من الإيراد» للفئة والصنف اللي عملوا الرقم. فيها عشرة تبويبات بنفس وحدات الـERP: نظرة عامة، والربح، والمبيعات، والمشتريات، والمخزون، والعملاء، والتحصيلات، والمحاسبة، وتحليل البيانات، وحالة النظام. كل رقم عليها حصة أو هامش محسوب من الصفوف المقروءة في اللحظة دي ومكتوب هو حصة من إيه، والنظام مفيهوش أهداف فمفيش أهداف مخترعة. الوحدة اللي فشل جلبها بتقول إنها غير متاحة بدل ما تعرض رقم بديل، والوحدة الفاضية فعلاً بتعرض صفر حقيقي، والتوقعات معروضة كنطاقات بهامش خطأ مش أرقام مسجلة.</p>
-<p><strong>المشكلة.</strong> ثلاث سجلات لا تتفق: ملف الفواتير، وشيت المخزون، ودفتر المحاسب. الثمن يظهر في صنف يُباع
-وهو غير موجود، وعميل يتجاوز حد الائتمان دون تنبيه، وميزان مراجعة لا يُقفل آخر الشهر.</p>
-<p><strong>الحل.</strong> الفاتورة هي وحدة العمل: ترحيلها معاملة واحدة تخصم المخزون وتكتب القيد وتأخذ رقم المستند
-وتسجل النشاط، أو لا يحدث أي منها. والقوائم المالية تُقرأ من هذه القيود لا تُحسب يدويًا.</p>
-<p><strong>أصعب ثلاث نقاط.</strong> انهيار العملية على أول طلب لأن ترويسة زمن الاستجابة كانت تُضبط بعد إرسال
-الترويسات (أُصلح ويغطيه اختبار)، والبيع الزائد عند تزاحم فواتير على آخر قطعة (قفل صف داخل نفس
-المعاملة، والاختبارات تُشعل التزاحم فعليًا)، وتقريب الخصم والضريبة بحيث يساوي مجموع السطور إجمالي
-الفاتورة بالقرش.</p>
-<p><strong>طبقة التحليلات.</strong> فوق نفس قاعدة البيانات طبقة تحليلات للقراءة فقط، فالأسئلة اللي كانت محتاجة تصدير
-لشيت بقت بتتجاوب جوّه النظام. تقرير جودة البيانات بيشغّل 30 فحصًا، وكل مشكلة بتظهر بدرجة خطورتها وبإصلاح معتمد
-ومسجّل. واللوحات بتغطي المبيعات والمشتريات والربحية والمخزون والعملاء والتحصيلات. وجنب هامش الربح الحقيقي وكشف
-الشذوذ وتحليل التأخر في السداد، فيه ABC وRFM، وتوقّعان شغالان: الطلب على المخزون مع احتمال النفاد، والتدفق النقدي الأسبوعي. وكل واحد موديل قابل للتفسير مقاس مقابل خط أساس على تقسيم زمني وبيقول حدوده. وتوقّع المبيعات لسه مش موجود.</p>
-<p>صفحة التحليلات هي <a href="https://erp-accounting-two.vercel.app/analytics">/analytics المباشرة</a>، وبتفتح بحساب العرض العام، فالزائر يشوف قبل ما يطلب وصول.</p>
-<p>معنى كل مؤشر ومصدر أرقامه وحدود كل موديل مكتوبة في <code>docs/ANALYTICS.md</code>، والنظام بيقدّمها على
-<code>GET /api/analytics/catalog</code>. الطبقة للقراءة فقط ومش بتكتب في الدفاتر. ومسارات التحليلات لسه ما
-اتعملهاش اختبار حمل، فالـp95 اللي في الصفحة دي بتاع مسار الصحة.</p>
-<p><strong>ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات.</strong> نظام ERP كامل (فواتير، مخزون، قيد مزدوج بالقرش، صلاحيات، واجهة عربية RTL) وفوقه طبقة تحليل للقراءة فقط: تنظيف وجودة بيانات بـ٣٠ فحصاً وإصلاحات معتمدة، وداشبوردات مبيعات ومشتريات وربحية ومخزون وتحصيل، وتصنيف ABC وRFM وتحليل تأخر السداد، وتوقّعات أسبوعية للطلب والتدفق النقدي — كل نموذج مقارن بخط أساس ومقاس على بيانات لم يرها.</p>
-<p><a href="https://erp-accounting-two.vercel.app/analytics" target="_blank" rel="noopener">جرّب التحليل مباشرة</a></p>
-<p><strong>سطر أمان.</strong> النماذج لا تُنشئ قيداً ولا تحرّك مخزوناً ولا تغيّر حالة فاتورة، وإصلاح جودة البيانات لا يلمس مستنداً مرحّلاً.</p>
-<p><strong>أرقام مقاسة في خط الإنتاج.</strong> 122 اختبار وحدة وتكامل، و117 اختبار شامل ناجح، وتغطية 81.75% من
-السطور، وزمن استجابة p95 يساوي 34.1 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية
-بحجم 187,270 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
+<p><strong>نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل البيانات التفاعلية.</strong></p>
+<h2>الفكرة</h2>
+<p>نظام ERP كامل لإدارة شركة تجارية + داشبورد تحليلي بيقرأ بياناته الحية ويعرضها على شكل شجرة متفرعة متحركة من الأرقام العام لحد الفاتورة والقيد والمنتج.</p>
+<h2>وحدات ERP</h2>
+<p>لوحة تحكم، عملاء، موردين، أصناف، فواتير، مبيعات، تحصيلات، مخزون وحركات، دليل حسابات، قيود يومية، تقارير مالية، تحليل البيانات، حالة نظام.</p>
+<h2>اللي النظام بيعمله</h2>
+<p>فواتير مبيعات وشراء ومرتجعات وإشعارات دائنة؛ مخزون بتكلفة المتوسط المتحرك وحركات أصناف؛ مدفوعات وتحصيلات وذمم مدينة ودائنة؛ قيد مزدوج وقيود يومية وميزان مراجعة؛ ميزانية عمومية وقائمة دخل وتدفق نقدي؛ صلاحيات مستخدمين وسجل نشاط؛ واجهة عربية RTL وإنجليزي LTR.</p>
+<h2>اللي الداشبورد بيضيفه</h2>
+<p>نظرة تنفيذية وربحية وتفصيل حسب الفئة والمنتج؛ تحليل مبيعات ومشتريات ومخزون وعملاء وتحصيل؛ ABC وRFM وجودة بيانات وتوقعات مبيعات وتدفق نقدي؛ بحث وDrill-down وإعادة حركة وفترات زمنية؛ عربي RTL وإنجليزي LTR؛ بيانات حية من API من غير أهداف أو أرقام مخترعة.</p>
+<p><a href="https://moamen-altanahy.github.io/erp-dashboard/">افتح لوحة البيانات</a></p>
+<h2>التقنيات</h2>
+<p>TypeScript في نظام ERP؛ NestJS للـAPI والمنطق الخلفي؛ React لواجهة ERP؛ PostgreSQL للداتا؛ HTML وCSS وJavaScript للداشبورد؛ SVG وCSS animations للشجرة؛ REST API للربط؛ JWT وصلاحيات؛ اختبارات آلية وCI؛ Git وGitHub وGitHub Pages وVercel؛ عربي RTL وإنجليزي LTR.</p>
+<h2>المجالات</h2>
+<p>المحاسبة، إدارة الأعمال وERP، تحليل البيانات، تطوير الأنظمة الخلفية، تطوير واجهات الويب، تصور البيانات، هندسة البرمجيات.</p>
+<h2>أرقام مقاسة في خط الإنتاج</h2>
+<p>122 اختبار وحدة وتكامل، و117 اختبار شامل ناجح، وتغطية 81.75% من السطور، وزمن استجابة p95 يساوي 34.1 مللي ثانية على 300 طلب بتزامن 15 دون أخطاء، ونسخة احتياطية بحجم 187,270 بايت استُعيدت فعلًا وقورنت صفوفها جدولًا بجدول.</p>
 </div>
 
 </article>

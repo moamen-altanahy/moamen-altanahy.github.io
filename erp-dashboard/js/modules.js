@@ -173,7 +173,7 @@ function overviewRootDetail(data) {
   const rep = data.report;
   return detail({
     title: "نظرة عامة تنفيذية",
-    subtitle: `${fmtDate(data.from)} ← ${fmtDate(data.to)} · شركة النيل للتجارة (بيانات تجريبية حية)`,
+    subtitle: `${fmtDate(data.from)} ← ${fmtDate(data.to)} · شركة العرض`,
     sharePct: t.marginPct,
     shareLabel: "هامش الربح من الإيراد",
     stats: [

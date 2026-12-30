@@ -5,22 +5,20 @@
       "hero": true,
       "field": "web",
       "name": {
-        "en": "ERP for sales, purchasing and accounting, with a data-analytics layer",
-        "ar": "ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات"
+        "en": "An ERP for sales, purchasing and accounting, with an interactive data-analytics dashboard",
+        "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل البيانات التفاعلية"
       },
       "summary": {
-        "en": "An ERP for sales, purchasing and accounting with an interactive data-analytics dashboard. Its modules: dashboard, customers, suppliers, items, invoices, sales, collections, stock and movements, chart of accounts, journal entries, financial reports, data analysis and system status. It writes sales and purchase invoices, returns and credit notes; stock at moving-average cost; payments, collections and receivables; double entry with a trial balance; balance sheet, income statement and cash flow; role permissions and an activity log; and it runs in Arabic right-to-left and English left-to-right. The dashboard adds an executive and profitability view, sales, purchasing, stock, customer and collection analysis, ABC and RFM, data quality and forecasts, search, drill-down, movement and period views, all read live from the API with no invented targets or figures. TypeScript, NestJS, React, PostgreSQL, HTML, CSS and JavaScript, SVG and CSS animations, a REST API, JWT with roles, automated tests and CI, Git, GitHub Pages and Vercel.",
+        "en": "An ERP for sales, purchasing and accounting with an interactive data-analytics dashboard. Its modules: dashboard, customers, suppliers, items, invoices, sales, collections, stock and movements, chart of accounts, journal entries, financial reports, data analysis and system status. It writes sales and purchase invoices, returns and credit notes; stock at moving-average cost; payments, collections and receivables; double entry with a trial balance; balance sheet, income statement and cash flow; role permissions and an activity log; and it runs in Arabic right-to-left and English left-to-right. The dashboard adds an executive and profitability view, sales, purchasing, stock, customer and collection analysis, ABC and RFM, data quality and forecasts, search, drill-down, movement and period views, all read live from the API with no invented targets or figures. TypeScript, NestJS, React, PostgreSQL, HTML, CSS and JavaScript, SVG and CSS animations, a REST API, JWT with roles, automated tests and CI, Git, GitHub Pages and Vercel. The analytics dashboard shows that live data as an animated branching tree, from the headline numbers down to the invoice, the journal entry and the product.",
         "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل بيانات تفاعلية. وحداته: لوحة تحكم، عملاء، موردين، أصناف، فواتير، مبيعات، تحصيلات، مخزون وحركات، دليل حسابات، قيود يومية، تقارير مالية، تحليل بيانات، حالة نظام. بيعمل فواتير مبيعات وشراء ومرتجعات وإشعارات دائنة، مخزون بتكلفة المتوسط المتحرك، مدفوعات وتحصيلات وذمم، قيد مزدوج وميزان مراجعة، ميزانية عمومية وقائمة دخل وتدفق نقدي، صلاحيات وسجل نشاط، واجهة عربية RTL وإنجليزي LTR. والداشبورد بيضيف نظرة تنفيذية وربحية، تحليل مبيعات ومشتريات ومخزون وعملاء وتحصيل، ABC وRFM وجودة بيانات وتوقعات، بحث وDrill-down وإعادة حركة وفترات، وبيانات حية من API من غير أهداف أو أرقام مخترعة. التقنيات: TypeScript، NestJS، React، PostgreSQL، HTML/CSS/JS، SVG وCSS animations، REST API، JWT وصلاحيات، اختبارات آلية وCI، Git/GitHub/Pages/Vercel."
       },
       "stack": [
-        "NestJS",
         "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
+        "NestJS",
         "React",
-        "Tailwind",
-        "Java",
-        "Spring Boot"
+        "PostgreSQL",
+        "HTML/CSS/JS",
+        "SVG"
       ],
       "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
       "links": {
