@@ -2163,6 +2163,63 @@
       },
       "status_url": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
       "head_url": "https://api.github.com/repos/moamen-altanahy/yoho-protocol-bot/commits/main"
+    },
+    "odoo-egypt-payroll": {
+      "verified": false,
+      "verified_at": null,
+      "video": {
+        "url": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "Odoo's own test run installs the module on a clean database and exercises it through the ORM",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "27 tests, run by Odoo itself on a real database",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "coverage": {
+          "status": "pending",
+          "note": "no coverage figure is published yet"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "a GitHub Actions workflow runs the suite on every push",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "no staging instance yet; the demo host is being set up"
+        },
+        "security": {
+          "status": "pending",
+          "note": "not audited yet"
+        },
+        "performance": {
+          "status": "pending",
+          "note": "not measured yet"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "not set up yet"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "the case study page, in English and Arabic",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "a five-employee December 2026 run, with the payslip, the register and the journal entry captured",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+        }
+      }
     }
   }
 }
