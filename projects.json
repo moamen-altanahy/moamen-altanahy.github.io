@@ -875,7 +875,14 @@
       "links": {
         "repo": "https://github.com/moamen-altanahy/odoo-egypt-payroll",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html",
-        "video": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4"
+        "video": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4",
+        "extra": [
+          {
+            "href": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4",
+            "en": "Walkthrough",
+            "ar": "جولة مرئية"
+          }
+        ]
       }
     }
   ]
