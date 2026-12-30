@@ -205,12 +205,12 @@
       "id": "web-zaafaran",
       "field": "web",
       "name": {
-        "en": "Zaafaran Restaurant: Menu and Order Cart",
-        "ar": "مطعم زعفران: المنيو وسلة الطلب"
+        "en": "Zaafaran Restaurant: ordering and operations",
+        "ar": "مطعم زعفران: الطلبات والتشغيل"
       },
       "summary": {
-        "en": "A restaurant menu with a cart that totals as you add, opening hours that block ordering when the kitchen is closed, and an order message ready to copy. 27 dishes come from Postgres through its API, so the menu is data the page reads, not text baked into it, and a price change is a row, not a deploy.",
-        "ar": "منيو مطعم بعربة بتحسب الإجمالي أول ما تضيف، ومواعيد عمل بتمنع الطلب لما المطبخ يكون مقفول، ورسالة طلب جاهزة للنسخ. ٢٧ طبق جايين من Postgres عن طريق الـAPI، فالمنيو داتا الصفحة بتقراها مش نص مدفون فيها، وتغيير السعر صف في الجدول مش نشر جديد."
+        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 44 Jest unit and 41 Playwright end-to-end tests on green CI, and an XSS hole in customer input closed during the redesign.",
+        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و44 اختبار Jest و41 اختبار Playwright شامل على تكامل مستمر أخضر، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
       },
       "stack": [
         "TypeScript",
