@@ -38,7 +38,7 @@ const ICONS = {
 };
 
 const state = {
-  lang: localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar",
+  lang: localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "en",
   tab: "overview",
   period: "90d",
   dataByPeriod: new Map(),
