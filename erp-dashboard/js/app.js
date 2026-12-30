@@ -481,6 +481,14 @@ function heroSection() {
   const c = data.collections || {};
   const cats = (data.categories || []).filter((x) => x.revenue > 0);
   const inv = (n) => `${n} ${n === 1 ? u.invoiceWordOne : u.invoiceWord}`;
+  const ch = data.comparable === true && data.change ? data.change : null;
+  const delta = (v) => (ch && Number.isFinite(v) ? v : null);
+  const deltaHtml = (v) => {
+    const d = delta(v);
+    if (d === null) return "";
+    const up = d >= 0;
+    return `<span class="hero-delta ${up ? "up" : "down"}" title="${esc(u.heroVsPrev)}">${up ? "↑" : "↓"} ${Math.abs(d).toFixed(1)}%</span>`;
+  };
   const tiles = [];
 
   let marginAction = null;
@@ -489,7 +497,7 @@ function heroSection() {
     marginAction = `${u.heroAction.thinnest}: ${T(byMargin[0].label)} · ${pct(byMargin[0].marginPct)}`;
   }
   tiles.push({
-    key: "margin", label: u.hero.margin, value: pct(t.marginPct),
+    key: "margin", label: u.hero.margin, value: pct(t.marginPct), delta: deltaHtml(ch ? ch.marginPct : null),
     meaning: u.heroMeaning.margin, action: marginAction,
   });
 
@@ -512,7 +520,7 @@ function heroSection() {
     salesAction = `${u.heroAction.best}: ${T(best.label)} · EGP ${fmt(best.revenue)} — ${u.heroAction.worst}: ${T(worst.label)} · EGP ${fmt(worst.revenue)}`;
   }
   tiles.push({
-    key: "sales", label: u.hero.sales, value: `EGP ${fmt(t.revenue)}`,
+    key: "sales", label: u.hero.sales, value: `EGP ${fmt(t.revenue)}`, delta: deltaHtml(ch ? ch.revenue : null),
     sub: Number.isFinite(t.invoiceCount) && t.invoiceCount > 0 ? inv(t.invoiceCount) : null,
     meaning: u.heroMeaning.sales, action: salesAction,
   });
@@ -530,7 +538,7 @@ function heroSection() {
       ${tiles.map((x) => `
         <article class="hero-card" data-hero="${x.key}">
           <p class="hero-label">${esc(x.label)}</p>
-          <p class="hero-value" dir="ltr">${esc(x.value)}</p>
+          <p class="hero-value-line" dir="ltr"><span class="hero-value">${esc(x.value)}</span>${x.delta || ""}</p>
           ${x.sub ? `<p class="hero-sub">${esc(x.sub)}</p>` : ""}
           <p class="hero-meaning">${esc(x.meaning)}</p>
           ${x.action ? `<p class="hero-action"><span class="flip-ltr" style="display:inline-flex">${ICONS.arrow}</span> ${esc(x.action)}</p>` : ""}
