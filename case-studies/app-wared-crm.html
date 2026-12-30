@@ -78,7 +78,7 @@ footer.note a{color:var(--brand)}
 
 <h2>Three decisions worth naming</h2>
 <p><strong>Rules, not a model.</strong> Every classification is a keyword list, a ratio or a threshold in <code>app/classify.py</code>, and each one has a test that states the rule. A CRM that cannot explain why a lead scored 80 is a CRM nobody trusts.</p>
-<p><strong>Delivery is never faked.</strong> The tempting demo shortcut is to print "sent" and move on. Here the delivery state is a column: <code>sent</code>, <code>send_failed</code> or <code>queued_in_app</code>, and the status page says which channels can actually send.</p>
+<p><strong>Delivery is never faked.</strong> The tempting shortcut is to print "sent" and move on. Here the delivery state is a column: <code>sent</code>, <code>send_failed</code> or <code>queued_in_app</code>, and the status page says which channels can actually send.</p>
 <p><strong>A manual stage beats the machine.</strong> Once a lead is marked contacted, won or lost, a new incoming message updates the score and the last-seen time but does not drag the stage backwards. The person's judgement is the later information.</p>
 
 <h2>What broke while building it</h2>
@@ -93,7 +93,7 @@ footer.note a{color:var(--brand)}
 <table>
 <tr><th>Measure</th><th>Value</th></tr>
 <tr><td>Channels</td><td>3 adapters, one normalised record</td></tr>
-<tr><td>Sample enquiries</td><td>6, across Telegram, WhatsApp and the web widget</td></tr>
+<tr><td>Enquiries in the run</td><td>6, across Telegram, WhatsApp and the web widget</td></tr>
 <tr><td>Automated tests</td><td>33, on SQLite in CI and on a real PostgreSQL</td></tr>
 <tr><td>Replies composed</td><td>Every lead answered automatically, in its own language</td></tr>
 </table>
@@ -103,7 +103,7 @@ footer.note a{color:var(--brand)}
 <li>Not a full CRM: no deals pipeline, no email sequences, no invoicing. Leads, messages, stages and an export.</li>
 <li>Telegram and WhatsApp sending need a bot token and a verified WhatsApp Business number. The adapters are built and tested; the tokens are not configured.</li>
 <li>Classification is rule-based. A message phrased unusually will land in needs_info rather than being guessed at.</li>
-<li>The six sample enquiries are invented. The reply contains no price, no promise of availability and no client name.</li>
+<li>The six enquiries are invented. The reply contains no price, no promise of availability and no client name.</li>
 </ul>
 
 <h2>How it is checked</h2>
