@@ -824,7 +824,7 @@
     },
     "web-zaafaran": {
       "verified": true,
-      "verified_at": "2026-12-30T13:10:00Z",
+      "verified_at": "2026-12-30T13:15:00Z",
       "app": {
         "url": "https://zaafaran-restaurant.vercel.app"
       },
@@ -832,7 +832,7 @@
         "url": "https://moamen-altanahy.github.io/videos/web-zaafaran.mp4"
       },
       "report": "/reports/data-zaafaran-restaurant.html",
-      "status_url": "https://zaafaran-restaurant.vercel.app/status.json",
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
       },
@@ -844,21 +844,21 @@
         },
         "tests": {
           "status": "verified",
-          "evidence": "https://zaafaran-restaurant.vercel.app/status.json",
           "kind": "tests",
-          "source": "https://zaafaran-restaurant.vercel.app/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
         },
         "coverage": {
           "status": "verified",
-          "evidence": "https://zaafaran-restaurant.vercel.app/status",
           "kind": "coverage",
-          "source": "https://zaafaran-restaurant.vercel.app/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
         },
         "ci_cd": {
           "status": "verified",
-          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50416208519",
           "kind": "run",
-          "source": "https://zaafaran-restaurant.vercel.app/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
         },
         "staging": {
           "status": "verified",
@@ -871,9 +871,9 @@
         },
         "performance": {
           "status": "verified",
-          "evidence": "https://zaafaran-restaurant.vercel.app/status",
           "kind": "performance",
-          "source": "https://zaafaran-restaurant.vercel.app/status.json"
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
         },
         "monitoring": {
           "status": "verified",
@@ -892,7 +892,7 @@
           "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/scripts/seed.js"
         }
       },
-      "tests_source": "https://zaafaran-restaurant.vercel.app/status.json"
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json"
     },
     "web-lamsa-salon": {
       "verified": true,

@@ -5,7 +5,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-app
 html[dir=rtl] body{line-height:1.8}
 a{color:var(--brand-d)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:14px;min-height:56px}
 .brand{font-weight:700;color:var(--ink);text-decoration:none;margin-inline-end:auto}
 .nav{display:flex;gap:16px}
