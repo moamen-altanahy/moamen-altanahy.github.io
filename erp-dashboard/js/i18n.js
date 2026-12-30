@@ -484,7 +484,7 @@ const EXACT = {
   "الفواتير الملغاة مستبعدة من الإيراد والمستحقات.":
     "Cancelled invoices are excluded from revenue and receivables.",
   "لا مرتجعات مبيعات مسجلة لحد دلوقتي.": "No sales returns recorded so far.",
-  "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في الشركة التجريبية لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة.":
+  "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في شركة العرض لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة.":
     "The returns module exists in the ERP but no return has been recorded in the demo company so far, so the zero is real, not missing data.",
   "من وحدة مرتجعات المبيعات في ERP": "From the ERP sales returns module",
   "لا متبقيات للموردين.": "Nothing owed to suppliers.",

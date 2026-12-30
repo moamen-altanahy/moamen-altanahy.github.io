@@ -352,7 +352,7 @@ function salesNodes(data) {
         trend: revenueTrend(data),
         insights: [
           data.returnsList.length === 0
-            ? "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في الشركة التجريبية لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة."
+            ? "وحدة المرتجعات موجودة في ERP لكن مفيش ولا مرتجع مسجل في شركة العرض لحد دلوقتي، فالقيمة صفر حقيقية مش بيانات ناقصة."
             : `${data.returnsList.length} مرتجع مسجل بإجمالي ${money(returnsTotal)}.`,
         ],
       }),
