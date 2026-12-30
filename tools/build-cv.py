@@ -136,6 +136,8 @@ ACCOUNTING = {
 }
 
 DATA = {
+    "compact": True,
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.14; } h2 { margin: 4pt 0 1.3pt 0; } p { margin: 0 0 1.3pt 0; }",
     "file": "Moamen_Altanahy_CV_data_analysis",
     "title": "Moamen Altanahy - Data Analyst CV",
     "subtitle": "Data Analyst | Remote, available immediately",
@@ -155,6 +157,7 @@ DATA = {
             ("pt", "<b>Branch Sales vs Target</b> - One-page monthly review showing which branch is under target and which category drags it down (pandas, FastAPI). branch-sales-vs-target.vercel.app"),
             ("pt", "<b>Coach Analyzer</b> - Premier League manager data scraped from a public source, stored in SQLite, analysed with pandas and served by an API with charts (pandas, SQLite, Node.js). coach-analyzer.vercel.app"),
             ("pt", "<b>Noor Store Sales Analysis</b> - A year of store orders cleaned into KPIs, charts and recommendations, delivered as a report, an Excel workbook and a dashboard (pandas, FastAPI). noor-sales-analysis.vercel.app"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Data models and the accounting integration behind a payroll module on Odoo 18 Community: the salary and tax structures that Egyptian payroll needs, the journal entries the module posts, a documented Python API and 27 automated tests in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
             ("p", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first (SQL, PostgreSQL). receivables-aging.vercel.app"),
             ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
