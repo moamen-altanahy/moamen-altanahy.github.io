@@ -2219,7 +2219,8 @@
           "value": "a five-employee December 2026 run, with the payslip, the register and the journal entry captured",
           "evidence": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
         }
-      }
+      },
+      "report": "/case-studies/odoo-egypt-payroll.html"
     }
   }
 }
