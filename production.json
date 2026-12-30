@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T00:00:00Z",
+  "updated_at": "2026-12-30T10:45:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1888,13 +1888,74 @@
       }
     },
     "accounting-fatoura": {
-      "verified": false,
-      "note": "Live with a hosted PostgreSQL, automated tests and CI on SQLite and PostgreSQL. Not yet at the full standard: no walkthrough video and no staging deployment, so the block stays unverified until those exist.",
+      "verified": true,
+      "verified_at": "2026-12-30T10:45:00Z",
+      "note": "Staging runs the same commit as production on its own Neon database; the walkthrough was recorded from the live app on 30 December, and the test, coverage, response-time and restore figures come from the CI run on commit c3a2059.",
       "app": {
         "url": "https://fatoura-invoices.vercel.app"
       },
+      "report": "/reports/accounting-fatoura.html",
+      "staging": {
+        "url": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-fatoura.mp4"
+      },
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind every route: the status route reads the 8 invoices, the 121,438.00 EGP trial balance and the open exceptions from it on every request",
+          "evidence": "https://fatoura-invoices.vercel.app/api/status"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "40 tests covering money, parsing, the seven checks, ingest and the HTTP surface, plus the same posting code against a real PostgreSQL 16; 40 pass there, 39 plus the skipped PostgreSQL test on SQLite",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "88% of the application's lines, printed by the same CI run",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "Every push to main and to staging builds the inbox, runs the suite on SQLite and on PostgreSQL 16, then deploys to Vercel; this is the run that shipped commit c3a2059",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same commit from the staging branch on its own Neon database; its health route answers ok with the database name, and its status route counts its own rows",
+          "evidence": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits on every write route, one SQL layer that rewrites placeholders so every statement is parameterised, a unique index on the invoice fingerprint, and no secret in the repository",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/blob/main/app/main.py"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "A unique index on the invoice fingerprint and one query per read; measured p95 over 60 requests per read endpoint came out between 1.51 and 1.97 ms",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "Health and status routes that check the database, the invoice count and the ledger balance on every request, and a restore drill that dumps the database, restores it into a second one and compares all nine tables: 9 of 9 matched from a 16,218 byte dump",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/API.md in the repository, the FastAPI reference served at /docs, and the status route the case study reads",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/blob/main/docs/API.md"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "Eight invoice emails that ship with the app and carry the ugly cases: a duplicate, an unknown vendor, arithmetic that does not add up, a wrong VAT rate, and lines that do not match the net",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/tree/main/data/emails"
+        }
       }
     },
     "app-wared-crm": {
