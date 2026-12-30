@@ -1,0 +1,2226 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-30T11:05:00Z",
+  "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
+  "axes": [
+    "database_api",
+    "tests",
+    "coverage",
+    "ci_cd",
+    "staging",
+    "security",
+    "performance",
+    "monitoring",
+    "docs",
+    "seed_data"
+  ],
+  "projects": {
+    "erp-sales-purchasing-accounting": {
+      "verified": true,
+      "verified_at": "2026-12-25T06:58:00Z",
+      "app": {
+        "url": "https://erp-accounting-two.vercel.app"
+      },
+      "report": "/reports/backend-erp.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "Postgres behind every route; the counts its seed endpoint returns (2 companies, 28 invoices, 152 journal lines) are live SELECTs",
+          "evidence": "https://erp-accounting-two.vercel.app/api/demo/seed"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
+          "kind": "tests",
+          "source": "https://erp-accounting-two.vercel.app/api/status"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
+          "kind": "coverage",
+          "source": "https://erp-accounting-two.vercel.app/api/status"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
+          "kind": "run",
+          "source": "https://erp-accounting-two.vercel.app/api/status"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code on its own Neon database, health checked at the same time as the build",
+          "evidence": "https://erp-staging-xi.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "A permission on every route, per-address rate limits, and an audit row carrying the ip and the request id, proven on the live app on 21 December",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/common/middleware/request-context.middleware.ts"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/51033819695",
+          "kind": "performance",
+          "source": "https://erp-accounting-two.vercel.app/api/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/actions/runs/50816312432",
+          "kind": "drill",
+          "source": "https://erp-accounting-two.vercel.app/api/status"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/ARCHITECTURE.md, docs/DECISIONS.md, docs/CASE-STUDY.md, plus the API reference at /docs",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "Generated data with the ugly cases: empty company, product with no stock, product sold below cost, overdue invoice, cancelled invoice, refused payment",
+          "evidence": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting/blob/main/apps/api/src/seed/edge-cases.ts"
+        }
+      },
+      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4"
+      },
+      "status_url": "https://erp-accounting-two.vercel.app/api/status",
+      "tests_source": "https://erp-accounting-two.vercel.app/api/status"
+    },
+    "vat-invoicing-aging": {
+      "verified": true,
+      "verified_at": "2026-12-21T08:32:00Z",
+      "app": {
+        "url": "https://vat-invoicing.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/vat-invoicing-aging.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/vat-invoicing-aging.html"
+      },
+      "report": "/reports/vat-invoicing-aging.html",
+      "status_url": "https://vat-invoicing.vercel.app/status.json",
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/invoices answers 200 with 11 invoices read from Postgres",
+          "evidence": "https://vat-invoicing.vercel.app/api/invoices"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://vat-invoicing.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://vat-invoicing.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://vat-invoicing.vercel.app/status.json",
+          "kind": "coverage",
+          "source": "https://vat-invoicing.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/vat-invoicing/actions/runs/50741333579",
+          "kind": "run",
+          "source": "https://vat-invoicing.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code with its own data and its own database",
+          "evidence": "https://vat-invoicing-staging.vercel.app"
+        },
+        "security": {
+          "status": "pending",
+          "note": "no audit log yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://vat-invoicing.vercel.app/status.json",
+          "kind": "performance",
+          "source": "https://vat-invoicing.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "health check reads the database and answers 503 when it is down, and JSON logs carry the request id, but no restore has been tried on this project, so the backup half of the item is not evidenced"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/ARCHITECTURE.md, docs/DECISIONS.md, docs/RUNBOOK.md, docs/CASE-STUDY.md",
+          "evidence": "https://github.com/moamen-altanahy/vat-invoicing/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A seed script that loads the starting invoices, with the edge cases and the limits a visitor can try",
+          "evidence": "https://github.com/moamen-altanahy/vat-invoicing/blob/main/scripts/seed.js"
+        }
+      },
+      "build_note": "Every number on this page is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a copy taken once.",
+      "tests_source": "https://vat-invoicing.vercel.app/status.json"
+    },
+    "accounting-small-store": {
+      "verified": true,
+      "verified_at": "2026-12-19T01:30:00Z",
+      "app": {
+        "url": "https://daftar-murex-xi.vercel.app"
+      },
+      "report": "/reports/accounting-small-store.html",
+      "status_url": "https://daftar-murex-xi.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-small-store.html"
+      },
+      "guided": {
+        "url": "https://daftar-murex-xi.vercel.app/demo"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/invoices answers 200 with 21,866 invoices, the first 5 rows in the body, read from Postgres on this lane's shared Neon host",
+          "evidence": "https://daftar-murex-xi.vercel.app/api/invoices?limit=5"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://api.github.com/repos/moamen-altanahy/daftar/contents/status.json?ref=status",
+          "kind": "tests",
+          "source": "https://daftar-murex-xi.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json",
+          "kind": "coverage",
+          "source": "https://daftar-murex-xi.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50419013558",
+          "kind": "run",
+          "source": "https://daftar-murex-xi.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment on its own database, seeded with the same 21,866 invoices as production",
+          "evidence": "https://daftar-staging-eight.vercel.app"
+        },
+        "security": {
+          "status": "pending",
+          "note": "rate limit, headers and request ids are live; the audit table is not wired to the entry write yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/daftar/status/status.json",
+          "kind": "performance",
+          "source": "https://daftar-murex-xi.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/daftar/actions/runs/50807028292",
+          "kind": "drill",
+          "source": "https://daftar-murex-xi.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+          "evidence": "https://github.com/moamen-altanahy/daftar/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "21,866 invoices from a real 2017 order register, plus empty-register and invalid-entry cases in the tests",
+          "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
+        }
+      },
+      "build_note": "Numbers from the repository's own status file, written by CI run 50419013558 on commit 6b3ebd1; the deployment answering now reports commit 3be10ae.",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
+      },
+      "tests_source": "https://daftar-murex-xi.vercel.app/status.json"
+    },
+    "accounting-budget-variance": {
+      "verified": true,
+      "verified_at": "2026-12-19T01:30:00Z",
+      "app": {
+        "url": "https://nyc-variance.vercel.app"
+      },
+      "report": "/reports/accounting-budget-variance.html",
+      "status_url": "https://nyc-variance.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-budget-variance.html"
+      },
+      "guided": {
+        "url": "https://nyc-variance.vercel.app/demo"
+      },
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384584521 on commit 406d814; the deployment answering now reports commit 539416b.",
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/variance answers 200 with 321 budget lines and a 2.83% variance, read from Postgres on this lane's shared Neon host",
+          "evidence": "https://nyc-variance.vercel.app/api/variance?limit=5"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://api.github.com/repos/moamen-altanahy/nyc-variance/contents/status.json?ref=status",
+          "kind": "tests",
+          "source": "https://nyc-variance.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json",
+          "kind": "coverage",
+          "source": "https://nyc-variance.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50384584521",
+          "kind": "run",
+          "source": "https://nyc-variance.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment on its own database, carrying the same 321 budget lines across the fiscal years 2016 to 2025",
+          "evidence": "https://nyc-variance-staging.vercel.app"
+        },
+        "security": {
+          "status": "pending",
+          "note": "rate limit, headers and request ids are live; the audit write is not wired yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/nyc-variance/status/status.json",
+          "kind": "performance",
+          "source": "https://nyc-variance.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/nyc-variance/actions/runs/50807030242",
+          "kind": "drill",
+          "source": "https://nyc-variance.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+          "evidence": "https://github.com/moamen-altanahy/nyc-variance/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "321 budget lines across nine fiscal years, plus empty-year and malformed-line cases in the tests",
+          "evidence": "https://github.com/moamen-altanahy/nyc-variance/blob/main/app/seed.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-budget-variance.mp4"
+      },
+      "tests_source": "https://nyc-variance.vercel.app/status.json"
+    },
+    "accounting-receivables-aging": {
+      "verified": true,
+      "verified_at": "2026-12-18T23:20:00Z",
+      "app": {
+        "url": "https://receivables-aging.vercel.app"
+      },
+      "report": "/reports/accounting-receivables-aging.html",
+      "status_url": "https://receivables-aging.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-receivables-aging.html"
+      },
+      "guided": {
+        "url": "https://receivables-aging.vercel.app/demo"
+      },
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384591390 on commit 4149126; the deployment answering now reports commit 84ea83f.",
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/aging answers 200 with 54,011 orders, 1,233 still open and a 97.72% collection rate; /api/orders returns the rows, read from Postgres on this lane's shared Neon host",
+          "evidence": "https://receivables-aging.vercel.app/api/aging"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://api.github.com/repos/moamen-altanahy/receivables-aging/contents/status.json?ref=status",
+          "kind": "tests",
+          "source": "https://receivables-aging.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json",
+          "kind": "coverage",
+          "source": "https://receivables-aging.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50384591390",
+          "kind": "run",
+          "source": "https://receivables-aging.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "not live yet"
+        },
+        "security": {
+          "status": "pending",
+          "note": "write rate limit, headers and request ids are live; the follow-up write is not wired to the audit log yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/receivables-aging/status/status.json",
+          "kind": "performance",
+          "source": "https://receivables-aging.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/receivables-aging/actions/runs/50807034791",
+          "kind": "drill",
+          "source": "https://receivables-aging.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+          "evidence": "https://github.com/moamen-altanahy/receivables-aging/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "54,011 orders from a real 2018 marketplace register, plus empty-register and invalid-terms cases in the tests",
+          "evidence": "https://github.com/moamen-altanahy/receivables-aging/blob/main/app/seed.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-receivables-aging.mp4"
+      },
+      "tests_source": "https://receivables-aging.vercel.app/status.json"
+    },
+    "accounting-hisabati-pro": {
+      "verified": true,
+      "verified_at": "2026-12-19T01:30:00Z",
+      "app": {
+        "url": "https://hisabati-pro.vercel.app"
+      },
+      "report": "/reports/accounting-hisabati-pro.html",
+      "status_url": "https://hisabati-pro.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"
+      },
+      "guided": {
+        "url": "https://hisabati-pro.vercel.app/demo"
+      },
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384598504 on commit b80f83a; the deployment answering now reports commit 650004c.",
+      "axes": {
+        "database_api": {
+          "status": "pending",
+          "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://api.github.com/repos/moamen-altanahy/hisabati-pro/contents/status.json?ref=status",
+          "kind": "tests",
+          "source": "https://hisabati-pro.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json",
+          "kind": "coverage",
+          "source": "https://hisabati-pro.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50384598504",
+          "kind": "run",
+          "source": "https://hisabati-pro.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "not live yet"
+        },
+        "security": {
+          "status": "pending",
+          "note": "per-user isolation with a test, tighter limits on login and register, headers and request ids are live; there is no audit log yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/hisabati-pro/status/status.json",
+          "kind": "performance",
+          "source": "https://hisabati-pro.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/hisabati-pro/actions/runs/50807038242",
+          "kind": "drill",
+          "source": "https://hisabati-pro.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+          "evidence": "https://github.com/moamen-altanahy/hisabati-pro/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A starter dataset a new account can load on demand, with the empty-account state as the default; invalid amounts and over-payment covered by tests",
+          "evidence": "https://github.com/moamen-altanahy/hisabati-pro/blob/main/app/main.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-hisabati-pro.mp4"
+      },
+      "tests_source": "https://hisabati-pro.vercel.app/status.json"
+    },
+    "backend-orders-bookings-api": {
+      "verified": true,
+      "verified_at": "2026-12-19T01:30:00Z",
+      "app": {
+        "url": "https://django-orders-bookings-api.vercel.app"
+      },
+      "report": "/reports/backend-orders-bookings-api.html",
+      "status_url": "https://django-orders-bookings-api.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html"
+      },
+      "guided": {
+        "url": "https://django-orders-bookings-api.vercel.app/demo"
+      },
+      "build_note": "Numbers from the repository's own status file, written by CI run 50384602351 on commit e7eda5b; the deployment answering now reports commit 4ba8a79.",
+      "axes": {
+        "database_api": {
+          "status": "pending",
+          "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://api.github.com/repos/moamen-altanahy/django-orders-bookings-api/contents/status.json?ref=status",
+          "kind": "tests",
+          "source": "https://django-orders-bookings-api.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json",
+          "kind": "coverage",
+          "source": "https://django-orders-bookings-api.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50384602351",
+          "kind": "run",
+          "source": "https://django-orders-bookings-api.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "not live yet"
+        },
+        "security": {
+          "status": "pending",
+          "note": "JWT roles, a per-user rate limit with Retry-After and security headers are live; there is no audit-log table yet"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/django-orders-bookings-api/status/status.json",
+          "kind": "performance",
+          "source": "https://django-orders-bookings-api.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/actions/runs/50807316247",
+          "kind": "drill",
+          "source": "https://django-orders-bookings-api.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook, case study and the standard, in docs/",
+          "evidence": "https://github.com/moamen-altanahy/django-orders-bookings-api/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "pending",
+          "note": "the API has no seed script yet; the suite creates its own fixtures"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/backend-orders-bookings-api.mp4"
+      },
+      "tests_source": "https://django-orders-bookings-api.vercel.app/status.json"
+    },
+    "data-olist-marketplace": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://olist-marketplace-sales-dashboard.vercel.app"
+      },
+      "report": "/reports/data-olist-marketplace.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-olist-marketplace.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/overview answers 200 with 74 categories, 27 states and 20 months read from Postgres",
+          "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/api/overview"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/actions/runs/50415384898",
+          "kind": "run",
+          "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit f63499b",
+          "evidence": "https://olist-marketplace-sales-dashboard-s.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "permissions on POST /api/state-notes and /api/audit (admin key), 10 writes per 10 minutes with a 429 carrying Retry-After, field-level validation, an append-only audit_log. Serving build 9654ae3; its public summary at /api/audit/summary answers 500, the fix is committed and waits for a deploy.",
+          "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://olist-marketplace-sales-dashboard.vercel.app/status",
+          "kind": "performance",
+          "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/actions/runs/50415384898",
+          "kind": "drill",
+          "source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the published pipeline artifact loaded into the dashboard tables: 98,207 real Olist orders",
+          "evidence": "https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard/blob/main/scripts/seed-aggregates.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-olist-marketplace.mp4"
+      },
+      "tests_source": "https://olist-marketplace-sales-dashboard.vercel.app/status.json"
+    },
+    "data-online-retail": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://online-retail-sales-analysis-nine.vercel.app/"
+      },
+      "report": "/reports/data-online-retail.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-online-retail.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/summary answers 200 with 5,853 customer rows over 25 months read from Postgres",
+          "evidence": "https://online-retail-sales-analysis-nine.vercel.app/api/summary"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/actions/runs/50415400449",
+          "kind": "run",
+          "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "staging runs 7d702af; production runs 0832411, rolled back on 22 December because the newer build answered 500 on /api/summary. Staging is one commit ahead of production until the next deploy.",
+          "evidence": "https://online-retail-sales-analysis-stagin.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "permissions on the write and audit routes (admin key, constant-time compare), a 20-per-hour write limiter, field-level validation, and an append-only audit_log carrying the request id. The refusal and the audit row are proven by the end-to-end test. The public summary at /api/audit/summary is not on the serving build: it answers 404 after the rollback, and 500 on the two builds that carried it.",
+          "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://online-retail-sales-analysis-nine.vercel.app/status",
+          "kind": "performance",
+          "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/actions/runs/50415400449",
+          "kind": "drill",
+          "source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the published pipeline artifact loaded into the dashboard tables: 1,021,526 clean rows from the UCI online retail dataset",
+          "evidence": "https://github.com/moamen-altanahy/online-retail-sales-analysis/blob/main/scripts/seed-aggregates.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-online-retail.mp4"
+      },
+      "tests_source": "https://online-retail-sales-analysis-nine.vercel.app/status.json"
+    },
+    "data-branch-vs-target": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://branch-sales-vs-target.vercel.app"
+      },
+      "report": "/reports/data-branch-vs-target.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-branch-vs-target.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/review answers 200 with 1,115 branches read from Postgres",
+          "evidence": "https://branch-sales-vs-target.vercel.app/api/review"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://branch-sales-vs-target.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://branch-sales-vs-target.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://branch-sales-vs-target.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://branch-sales-vs-target.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409",
+          "kind": "run",
+          "source": "https://branch-sales-vs-target.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit b46b311",
+          "evidence": "https://branch-sales-vs-target-staging.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://branch-sales-vs-target.vercel.app/status",
+          "kind": "performance",
+          "source": "https://branch-sales-vs-target.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409",
+          "kind": "drill",
+          "source": "https://branch-sales-vs-target.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the published pipeline artifact loaded into the dashboard tables: Rossmann store sales aggregated per branch and month",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/scripts/seed-aggregates.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-branch-vs-target.mp4"
+      },
+      "tests_source": "https://branch-sales-vs-target.vercel.app/status.json"
+    },
+    "data-telco-churn": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://telco-churn-prediction-gules.vercel.app"
+      },
+      "report": "/reports/data-telco-churn.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-telco-churn.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/summary answers 200 with 3 contract types, 5 tenure bands and 10 churn drivers read from Postgres",
+          "evidence": "https://telco-churn-prediction-gules.vercel.app/api/summary"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://telco-churn-prediction-gules.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://telco-churn-prediction-gules.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/actions/runs/50415378331",
+          "kind": "run",
+          "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 05720cf",
+          "evidence": "https://telco-churn-prediction-staging.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "permissions on POST /api/audit (admin key), 20 writes per hour with a 429 carrying Retry-After and the rate-limit headers, field-level validation, an append-only audit_log. Serving build bc2f179; its public summary at /api/audit/summary answers 500, the fix is committed and waits for a deploy.",
+          "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://telco-churn-prediction-gules.vercel.app/status",
+          "kind": "performance",
+          "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/actions/runs/50415378331",
+          "kind": "drill",
+          "source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the published pipeline artifact loaded into the dashboard tables: 7,043 IBM Telco customers scored by the exported model",
+          "evidence": "https://github.com/moamen-altanahy/telco-churn-prediction/blob/main/scripts/seed-aggregates.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-telco-churn.mp4"
+      },
+      "tests_source": "https://telco-churn-prediction-gules.vercel.app/status.json"
+    },
+    "web-zaafaran": {
+      "verified": true,
+      "verified_at": "2026-12-30T13:15:00Z",
+      "app": {
+        "url": "https://zaafaran-restaurant.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/web-zaafaran.mp4"
+      },
+      "report": "/reports/data-zaafaran-restaurant.html",
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/menu answers 200 with 27 dishes read from Postgres",
+          "evidence": "https://zaafaran-restaurant.vercel.app/api/menu"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code, answering its health check as version 1.2.0 on commit 4b4d1f8",
+          "evidence": "https://zaafaran-restaurant-staging.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "the XSS hole in customer input is closed: the value is escaped where it enters the page and again where the kitchen ticket is printed. A per-change audit row is still not recorded, so this axis stays pending rather than being ticked on the strength of one fix"
+        },
+        "performance": {
+          "status": "verified",
+          "kind": "performance",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52756085534"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/50416208519",
+          "kind": "drill",
+          "source": "https://zaafaran-restaurant.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the restaurant menu, tables and staff logins",
+          "evidence": "https://github.com/moamen-altanahy/zaafaran-restaurant/blob/main/scripts/seed.js"
+        }
+      },
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/zaafaran-restaurant/main/status.json"
+    },
+    "web-lamsa-salon": {
+      "verified": true,
+      "verified_at": "2026-12-21T09:30:00Z",
+      "app": {
+        "url": "https://lamsa-salon-delta.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/web-lamsa-salon.mp4"
+      },
+      "report": "/reports/data-lamsa-salon.html",
+      "status_url": "https://lamsa-salon-delta.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/services answers 200 with 10 services and 3 stylists read from Postgres",
+          "evidence": "https://lamsa-salon-delta.vercel.app/api/services"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://lamsa-salon-delta.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://lamsa-salon-delta.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://lamsa-salon-delta.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://lamsa-salon-delta.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483",
+          "kind": "run",
+          "source": "https://lamsa-salon-delta.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+          "evidence": "https://github.com/moamen-altanahy/lamsa-salon/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://lamsa-salon-delta.vercel.app/status",
+          "kind": "performance",
+          "source": "https://lamsa-salon-delta.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/lamsa-salon/actions/runs/50416211483",
+          "kind": "drill",
+          "source": "https://lamsa-salon-delta.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/lamsa-salon/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "stylists, services and working hours",
+          "evidence": "https://github.com/moamen-altanahy/lamsa-salon/blob/main/scripts/seed.js"
+        }
+      },
+      "tests_source": "https://lamsa-salon-delta.vercel.app/status.json"
+    },
+    "web-lyaqati": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://lyaqati.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/web-lyaqati.mp4"
+      },
+      "report": "/reports/data-lyaqati.html",
+      "status_url": "https://lyaqati.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/meta answers 200 with 876 exercises, 17 muscles and 12 equipment types read from Postgres",
+          "evidence": "https://lyaqati.vercel.app/api/meta"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://lyaqati.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://lyaqati.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "pending",
+          "note": "the app's own status page reports coverage as Pending: the coverage step reported no table in this run",
+          "evidence": "https://lyaqati.vercel.app/status"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50416214646",
+          "kind": "run",
+          "source": "https://lyaqati.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+          "evidence": "https://github.com/moamen-altanahy/lyaqati/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://lyaqati.vercel.app/status",
+          "kind": "performance",
+          "source": "https://lyaqati.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/lyaqati/actions/runs/50416214646",
+          "kind": "drill",
+          "source": "https://lyaqati.vercel.app/status.json"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/lyaqati/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "exercises, plans and signups",
+          "evidence": "https://github.com/moamen-altanahy/lyaqati/blob/main/scripts/seed.js"
+        }
+      },
+      "tests_source": "https://lyaqati.vercel.app/status.json"
+    },
+    "web-sakana": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://sakana-search.vercel.app"
+      },
+      "report": "/reports/data-sakana-search.html",
+      "status_url": "https://sakana-search.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/web-sakana.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/listings answers 200 with 910 listings read from Postgres, paged 12 at a time",
+          "evidence": "https://sakana-search.vercel.app/api/listings"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://sakana-search.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://sakana-search.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://sakana-search.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://sakana-search.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143",
+          "kind": "run",
+          "source": "https://sakana-search.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code, answering its health check as version 1.1.0 on commit 86b13c1",
+          "evidence": "https://sakana-search-staging.vercel.app/api/health"
+        },
+        "security": {
+          "status": "pending",
+          "note": "the audit log and the per-visitor rate limits are described in the project's decisions file, but no security review has been done, so what backs the item is a document, not a review",
+          "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://sakana-search.vercel.app/status",
+          "kind": "performance",
+          "source": "https://sakana-search.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the health check and the request-id logs are live, but the link behind the item is a CI run, not a restore drill, so the backup half is not evidenced",
+          "evidence": "https://github.com/moamen-altanahy/sakana-search/actions/runs/50415380143"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/sakana-search/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "910 short-stay listings built from the 24,553-row public dataset",
+          "evidence": "https://github.com/moamen-altanahy/sakana-search/blob/main/scripts/seed.js"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/web-sakana.mp4"
+      },
+      "tests_source": "https://sakana-search.vercel.app/status.json"
+    },
+    "data-noor-sales-analysis": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://noor-sales-analysis.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-noor-sales-analysis.mp4"
+      },
+      "report": "/reports/data-noor-sales-analysis.html",
+      "status_url": "https://noor-sales-analysis.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-noor-sales-analysis.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/analysis answers 200 with 12 months, 11 cities and 25 products read from Postgres",
+          "evidence": "https://noor-sales-analysis.vercel.app/api/analysis"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://noor-sales-analysis.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://noor-sales-analysis.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://noor-sales-analysis.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://noor-sales-analysis.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/actions/runs/50283950432",
+          "kind": "run",
+          "source": "https://noor-sales-analysis.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "the API is read-only over a database table, so there are no business writes to audit",
+          "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://noor-sales-analysis.vercel.app/status",
+          "kind": "performance",
+          "source": "https://noor-sales-analysis.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "2,388 real order lines from the 2025 sales file",
+          "evidence": "https://github.com/moamen-altanahy/noor-sales-analysis/blob/main/app/seed.py"
+        }
+      },
+      "tests_source": "https://noor-sales-analysis.vercel.app/status.json"
+    },
+    "data-coach-analyzer": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://coach-analyzer.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-coach-analyzer.mp4"
+      },
+      "report": "/reports/data-coach-analyzer.html",
+      "status_url": "https://coach-analyzer.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/data-coach-analyzer.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/coaches answers 200 with 306 coaches read from Postgres, 25 per page",
+          "evidence": "https://coach-analyzer.vercel.app/api/coaches"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://coach-analyzer.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://coach-analyzer.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://coach-analyzer.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://coach-analyzer.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/actions/runs/50293739206",
+          "kind": "run",
+          "source": "https://coach-analyzer.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "the API is read-only, so there are no business writes to audit",
+          "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://coach-analyzer.vercel.app/status",
+          "kind": "performance",
+          "source": "https://coach-analyzer.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the scraped Premier League tables: 521 stints, 306 coaches, 51 clubs",
+          "evidence": "https://github.com/moamen-altanahy/coach-analyzer-api/blob/main/scraper/scrape.py"
+        }
+      },
+      "tests_source": "https://coach-analyzer.vercel.app/status.json"
+    },
+    "ecom-bazaar-el-nil": {
+      "verified": true,
+      "verified_at": "2026-12-21T09:30:00Z",
+      "app": {
+        "url": "https://bazaar-el-nil.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ecom-bazaar-el-nil.mp4"
+      },
+      "report": "/reports/data-bazaar-el-nil.html",
+      "status_url": "https://bazaar-el-nil.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/catalog answers 200 with 31 products, 5 categories and 5 delivery zones read from Postgres",
+          "evidence": "https://bazaar-el-nil.vercel.app/api/catalog"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://bazaar-el-nil.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://bazaar-el-nil.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://bazaar-el-nil.vercel.app/status.json",
+          "kind": "coverage",
+          "source": "https://bazaar-el-nil.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/actions/runs/50417443852",
+          "kind": "run",
+          "source": "https://bazaar-el-nil.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code with its own database, answering health checks",
+          "evidence": "https://bazaar-el-nil-staging.vercel.app"
+        },
+        "security": {
+          "status": "pending",
+          "note": "orders are recorded but there is no per-change audit row yet",
+          "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://bazaar-el-nil.vercel.app/status.json",
+          "kind": "performance",
+          "source": "https://bazaar-el-nil.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "products, delivery zones and discount codes",
+          "evidence": "https://github.com/moamen-altanahy/bazaar-el-nil/blob/main/scripts/seed.js"
+        }
+      },
+      "tests_source": "https://bazaar-el-nil.vercel.app/status.json"
+    },
+    "ecom-pricing-study": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://pricing-feasibility.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ecom-pricing-study.mp4"
+      },
+      "report": "/reports/ecom-pricing-study.html",
+      "status_url": "https://pricing-feasibility.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ecom-pricing-study.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/recipes answers 200 with 6 products, each with cost, price and break-even volume read from Postgres",
+          "evidence": "https://pricing-feasibility.vercel.app/api/recipes"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://pricing-feasibility.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://pricing-feasibility.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://pricing-feasibility.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://pricing-feasibility.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/actions/runs/50283954093",
+          "kind": "run",
+          "source": "https://pricing-feasibility.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "scenarios are saved per session; an audit row per change is pending",
+          "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://pricing-feasibility.vercel.app/status",
+          "kind": "performance",
+          "source": "https://pricing-feasibility.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the CMO price series: 1,920 rows across 16 commodities",
+          "evidence": "https://github.com/moamen-altanahy/pricing-feasibility/blob/main/app/seed.py"
+        }
+      },
+      "tests_source": "https://pricing-feasibility.vercel.app/status.json"
+    },
+    "ecom-orders-inventory": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://multi-channel-orders-inventory.vercel.app"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ecom-orders-inventory.mp4"
+      },
+      "report": "/reports/ecom-orders-inventory.html",
+      "status_url": "https://multi-channel-orders-inventory.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ecom-orders-inventory.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "/api/orders answers 200 with 60 orders read from Postgres",
+          "evidence": "https://multi-channel-orders-inventory.vercel.app/api/orders"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://multi-channel-orders-inventory.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://multi-channel-orders-inventory.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/actions/runs/50283938938",
+          "kind": "run",
+          "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "pending",
+          "note": "stock movements are recorded per order; a per-user audit row is pending",
+          "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://multi-channel-orders-inventory.vercel.app/status",
+          "kind": "performance",
+          "source": "https://multi-channel-orders-inventory.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "real UCI retail orders across the sales channels",
+          "evidence": "https://github.com/moamen-altanahy/multi-channel-orders-inventory/blob/main/db/seed.mjs"
+        }
+      },
+      "tests_source": "https://multi-channel-orders-inventory.vercel.app/status.json"
+    },
+    "ecom-dukkan": {
+      "verified": true,
+      "verified_at": "2026-12-20T02:30:00Z",
+      "app": {
+        "url": "https://dukkan-tan.vercel.app"
+      },
+      "report": "/reports/ecom-dukkan.html",
+      "status_url": "https://dukkan-tan.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ecom-dukkan.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "pending",
+          "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://dukkan-tan.vercel.app/status.json",
+          "kind": "tests",
+          "source": "https://dukkan-tan.vercel.app/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://dukkan-tan.vercel.app/status",
+          "kind": "coverage",
+          "source": "https://dukkan-tan.vercel.app/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/dukkan/actions/runs/50385002805",
+          "kind": "run",
+          "source": "https://dukkan-tan.vercel.app/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: one app, one database"
+        },
+        "security": {
+          "status": "verified",
+          "value": "every change writes an audit row (who, what, record, when, client address, request id), and the tests prove one shop cannot read another shop rows",
+          "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/tests/test_security.py"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://dukkan-tan.vercel.app/status",
+          "kind": "performance",
+          "source": "https://dukkan-tan.vercel.app/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/dukkan/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "a starter catalogue per shop, with the empty-shop state as the default",
+          "evidence": "https://github.com/moamen-altanahy/dukkan/blob/main/dukkan/seed.py"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ecom-dukkan.mp4"
+      },
+      "tests_source": "https://dukkan-tan.vercel.app/status.json"
+    },
+    "ecom-noor-store": {
+      "verified": true,
+      "verified_at": "2026-12-21T09:30:00Z",
+      "app": {
+        "url": "https://moamenaltanahy.pythonanywhere.com"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ecom-noor-store.mp4"
+      },
+      "report": "/reports/data-noor-store.html",
+      "status_url": "https://moamenaltanahy.pythonanywhere.com/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "pending",
+          "note": "The lane has not sent the database and API evidence link yet, so this row stays pending until it arrives"
+        },
+        "tests": {
+          "status": "verified",
+          "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+          "kind": "tests",
+          "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+          "kind": "coverage",
+          "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "evidence": "https://github.com/moamen-altanahy/noor-store/actions/runs/50283946068",
+          "kind": "run",
+          "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "there is no second deployment: the app runs on PythonAnywhere with its own database and nothing else"
+        },
+        "security": {
+          "status": "pending",
+          "note": "every order writes an invoice and a journal entry in one transaction; a per-user audit row is pending",
+          "evidence": "https://github.com/moamen-altanahy/noor-store/blob/main/docs/DECISIONS.md"
+        },
+        "performance": {
+          "status": "verified",
+          "evidence": "https://moamenaltanahy.pythonanywhere.com/status.json",
+          "kind": "performance",
+          "source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "the restore drill script exists in the repository, but neither CI nor the status file records it running, and the health check that reads the database is the only part in place",
+          "evidence": "https://github.com/moamen-altanahy/noor-store/blob/main/docs/RUNBOOK.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, decisions, runbook and case study in docs/",
+          "evidence": "https://github.com/moamen-altanahy/noor-store/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "a starter store, products and chart of accounts",
+          "evidence": "https://github.com/moamen-altanahy/noor-store/blob/main/backend/seed.py"
+        }
+      },
+      "tests_source": "https://moamenaltanahy.pythonanywhere.com/status.json"
+    },
+    "app-tahsil": {
+      "verified": true,
+      "app": {
+        "url": "https://tahsil-nine.vercel.app"
+      },
+      "report": "/reports/app-tahsil.html",
+      "status_url": "https://tahsil-nine.vercel.app/status.json",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/app-tahsil.html"
+      },
+      "staging": {
+        "url": "https://tahsil-staging.vercel.app",
+        "health_url": "https://tahsil-staging.vercel.app/api/health"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind the API: the route, the balances, the receipts and the manager summary are all read from it, and no customer or invoice lives inside the page",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/db.py"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "source": "https://tahsil-nine.vercel.app/status.json",
+          "evidence": "https://tahsil-nine.vercel.app/api/status"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "source": "https://tahsil-nine.vercel.app/api/status",
+          "evidence": "https://tahsil-nine.vercel.app/status"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "source": "https://tahsil-nine.vercel.app/api/status",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/actions/runs/51677268970"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "a staging deployment of its own on its own Postgres (ep-wild-night, not the production host), built from the same commit as production so a change can be tried against a copy of the book before it reaches the real one",
+          "evidence": "https://tahsil-staging.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "a rep signs in with a code and gets a token, the summary and the audit log are manager-only, writes are rate limited, a photo must be a small image, and every payment leaves an audit row with the actor, the IP and the request id",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/tests/test_security.py"
+        },
+        "performance": {
+          "status": "verified",
+          "kind": "performance",
+          "source": "https://tahsil-nine.vercel.app/api/status",
+          "evidence": "https://tahsil-nine.vercel.app/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "a health route that opens the database, JSON logs with a request id on every line, and a restore drill in CI that dumps the database, restores it into a scratch one and compares every table",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/scripts/backup-restore-drill.mjs"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "architecture, decisions, runbook, API docs and a bilingual case study",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "a wholesaler's book with 12 customers and 16 invoices spread across every aging bucket, plus the cases that break naive code: an invoice already settled, a partial payment, an overpayment attempt, a duplicate retry and a customer who refuses to pay",
+          "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
+        }
+      },
+      "verified_at": "2026-12-24T22:26:08Z",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/app-tahsil.mp4"
+      }
+    },
+    "lean-impact-community-harvest": {
+      "verified": true,
+      "verified_at": "2026-12-26T17:00:00Z",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "tests": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "coverage": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "ci_cd": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "staging": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "security": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "performance": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "monitoring": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "seed_data": {
+          "status": "not_applicable",
+          "note": "a read-only review of a site I do not run: there is no application of mine behind it"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "The review itself, page by page, with the finding, the page it was seen on and the fix",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
+        }
+      },
+      "report": "/reports/lean-impact-community-harvest.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/lean-impact-community-harvest.mp4"
+      },
+      "card_hidden": true,
+      "card_hidden_reason": "The review has not been sent to the charity or agreed with them yet, and there is no written approval on record, so its portfolio card is held back. The case study stays published at its own URL."
+    },
+    "ux-audit-tool": {
+      "verified": true,
+      "verified_at": "2026-12-29T19:22:50+00:00",
+      "report": "https://moamen-altanahy.github.io/reports/ux-audit-tool.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/ux-audit-tool.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/ux-audit-tool.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL holds every run, finding, rate-limit counter, error and audit-log row behind the API; the list endpoint reads them back as JSON",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/api/v1/audits"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52592360085"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52592360085"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "source": "https://ux-audit-tool-xi.vercel.app/api/v1/ci",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "CI deploys production from main and staging from the staging branch on every green run; staging runs on its own Neon database, so a change is exercised against real data before it reaches production",
+          "evidence": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app/api/v1/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits counted in the database with Retry-After, an admin surface behind a token, a guard that refuses private and loopback targets, security headers with a content security policy, and an append-only audit log",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/docs"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "Indexed cache lookup so a repeated URL returns the stored report instead of a new fetch, plus p50 and p95 end-to-end latency computed from the stored runs and served at /api/v1/metrics",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "Structured JSON logs carrying the request id, an errors table as the error tracker, /api/v1/health that returns 200 only when the database and the engine answer, and a restore drill that restored a dump into a second database and matched row counts and checksums table by table",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/blob/main/docs/runbook.md"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "Architecture, the decision record, the API reference and the runbook, plus the in-app API reference at /docs, and the audit engine's own README: a Spring Boot service with a Dockerfile, 35 JUnit tests in CI and one command to self-host, which a CI job boots to prove it returns the same findings as the TypeScript engine the deployed app runs",
+          "evidence": "https://ux-audit-tool-xi.vercel.app/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A seed script that writes realistic runs, and two fixture pages (one failing, one clean) that exercise every rule, alongside stored failed runs and the rate-limit cases the tests cover",
+          "evidence": "https://github.com/moamen-altanahy/ux-audit-tool/blob/main/scripts/seed.mjs"
+        }
+      },
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/status.json",
+      "staging": {
+        "url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app/api/v1/health"
+      },
+      "build_note": "Numbers from the CI run on d644287; the deployment serving the app is built from dab37c6, and CI also proves the Spring Boot engine returns the same findings as the TypeScript engine the app runs"
+    },
+    "bank-reconciliation-mizan": {
+      "verified": true,
+      "verified_at": "2026-12-29T19:00:18Z",
+      "app": {
+        "url": "https://mizan-recon.vercel.app"
+      },
+      "case_study": {
+        "url": "https://mizan-recon.vercel.app/case-study"
+      },
+      "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html",
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+      "build_note": "Every number on this card is read at load from the project's own status file, which its CI rewrites on every push, so what you see comes from the newest run rather than a figure typed by hand. The figures here come from CI run 21 on commit fa0eacd, and the deployment serves that same file, so the build is that commit fa0eacd or newer.",
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "The reconciliation API reads and writes a hosted PostgreSQL database",
+          "evidence": "https://mizan-recon.vercel.app/api/runs/run-sample-2026-q3"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "kind": "run",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/actions",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
+        },
+        "performance": {
+          "status": "verified",
+          "kind": "performance",
+          "evidence": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/bank-reconciliation/main/status.json"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same code on its own schema and its own write key, health ok",
+          "evidence": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Every write refuses without the key (401), request ids on every response, and the live app runs with writes locked",
+          "evidence": "https://mizan-recon.vercel.app/api/health"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A 15-minute uptime workflow that calls the health route, fails the run and opens an issue when it does not answer 200",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/actions/workflows/uptime.yml"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "README, docs/ARCHITECTURE.md, docs/API.md, data/SEEDED_DISCREPANCIES.md",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A fixed quarter of records built by a generator, with 14 documented discrepancies, three CSVs and the generator script itself, all labelled on the page",
+          "evidence": "https://github.com/moamen-altanahy/bank-reconciliation/blob/main/data/SEEDED_DISCREPANCIES.md"
+        }
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/mizan-reconciliation.mp4"
+      },
+      "staging": {
+        "url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://mizan-recon-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      }
+    },
+    "accounting-fatoura": {
+      "verified": true,
+      "verified_at": "2026-12-30T10:45:00Z",
+      "note": "Staging runs the same commit as production on its own Neon database; the walkthrough was recorded from the live app on 30 December, and the test, coverage, response-time and restore figures come from the CI run on commit c3a2059.",
+      "app": {
+        "url": "https://fatoura-invoices.vercel.app"
+      },
+      "report": "/reports/accounting-fatoura.html",
+      "staging": {
+        "url": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-fatoura.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind every route: the status route reads the 8 invoices, the 121,438.00 EGP trial balance and the open exceptions from it on every request",
+          "evidence": "https://fatoura-invoices.vercel.app/api/status"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "40 tests covering money, parsing, the seven checks, ingest and the HTTP surface, plus the same posting code against a real PostgreSQL 16; 40 pass there, 39 plus the skipped PostgreSQL test on SQLite",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "88% of the application's lines, printed by the same CI run",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "Every push to main and to staging builds the inbox, runs the suite on SQLite and on PostgreSQL 16, then deploys to Vercel; this is the run that shipped commit c3a2059",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same commit from the staging branch on its own Neon database; its health route answers ok with the database name, and its status route counts its own rows",
+          "evidence": "https://fatoura-invoices-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits on every write route, one SQL layer that rewrites placeholders so every statement is parameterised, a unique index on the invoice fingerprint, and no secret in the repository",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/blob/main/app/main.py"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "A unique index on the invoice fingerprint and one query per read; measured p95 over 60 requests per read endpoint came out between 1.51 and 1.97 ms",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "Health and status routes that check the database, the invoice count and the ledger balance on every request, and a restore drill that dumps the database, restores it into a second one and compares all nine tables: 9 of 9 matched from a 16,218 byte dump",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/actions/runs/52732463812"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/API.md in the repository, the FastAPI reference served at /docs, and the status route the case study reads",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/blob/main/docs/API.md"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "Eight invoice emails that ship with the app and carry the ugly cases: a duplicate, an unknown vendor, arithmetic that does not add up, a wrong VAT rate, and lines that do not match the net",
+          "evidence": "https://github.com/moamen-altanahy/invoice-to-ledger/tree/main/data/emails"
+        }
+      }
+    },
+    "app-wared-crm": {
+      "verified": true,
+      "verified_at": "2026-12-30T10:56:00Z",
+      "note": "Staging runs the same commit as production on its own Neon database; the walkthrough was recorded from the live app on 30 December, and the test, coverage, response-time and restore figures come from the CI run on commit c8d59e8.",
+      "app": {
+        "url": "https://wared-crm.vercel.app"
+      },
+      "report": "/reports/app-wared-crm.html",
+      "staging": {
+        "url": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/app-wared-crm.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/app-wared-crm.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind every route: the status route counts 7 leads, 14 messages and 7 automatic replies from it on every request, and a unique index on the normalised handle keeps one person as one lead",
+          "evidence": "https://wared-crm.vercel.app/api/status"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "34 tests over the three channel adapters, the classification rules, the reply, the lead lifecycle and the HTTP surface, plus the same pipeline against a real PostgreSQL 16; 34 pass there, 33 plus the skipped PostgreSQL test on SQLite",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "89% of the application's lines, printed by the same CI run",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "Every push to main and to staging runs the suite on SQLite and on PostgreSQL 16, then deploys to Vercel; this is the run that shipped commit c8d59e8",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same commit from the staging branch on its own Neon database; it holds its own leads, its health route answers ok, and an enquiry sent there never touches the production rows",
+          "evidence": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits on every write route, a verification token checked on the WhatsApp webhook handshake, no secret in the repository, and the reply composed from the profile module rather than from anything a visitor sends",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/blob/main/app/main.py"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "One query per read and a unique index on the lead handle; measured p95 over 60 requests per read endpoint came out between 1.55 and 1.74 ms",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A health route plus a status route that checks the database, the lead count and that every lead was answered, and a restore drill that dumps the database, restores it into a second one and compares all four tables: 4 of 4 matched from a 14,356 byte dump",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/API.md and docs/CHANNELS.md in the repository, the FastAPI reference at /docs, and the status route the case study reads",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "Six enquiries across the three channels that ship with the app, covering a priced question, a timeline question, an unpriced hello and two languages, so the classifier and the reply are exercised on the first request",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/blob/main/app/service.py"
+        }
+      }
+    },
+    "accounting-sabah": {
+      "verified": true,
+      "verified_at": "2026-12-30T11:05:00Z",
+      "note": "Staging runs the same commit as production on its own Neon database; the walkthrough was recorded from the live app on 30 December, and the test, coverage, response-time and restore figures come from the CI run on commit f6d873a.",
+      "app": {
+        "url": "https://sabah-daily-report.vercel.app"
+      },
+      "report": "/reports/accounting-sabah.html",
+      "staging": {
+        "url": "https://sabah-daily-report-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://sabah-daily-report-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/accounting-sabah.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/accounting-sabah.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind every route: the month route sums 1,109 invoices over 29 trading days and the status route reads the stored reports from it on every request",
+          "evidence": "https://sabah-daily-report.vercel.app/api/status"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "20 tests over the discrepancy rules, both languages, generation that replaces instead of duplicating, the cron route and the HTTP surface, plus the same code against a real PostgreSQL 16; 20 pass there, 19 plus the skipped PostgreSQL test on SQLite",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/actions/runs/52736262510"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "90% of the application's lines, printed by the same CI run",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/actions/runs/52736262510"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "Every push to main and to staging runs the suite on SQLite and on PostgreSQL 16, then deploys to Vercel; this is the run that shipped commit f6d873a, and the same commit serves the cron at 05:00 UTC",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/actions/runs/52736262510"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same commit from the staging branch on its own Neon database: it seeded on 30 December at 11:00 UTC and holds 7 stored reports, while production was seeded on 29 December and holds 8, so the two environments are separate",
+          "evidence": "https://sabah-daily-report-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits on the routes that write, a report for a date replaces the stored one instead of adding a second, and no secret in the repository; the cron route is read-only apart from the one report it stores",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/blob/main/app/main.py"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "One query per read over indexed trading rows; measured p95 over 60 requests per read endpoint came out between 2.33 and 2.72 ms",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/actions/runs/52736262510"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A health route, a status route that reports the schedule and the delivery state of the last report, and a restore drill that dumps the database, restores it into a second one and compares all five tables: 5 of 5 matched from a 100,741 byte dump",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/actions/runs/52736262510"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs in the repository, the FastAPI reference served at /docs, and the status route the case study reads",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "A month of trading that ships with the app: 1,109 invoices over 29 trading days, two branches, three channels, and four problems planted on purpose (an expense with no receipt, the same expense twice, a zero-value invoice, a deposit 420 EGP short of the till)",
+          "evidence": "https://github.com/moamen-altanahy/sabah-daily-report/blob/main/app/data.py"
+        }
+      }
+    },
+    "yoho-protocol-bot": {
+      "verified": true,
+      "verified_at": "2026-12-30T05:52:00Z",
+      "report": "/reports/yoho-protocol-bot.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "not_applicable",
+          "note": "no database: the only state is a small JSON file of room cooldowns and the last join, written through a temporary file and an atomic rename"
+        },
+        "tests": {
+          "status": "verified",
+          "kind": "tests",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+        },
+        "coverage": {
+          "status": "verified",
+          "kind": "coverage",
+          "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "a GitHub Actions workflow runs the suite on Python 3.10 and 3.12 on every push and pull request, measures coverage, keeps the report as an artifact, and publishes the numbers the card shows to a status branch, so the card reads them instead of storing them",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+        },
+        "staging": {
+          "status": "not_applicable",
+          "note": "nothing is hosted: the client runs it where they run their services"
+        },
+        "security": {
+          "status": "verified",
+          "value": "the device id and the token live only in config.json, which git ignores; the map ships with placeholders; the reader refuses a bad magic, an unexpected version and a payload over 32 MB, and the token never reaches a log line",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "one connection and one reader task, no polling: a frame is read by the length it declares, the scan runs on an interval, the dwell is a sleep, and a payload over 32 MB is refused before it is buffered",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/yoho/frames.py"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "one line per event with named fields, text or JSON lines, a rotating file at 5 MB with three backups, a heartbeat that raises a connection failure after the configured missed replies, and every failed session logged with its backoff delay",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/yoho/bot.py"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "README in Arabic and in English with the run steps and a systemd unit, CAPTURE.md with three routes to the protocol values, config.example.json, and the six client requirements mapped to the file that answers each",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "the bundled server builds 120 rooms with a share of locked ones, refuses a share of joins with a result code, and drops the connection every N frames on command, so the whole flow runs with no credential",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/tools/mock_server.py"
+        }
+      },
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
+      "head_url": "https://api.github.com/repos/moamen-altanahy/yoho-protocol-bot/commits/main"
+    },
+    "odoo-egypt-payroll": {
+      "verified": false,
+      "verified_at": null,
+      "video": {
+        "url": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4"
+      },
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "Odoo's own test run installs the module on a clean database and exercises it through the ORM",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "27 tests, run by Odoo itself on a real database",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "coverage": {
+          "status": "pending",
+          "note": "no coverage figure is published yet"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "a GitHub Actions workflow runs the suite on every push",
+          "evidence": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions"
+        },
+        "staging": {
+          "status": "pending",
+          "note": "no staging instance yet; the demo host is being set up"
+        },
+        "security": {
+          "status": "pending",
+          "note": "not audited yet"
+        },
+        "performance": {
+          "status": "pending",
+          "note": "not measured yet"
+        },
+        "monitoring": {
+          "status": "pending",
+          "note": "not set up yet"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "the case study page, in English and Arabic",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "a five-employee December 2026 run, with the payslip, the register and the journal entry captured",
+          "evidence": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"
+        }
+      },
+      "report": "/case-studies/odoo-egypt-payroll.html"
+    }
+  }
+}
