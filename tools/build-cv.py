@@ -42,7 +42,7 @@ def linkify(html):
 
 def render(cv):
     h = []
-    extra = COMPACT_CSS + TIGHT_CSS
+    extra = COMPACT_CSS + TIGHT_CSS + (cv.get("extra_css") or "")
     h.append("<!doctype html><html><head><meta charset='utf-8'><title>%s</title><style>%s%s</style></head><body>" % (cv["title"], CSS, extra))
     h.append("<h1>Moamen Altanahy</h1>")
     h.append("<div class='sub'>%s</div>" % cv["subtitle"])
@@ -66,8 +66,7 @@ SHARED_EXP = {
     "blocks": [
         ("p", "<b>Freelance Data-Cleaning Project, eGig Client</b> - Remote, Nov 2026"),
         ("ul", [
-            "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline.",
-            "Flagged one figure that did not match the source instead of changing it.",
+            "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline, and flagged one figure that did not match the source instead of changing it.",
         ]),
         ("p", "<b>Research Volunteer, United Animal Rescue of Canada</b> - Remote, Dec 2026"),
         ("ul", [
@@ -96,7 +95,7 @@ CERTS = {
 }
 SELECTED_CERT = {
     "heading": "Certificates",
-    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026; 60 hours); Skills Transcript for the same internship, grade A (Excellent), document WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
+    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
 }
 LANGS = {
     "heading": "Languages",
@@ -112,7 +111,7 @@ ACCOUNTING = {
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 28 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 29 live projects.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
@@ -140,7 +139,7 @@ DATA = {
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 28 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 29 live projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
@@ -164,11 +163,12 @@ DATA = {
 WEB = {
     "file": "Moamen_Altanahy_CV_web_development",
     "compact": True,
+    "extra_css": "body { line-height: 1.15; } h2 { margin: 4.2pt 0 1.4pt 0; } p { margin: 0 0 1.4pt 0; }",
     "title": "Moamen Altanahy - Web Developer CV",
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Web developer with about two and a half years of hands-on project work in web development, and two years with HTML, CSS, JavaScript, Python and SQL. Business information systems background, plus 50+ certificates in web development, Python, SQL, containers and Git, including HTML, CSS and JavaScript essentials, and a proctored Saylor CS302 Software Engineering certificate (89%). Builds REST APIs and database-backed systems with Django, FastAPI, Express and NestJS, across 28 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Web developer with about two and a half years of hands-on project work in web development, and two years with HTML, CSS, JavaScript, Python and SQL. Business information systems background, plus 50+ certificates in web development, Python, SQL, containers and Git, including HTML, CSS and JavaScript essentials, and a proctored Saylor CS302 Software Engineering certificate (89%). Builds REST APIs and database-backed systems with Django, FastAPI, Express and NestJS, across 29 live projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
@@ -178,13 +178,14 @@ WEB = {
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [
+            ("pt", "<b>YoHo Protocol Bot (client project)</b> - Python service on a Linux server that speaks the app's own TCP/TLS protocol with no emulator: room scan and join, backoff reconnect, JSON-driven opcodes, structured logs (Python 3.10+ standard library, JavaScript, asyncio, TLS sockets, binary framing, Frida). moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html - github.com/moamen-altanahy/yoho-protocol-bot"),
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, React, PostgreSQL). Live test and coverage figures: erp-accounting-two.vercel.app/status"),
             ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits (Django, PostgreSQL, Docker). Live test and coverage figures: django-orders-bookings-api.vercel.app/status"),
             ("pt", "<b>VAT Invoicing</b> - React front end on a Node/Express and PostgreSQL API: 14% VAT, gapless invoice numbers, partial payments and Arabic PDF invoices. vat-invoicing.vercel.app"),
             ("pt", "<b>Bazaar El-Nil Online Store</b> - Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, checkout and tracking. moamen-altanahy.github.io/bazaar-el-nil"),
             ("pt", "<b>Lamsa Salon Booking</b> - Booking slots generated from working hours and service length, double-booking prevention, edit and cancel. moamen-altanahy.github.io/lamsa-salon"),
-            ("pt", "<b>Zaafaran Restaurant Ordering</b> - Arabic menu with a cart that totals automatically, opening hours that block ordering when closed, and a copy-ready order message. moamen-altanahy.github.io/zaafaran-restaurant"),
-            ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and side-by-side comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
+            ("pt", "<b>Zaafaran Restaurant Ordering</b> - Arabic menu, a cart that totals itself, hours that block ordering when closed, a copy-ready order message. moamen-altanahy.github.io/zaafaran-restaurant"),
+            ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
             ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
         EDU, SELECTED_CERT, LANGS,
