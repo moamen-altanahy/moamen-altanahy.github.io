@@ -485,7 +485,7 @@ function heroSection() {
   const delta = (v) => (ch && Number.isFinite(v) ? v : null);
   const deltaHtml = (v) => {
     const d = delta(v);
-    if (d === null) return "";
+    if (d === null || Math.abs(d) < 0.05) return "";
     const up = d >= 0;
     return `<span class="hero-delta ${up ? "up" : "down"}" title="${esc(u.heroVsPrev)}">${up ? "↑" : "↓"} ${Math.abs(d).toFixed(1)}%</span>`;
   };
