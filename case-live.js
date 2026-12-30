@@ -59,7 +59,7 @@
       var a = e.axes || {};
       src = (a.tests && a.tests.source) || e.status_url || e.tests_source;
       if (!src) throw 0;
-      return fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      return fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "b=" + Math.floor(Date.now() / 300000), { cache: "default" })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (j) { apply(shape(j)); });
     })
