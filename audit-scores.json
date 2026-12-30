@@ -2,10 +2,10 @@
   "generated_at": "2026-12-30T07:38:25+02:00",
   "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
   "totals": {
-    "done": 221,
-    "staged": 31,
-    "pending": 9,
-    "cells": 261
+    "done": 226,
+    "staged": 32,
+    "pending": 12,
+    "cells": 270
   },
   "projects": [
     {
@@ -831,6 +831,33 @@
       "coverage": "69%",
       "run": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673",
       "checked_at": "2026-12-30T07:56:00+02:00"
+    },
+    {
+      "id": "odoo-egypt-payroll",
+      "name": "Egypt payroll for Odoo",
+      "score": 6,
+      "of": 9,
+      "pending": [
+        "security",
+        "performance",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "pending",
+        "performance": "pending",
+        "monitoring": "pending",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "demo": null,
+      "demo_live": false,
+      "tests": 27,
+      "run": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions",
+      "checked_at": "2026-12-30T18:20:00+02:00"
     }
   ]
 }
