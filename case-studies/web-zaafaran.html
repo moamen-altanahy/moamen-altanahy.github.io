@@ -3,11 +3,11 @@
 <head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zaafaran Restaurant: Menu and Order Cart: a case study | Moamen Altanahy</title>
-<meta name="description" content="The rebuild of Zaafaran Restaurant: Menu and Order Cart: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
+<title>Zaafaran Restaurant: ordering and operations: a case study | Moamen Altanahy</title>
+<meta name="description" content="The rebuild of Zaafaran Restaurant: ordering and operations: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Zaafaran Restaurant: Menu and Order Cart: a case study">
-<meta property="og:description" content="The rebuild of Zaafaran Restaurant: Menu and Order Cart: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
+<meta property="og:title" content="Zaafaran Restaurant: ordering and operations: a case study">
+<meta property="og:description" content="The rebuild of Zaafaran Restaurant: ordering and operations: what it does, what broke, what fixed it, and the numbers measured by its own pipeline.">
 <meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/web-zaafaran.html">
 <meta name="theme-color" content="#0f766e">
 <style>*{box-sizing:border-box}
@@ -37,7 +37,7 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <body>
 <header class="top"><div class="in">
 <p class="kick">Case study</p>
-<h1>Zaafaran Restaurant: Menu and Order Cart: a case study</h1>
+<h1>Zaafaran Restaurant: ordering and operations: a case study</h1>
 <div class="links">
 <a href="https://zaafaran-restaurant.vercel.app" rel="noopener">Open the live app</a>
 <a class="ghost" href="https://moamen-altanahy.github.io/videos/web-zaafaran.mp4" rel="noopener">Watch the walkthrough</a>
@@ -45,7 +45,7 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 </div>
 </div></header>
 <div class="wrap">
-<p class="note">This page is the written case study for Zaafaran Restaurant: Menu and Order Cart. The numbers it quotes are produced by the project's own pipeline and shown on its status page; the live app and the walkthrough are one click above.</p>
+<p class="note">This page is the written case study for Zaafaran Restaurant: ordering and operations. The numbers it quotes are produced by the project's own pipeline and shown on its status page; the live app and the walkthrough are one click above.</p>
 <article>
 <p><strong>Live.</strong> https://zaafaran-restaurant.vercel.app · <strong>Status.</strong> https://zaafaran-restaurant.vercel.app/status.html · <strong>Code.</strong> the repository this file is in</p>
 <h2>The problem</h2>
@@ -63,13 +63,31 @@ footer{margin-top:18px;color:#52636d;font-size:.85rem;text-align:center}
 <p>the failing dependency named, which is what makes the status page worth reading.</p>
 <h2>What changed</h2>
 <ul>
+  <li>The site was rebuilt around the order instead of the menu: a redesigned front of house, four headline numbers on the landing screen, and an analytics dashboard that mirrors those same figures rather than counting them a second way.</li>
+  <li>Customer input is escaped on the way into the page and again where the kitchen ticket is printed, so a name or a note cannot inject script into either one.</li>
+  <li>The kitchen got its own surfaces: a 58mm ticket that prints from the order card, menu management for adding and retiring dishes, and a shareable tracking link per order that shows the step it has reached.</li>
+  <li>The day closes with a Z report: takings by payment method, the cash the till should hold, the cash counted, and the difference recorded as a number rather than a sentence in a notebook.</li>
   <li>The write path runs inside one transaction and the conflict rule is a database constraint, so two visitors writing at once cannot both win.</li>
   <li>Money is stored as numeric and rounded once, at the boundary.</li>
   <li>The health check runs select 1 on every call and answers 503 when the database does not answer.</li>
 </ul>
+
+<p class="hint">Merged on main and not on the deployed build yet: the end-of-day Z report and the analytics dashboard. The live app still serves commit <code>9d2daf4</code>, so those two screens are not on the site today, and the last published test run predates the Z report's 15 unit tests.</p>
+
 <h2>Results, measured</h2>
-<p>Every number below is written by this project's own pipeline and shown on its status page; none of them is typed into this document.</p>
-<p>| Measure | Where it comes from | | --- | --- | | Tests, unit and end to end | the CI run named on the status page | | Coverage | the coverage report of that run | | p95 response time | the load test in that run | | Backup restore | the restore drill in that run, table by table | | Security | per-route staff check, write rate limit, security headers, request id |</p>
+<p>Every number here is written by this project's own pipeline and shown on its status page; none of them is typed into this document.</p>
+<p><strong>Measured on the deployment itself:</strong> <strong>93 tests passing</strong>, <strong>54.14% line coverage</strong>, 0 failing, with <strong>21.6 ms p95</strong> over 200 requests. The figures are read from that status page when this page loads, so they follow the newest run.</p>
+<table>
+  <thead><tr><th>Measure</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>Tests, unit and end to end</td><td>the CI run named on the status page</td></tr>
+    <tr><td>Coverage</td><td>the coverage report of that run</td></tr>
+    <tr><td>p95 response time</td><td>the load test in that run</td></tr>
+    <tr><td>Backup restore</td><td>the restore drill in that run, table by table</td></tr>
+    <tr><td>Security</td><td>per-route staff check, write rate limit, security headers, request id</td></tr>
+  </tbody>
+</table>
+
 <h2>What is deliberately not there</h2>
 <p>No managed backups on the free tier, an in-process rate limiter that is per instance rather than global, and cold starts on the serverless host. Each of those is written down in <code>docs/DECISIONS.md</code> under "Limits of the free tier" instead of being papered over.</p>
 </article>

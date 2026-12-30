@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capture analyzer: its report on a recorded session | Moamen Altanahy</title>
+<meta name="description" content="The capture analyzer's own output on a session recorded through the relay: opcodes, field names, result codes, inferred roles with confidence, and the candidate protocol map.">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.6}
+header.top{background:var(--brand);color:#fff;padding:24px 20px}
+header.top .in{max-width:900px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 8px;font-size:1.5rem;line-height:1.25}
+header.top p{margin:0;opacity:.95;font-size:.94rem}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+main{max-width:900px;margin:0 auto;padding:22px 20px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.1rem}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:.88rem}
+table{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:.86rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f2f7f7}
+code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.9em}
+pre{background:#0f1419;color:#d6dde3;padding:14px;border-radius:10px;overflow:auto;font-size:.78rem;line-height:1.45;margin:0 0 10px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.kpi{background:#f2f7f7;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.82rem;color:var(--mut)}
+.kpi b{display:block;font-size:1.15rem;color:var(--ink)}
+a{color:var(--brand)}
+footer.note{max-width:900px;margin:6px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Worked example · the tool's own output</p>
+    <h1>Capture analyzer: its report on a recorded session</h1>
+    <p>Everything below was written by <code style="background:rgba(255,255,255,.15);color:#fff">tools/capture_analyze.py</code> from a session recorded through the relay against the bundled server. No number here was typed by hand.</p>
+    <div class="links">
+      <a class="primary" href="https://github.com/moamen-altanahy/yoho-protocol-bot" rel="noopener">The code</a>
+      <a href="https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html">The case study</a>
+      <a href="https://moamen-altanahy.github.io/files/yoho-capture.jsonl">Download the recording</a>
+      <a href="https://moamen-altanahy.github.io/files/yoho-capture-report.md">The report as written</a>
+      <a href="https://moamen-altanahy.github.io/files/yoho-protocol-map.candidate.json">The candidate map</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section>
+  <h2>How this session was recorded</h2>
+  <p>Three processes on one machine: the bundled server on port 9000 dropping the connection every 12 frames, the recording relay on port 9999 forwarding to it, and the bot pointed at the relay. Then one command over the recording:</p>
+  <pre>python3 tools/mock_server.py --port 9000 --drop-every 12 --rooms 120
+python3 tools/capture_proxy.py --listen 127.0.0.1:9999 --target 127.0.0.1:9000 --out capture.jsonl
+python3 -m yoho.main -c config.json
+python3 tools/capture_analyze.py capture.jsonl --timeline 30 \
+    --report capture_report.md --write-map protocol_map.capture.json</pre>
+  <p class="mut">Every value on this page is invented by the bundled server. No client name, host, port, opcode or token from the real service appears in it.</p>
+</section>
+
+<section>
+  <h2>Summary</h2>
+  <div class="kpis">
+    <div class="kpi"><b>46</b>frames</div>
+    <div class="kpi"><b>2</b>connections</div>
+    <div class="kpi"><b>36.2s</b>recorded</div>
+    <div class="kpi"><b>12</b>opcodes seen</div>
+    <div class="kpi"><b>11</b>field names mapped</div>
+  </div>
+  <pre>source          /tmp/capture.jsonl
+source type     jsonl
+records loaded  46
+framing         magic=5948 version=1
+frames          46 (raw chunks: 0, cipher events: 0)
+connections     2
+duration        36.2s
+first frame     2026-12-30 01:51:57</pre>
+</section>
+
+<section>
+  <h2>Opcodes observed</h2>
+  <table><tr><th>op</th><th>hex</th><th>dir</th><th>n</th><th>min/avg/max len</th><th>fields</th></tr><tr><td>16</td><td>0x10</td><td>c2s</td><td>2</td><td>65/65/65</td><td>deviceId, appVersion, channel</td></tr><tr><td>17</td><td>0x11</td><td>s2c</td><td>2</td><td>46/46/46</td><td>code, server, heartbeat</td></tr><tr><td>32</td><td>0x20</td><td>c2s</td><td>2</td><td>86/86/86</td><td>deviceId, token, appVersion, channel</td></tr><tr><td>33</td><td>0x21</td><td>s2c</td><td>2</td><td>49/49/49</td><td>code, userId, token</td></tr><tr><td>48</td><td>0x30</td><td>c2s</td><td>8</td><td>24/24/24</td><td>page, pageSize</td></tr><tr><td>49</td><td>0x31</td><td>s2c</td><td>8</td><td>5628/5630/5631</td><td>code, rooms</td></tr><tr><td>64</td><td>0x40</td><td>c2s</td><td>4</td><td>19/19/19</td><td>roomId</td></tr><tr><td>65</td><td>0x41</td><td>s2c</td><td>4</td><td>34/37/38</td><td>code, roomId(3), ok(3), msg(1)</td></tr><tr><td>66</td><td>0x42</td><td>c2s</td><td>2</td><td>19/19/19</td><td>roomId</td></tr><tr><td>67</td><td>0x43</td><td>s2c</td><td>2</td><td>10/10/10</td><td>code</td></tr><tr><td>112</td><td>0x70</td><td>c2s</td><td>6</td><td>2/2/2</td><td>—</td></tr><tr><td>113</td><td>0x71</td><td>s2c</td><td>4</td><td>10/10/10</td><td>code</td></tr></table>
+  <p class="mut">The same opcode carries a different length when a reply refuses a join, which is how the analyzer spots the refusal before it knows the code.</p>
+</section>
+
+<section>
+  <h2>Payload detail, per opcode</h2>
+  <pre>-- op 16 (0x10) c2s x2 --
+   deviceId             str          x2    &quot;demo-device-0001&quot;
+   appVersion           str          x2    &quot;1.0.0&quot;
+   channel              str          x2    &quot;&quot;
+   sample: {&quot;deviceId&quot;: &quot;demo-device-0001&quot;, &quot;appVersion&quot;: &quot;1.0.0&quot;, &quot;channel&quot;: &quot;&quot;}
+   sample: {&quot;deviceId&quot;: &quot;demo-device-0001&quot;, &quot;appVersion&quot;: &quot;1.0.0&quot;, &quot;channel&quot;: &quot;&quot;}
+
+-- op 17 (0x11) s2c x2 --
+   code                 int          x2    0
+   server               str          x2    &quot;mock-yoho&quot;
+   heartbeat            int          x2    20
+   sample: {&quot;code&quot;: 0, &quot;server&quot;: &quot;mock-yoho&quot;, &quot;heartbeat&quot;: 20}
+   sample: {&quot;code&quot;: 0, &quot;server&quot;: &quot;mock-yoho&quot;, &quot;heartbeat&quot;: 20}
+
+-- op 32 (0x20) c2s x2 --
+   deviceId             str          x2    &quot;demo-device-0001&quot;
+   token                str          x2    &quot;demo-token&quot;
+   appVersion           str          x2    &quot;1.0.0&quot;
+   channel              str          x2    &quot;&quot;
+   sample: {&quot;deviceId&quot;: &quot;demo-device-0001&quot;, &quot;token&quot;: &quot;demo-token&quot;, &quot;appVersion&quot;: &quot;1.0.0&quot;, &quot;channel&quot;: &quot;&quot;}
+   sample: {&quot;deviceId&quot;: &quot;demo-device-0001&quot;, &quot;token&quot;: &quot;demo-token&quot;, &quot;appVersion&quot;: &quot;1.0.0&quot;, &quot;channel&quot;: &quot;&quot;}
+
+-- op 33 (0x21) s2c x2 --
+   code                 int          x2    0
+   userId               str          x2    &quot;u-1001&quot;
+   token                str          x2    &quot;demo-token&quot;
+   sample: {&quot;code&quot;: 0, &quot;userId&quot;: &quot;u-1001&quot;, &quot;token&quot;: &quot;demo-token&quot;}
+   sample: {&quot;code&quot;: 0, &quot;userId&quot;: &quot;u-1001&quot;, &quot;token&quot;: &quot;demo-token&quot;}
+
+-- op 48 (0x30) c2s x8 --
+   page                 int          x8    1, 2
+   pageSize             int          x8    50
+   sample: {&quot;page&quot;: 1, &quot;pageSize&quot;: 50}
+   sample: {&quot;page&quot;: 2, &quot;pageSize&quot;: 50}
+
+-- op 49 (0x31) s2c x8 --
+   code                 int          x8    0
+   rooms                list         x8    [{&quot;roomId&quot;: &quot;R00000&quot;, &quot;name&quot;: &quot;Tanta Music 000&quot;, &quot;users&quot;: 404, &quot;locked&quot;: false, …, [{&quot;roomId&quot;: &quot;R00050&quot;, &quot;name&quot;: &quot;Suez Chat 050&quot;, &quot;users&quot;: 166, &quot;locked&quot;: false, &quot;l…
+   sample: {&quot;code&quot;: 0, &quot;rooms&quot;: [{&quot;roomId&quot;: &quot;R00000&quot;, &quot;name&quot;: &quot;Tanta Music 000&quot;, &quot;users&quot;: 404, &quot;locked&quot;: false, &quot;language&quot;: &quot;ar&quot;, &quot;tags&quot;: [&quot;chill&quot;, &quot;music&quot;]}, {&quot;roomId&quot;: &quot;R00001&quot;, &quot;name&quot;: &quot;Tanta Night 001&quot;, &quot;users&quot;: 519, &quot;locked&quot;: false, &quot;language&quot;: &quot;ar&quot;, &quot;tags&quot;: [&quot;game&quot;, &quot;chill&quot;]}, {&quot;roomId&quot;: &quot;R00002&quot;, &quot;name&quot;…
+   sample: {&quot;code&quot;: 0, &quot;rooms&quot;: [{&quot;roomId&quot;: &quot;R00050&quot;, &quot;name&quot;: &quot;Suez Chat 050&quot;, &quot;users&quot;: 166, &quot;locked&quot;: false, &quot;language&quot;: &quot;ar&quot;, &quot;tags&quot;: [&quot;chat&quot;, &quot;game&quot;]}, {&quot;roomId&quot;: &quot;R00051&quot;, &quot;name&quot;: &quot;Suez Lounge 051&quot;, &quot;users&quot;: 431, &quot;locked&quot;: false, &quot;language&quot;: &quot;en&quot;, &quot;tags&quot;: [&quot;music&quot;, &quot;family&quot;]}, {&quot;roomId&quot;: &quot;R00052&quot;, &quot;name&quot;: …
+
+-- op 64 (0x40) c2s x4 --
+   roomId               str          x4    &quot;R00087&quot;, &quot;R00038&quot;, &quot;R00031&quot;
+   sample: {&quot;roomId&quot;: &quot;R00087&quot;}
+   sample: {&quot;roomId&quot;: &quot;R00038&quot;}
+
+-- op 65 (0x41) s2c x4 --
+   code                 int          x4    0, 1001
+   roomId               str          x3    &quot;R00087&quot;, &quot;R00038&quot;
+   ok                   bool         x3    true
+   msg                  str          x1    &quot;room is full&quot;
+   sample: {&quot;code&quot;: 0, &quot;roomId&quot;: &quot;R00087&quot;, &quot;ok&quot;: true}
+   sample: {&quot;code&quot;: 0, &quot;roomId&quot;: &quot;R00038&quot;, &quot;ok&quot;: true}
+
+-- op 66 (0x42) c2s x2 --
+   roomId               str          x2    &quot;R00087&quot;, &quot;R00038&quot;
+   sample: {&quot;roomId&quot;: &quot;R00087&quot;}
+   sample: {&quot;roomId&quot;: &quot;R00038&quot;}
+
+-- op 67 (0x43) s2c x2 --
+   code                 int          x2    0
+   sample: {&quot;code&quot;: 0}
+   sample: {&quot;code&quot;: 0}
+
+-- op 112 (0x70) c2s x6 --
+   sample: {}
+   sample: {}
+
+-- op 113 (0x71) s2c x4 --
+   code                 int          x4    0
+   sample: {&quot;code&quot;: 0}
+   sample: {&quot;code&quot;: 0}</pre>
+</section>
+
+<section>
+  <h2>Field mapping</h2>
+  <table><tr><th>logical name</th><th>on the wire</th><th>seen in</th></tr><tr><td>app_version</td><td>appVersion</td><td>c2s:op16, c2s:op32</td></tr><tr><td>channel</td><td>channel</td><td>c2s:op16, c2s:op32</td></tr><tr><td>code</td><td>code</td><td>s2c:op17, s2c:op33, s2c:op49, s2c:op65, s2c:op67, s2c:op113</td></tr><tr><td>device_id</td><td>deviceId</td><td>c2s:op16, c2s:op32</td></tr><tr><td>message</td><td>msg</td><td>s2c:op65</td></tr><tr><td>page</td><td>page</td><td>c2s:op48</td></tr><tr><td>page_size</td><td>pageSize</td><td>c2s:op48</td></tr><tr><td>room_id</td><td>roomId</td><td>c2s:op64, s2c:op65, c2s:op66</td></tr><tr><td>rooms</td><td>rooms</td><td>s2c:op49</td></tr><tr><td>token</td><td>token</td><td>c2s:op32, s2c:op33</td></tr><tr><td>user_id</td><td>userId</td><td>s2c:op33</td></tr></table>
+</section>
+
+<section>
+  <h2>Integer codes seen</h2>
+  <table><tr><th>where</th><th>values</th></tr><tr><td>s2c:op17.code</td><td>[0]</td></tr><tr><td>s2c:op33.code</td><td>[0]</td></tr><tr><td>s2c:op49.code</td><td>[0]</td></tr><tr><td>s2c:op65.code</td><td>[0, 1001]</td></tr><tr><td>s2c:op67.code</td><td>[0]</td></tr><tr><td>s2c:op113.code</td><td>[0]</td></tr></table>
+  <p class="mut">Two values: 0 for accepted, and 1001 on a join reply, which is the refusal the bot turns into a cooldown on that room.</p>
+</section>
+
+<section>
+  <h2>Inferred roles, with confidence and reason</h2>
+  <table><tr><th>role</th><th>opcode</th><th>hex</th><th>direction</th><th>confidence</th><th>reason</th></tr><tr><td>hello</td><td>16</td><td>0x10</td><td>c2s</td><td>medium</td><td>first client frame of the session (contains a device-ish field)</td></tr><tr><td>hello_ack</td><td>17</td><td>0x11</td><td>s2c</td><td>medium</td><td>first server frame after hello</td></tr><tr><td>login</td><td>32</td><td>0x20</td><td>c2s</td><td>high</td><td>client frame carrying a token/auth field</td></tr><tr><td>login_ack</td><td>33</td><td>0x21</td><td>s2c</td><td>medium</td><td>first server frame after login</td></tr><tr><td>room_list</td><td>48</td><td>0x30</td><td>c2s</td><td>high</td><td>client frame with paging fields</td></tr><tr><td>room_list_ack</td><td>49</td><td>0x31</td><td>s2c</td><td>high</td><td>server frame with a list payload after room_list</td></tr><tr><td>room_join</td><td>64</td><td>0x40</td><td>c2s</td><td>high</td><td>client frame carrying a room-id field</td></tr><tr><td>room_join_ack</td><td>65</td><td>0x41</td><td>s2c</td><td>low</td><td>first server frame after room_join</td></tr><tr><td>room_leave</td><td>66</td><td>0x42</td><td>c2s</td><td>medium</td><td>later client frame with a room-id field and a different opcode</td></tr><tr><td>room_leave_ack</td><td>67</td><td>0x43</td><td>s2c</td><td>low</td><td>first server frame after room_leave</td></tr><tr><td>ping</td><td>112</td><td>0x70</td><td>c2s</td><td>medium</td><td>small payload opcode sent 3x by the client</td></tr><tr><td>pong</td><td>113</td><td>0x71</td><td>s2c</td><td>medium</td><td>short reply that follows 2 of 3 pings on the same connection, paired in time rather than by frequency</td></tr></table>
+  <p class="mut">The reply to a ping is the hard one, and it is why the rule changed. An earlier version of this tool counted the busiest server opcode and named 49, the room-list reply. It now pairs each ping with the first short server frame that follows it on the same connection, which names 113. Here that is two of three pings, so the report says medium confidence and gives the count instead of claiming certainty: the third ping went unanswered because the connection dropped at that moment. A test pins the case.</p>
+</section>
+
+<section>
+  <h2>The candidate protocol map</h2>
+  <p>The file the analyzer wrote, with the evidence for every learned value kept under its own key in the full file:</p>
+  <pre>{
+  &quot;framing&quot;: {
+    &quot;magic&quot;: &quot;5948&quot;,
+    &quot;version&quot;: 1
+  },
+  &quot;opcodes&quot;: {
+    &quot;hello&quot;: 16,
+    &quot;hello_ack&quot;: 17,
+    &quot;login&quot;: 32,
+    &quot;login_ack&quot;: 33,
+    &quot;room_list&quot;: 48,
+    &quot;room_list_ack&quot;: 49,
+    &quot;room_join&quot;: 64,
+    &quot;room_join_ack&quot;: 65,
+    &quot;room_leave&quot;: 66,
+    &quot;room_leave_ack&quot;: 67,
+    &quot;ping&quot;: 112,
+    &quot;pong&quot;: 113,
+    &quot;event&quot;: 128,
+    &quot;error&quot;: 255
+  },
+  &quot;fields&quot;: {
+    &quot;device_id&quot;: &quot;deviceId&quot;,
+    &quot;token&quot;: &quot;token&quot;,
+    &quot;app_version&quot;: &quot;appVersion&quot;,
+    &quot;channel&quot;: &quot;channel&quot;,
+    &quot;page&quot;: &quot;page&quot;,
+    &quot;page_size&quot;: &quot;pageSize&quot;,
+    &quot;room_id&quot;: &quot;roomId&quot;,
+    &quot;rooms&quot;: &quot;rooms&quot;,
+    &quot;code&quot;: &quot;code&quot;,
+    &quot;message&quot;: &quot;msg&quot;,
+    &quot;user_id&quot;: &quot;userId&quot;
+  },
+  &quot;codes&quot;: {
+    &quot;ok&quot;: 0,
+    &quot;unauthorized&quot;: 401,
+    &quot;banned&quot;: 403,
+    &quot;room_full&quot;: 1001
+  }
+}</pre>
+</section>
+
+<section>
+  <h2>The timeline it printed</h2>
+  <pre>==============================================================================
+CAPTURE SUMMARY
+==============================================================================
+  source          /tmp/capture.jsonl
+  source type     jsonl
+  records loaded  46
+  framing         magic=5948 version=1
+  frames          46  (raw chunks: 0, cipher events: 0)
+  connections     2
+  duration        36.2s
+  first frame     2026-12-30 01:51:57
+
+==============================================================================
+OPCODES OBSERVED
+==============================================================================
+     op    hex dir     n min/avg/max len   fields
+  --------------------------------------------------------------------------
+     16   0x10 c2s     2 65/65/65          deviceId, appVersion, channel
+     17   0x11 s2c     2 46/46/46          code, server, heartbeat
+     32   0x20 c2s     2 86/86/86          deviceId, token, appVersion, channel
+     33   0x21 s2c     2 49/49/49          code, userId, token
+     48   0x30 c2s     8 24/24/24          page, pageSize
+     49   0x31 s2c     8 5628/5630/5631    code, rooms
+     64   0x40 c2s     4 19/19/19          roomId
+     65   0x41 s2c     4 34/37/38          code, roomId(3), ok(3), msg(1)
+     66   0x42 c2s     2 19/19/19          roomId
+     67   0x43 s2c     2 10/10/10          code
+    112   0x70 c2s     6 2/2/2             —
+    113   0x71 s2c     4 10/10/10          code
+
+==============================================================================
+PAYLOAD DETAIL PER OPCODE
+==============================================================================
+-- op 16 (0x10) c2s x2 --</pre>
+</section>
+
+<section>
+  <h2>What a reader should take from it</h2>
+  <p>The tool does the part that is mechanical: it reads the traffic, names the fields, counts the codes, and ranks the guesses with a reason. The part that is not mechanical is deciding whether the guess is right, which is why the map it writes is a proposal with the evidence beside it, and why the bot reads its opcodes from a JSON file rather than from the code.</p>
+  <p class="mut">Back to <a href="https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html">the case study</a> or <a href="https://moamen-altanahy.github.io/">the portfolio</a>.</p>
+</section>
+
+</main>
+<footer class="note">Recorded and analyzed in December 2026 with the delivered code. <a href="mailto:moamen2006computer@gmail.com">Email me</a></footer>
+</body></html>

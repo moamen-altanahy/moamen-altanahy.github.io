@@ -47,7 +47,9 @@ footer.note a{color:var(--brand)}
     <p class="kick">Case study</p>
     <h1>NYC budget against actual</h1>
     <div class="links">
-      <a class="primary" href="https://nyc-variance.vercel.app" rel="noopener">Open the live app</a>
+      <a class="primary" href="https://moamen-altanahy.github.io/dashboards/nyc-variance.html" rel="noopener">Open the dashboard</a>
+      <a href="https://nyc-variance.vercel.app/dashboard" rel="noopener">The live app, API-backed</a>
+      <a href="https://nyc-variance.vercel.app" rel="noopener">Open the live app</a>
       <a href="https://nyc-variance.vercel.app/status" rel="noopener">Status page</a>
       <a href="https://nyc-variance.vercel.app/demo" rel="noopener">Guided walkthrough</a>
       <a href="https://github.com/moamen-altanahy/nyc-variance" rel="noopener">Code on GitHub</a>
@@ -60,12 +62,21 @@ footer.note a{color:var(--brand)}
 <article>
 <p class="buildline" style="background:#f2f7f7;border:1px solid #dbe3e6;border-radius:10px;padding:10px 12px;font-size:.86rem;color:#52635d">The figures below come from the pipeline run that produced them, commit <code>c28a65b</code>. The deployment serving this page is commit <code>3b0afce</code>, because CI writes the numbers back after the build, so the two can differ by one deploy. The status page names both.</p>
 
+<p><strong>Measured on the deployment itself:</strong> <strong>108 tests passing</strong>, <strong>84.6% line coverage</strong>, 0 failing. Both figures are read from that status page when this page loads, so they follow the newest run instead of the day this page was written.</p>
+
 <p><strong>Live.</strong> <a href="https://nyc-variance.vercel.app">https://nyc-variance.vercel.app</a> · <strong>Status.</strong> <a href="https://nyc-variance.vercel.app/status">https://nyc-variance.vercel.app/status</a> · <strong>Guided walkthrough.</strong> <a href="https://nyc-variance.vercel.app/demo">https://nyc-variance.vercel.app/demo</a> ·
 <strong>Code.</strong> <a href="https://github.com/moamen-altanahy/nyc-variance">https://github.com/moamen-altanahy/nyc-variance</a></p>
 <h2>The problem</h2>
 <p>A budget review over 55 agencies and nine fiscal years buries the lines that matter. A spreadsheet shows every line the same size, and the explanation for a variance lives in an email nobody can find next quarter.</p>
 <h2>What was built</h2>
 <p>A variance workbench: budget against actual spending ranked by amount and percentage together, a materiality flag, and a note recorded against a variance so the reason stays with the number. The invariant: the ranking is computed in SQL over the whole register, so the top of the list is always the real top.</p>
+<h2>The dashboard: capital budget against spend</h2>
+<p>The variance table answers "which agency line moved". The dashboard answers the other question a reader asks: where is the money, how much of it is actually spent, and which parts of the programme are behind. It reads New York City's capital projects reporting (62,354 published rows, 60,473 project-period facts after the extract) through the app's own API: a segmented ring gauge of spend against the budget target with the status sentence beside the brand, a tree of KPI rows by agency, borough, category or phase, a profile panel with the period-by-period columns and its callouts, and the whole layout mirrored for Arabic. Arabic and English, right to left when Arabic, dark, and animated between views.</p>
+<p>Every figure is a SQL aggregate in PostgreSQL behind <code>/api/dash/*</code>; the page ships no data file. A fiscal quarter the City did not publish in resolves to the latest report before it, and the page says which report it used instead of pretending. The same star schema is downloadable as CSV for Power BI Desktop, with a bilingual rebuild guide.</p>
+<p><a href="https://moamen-altanahy.github.io/dashboards/nyc-variance.html">Open the dashboard</a> · <a href="https://nyc-variance.vercel.app/dashboard">The live app, API-backed</a> · <a href="https://nyc-variance.vercel.app/powerbi">Power BI export and rebuild guide</a> · <a href="https://nyc-variance.vercel.app/api/dash/meta">The API behind it</a></p>
+<video controls preload="metadata" playsinline style="width:100%;border-radius:12px;border:1px solid #dbe3e6;background:#070b14" src="https://moamen-altanahy.github.io/videos/nyc-dashboard.mp4"></video>
+<p style="font-size:.85rem;color:#52635d">25 seconds, recorded from the live dashboard: the overview, the gauge and tiles, a borough drill, the category and phase panels, the margin table, the English toggle, and the phone layout.</p>
+
 <h2>How it is put together</h2>
 <p>FastAPI on a Vercel Python function, PostgreSQL, one HTML page, CI on GitHub Actions. The detail is in <code>docs/ARCHITECTURE.md</code>, and every decision a reader would question is in
 <code>docs/DECISIONS.md</code>.</p>

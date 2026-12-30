@@ -1,0 +1,1050 @@
+{
+  "framing": {
+    "magic": "5948",
+    "version": 1
+  },
+  "opcodes": {
+    "hello": 16,
+    "hello_ack": 17,
+    "login": 32,
+    "login_ack": 33,
+    "room_list": 48,
+    "room_list_ack": 49,
+    "room_join": 64,
+    "room_join_ack": 65,
+    "room_leave": 66,
+    "room_leave_ack": 67,
+    "ping": 112,
+    "pong": 113,
+    "event": 128,
+    "error": 255
+  },
+  "fields": {
+    "device_id": "deviceId",
+    "token": "token",
+    "app_version": "appVersion",
+    "channel": "channel",
+    "page": "page",
+    "page_size": "pageSize",
+    "room_id": "roomId",
+    "rooms": "rooms",
+    "code": "code",
+    "message": "msg",
+    "user_id": "userId"
+  },
+  "codes": {
+    "ok": 0,
+    "unauthorized": 401,
+    "banned": 403,
+    "room_full": 1001
+  },
+  "capture": {
+    "generated_from": "capture.jsonl",
+    "frames": 46,
+    "connections": 2,
+    "observed_opcodes": {
+      "c2s:16": {
+        "opcode": 16,
+        "opcode_hex": "0x10",
+        "direction": "c2s",
+        "count": 2,
+        "len": {
+          "min": 65,
+          "max": 65
+        },
+        "keys": {
+          "deviceId": 2,
+          "appVersion": 2,
+          "channel": 2
+        },
+        "samples": [
+          "{\"deviceId\": \"demo-device-0001\", \"appVersion\": \"1.0.0\", \"channel\": \"\"}",
+          "{\"deviceId\": \"demo-device-0001\", \"appVersion\": \"1.0.0\", \"channel\": \"\"}"
+        ]
+      },
+      "s2c:17": {
+        "opcode": 17,
+        "opcode_hex": "0x11",
+        "direction": "s2c",
+        "count": 2,
+        "len": {
+          "min": 46,
+          "max": 46
+        },
+        "keys": {
+          "code": 2,
+          "server": 2,
+          "heartbeat": 2
+        },
+        "samples": [
+          "{\"code\": 0, \"server\": \"mock-yoho\", \"heartbeat\": 20}",
+          "{\"code\": 0, \"server\": \"mock-yoho\", \"heartbeat\": 20}"
+        ]
+      },
+      "c2s:32": {
+        "opcode": 32,
+        "opcode_hex": "0x20",
+        "direction": "c2s",
+        "count": 2,
+        "len": {
+          "min": 86,
+          "max": 86
+        },
+        "keys": {
+          "deviceId": 2,
+          "token": 2,
+          "appVersion": 2,
+          "channel": 2
+        },
+        "samples": [
+          "{\"deviceId\": \"demo-device-0001\", \"token\": \"demo-token\", \"appVersion\": \"1.0.0\", \"channel\": \"\"}",
+          "{\"deviceId\": \"demo-device-0001\", \"token\": \"demo-token\", \"appVersion\": \"1.0.0\", \"channel\": \"\"}"
+        ]
+      },
+      "s2c:33": {
+        "opcode": 33,
+        "opcode_hex": "0x21",
+        "direction": "s2c",
+        "count": 2,
+        "len": {
+          "min": 49,
+          "max": 49
+        },
+        "keys": {
+          "code": 2,
+          "userId": 2,
+          "token": 2
+        },
+        "samples": [
+          "{\"code\": 0, \"userId\": \"u-1001\", \"token\": \"demo-token\"}",
+          "{\"code\": 0, \"userId\": \"u-1001\", \"token\": \"demo-token\"}"
+        ]
+      },
+      "c2s:48": {
+        "opcode": 48,
+        "opcode_hex": "0x30",
+        "direction": "c2s",
+        "count": 8,
+        "len": {
+          "min": 24,
+          "max": 24
+        },
+        "keys": {
+          "page": 8,
+          "pageSize": 8
+        },
+        "samples": [
+          "{\"page\": 1, \"pageSize\": 50}",
+          "{\"page\": 2, \"pageSize\": 50}"
+        ]
+      },
+      "s2c:49": {
+        "opcode": 49,
+        "opcode_hex": "0x31",
+        "direction": "s2c",
+        "count": 8,
+        "len": {
+          "min": 5628,
+          "max": 5631
+        },
+        "keys": {
+          "code": 8,
+          "rooms": 8
+        },
+        "samples": [
+          "{\"code\": 0, \"rooms\": [{\"roomId\": \"R00000\", \"name\": \"Tanta Music 000\", \"users\": 404, \"locked\": false, \"language\": \"ar\", \"tags\": [\"chill\", \"music\"]}, {\"roomId\": \"R00001\", \"name\": \"Tanta Night 001\", \"use…",
+          "{\"code\": 0, \"rooms\": [{\"roomId\": \"R00050\", \"name\": \"Suez Chat 050\", \"users\": 166, \"locked\": false, \"language\": \"ar\", \"tags\": [\"chat\", \"game\"]}, {\"roomId\": \"R00051\", \"name\": \"Suez Lounge 051\", \"users\":…"
+        ]
+      },
+      "c2s:64": {
+        "opcode": 64,
+        "opcode_hex": "0x40",
+        "direction": "c2s",
+        "count": 4,
+        "len": {
+          "min": 19,
+          "max": 19
+        },
+        "keys": {
+          "roomId": 4
+        },
+        "samples": [
+          "{\"roomId\": \"R00087\"}",
+          "{\"roomId\": \"R00038\"}"
+        ]
+      },
+      "s2c:65": {
+        "opcode": 65,
+        "opcode_hex": "0x41",
+        "direction": "s2c",
+        "count": 4,
+        "len": {
+          "min": 34,
+          "max": 38
+        },
+        "keys": {
+          "code": 4,
+          "roomId": 3,
+          "ok": 3,
+          "msg": 1
+        },
+        "samples": [
+          "{\"code\": 0, \"roomId\": \"R00087\", \"ok\": true}",
+          "{\"code\": 0, \"roomId\": \"R00038\", \"ok\": true}"
+        ]
+      },
+      "c2s:66": {
+        "opcode": 66,
+        "opcode_hex": "0x42",
+        "direction": "c2s",
+        "count": 2,
+        "len": {
+          "min": 19,
+          "max": 19
+        },
+        "keys": {
+          "roomId": 2
+        },
+        "samples": [
+          "{\"roomId\": \"R00087\"}",
+          "{\"roomId\": \"R00038\"}"
+        ]
+      },
+      "s2c:67": {
+        "opcode": 67,
+        "opcode_hex": "0x43",
+        "direction": "s2c",
+        "count": 2,
+        "len": {
+          "min": 10,
+          "max": 10
+        },
+        "keys": {
+          "code": 2
+        },
+        "samples": [
+          "{\"code\": 0}",
+          "{\"code\": 0}"
+        ]
+      },
+      "c2s:112": {
+        "opcode": 112,
+        "opcode_hex": "0x70",
+        "direction": "c2s",
+        "count": 6,
+        "len": {
+          "min": 2,
+          "max": 2
+        },
+        "keys": {},
+        "samples": [
+          "{}",
+          "{}"
+        ]
+      },
+      "s2c:113": {
+        "opcode": 113,
+        "opcode_hex": "0x71",
+        "direction": "s2c",
+        "count": 4,
+        "len": {
+          "min": 10,
+          "max": 10
+        },
+        "keys": {
+          "code": 4
+        },
+        "samples": [
+          "{\"code\": 0}",
+          "{\"code\": 0}"
+        ]
+      }
+    },
+    "suggested_roles": {
+      "hello": {
+        "opcode": 16,
+        "opcode_hex": "0x10",
+        "dir": "c2s",
+        "confidence": "medium",
+        "evidence": "first client frame of the session (contains a device-ish field)",
+        "sample": {
+          "deviceId": "demo-device-0001",
+          "appVersion": "1.0.0",
+          "channel": ""
+        }
+      },
+      "hello_ack": {
+        "opcode": 17,
+        "opcode_hex": "0x11",
+        "dir": "s2c",
+        "confidence": "medium",
+        "evidence": "first server frame after hello",
+        "sample": {
+          "code": 0,
+          "server": "mock-yoho",
+          "heartbeat": 20
+        }
+      },
+      "login": {
+        "opcode": 32,
+        "opcode_hex": "0x20",
+        "dir": "c2s",
+        "confidence": "high",
+        "evidence": "client frame carrying a token/auth field",
+        "sample": {
+          "deviceId": "demo-device-0001",
+          "token": "demo-token",
+          "appVersion": "1.0.0",
+          "channel": ""
+        }
+      },
+      "login_ack": {
+        "opcode": 33,
+        "opcode_hex": "0x21",
+        "dir": "s2c",
+        "confidence": "medium",
+        "evidence": "first server frame after login",
+        "sample": {
+          "code": 0,
+          "userId": "u-1001",
+          "token": "demo-token"
+        }
+      },
+      "room_list": {
+        "opcode": 48,
+        "opcode_hex": "0x30",
+        "dir": "c2s",
+        "confidence": "high",
+        "evidence": "client frame with paging fields",
+        "sample": {
+          "page": 1,
+          "pageSize": 50
+        }
+      },
+      "room_list_ack": {
+        "opcode": 49,
+        "opcode_hex": "0x31",
+        "dir": "s2c",
+        "confidence": "high",
+        "evidence": "server frame with a list payload after room_list",
+        "sample": {
+          "code": 0,
+          "rooms": [
+            {
+              "roomId": "R00000",
+              "name": "Tanta Music 000",
+              "users": 404,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00001",
+              "name": "Tanta Night 001",
+              "users": 519,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "game",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00002",
+              "name": "Alex Family 002",
+              "users": 92,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00003",
+              "name": "Aswan Night 003",
+              "users": 590,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chat",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00004",
+              "name": "Giza Friends 004",
+              "users": 429,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "family"
+              ]
+            },
+            {
+              "roomId": "R00005",
+              "name": "Giza Chill 005",
+              "users": 595,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "family",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00006",
+              "name": "Alex Night 006",
+              "users": 633,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00007",
+              "name": "Dahab Lounge 007",
+              "users": 306,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chat",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00008",
+              "name": "Luxor Love 008",
+              "users": 506,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00009",
+              "name": "Alex Love 009",
+              "users": 428,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00010",
+              "name": "Suez Night 010",
+              "users": 684,
+              "locked": true,
+              "language": "en",
+              "tags": [
+                "family",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00011",
+              "name": "Dahab Chat 011",
+              "users": 70,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "game",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00012",
+              "name": "Cairo Friends 012",
+              "users": 662,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00013",
+              "name": "Tanta Night 013",
+              "users": 472,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "game",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00014",
+              "name": "Aswan Friends 014",
+              "users": 132,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "game",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00015",
+              "name": "Alex Music 015",
+              "users": 459,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00016",
+              "name": "Luxor Voice 016",
+              "users": 367,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00017",
+              "name": "Alex Music 017",
+              "users": 154,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "music",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00018",
+              "name": "Giza Friends 018",
+              "users": 288,
+              "locked": true,
+              "language": "en",
+              "tags": [
+                "chill",
+                "family"
+              ]
+            },
+            {
+              "roomId": "R00019",
+              "name": "Tanta Music 019",
+              "users": 707,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "game",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00020",
+              "name": "Suez Voice 020",
+              "users": 403,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "music",
+                "chat"
+              ]
+            },
+            {
+              "roomId": "R00021",
+              "name": "Alex Family 021",
+              "users": 451,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chill",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00022",
+              "name": "Alex Night 022",
+              "users": 580,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "family",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00023",
+              "name": "Alex Family 023",
+              "users": 628,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00024",
+              "name": "Dahab Chill 024",
+              "users": 118,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "game",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00025",
+              "name": "Luxor Chill 025",
+              "users": 147,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00026",
+              "name": "Giza Love 026",
+              "users": 23,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00027",
+              "name": "Luxor Chill 027",
+              "users": 712,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "family"
+              ]
+            },
+            {
+              "roomId": "R00028",
+              "name": "Aswan Love 028",
+              "users": 554,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00029",
+              "name": "Aswan Voice 029",
+              "users": 757,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00030",
+              "name": "Tanta Night 030",
+              "users": 28,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "chat"
+              ]
+            },
+            {
+              "roomId": "R00031",
+              "name": "Tanta Chat 031",
+              "users": 827,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00032",
+              "name": "Aswan Chill 032",
+              "users": 232,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00033",
+              "name": "Cairo Chat 033",
+              "users": 668,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "music",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00034",
+              "name": "Aswan Chat 034",
+              "users": 182,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "music",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00035",
+              "name": "Dahab Voice 035",
+              "users": 761,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chat",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00036",
+              "name": "Cairo Music 036",
+              "users": 604,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00037",
+              "name": "Tanta Music 037",
+              "users": 561,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "music",
+                "chill"
+              ]
+            },
+            {
+              "roomId": "R00038",
+              "name": "Giza Voice 038",
+              "users": 892,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "music",
+                "family"
+              ]
+            },
+            {
+              "roomId": "R00039",
+              "name": "Aswan Friends 039",
+              "users": 513,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00040",
+              "name": "Giza Night 040",
+              "users": 757,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chill",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00041",
+              "name": "Giza Love 041",
+              "users": 155,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "game",
+                "chat"
+              ]
+            },
+            {
+              "roomId": "R00042",
+              "name": "Cairo Music 042",
+              "users": 176,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00043",
+              "name": "Tanta Love 043",
+              "users": 543,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00044",
+              "name": "Aswan Family 044",
+              "users": 283,
+              "locked": true,
+              "language": "ar",
+              "tags": [
+                "chill",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00045",
+              "name": "Cairo Chill 045",
+              "users": 453,
+              "locked": false,
+              "language": "ar",
+              "tags": [
+                "family",
+                "game"
+              ]
+            },
+            {
+              "roomId": "R00046",
+              "name": "Dahab Love 046",
+              "users": 253,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chill",
+                "chat"
+              ]
+            },
+            {
+              "roomId": "R00047",
+              "name": "Dahab Music 047",
+              "users": 426,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "family",
+                "music"
+              ]
+            },
+            {
+              "roomId": "R00048",
+              "name": "Aswan Voice 048",
+              "users": 74,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "music",
+                "chat"
+              ]
+            },
+            {
+              "roomId": "R00049",
+              "name": "Tanta Music 049",
+              "users": 259,
+              "locked": false,
+              "language": "en",
+              "tags": [
+                "chat",
+                "music"
+              ]
+            }
+          ]
+        }
+      },
+      "room_join": {
+        "opcode": 64,
+        "opcode_hex": "0x40",
+        "dir": "c2s",
+        "confidence": "high",
+        "evidence": "client frame carrying a room-id field",
+        "sample": {
+          "roomId": "R00087"
+        }
+      },
+      "room_join_ack": {
+        "opcode": 65,
+        "opcode_hex": "0x41",
+        "dir": "s2c",
+        "confidence": "low",
+        "evidence": "first server frame after room_join",
+        "sample": {
+          "code": 0,
+          "roomId": "R00087",
+          "ok": true
+        }
+      },
+      "room_leave": {
+        "opcode": 66,
+        "opcode_hex": "0x42",
+        "dir": "c2s",
+        "confidence": "medium",
+        "evidence": "later client frame with a room-id field and a different opcode",
+        "sample": {
+          "roomId": "R00087"
+        }
+      },
+      "room_leave_ack": {
+        "opcode": 67,
+        "opcode_hex": "0x43",
+        "dir": "s2c",
+        "confidence": "low",
+        "evidence": "first server frame after room_leave",
+        "sample": {
+          "code": 0
+        }
+      },
+      "ping": {
+        "opcode": 112,
+        "opcode_hex": "0x70",
+        "dir": "c2s",
+        "confidence": "medium",
+        "evidence": "small payload opcode sent 3x by the client",
+        "sample": null
+      },
+      "pong": {
+        "opcode": 113,
+        "opcode_hex": "0x71",
+        "dir": "s2c",
+        "confidence": "medium",
+        "evidence": "short reply that follows 2 of 3 pings on the same connection, paired in time rather than by frequency",
+        "sample": null
+      }
+    },
+    "suggested_fields": {
+      "device_id": {
+        "wire": "deviceId",
+        "seen_in": [
+          "c2s:op16",
+          "c2s:op32"
+        ]
+      },
+      "token": {
+        "wire": "token",
+        "seen_in": [
+          "c2s:op32",
+          "s2c:op33"
+        ]
+      },
+      "app_version": {
+        "wire": "appVersion",
+        "seen_in": [
+          "c2s:op16",
+          "c2s:op32"
+        ]
+      },
+      "channel": {
+        "wire": "channel",
+        "seen_in": [
+          "c2s:op16",
+          "c2s:op32"
+        ]
+      },
+      "page": {
+        "wire": "page",
+        "seen_in": [
+          "c2s:op48"
+        ]
+      },
+      "page_size": {
+        "wire": "pageSize",
+        "seen_in": [
+          "c2s:op48"
+        ]
+      },
+      "room_id": {
+        "wire": "roomId",
+        "seen_in": [
+          "c2s:op64",
+          "s2c:op65",
+          "c2s:op66"
+        ]
+      },
+      "rooms": {
+        "wire": "rooms",
+        "seen_in": [
+          "s2c:op49"
+        ]
+      },
+      "code": {
+        "wire": "code",
+        "seen_in": [
+          "s2c:op17",
+          "s2c:op33",
+          "s2c:op49",
+          "s2c:op65",
+          "s2c:op67",
+          "s2c:op113"
+        ]
+      },
+      "message": {
+        "wire": "msg",
+        "seen_in": [
+          "s2c:op65"
+        ]
+      },
+      "user_id": {
+        "wire": "userId",
+        "seen_in": [
+          "s2c:op33"
+        ]
+      }
+    },
+    "code_values": {
+      "s2c:op17.code": [
+        0
+      ],
+      "s2c:op33.code": [
+        0
+      ],
+      "s2c:op49.code": [
+        0
+      ],
+      "s2c:op65.code": [
+        0,
+        1001
+      ],
+      "s2c:op67.code": [
+        0
+      ],
+      "s2c:op113.code": [
+        0
+      ]
+    },
+    "notes": [
+      "opcodes/fields merged from capture evidence; review before trusting",
+      "keep the original values for roles the capture could not identify"
+    ]
+  }
+}

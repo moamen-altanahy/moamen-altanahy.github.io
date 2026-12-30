@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll for Egyptian companies on Odoo Community</title>
+<style>
+  :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --brand:#0d5a63; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.65; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px 80px; }
+  header.hero { background:var(--brand); color:#fff; padding:56px 0 48px; }
+  header.hero .wrap { padding-bottom:0; }
+  h1 { font-size:34px; line-height:1.25; margin:0 0 12px; font-weight:700; }
+  .sub { font-size:18px; opacity:.92; margin:0 0 20px; max-width:680px; }
+  .meta { font-size:14px; opacity:.85; }
+  .meta a { color:#fff; }
+  .toggle { position:absolute; top:20px; right:24px; background:rgba(255,255,255,.15); color:#fff;
+            border:1px solid rgba(255,255,255,.45); padding:6px 14px; border-radius:999px; cursor:pointer;
+            font-size:14px; }
+  .toggle:hover { background:rgba(255,255,255,.25); }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 32px; margin:28px 0; }
+  h2 { font-size:22px; margin:0 0 14px; }
+  h3 { font-size:17px; margin:22px 0 8px; }
+  p { margin:0 0 12px; color:var(--muted); }
+  ul { margin:0 0 12px; padding-left:22px; color:var(--muted); }
+  li { margin-bottom:6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:14px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:#f1f5f9; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; }
+  .shot { width:100%; border:1px solid var(--line); border-radius:10px; margin:12px 0; }
+  .note { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:14px 18px; font-size:15px; }
+  .note strong { color:#92400e; }
+  .pill { display:inline-block; background:#ecfdf5; color:#065f46; border-radius:999px; padding:3px 10px; font-size:13px; margin-right:6px; }
+  a { color:var(--brand); }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:30px 0 10px; }
+  body[dir="rtl"] { font-family:"Segoe UI","Tahoma",Arial,sans-serif; }
+  body[dir="rtl"] ul { padding-right:22px; padding-left:0; }
+  body[dir="rtl"] th, body[dir="rtl"] td { text-align:right; }
+  body[dir="rtl"] td.num, body[dir="rtl"] th.num { text-align:left; }
+  .lang-ar { display:none; }
+  body[dir="rtl"] .lang-en { display:none; }
+  body[dir="rtl"] .lang-ar { display:block; }
+  @media (max-width:640px){ h1{font-size:26px;} section{padding:20px;} .toggle{position:static;margin-bottom:16px;} }
+</style>
+</head>
+<body>
+
+<header class="hero" style="position:relative">
+  <button class="toggle" onclick="switchLang()" id="langBtn">العربية</button>
+  <div class="wrap">
+    <h1 class="lang-en">Payroll for an Egyptian company, on the free edition of Odoo</h1>
+    <h1 class="lang-ar">الرواتب في شركة مصرية، على نسخة أودو المجانية</h1>
+    <p class="sub lang-en">Odoo Community has no payroll at all, and nothing free computes Egyptian salary tax or
+      social insurance. So an Egyptian company keeps payroll in a spreadsheet, and the spreadsheet gets the tax law
+      wrong. This module puts payroll back inside Odoo: the law's tax table, the insurance rates of the period, a
+      bilingual payslip, the accounting entry, and the monthly salary-tax return.</p>
+    <p class="sub lang-ar">نسخة أودو المجتمعية ليس فيها رواتب إطلاقاً، ولا يوجد شيء مجاني يحسب ضريبة كسب العمل أو
+      التأمينات الاجتماعية المصرية. فالشركة المصرية تُبقي الرواتب في ملف إكسل، وملف الإكسل يخطئ في القانون. هذا
+      الموديول يُعيد الرواتب داخل أودو: جدول الضريبة كما في القانون، ونسب التأمينات الخاصة بالفترة، وإفادة راتب
+      بالعربي والإنجليزي، والقيد المحاسبي، ونموذج 2 الشهري.</p>
+    <div class="meta">
+      <span class="pill">Odoo 18.0 Community</span>
+      <span class="pill">27 tests in CI</span>
+      <span class="pill">LGPL-3</span>
+      <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll">github.com/moamen-altanahy/odoo-egypt-payroll</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2 class="lang-en">The problem, in the company's words</h2>
+    <h2 class="lang-ar">المشكلة، بكلام الشركة</h2>
+    <div class="lang-en">
+      <p>An Egyptian company with five to fifty employees on Odoo Community has no payroll screen. What it has is a
+        spreadsheet that computes salary tax month by month, and the spreadsheet is almost always wrong in the same
+        place.</p>
+      <p>Since Law 7 of 2024, the salary tax is not a simple progressive scale. Article 8 is a six-column table: the
+        column is chosen by the employee's annual net income, and each higher column drops the lowest band <em>on the
+        whole income</em>. Above EGP 600,000 a year the 0% band disappears, so the first EGP 55,000 is charged at 10%.
+        Ten pounds more income can cost thousands more in tax. Most spreadsheets apply one fixed set of bands to
+        everybody, and the company finds out at the annual reconciliation.</p>
+      <p>Social insurance is the second half: the subscription wage is not the salary. It is clamped between the
+        floor and the ceiling that the insurance authority publishes each January, and the shares are 11% on the
+        employee and 18.75% on the employer. The employee share is deducted before the tax is computed.</p>
+    </div>
+    <div class="lang-ar">
+      <p>شركة مصرية من خمسة إلى خمسين موظفاً على أودو المجتمعية لا تجد شاشة رواتب. ما تجده هو ملف إكسل يحسب ضريبة
+        كسب العمل شهراً بشهر، والملف غالباً مخطئ في نفس النقطة.</p>
+      <p>منذ القانون 7 لسنة 2024 لم تعد ضريبة المرتبات جدولاً تصاعدياً بسيطاً. المادة 8 جدول من ستة أعمدة: العمود
+        يُختار على أساس صافي الدخل السنوي للموظف، وكل عمود أعلى يُسقط الشريحة الأدنى <em>على الدخل كله</em>. فوق
+        600 ألف جنيه في السنة تختفي شريحة 0%، فيُحاسب أول 55 ألف جنيه بنسبة 10%. عشرة جنيهات زيادة في الدخل قد
+        تكلّف آلافاً في الضريبة. أغلب ملفات الإكسل تطبق شرائح ثابتة على الجميع، والشركة تكتشف الفرق في التسوية
+        السنوية.</p>
+      <p>التأمينات هي النصف الثاني: أجر الاشتراك ليس المرتب. يُحصر بين الحد الأدنى والأقصى الذي تعلنه هيئة التأمين
+        كل يناير، والنسب 11% على العامل و18.75% على صاحب العمل. حصة العامل تُخصم قبل حساب الضريبة.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lang-en">What the module does</h2>
+    <h2 class="lang-ar">ما يفعله الموديول</h2>
+    <div class="lang-en">
+      <ul>
+        <li>Computes salary tax on the Article 8 table as replaced by Law 7/2024, including the falling-bracket rule,
+          the EGP 20,000 personal exemption (Article 13/1) and the law's round-down to the nearest EGP 10.</li>
+        <li>Takes social insurance from a dated rate table: the 2026 record carries 11% / 18.75% and a subscription
+          wage between EGP 2,700 and EGP 16,700. January's decree is a new record, not a code change, and old periods
+          keep their own rates.</li>
+        <li>Flags a period with no rate record instead of quietly reusing last year's numbers.</li>
+        <li>Produces a bilingual payslip (Arabic and English), a monthly payroll register, and a salary journal entry
+          that balances.</li>
+        <li>Exports the monthly salary-tax return, Form 2, as a CSV for filing.</li>
+      </ul>
+    </div>
+    <div class="lang-ar">
+      <ul>
+        <li>يحسب ضريبة كسب العمل على جدول المادة 8 كما استُبدل بالقانون 7 لسنة 2024، بما في ذلك قاعدة سقوط الشرائح،
+          والإعفاء الشخصي 20,000 جنيه (مادة 13/1)، وتقريب القانون لأقرب عشرة جنيهات أقل.</li>
+        <li>يأخذ التأمينات من جدول نسب بتواريخ سريان: سجل 2026 يحمل 11% / 18.75% وأجر اشتراك بين 2,700 و16,700
+          جنيه. قرار يناير سجل جديد لا تعديل في الكود، والفترات القديمة تحتفظ بنسبها.</li>
+        <li>ينبّه على فترة بلا سجل نسب بدل أن يعيد استخدام أرقام العام الماضي في صمت.</li>
+        <li>يُخرج إفادة راتب بالعربي والإنجليزي، وكشف رواتب شهري، وقيد رواتب متوازن.</li>
+        <li>يُصدّر نموذج 2 الشهري كملف CSV للتقديم.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lang-en">A real run: five employees, December 2026</h2>
+    <h2 class="lang-ar">تشغيل حقيقي: خمسة موظفين، ديسمبر 2026</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="lang-en">Employee</th><th class="lang-en num">Gross</th><th class="lang-en num">Subscription wage</th>
+          <th class="lang-en num">Employee insurance</th><th class="lang-en num">Salary tax</th><th class="lang-en num">Net</th>
+          <th class="lang-ar">الموظف</th><th class="lang-ar num">الإجمالي</th><th class="lang-ar num">أجر الاشتراك</th>
+          <th class="lang-ar num">تأمينات العامل</th><th class="lang-ar num">ضريبة المرتب</th><th class="lang-ar num">الصافي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Karim El-Sayed</td><td class="num">45,000.00</td><td class="num">16,700.00</td><td class="num">1,837.00</td><td class="num">8,269.79</td><td class="num">34,893.21</td></tr>
+        <tr><td>Ahmed Mostafa</td><td class="num">25,000.00</td><td class="num">16,700.00</td><td class="num">1,837.00</td><td class="num">3,565.73</td><td class="num">19,597.27</td></tr>
+        <tr><td>Mona Selim</td><td class="num">12,000.00</td><td class="num">12,000.00</td><td class="num">1,320.00</td><td class="num">948.50</td><td class="num">9,731.50</td></tr>
+        <tr><td>Youssef Abdelrahman</td><td class="num">8,500.00</td><td class="num">8,500.00</td><td class="num">935.00</td><td class="num">325.50</td><td class="num">7,239.50</td></tr>
+        <tr><td>Nourhan Fathy</td><td class="num">6,500.00</td><td class="num">6,500.00</td><td class="num">715.00</td><td class="num">78.50</td><td class="num">5,706.50</td></tr>
+        <tr><th>Total</th><th class="num">97,000.00</th><th class="num">60,400.00</th><th class="num">6,644.00</th><th class="num">13,188.02</th><th class="num">77,167.98</th></tr>
+      </tbody>
+    </table>
+    <div class="lang-en">
+      <p>The two highest salaries show the ceiling at work: both pay insurance on EGP 16,700, not on their salary.
+        The tax is then computed on the annualised wage minus that insurance minus the personal exemption.</p>
+      <h3>Why the column matters</h3>
+      <p>Annual taxable income of EGP 600,000 is taxed 124,750. Ten pounds more, 600,010, moves the employee to the
+        second column, where the 0% band no longer exists: the tax becomes 128,752.50. A spreadsheet with fixed bands
+        reports 124,752.50 instead, and the company is short by about four thousand pounds on one employee.</p>
+    </div>
+    <div class="lang-ar">
+      <p>أعلى مرتبين يوضحان الحد الأقصى: كلاهما يدفع التأمينات على 16,700 جنيه لا على مرتبه. ثم تُحسب الضريبة على
+        المرتب السنوي ناقص التأمينات ناقص الإعفاء الشخصي.</p>
+      <h3>لماذا العمود مهم</h3>
+      <p>دخل سنوي خاضع 600,000 جنيه ضريبته 124,750. عشرة جنيهات زيادة، 600,010، تنقل الموظف إلى العمود الثاني حيث
+        لا توجد شريحة 0%: تصبح الضريبة 128,752.50. ملف إكسل بشرائح ثابتة يُبلغ 124,752.50، فتقصر الشركة بنحو أربعة
+        آلاف جنيه على موظف واحد.</p>
+    </div>
+    <img class="shot" src="media/odoo/06-payroll-register.png" alt="Payroll register">
+  </section>
+
+  <section>
+    <h2 class="lang-en">The payslip the employee receives</h2>
+    <h2 class="lang-ar">الإفادة التي يستلمها الموظف</h2>
+    <div class="lang-en">
+      <p>One page, Arabic and English: the company tax registration, the employee's national ID, earnings,
+        deductions, the employer's own insurance share, and the band-by-band tax computation with the law cited under
+        it. A payroll register and the journal entry come from the same payslips.</p>
+    </div>
+    <div class="lang-ar">
+      <p>صفحة واحدة بالعربي والإنجليزي: الرقم الضريبي للشركة، والرقم القومي للموظف، والمستحقات، والاستقطاعات، وحصة
+        صاحب العمل من التأمينات، وحساب الضريبة شريحة بشريحة مع ذكر القانون أسفلها. وكشف الرواتب والقيد المحاسبي
+        يأتيان من نفس الإفادات.</p>
+    </div>
+    <img class="shot" src="media/odoo/05-payslip-report.png" alt="Payslip, Arabic and English">
+    <img class="shot" src="media/odoo/07-journal-entry.png" alt="Salary journal entry">
+  </section>
+
+  <section>
+    <h2 class="lang-en">How to run it</h2>
+    <h2 class="lang-ar">كيف تشغّله</h2>
+    <div class="lang-en">
+      <p>The module installs on any Odoo 18 Community database; nothing else is needed, and no paid app is involved.</p>
+      <pre>git clone https://github.com/moamen-altanahy/odoo-egypt-payroll.git
+ln -s "$PWD/odoo-egypt-payroll/l10n_eg_payroll" /opt/odoo/addons/l10n_eg_payroll
+odoo-bin --addons-path=/opt/odoo/addons -d your_db -i l10n_eg_payroll --stop-after-init</pre>
+      <p>Then set the payroll journal and the five accounts once, and run <em>Employees &gt; Payroll &gt; Generate
+        Payslips</em> each month.</p>
+      <div class="note">
+        <strong>There is no hosted demo, on purpose.</strong> Odoo Online, the free SaaS, does not allow installing
+        custom modules at all, and every host that does wants a card. So the evidence here is a recorded run on a real
+        instance, the screenshots above, and CI that installs the module on a clean database and runs the 27 tests on
+        every push.
+      </div>
+    </div>
+    <div class="lang-ar">
+      <p>الموديول يُثبَّت على أي قاعدة بيانات أودو 18 المجتمعية؛ لا يحتاج شيئاً آخر ولا أي تطبيق مدفوع.</p>
+      <pre>git clone https://github.com/moamen-altanahy/odoo-egypt-payroll.git
+ln -s "$PWD/odoo-egypt-payroll/l10n_eg_payroll" /opt/odoo/addons/l10n_eg_payroll
+odoo-bin --addons-path=/opt/odoo/addons -d your_db -i l10n_eg_payroll --stop-after-init</pre>
+      <p>ثم اضبط دفتر الرواتب والحسابات الخمسة مرة واحدة، وشغّل <em>الموظفون &gt; الرواتب &gt; إنشاء الإفادات</em>
+        كل شهر.</p>
+      <div class="note">
+        <strong>لا يوجد رابط تجريبي مستضاف، وهذا مقصود.</strong> أودو أونلاين المجانية لا تسمح بتثبيت موديولات
+        مخصصة إطلاقاً، وكل استضافة تسمح بذلك تطلب بطاقة. لذلك الدليل هنا هو تشغيل مسجّل على نسخة حقيقية، والصور
+        أعلاه، وCI يُثبّت الموديول على قاعدة نظيفة ويشغّل الاختبارات الـ27 مع كل تحديث.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lang-en">What it does not do</h2>
+    <h2 class="lang-ar">ما لا يفعله</h2>
+    <div class="lang-en">
+      <ul>
+        <li>Tax is withheld monthly on an annualised basis, the method most Egyptian SMEs use; cumulative
+          year-to-date reconciliation is not implemented.</li>
+        <li>One full month per payslip. Partial months, overtime, bonuses and end-of-service benefits are not modelled.</li>
+        <li>The insurance table ships with the 2026 record. A period without a record is blocked on purpose until the
+          new decree is entered.</li>
+        <li>Form 2 is produced as a CSV for filing; the module does not submit to the tax authority portal. ETA
+          e-invoicing itself is already part of Odoo Community.</li>
+      </ul>
+    </div>
+    <div class="lang-ar">
+      <ul>
+        <li>الضريبة تُستقطع شهرياً على أساس سنوي، وهو ما تفعله أغلب الشركات الصغيرة والمتوسطة؛ التسوية التراكمية
+          خلال السنة غير منفذة.</li>
+        <li>شهر كامل لكل إفادة. الأشهر الجزئية والإضافي والمكافآت ومكافأة نهاية الخدمة غير ممثلة.</li>
+        <li>جدول التأمينات يأتي بسجل 2026. الفترة بلا سجل تُوقف عمداً حتى يُدخل القرار الجديد.</li>
+        <li>نموذج 2 يُخرج كملف CSV للتقديم؛ الموديول لا يقدّم إلى بوابة مصلحة الضرائب. منظومة الفاتورة الإلكترونية
+          نفسها موجودة أصلاً في أودو المجتمعية.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="lang-en">Proof</h2>
+    <h2 class="lang-ar">الدليل</h2>
+    <div class="lang-en">
+      <p><a href="https://github.com/moamen-altanahy/odoo-egypt-payroll">Source, README and tests</a> &middot;
+         <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/actions">CI runs</a> &middot;
+         <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4">Recorded run (65s, no sound)</a></p>
+      <p>The tax table is checked against the published text: Income Tax Law 91/2005, Article 8 as replaced by Law
+        7/2024 (Official Gazette, 21 February 2024), and Article 13/1 for the personal exemption. The 2026 insurance
+        rates follow the insurance authority's announcement of 30 November 2025.</p>
+    </div>
+    <div class="lang-ar">
+      <p><a href="https://github.com/moamen-altanahy/odoo-egypt-payroll">الكود وملف README والاختبارات</a> &middot;
+         <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/actions">تشغيلات CI</a> &middot;
+         <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4">تشغيل مسجّل (65 ثانية بدون صوت)</a></p>
+      <p>جدول الضريبة مُطابق للنص المنشور: قانون الضريبة على الدخل 91/2005 مادة 8 كما استُبدلت بالقانون 7 لسنة 2024
+        (الجريدة الرسمية 21 فبراير 2024)، ومادة 13/1 للإعفاء الشخصي. ونسب تأمينات 2026 وفق إعلان الهيئة القومية
+        للتأمين الاجتماعي في 30 نوفمبر 2025.</p>
+    </div>
+  </section>
+
+  <footer>l10n_eg_payroll &middot; Odoo 18.0 Community &middot; LGPL-3</footer>
+</div>
+
+<script>
+function switchLang() {
+  var ar = document.body.getAttribute('dir') === 'rtl';
+  document.body.setAttribute('dir', ar ? 'ltr' : 'rtl');
+  document.documentElement.setAttribute('lang', ar ? 'en' : 'ar');
+  document.getElementById('langBtn').textContent = ar ? 'العربية' : 'English';
+}
+</script>
+
+<footer class="note" style="max-width:900px;margin:32px auto 40px;padding:0 20px;font-family:system-ui,Arial,sans-serif">
+  <p><a href="https://moamen-altanahy.github.io/">Back to the rest of the portfolio</a> · <a href="https://moamen-altanahy.github.io/#odoo-egypt-payroll">The card on the homepage</a> · <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4">The 65-second walkthrough</a></p>
+  <p>Write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this module for your company.</p>
+</footer>
+</body>
+</html>
+
+<!-- pages: rebuild -->

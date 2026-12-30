@@ -42,7 +42,7 @@ def linkify(html):
 
 def render(cv):
     h = []
-    extra = COMPACT_CSS + TIGHT_CSS
+    extra = COMPACT_CSS + TIGHT_CSS + (cv.get("extra_css") or "")
     h.append("<!doctype html><html><head><meta charset='utf-8'><title>%s</title><style>%s%s</style></head><body>" % (cv["title"], CSS, extra))
     h.append("<h1>Moamen Altanahy</h1>")
     h.append("<div class='sub'>%s</div>" % cv["subtitle"])
@@ -66,8 +66,7 @@ SHARED_EXP = {
     "blocks": [
         ("p", "<b>Freelance Data-Cleaning Project, eGig Client</b> - Remote, Nov 2026"),
         ("ul", [
-            "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline.",
-            "Flagged one figure that did not match the source instead of changing it.",
+            "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline, and flagged one figure that did not match the source instead of changing it.",
         ]),
         ("p", "<b>Research Volunteer, United Animal Rescue of Canada</b> - Remote, Dec 2026"),
         ("ul", [
@@ -96,7 +95,7 @@ CERTS = {
 }
 SELECTED_CERT = {
     "heading": "Certificates",
-    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026; 60 hours); Skills Transcript for the same internship, grade A (Excellent), document WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
+    "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
 }
 LANGS = {
     "heading": "Languages",
@@ -107,12 +106,13 @@ CONTACT = ["+20 103 473 1274 | moamen2006computer@gmail.com",
 
 ACCOUNTING = {
     "compact": True,
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.15; } h2 { margin: 4pt 0 1.3pt 0; } p { margin: 0 0 1.3pt 0; }",
     "file": "Moamen_Altanahy_CV_accounting",
     "title": "Moamen Altanahy - Accountant and Bookkeeper CV",
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 25 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with about two and a half years of hands-on project work in accounting and bookkeeping, and two years with Excel, QuickBooks, SAP and SQL. Business information systems background, pairing accounting with the systems behind it, plus 30+ accounting, finance and SAP certificates, including 16 SAP Learning courses. Posts double-entry journals, reconciles bank and card accounts, and builds trial balances, financial statements, AP/AR aging and budget-vs-actual reports across 30 projects.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
@@ -120,7 +120,9 @@ ACCOUNTING = {
         ]},
         SHARED_EXP,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, PostgreSQL, React). erp-accounting-two.vercel.app"),
+            ("pt", "<b>Accounts Receivable Workbook (Excel)</b> - Cash application, aging buckets and the exception list before month-end: 60 customers, 300 invoices, 243 receipts, all live formulas. moamen-altanahy.github.io/case-studies/accounting-ar-workbook.html"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - An interactive analytics dashboard over sales and purchase invoices, moving-average stock, double entry and trial balance, roles and activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Egyptian payroll on Odoo 18 Community: salary tax per Income Tax Law 91/2005 Article 8 as amended by Law 7/2024 (six-column table with the falling-bracket rule, EGP 20,000 personal exemption), social insurance at 11% employee / 18.75% employer with the subscription-wage floor and ceiling, bilingual payslips, balanced salary journal entries and the monthly Form 2 return. github.com/moamen-altanahy/odoo-egypt-payroll"),
             ("pt", "<b>VAT Invoicing and Receivables Aging</b> - 14% VAT on the invoice subtotal, gapless invoice numbers, partial payments, Arabic PDF invoices and aging buckets at any date (React, Node.js, PostgreSQL). vat-invoicing.vercel.app"),
             ("pt", "<b>Hisabati Pro</b> - Arabic accounting app: sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports. hisabati-pro.vercel.app"),
             ("pt", "<b>Small-Store Accounting System</b> - Double-entry journal with per-entry balance checks, trial balance, income statement and balance sheet for any date (Python, FastAPI, PostgreSQL). daftar-murex-xi.vercel.app"),
@@ -134,12 +136,14 @@ ACCOUNTING = {
 }
 
 DATA = {
+    "compact": True,
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.14; } h2 { margin: 4pt 0 1.3pt 0; } p { margin: 0 0 1.3pt 0; }",
     "file": "Moamen_Altanahy_CV_data_analysis",
     "title": "Moamen Altanahy - Data Analyst CV",
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 25 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with about two and a half years of hands-on project work in data analysis, and two years with SQL, Python, Excel and Power BI. Business information systems background, plus 50+ certificates in data science, analytics, Python and SQL, including Power BI, Tableau and Cognos. Writes SQL against PostgreSQL and SQLite, and builds dashboards, KPI reports and churn models across 30 projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
@@ -153,6 +157,8 @@ DATA = {
             ("pt", "<b>Branch Sales vs Target</b> - One-page monthly review showing which branch is under target and which category drags it down (pandas, FastAPI). branch-sales-vs-target.vercel.app"),
             ("pt", "<b>Coach Analyzer</b> - Premier League manager data scraped from a public source, stored in SQLite, analysed with pandas and served by an API with charts (pandas, SQLite, Node.js). coach-analyzer.vercel.app"),
             ("pt", "<b>Noor Store Sales Analysis</b> - A year of store orders cleaned into KPIs, charts and recommendations, delivered as a report, an Excel workbook and a dashboard (pandas, FastAPI). noor-sales-analysis.vercel.app"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Data models and the accounting integration behind a payroll module on Odoo 18 Community: the salary and tax structures that Egyptian payroll needs, the journal entries the module posts, a documented Python API and 27 automated tests in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
+            ("pt", "<b>Odoo integrations</b> - Odoo module development and integrations: built an Odoo 18 Community module and connected three applications to Odoo through its external API - invoices and double-entry journal entries, sales orders and stock movements, and financial analytics - with tests that run against a real Odoo instance in CI."),
             ("p", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first (SQL, PostgreSQL). receivables-aging.vercel.app"),
             ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
         ]},
@@ -163,11 +169,12 @@ DATA = {
 WEB = {
     "file": "Moamen_Altanahy_CV_web_development",
     "compact": True,
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.12; } h2 { margin: 3.8pt 0 1.2pt 0; } p { margin: 0 0 1.2pt 0; }",
     "title": "Moamen Altanahy - Web Developer CV",
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Web developer with about two and a half years of hands-on project work in web development, and two years with HTML, CSS, JavaScript, Python and SQL. Business information systems background, plus 50+ certificates in web development, Python, SQL, containers and Git, including HTML, CSS and JavaScript essentials, and a proctored Saylor CS302 Software Engineering certificate (89%). Builds REST APIs and database-backed systems with Django, FastAPI, Express and NestJS, across 25 live projects.")]},
+        {"heading": "Summary", "blocks": [("p", "Web developer with about two and a half years of hands-on project work in web development, and two years with HTML, CSS, JavaScript, Python and SQL. Business information systems background, plus 50+ certificates in web development, Python, SQL, containers and Git, including HTML, CSS and JavaScript essentials, and a proctored Saylor CS302 Software Engineering certificate (89%). Builds REST APIs and database-backed systems with Django, FastAPI, Express and NestJS, across 30 projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
@@ -177,14 +184,15 @@ WEB = {
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Multi-company ERP with sales and purchase invoices, returns, stock at moving-average cost, double-entry journals with trial balance, balance sheet and cash flow, and role permissions (NestJS, React, PostgreSQL). Live test and coverage figures: erp-accounting-two.vercel.app/status"),
+            ("pt", "<b>YoHo Protocol Bot (client project)</b> - Python service on a Linux server that speaks the app's own TCP/TLS protocol with no emulator: room scan and join, backoff reconnect, JSON-driven opcodes, structured logs (Python 3.10+ standard library, JavaScript, asyncio, TLS sockets, binary framing, Frida). moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html - github.com/moamen-altanahy/yoho-protocol-bot"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - An interactive analytics dashboard over sales and purchase invoices, moving-average stock, double entry and trial balance, roles and activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Odoo 18 Community module: built l10n_eg_payroll for Egyptian companies - data models, QWeb reports, accounting integration, a documented Python API and 27 automated tests in CI. Integrations: connected three applications to Odoo through its external API - invoices and double-entry journal entries, sales orders and stock movements, and financial analytics - with tests that run against a real Odoo instance in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
             ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits (Django, PostgreSQL, Docker). Live test and coverage figures: django-orders-bookings-api.vercel.app/status"),
             ("pt", "<b>VAT Invoicing</b> - React front end on a Node/Express and PostgreSQL API: 14% VAT, gapless invoice numbers, partial payments and Arabic PDF invoices. vat-invoicing.vercel.app"),
             ("pt", "<b>Bazaar El-Nil Online Store</b> - Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, checkout and tracking. moamen-altanahy.github.io/bazaar-el-nil"),
             ("pt", "<b>Lamsa Salon Booking</b> - Booking slots generated from working hours and service length, double-booking prevention, edit and cancel. moamen-altanahy.github.io/lamsa-salon"),
-            ("pt", "<b>Zaafaran Restaurant Ordering</b> - Arabic menu with a cart that totals automatically, opening hours that block ordering when closed, and a copy-ready order message. moamen-altanahy.github.io/zaafaran-restaurant"),
-            ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and side-by-side comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
-            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
+            ("pt", "<b>Zaafaran Restaurant Ordering</b> - Restaurant ordering and operations system on Next.js and PostgreSQL: menu management, kitchen tickets, customer order tracking, a staff-gated analytics dashboard and an end-of-day Z report with cash-drawer reconciliation; 93 tests on green CI (50 unit and 43 end-to-end, 33 API and 10 in the browser), and the redesign closed an XSS hole in customer input. moamen-altanahy.github.io/zaafaran-restaurant"),
+            ("p", "<b>Sakana Property Search</b> - Listings with combined filters, sorting, favourites and comparison of up to three properties. moamen-altanahy.github.io/sakana-search"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],

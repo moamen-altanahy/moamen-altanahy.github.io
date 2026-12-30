@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moamen Altanahy | Portfolio</title>
-<meta name="description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta name="description" content="Portfolio of Moamen Altanahy: 30 projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moamen Altanahy | Portfolio">
-<meta property="og:description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta property="og:description" content="Portfolio of Moamen Altanahy: 30 projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta property="og:url" content="https://moamen-altanahy.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Moamen Altanahy | Portfolio">
-<meta name="twitter:description" content="Portfolio of Moamen Altanahy: 25 live projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
+<meta name="twitter:description" content="Portfolio of Moamen Altanahy: 30 projects in accounting, e-commerce, data analysis, web development and app development, each with its code on GitHub.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -20,6 +20,16 @@
 <style>
 html[lang="en"] .ar{display:none}
 html[lang="ar"] .en{display:none}
+.field-lead{margin:10px 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--brand-d)}
+html[dir=rtl] .field-lead{letter-spacing:0;text-transform:none}
+.field-projects{margin:0;padding-inline-start:18px;display:grid;gap:3px;font-size:.9rem;line-height:1.35}
+.field-projects li{margin:0}
+.field-projects a{text-decoration:none;border-bottom:1px solid var(--soft)}
+.field-projects a:hover{border-bottom-color:var(--brand)}
+.card .acts a.try{background:var(--brand,#0f766e);color:#fff;border-color:var(--brand,#0f766e);font-weight:700}
+.card .acts a.try:hover{filter:brightness(1.08)}
+.card .acts span.soon{display:inline-block;padding:6px 10px;border:1px dashed var(--soft,#cbd5d1);border-radius:999px;font-size:.85rem;opacity:.75;cursor:default}
+.card p.demo{margin:6px 0 0;font-size:.86rem;line-height:1.45;color:var(--ink,#333);opacity:.92;border-inline-start:3px solid var(--brand);padding-inline-start:8px}
 </style>
 </head>
 <body>
@@ -45,11 +55,11 @@ html[lang="ar"] .en{display:none}
     <div class="wrap">
       <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="available">Available now. Remote only.</span></p>
       <h1 data-i18n="name">Moamen Altanahy</h1>
-      <p class="role" data-i18n="role">Works remotely in accounting, e-commerce, data analysis, web development and app development. 25 live projects, all online.</p>
+      <p class="role" data-i18n="role">Works remotely in accounting, e-commerce, data analysis, web development and app development. 30 projects, 29 live right now.</p>
       <div class="cta">
         <a class="btn primary" href="mailto:moamen2006computer@gmail.com" data-i18n="cta_email">Email me</a>
         <a class="btn" href="https://github.com/moamen-altanahy" rel="noopener" data-i18n="cta_github">GitHub profile</a>
-        <a class="btn ghost" href="#projects" data-i18n="cta_projects">See all 25 projects</a>
+        <a class="btn ghost" href="#projects" data-i18n="cta_projects">See all 30 projects</a>
         <a class="btn" href="cv/"><span class="en">CV (web development)</span><span class="ar" dir="rtl">السيرة الذاتية (تطوير الويب)</span></a>
       </div>
     </div>
@@ -59,7 +69,7 @@ html[lang="ar"] .en{display:none}
     <div class="flag">
       <p class="flag-kicker" data-i18n="flag_kicker">Main project</p>
       <h2 data-i18n="flag_name">ERP: Sales, Purchasing and Accounting</h2>
-      <p class="flag-num" data-i18n="flag_num">A multi-company ERP for a trading business: sales and purchase invoices, returns and credit notes, stock at moving-average cost, payments, double-entry journals with trial balance, balance sheet and cash flow, role-based permissions and an activity log, in an Arabic right-to-left interface.</p>
+      <p class="flag-num" data-i18n="flag_num">An ERP for sales, purchasing and accounting with an interactive data-analytics dashboard. Its modules: dashboard, customers, suppliers, items, invoices, sales, collections, stock and movements, chart of accounts, journal entries, financial reports, data analysis and system status. It writes sales and purchase invoices, returns and credit notes; stock at moving-average cost; payments, collections and receivables; double entry with a trial balance; balance sheet, income statement and cash flow; role permissions and an activity log; and it runs in Arabic right-to-left and English left-to-right. The dashboard adds an executive and profitability view, sales, purchasing, stock, customer and collection analysis, ABC and RFM, data quality and forecasts, search, drill-down, movement and period views, all read live from the API with no invented targets or figures. TypeScript, NestJS, React, PostgreSQL, HTML, CSS and JavaScript, SVG and CSS animations, a REST API, JWT with roles, automated tests and CI, Git, GitHub Pages and Vercel.</p>
       <p class="flag-stack" data-i18n="flag_stack">NestJS &middot; TypeScript &middot; PostgreSQL &middot; React &middot; Tailwind</p>
       <div class="cta">
         <a class="btn primary" href="https://erp-accounting-two.vercel.app" rel="noopener" data-i18n="flag_open">Open the live app</a>
@@ -69,25 +79,26 @@ html[lang="ar"] .en{display:none}
   </section>
 
   <section class="fields wrap" aria-label="Fields">
-    <div class="field"><h2 data-i18n="f_accounting">Accounting</h2><p data-i18n="f_accounting_d">Bookkeeping and double-entry, general ledger, trial balance, financial statements, AP/AR aging, VAT and tax compliance, budget vs actual. Excel, QuickBooks and SAP ERP.</p></div>
+    <div class="field"><h2 data-i18n="f_accounting">Accounting</h2><p data-i18n="f_accounting_d">Bookkeeping and double-entry, general ledger, trial balance, financial statements, AP/AR aging, VAT and tax compliance, budget vs actual. Excel, QuickBooks and SAP ERP.</p><p class="field-lead"><span class="en">Five selected projects</span><span class="ar" dir="rtl">أقوى خمسة مشاريع</span></p><ol class="field-projects"><li><a href="https://erp-accounting-two.vercel.app" rel="noopener"><span class="en">ERP: Sales, Purchasing and Accounting</span><span class="ar" dir="rtl">ERP: المبيعات والمشتريات والمحاسبة</span></a></li><li><a href="https://vat-invoicing.vercel.app" rel="noopener"><span class="en">VAT Invoicing and Receivables Aging</span><span class="ar" dir="rtl">فوترة ضريبة القيمة المضافة وأعمار الذمم</span></a></li><li><a href="https://hisabati-pro.vercel.app" rel="noopener"><span class="en">Hisabati Pro</span><span class="ar" dir="rtl">حسابي برو</span></a></li><li><a href="https://daftar-murex-xi.vercel.app" rel="noopener"><span class="en">Small-Store Accounting System</span><span class="ar" dir="rtl">نظام محاسبة لمتجر صغير</span></a></li><li><a href="https://nyc-variance.vercel.app" rel="noopener"><span class="en">Budget vs Actual</span><span class="ar" dir="rtl">الموازنة مقابل الفعلي</span></a></li></ol></div>
     <div class="field"><h2 data-i18n="f_ecommerce">E-commerce</h2><p data-i18n="f_ecommerce_d">Online stores built end to end: catalogue, cart, orders, inventory and checkout, pricing and feasibility studies, and multi-channel order and stock systems wired to live accounting.</p></div>
-    <div class="field"><h2 data-i18n="f_data">Data analysis</h2><p data-i18n="f_data_d">SQL with joins, CTEs and window functions, Python with pandas and scikit-learn, Power BI, Tableau and Cognos, RFM segmentation, churn models and dashboards.</p></div>
-    <div class="field"><h2 data-i18n="f_web">Web development</h2><p data-i18n="f_web_d">Sites and web apps in React, Next.js, JavaScript and TypeScript, HTML and CSS, on REST APIs in Django, FastAPI, Express and NestJS, with PostgreSQL, JWT roles and permissions, Docker and automated tests. Arabic RTL.</p></div>
+    <div class="field"><h2 data-i18n="f_data">Data analysis</h2><p data-i18n="f_data_d">SQL with joins, CTEs and window functions, Python with pandas and scikit-learn, Power BI, Tableau and Cognos, RFM segmentation, churn models and dashboards.</p><p class="field-lead"><span class="en">Five selected projects</span><span class="ar" dir="rtl">أقوى خمسة مشاريع</span></p><ol class="field-projects"><li><a href="https://moamen-altanahy.github.io/dashboards/olist.html" rel="noopener"><span class="en">Olist Marketplace Sales Dashboard</span><span class="ar" dir="rtl">لوحة مبيعات سوق Olist</span></a></li><li><a href="https://online-retail-sales-analysis-nine.vercel.app" rel="noopener"><span class="en">E-commerce Sales Analysis (Online Retail II)</span><span class="ar" dir="rtl">تحليل مبيعات التجارة الإلكترونية (Online Retail II)</span></a></li><li><a href="https://telco-churn-prediction-gules.vercel.app" rel="noopener"><span class="en">Customer Churn Analysis (Telco)</span><span class="ar" dir="rtl">تحليل فقدان العملاء (Telco)</span></a></li><li><a href="https://coach-analyzer.vercel.app" rel="noopener"><span class="en">Coach Analyzer</span><span class="ar" dir="rtl">محلل المدربين</span></a></li><li><a href="https://noor-sales-analysis.vercel.app" rel="noopener"><span class="en">Noor Store Sales Analysis</span><span class="ar" dir="rtl">تحليل مبيعات متجر نور</span></a></li></ol></div>
+    <div class="field"><h2 data-i18n="f_web">Web development</h2><p data-i18n="f_web_d">Sites and web apps in React, Next.js, JavaScript and TypeScript, HTML and CSS, on REST APIs in Django, FastAPI, Express and NestJS, with PostgreSQL, JWT roles and permissions, Docker and automated tests. Arabic RTL.</p><p class="field-lead"><span class="en">Five selected projects</span><span class="ar" dir="rtl">أقوى خمسة مشاريع</span></p><ol class="field-projects"><li><a href="https://erp-accounting-two.vercel.app" rel="noopener"><span class="en">ERP: Sales, Purchasing and Accounting</span><span class="ar" dir="rtl">ERP: المبيعات والمشتريات والمحاسبة</span></a></li><li><a href="https://django-orders-bookings-api.vercel.app" rel="noopener"><span class="en">Orders and Bookings API</span><span class="ar" dir="rtl">واجهة الطلبات والحجوزات</span></a></li><li><a href="https://ux-audit-tool-xi.vercel.app" rel="noopener"><span class="en">Accessibility and UX audit tool</span><span class="ar" dir="rtl">أداة فحص الوصول وتجربة المستخدم</span></a></li><li><a href="https://moamen-altanahy.github.io/bazaar-el-nil" rel="noopener"><span class="en">Bazaar El-Nil Online Store</span><span class="ar" dir="rtl">متجر بازار النيل</span></a></li><li><a href="https://moamen-altanahy.github.io/lamsa-salon" rel="noopener"><span class="en">Lamsa Salon Booking</span><span class="ar" dir="rtl">حجز صالون لمسة</span></a></li></ol></div>
     <div class="field"><h2 data-i18n="f_app">App development</h2><p data-i18n="f_app_d">Apps for the phone built as installable web apps: they open from the home screen, work with no signal, sync in the background, and take a photo and a location at the counter.</p></div>
   </section>
 
   <section id="projects" class="wrap">
     <h2 class="section" data-i18n="projects_h">Featured projects</h2>
-    <p class="note"><span class="en">25 live projects you can open right now. Each one says where its data comes from.</span><span class="ar" dir="rtl">٢٥ مشروع حي تقدر تفتحهم دلوقتي. كل مشروع مكتوب فيه بياناته جاية منين.</span></p>
+    <p class="note"><span class="en">30 projects, 29 you can open right now. Each one says where its data comes from.</span><span class="ar" dir="rtl">٢٩ مشروع حي تقدر تفتحهم دلوقتي. كل مشروع مكتوب فيه بياناته جاية منين.</span></p>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="grid">
         <article class="card" data-project="erp-sales-purchasing-accounting">
             <span class="tag"><span class="en">Web development · Featured project</span><span class="ar" dir="rtl">تطوير المواقع · مشروع مختار</span></span>
-            <h3><span class="en">ERP for sales, purchasing and accounting, with a data-analytics layer</span><span class="ar" dir="rtl">ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات</span></h3>
-            <p><span class="en">A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw. The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document. NestJS API, React, PostgreSQL, 226 tests in total, and the live copy runs on a hosted PostgreSQL database.</span><span class="ar" dir="rtl">نظام ERP كامل (فواتير، مخزون، قيد مزدوج بالقرش، صلاحيات، واجهة عربية RTL) وفوقه طبقة تحليل للقراءة فقط: تنظيف وجودة بيانات بـ٣٠ فحصاً وإصلاحات معتمدة، وداشبوردات مبيعات ومشتريات وربحية ومخزون وتحصيل، وتصنيف ABC وRFM وتحليل تأخر السداد، وتوقّعات أسبوعية للطلب والتدفق النقدي — كل نموذج مقارن بخط أساس ومقاس على بيانات لم يرها. النماذج لا تُنشئ قيداً ولا تحرّك مخزوناً ولا تغيّر حالة فاتورة، وإصلاح جودة البيانات لا يلمس مستنداً مرحّلاً. واجهة برمجة NestJS وReact وPostgreSQL، و226 اختبارًا إجمالًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة.</span></p>
-            <ul class="stack"><li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>React</li><li>Tailwind</li></ul>
-            <div class="acts">
+            <h3><span class="en">An ERP for sales, purchasing and accounting, with an interactive data-analytics dashboard</span><span class="ar" dir="rtl">نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل البيانات التفاعلية</span></h3>
+            <p><span class="en">A complete ERP for running a trading company, plus an analytics dashboard that reads its live data and shows it as an animated branching tree, from the headline numbers down to the invoice, the journal entry and the product.</span><span class="ar" dir="rtl">نظام ERP كامل لإدارة شركة تجارية + داشبورد تحليلي بيقرأ بياناته الحية ويعرضها على شكل شجرة متفرعة متحركة من الأرقام العام لحد الفاتورة والقيد والمنتج.</span></p>
+            <ul class="stack"><li>TypeScript</li><li>NestJS</li><li>React</li><li>PostgreSQL</li><li>HTML/CSS/JS</li><li>SVG</li></ul>
+            <div class="acts"><span class="soon" title="a guided walkthrough is being built"><span class="en">Walkthrough coming</span><span class="ar" dir="rtl">جولة إرشادية قريبا</span></span>
             <a class="live" rel="noopener" href="https://erp-accounting-two.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/erp-dashboard/"><span class="en">Open the dashboard</span><span class="ar" dir="rtl">افتح لوحة البيانات</span></a>
             <a class="live" rel="noopener" href="https://erp-accounting-two.vercel.app/analytics"><span class="en">Analytics</span><span class="ar" dir="rtl">التحليلات</span></a>
             <a rel="noopener" href="https://erp-accounting-two.vercel.app/docs"><span class="en">API docs</span><span class="ar" dir="rtl">توثيق الـ API</span></a>
             <a rel="noopener" href="reports/backend-erp.html"><span class="en">Permissions review</span><span class="ar" dir="rtl">مراجعة الصلاحيات</span></a>
@@ -100,7 +111,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Aging buckets, outstanding balances, DSO and a ranked list of customers to call first.</span><span class="ar" dir="rtl">فئات أعمار الديون والأرصدة المستحقة ومؤشر DSO وقائمة مرتبة بالعملاء الذين يجب الاتصال بهم أولا.</span></p>
             <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://receivables-aging.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://receivables-aging.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/receivables-aging"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-receivables-aging.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -111,7 +122,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Orders and Bookings API</span><span class="ar" dir="rtl">واجهة برمجية للطلبات والحجوزات</span></h3>
             <p><span class="en">A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins also edit orders and manage users and roles. Every change writes a notification, each user has a request rate limit that answers 429 with Retry-After, and <span data-live-tests data-project="backend-orders-bookings-api">154</span> tests cover login, permissions, status transitions, notifications and the limit. Runs with PostgreSQL and Docker Compose, and the live copy runs on a hosted PostgreSQL database.</span><span class="ar" dir="rtl">واجهة برمجية للطلبات والحجوزات بـ Django: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار. كل تغيير بيكتب إشعار، وكل مستخدم له حد لعدد الطلبات بيرد 429 مع Retry-After، و<span data-live-tests data-project="backend-orders-bookings-api">154</span> اختبارًا تغطي الدخول والصلاحيات وانتقالات الحالة والإشعارات والحد. تعمل على PostgreSQL مع Docker Compose، والنسخة المباشرة على قاعدة بيانات PostgreSQL مستضافة.</span></p>
             <ul class="stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>Celery</li><li>Docker</li></ul>
-            <div class="acts">
+            <div class="acts"><span class="soon" title="a guided walkthrough is being built"><span class="en">Walkthrough coming</span><span class="ar" dir="rtl">جولة إرشادية قريبا</span></span>
             <a class="live" rel="noopener" href="https://django-orders-bookings-api.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/django-orders-bookings-api"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             </div>
@@ -122,8 +133,9 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">A sales dashboard built on 97,910 real orders from the public Olist Brazilian e-commerce dataset (January 2017 to August 2018): revenue, states, late deliveries and payments, with filters that recompute every figure; visitors can also leave a note on a state, saved in the site&#x27;s database.</span><span class="ar" dir="rtl">لوحة مبيعات مبنية على 97,910 طلبًا حقيقيًا من مجموعة Olist البرازيلية العامة (يناير 2017 إلى أغسطس 2018): الإيرادات والولايات وتأخر التوصيل والمدفوعات، مع فلاتر تعيد حساب كل رقم، ويمكن للزائر كتابة ملاحظة على أي ولاية تُحفظ في قاعدة بيانات الموقع.</span></p>
             <ul class="stack"><li>Python</li><li>FastAPI</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
-            <a class="live" rel="noopener" href="https://olist-marketplace-sales-dashboard.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <div class="acts"><a class="try" rel="noopener" href="https://olist-marketplace-sales-dashboard.vercel.app/dashboard"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://moamen-altanahy.github.io/dashboards/olist.html"><span class="en">Open the dashboard</span><span class="ar" dir="rtl">افتح لوحة البيانات</span></a>
+            <a rel="noopener" href="https://olist-marketplace-sales-dashboard.vercel.app/dashboard"><span class="en">Open the app (API-backed)</span><span class="ar" dir="rtl">افتح التطبيق (بواجهة البرمجة)</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/olist-marketplace-sales-dashboard/"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/olist-marketplace-sales-dashboard"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-olist-marketplace.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/data-olist-marketplace.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -132,17 +144,36 @@ html[lang="ar"] .en{display:none}
     
 
 
+        <article class="card" data-project="ux-audit-tool">
+            <span class="tag"><span class="en">Web development · Featured project</span><span class="ar" dir="rtl">تطوير المواقع · مشروع مختار</span></span>
+            <h3><span class="en">Accessibility and UX audit tool: a URL in, a scored report out</span><span class="ar" dir="rtl">أداة فحص الوصول وتجربة المستخدم: رابط يدخل وتقرير بنتيجة يخرج</span></h3>
+            <p><span class="en">The hand-written review of the Community Harvest site turned into software: paste a URL and the tool fetches the page, measures it against eleven accessibility and UX rules (contrast computed from the two colours, alt text, form labels, heading order, link purpose, tap targets, zoom block, duplicate ids, error association, keyboard traps), scores it out of 100, stores the run in PostgreSQL and prints a report where every finding carries the element, the measured value and the fix. Pointed at the same site it found the same classes the review found by hand, and a clean reference page scores 98, so it is not simply returning red.</span><span class="ar" dir="rtl">المراجعة اللي كتبتها بإيدي لموقع Community Harvest بقت أداة: تحط رابط، الأداة تجيب الصفحة وتقيسها على حداشر قاعدة وصول وتجربة مستخدم (تباين محسوب من اللونين، نص بديل، تسميات الحقول، ترتيب العناوين، غرض الرابط، حجم هدف اللمس، منع التكبير، تكرار المعرّفات، ربط رسائل الخطأ، الفخاخ بالكيبورد)، وتطلع نتيجة من ١٠٠، وتخزّن التشغيل في قاعدة بيانات، وتطبع تقرير كل ملاحظة فيه العنصر والقيمة المقاسة والإصلاح. على نفس الموقع طلعت نفس الفئات اللي لقيتها باليد، وصفحة مرجعية نضيفة أخدت ٩٨، يعني مش بترجع أحمر لكل حاجة.</span></p>
+            <ul class="stack"><li>TypeScript</li><li>JavaScript</li><li>Next.js</li><li>PostgreSQL</li><li>Spring Boot</li><li>Java 21</li><li>Jest</li><li>Playwright</li><li>GitHub Actions</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts"><a class="try" rel="noopener" href="https://ux-audit-tool-xi.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a><a class="live" rel="noopener" href="https://ux-audit-tool-xi.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/ux-audit-tool.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a><a rel="noopener" href="https://ux-audit-tool-xi.vercel.app/docs"><span class="en">API docs</span><span class="ar" dir="rtl">توثيق الـ API</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/reports/ux-audit-tool.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a><a rel="noopener" href="https://github.com/moamen-altanahy/ux-audit-tool"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a></div>
+          </article>
     </div>
     <h2 class="section sub" data-i18n="archive_h">The other projects</h2>
-    <p class="note" data-i18n="archive_note">Twenty more, same standard: each one opens a working page or its code.</p>
+    <p class="note" data-i18n="archive_note">The rest, same standard: each one opens a working page or its code.</p>
     <div class="grid" id="archive">
+        <article class="card" data-project="yoho-protocol-bot">
+            <span class="tag"><span class="en">Web development · Client work</span><span class="ar" dir="rtl">تطوير المواقع · شغل عميل</span></span>
+            <h3><span class="en">YoHo protocol bot, and the toolkit that found the protocol</span><span class="ar" dir="rtl">بوت بروتوكول YoHo، ومعه الطقم اللي جاب البروتوكول</span></h3>
+            <p><span class="en">Delivered to a client: a Python bot on a Linux server that connects to a room in a mobile app over the app's own TCP/TLS protocol with no emulator, scans and filters the room list, joins a room, stays a set time, leaves and retries, with exponential backoff and jitter, a heartbeat that decides when a session is dead, and one clear log line per event. Every opcode, field name and result code lives in a JSON map, so the client's real values go in without touching the code. Beside it, the toolkit that produced those values: a recording relay, a pcap converter, a Frida hook over the app's socket calls and its cipher, an analyzer that infers opcodes and writes a candidate map, and a server that speaks the same framing.</span><span class="ar" dir="rtl">شغل عميل: بوت بايثون على سيرفر لينكس بيفتح اتصال TCP/TLS مباشر مع تطبيق موبايل على بروتوكوله هو، من غير محاكي، ويعمل scan لقائمة الغرف ويفلترها ويدخل غرفة ويقعد فيها مدة ويخرج ويعيد المحاولة، مع backoff أُسّي وjitter وهارت-بيت بيقرر إمتى الجلسة ماتت، وسطر لوج واضح لكل حدث. وكل أوب كود واسم حقل وقيمة كود في ملف JSON، فقيم العميل الحقيقية بتتحط من غير ما يتلمس الكود. ومعه الطقم اللي جاب القيم دي: بروكسي بيسجّل، ومحوّل pcap، وهوك Frida على سوكتات التطبيق وعلى تشفيره، ومحلل بيستنتج الأوب كودز ويكتب خريطة مرشّحة، وسيرفر بيتكلم نفس الفريمينج.</span></p>
+            <ul class="stack"><li>Python</li><li>asyncio</li><li>TLS sockets</li><li>Frida</li><li>pcap</li><li>JavaScript</li></ul>
+            <div class="acts"><span class="soon" title="a guided walkthrough is being built"><span class="en">Walkthrough coming</span><span class="ar" dir="rtl">جولة إرشادية قريبا</span></span>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/yoho-protocol-bot.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"><span class="en">Watch the run</span><span class="ar" dir="rtl">شوف التشغيل</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/yoho-protocol-bot"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
         <article class="card" data-project="accounting-small-store">
             <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
             <h3><span class="en">Daftar: Small Store Accounting System</span><span class="ar" dir="rtl">دفتر: نظام محاسبة لمحل صغير</span></h3>
             <p><span class="en">Double-entry bookkeeping with journal entries, per-entry balance checks, and trial balance, income statement and balance sheet for any date.</span><span class="ar" dir="rtl">قيد مزدوج مع قيود يومية والتحقق من توازن كل قيد، وميزان مراجعة وقائمة دخل وميزانية لأي تاريخ.</span></p>
             <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://daftar-murex-xi.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://daftar-murex-xi.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a><a class="live" rel="noopener" href="https://daftar-murex-xi.vercel.app/demo"><span class="en">Try the guided walkthrough</span><span class="ar" dir="rtl">جرّب العرض الموجّه</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-small-store.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/daftar"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-small-store.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -154,18 +185,19 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Six months of budget against actuals with favorable and unfavorable variances, materiality flags and the largest adverse items.</span><span class="ar" dir="rtl">ستة أشهر من الموازنة مقابل الفعلي مع انحرافات مواتية وغير مواتية وتنبيهات الأهمية النسبية وأكبر الانحرافات السلبية.</span></p>
             <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
-            <a class="live" rel="noopener" href="https://nyc-variance.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <div class="acts"><a class="try" rel="noopener" href="https://nyc-variance.vercel.app/dashboard"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://moamen-altanahy.github.io/dashboards/nyc-variance.html"><span class="en">Open the dashboard</span><span class="ar" dir="rtl">افتح لوحة البيانات</span></a>
+            <a rel="noopener" href="https://nyc-variance.vercel.app/dashboard"><span class="en">Open the app (API-backed)</span><span class="ar" dir="rtl">افتح التطبيق (بواجهة البرمجة)</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-budget-variance.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/nyc-variance"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-budget-variance.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
             </div>
           </article>
         <article class="card" data-project="accounting-hisabati-pro">
-            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <span class="tag"><span class="en">Accounting Posted customer invoices and their double-entry journal entries are pulled from a real Odoo 18 instance over its external JSON-RPC API, mapped onto the app's own chart of accounts, and deduplicated per Odoo move, so a second sync creates nothing. Verified in CI against the official Odoo 18 image on Postgres.</span><span class="ar" dir="rtl">المحاسبة</span></span>
             <h3><span class="en">Hisabati Pro Accounting System</span><span class="ar" dir="rtl">حسابي برو للمحاسبة</span></h3>
-            <p><span class="en">Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.</span><span class="ar" dir="rtl">لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية.</span></p>
+            <p><span class="en">Arabic accounting dashboard with sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports.</span><span class="ar" dir="rtl">لوحة محاسبة عربية بفواتير بيع وشراء وضريبة 14% ودفعات جزئية وتنبيهات تأخر ودفتر حركات وتقارير مالية. فواتير العملاء المرحّلة وقيودها المزدوجة بتتسحب من نسخة Odoo 18 حقيقية عن طريق الـAPI الخارجي JSON-RPC، وبتتحوّل على دليل حسابات التطبيق نفسه، وبيتشال المكرر لكل حركة Odoo، فالتزامن التاني مش بيعمل حاجة. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres.</span></p>
             <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="acts">
+            <div class="acts"><span class="soon" title="a guided walkthrough is being built"><span class="en">Walkthrough coming</span><span class="ar" dir="rtl">جولة إرشادية قريبا</span></span>
             <a class="live" rel="noopener" href="https://hisabati-pro.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/hisabati-pro"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/accounting-hisabati-pro.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -174,11 +206,13 @@ html[lang="ar"] .en{display:none}
           </article>
         <article class="card" data-project="web-zaafaran">
             <span class="tag"><span class="en">Web development</span><span class="ar" dir="rtl">تطوير المواقع</span></span>
-            <h3><span class="en">Zaafaran Restaurant: Menu and Order Cart</span><span class="ar" dir="rtl">مطعم زعفران: المنيو وسلة الطلب</span></h3>
-            <p><span class="en">Menu with a cart that totals automatically, opening hours that block ordering when closed, and a ready-to-copy order message.</span><span class="ar" dir="rtl">منيو وسلة طلب تحسب الإجمالي تلقائيا، ومواعيد عمل تمنع الطلب وقت الإغلاق، ورسالة طلب جاهزة للنسخ.</span></p>
-            <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
+            <h3><span class="en">Zaafaran Restaurant: ordering and operations</span><span class="ar" dir="rtl">مطعم زعفران: الطلبات والتشغيل</span></h3>
+            <p><span class="en">A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 93 tests on green CI: 50 unit, 33 end-to-end against the API and 10 in a real browser, and an XSS hole in customer input closed during the redesign.</span><span class="ar" dir="rtl">نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و93 اختبارًا على تكامل مستمر أخضر: 50 وحدة، و33 شاملًا على الـAPI، و10 في متصفح حقيقي، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم.</span></p>
+            <p class="demo"><span class="en">Try it puts you in a session of your own with orders already in it: order a dish, watch it reach the kitchen board, and open the end-of-day Z report. No signup, no real customer data, and nothing you do touches the shop's own orders. A reset clears your session, which expires after two hours anyway.</span><span class="ar" dir="rtl">زر التجربة يدخلك جلسة خاصة بك فيها طلبات جاهزة: اطلب طبقا، شوفه على شاشة المطبخ، وافتح تقرير آخر اليوم (Z). بدون تسجيل، وبدون بيانات عملاء حقيقية، وكل اللي تعمله لا يمس طلبات المطعم نفسه. زر الإعادة يمسح جلستك، وهي تنتهي بعد ساعتين على أي حال.</span></p>
+            <ul class="stack"><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
             <div class="acts">
             <a class="live" rel="noopener" href="https://zaafaran-restaurant.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/dashboards/zaafaran.html"><span class="en">Open the dashboard</span><span class="ar" dir="rtl">افتح لوحة البيانات</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/zaafaran-restaurant"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-zaafaran-restaurant.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/web-zaafaran.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
             </div>
@@ -188,7 +222,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Lamsa Salon: Appointment Booking</span><span class="ar" dir="rtl">كوافير لمسة: حجز المواعيد</span></h3>
             <p><span class="en">Booking slots generated from working hours and service length, double-booking prevention, and a page to edit or cancel bookings.</span><span class="ar" dir="rtl">مواعيد متاحة تُحسب من ساعات العمل ومدة الخدمة، ومنع الحجز المزدوج، وصفحة لتعديل الحجوزات أو إلغائها.</span></p>
             <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://lamsa-salon-delta.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://lamsa-salon-delta.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/lamsa-salon"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-lamsa-salon.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/web-lamsa-salon.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -199,7 +233,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Sakana: Property Search and Compare</span><span class="ar" dir="rtl">سكنى: بحث ومقارنة العقارات</span></h3>
             <p><span class="en">Property listings with combined filters, sorting, favorites, and side-by-side comparison of up to three listings.</span><span class="ar" dir="rtl">عقارات مع فلاتر متعددة وترتيب ومفضلة ومقارنة جنبا إلى جنب لثلاثة عقارات.</span></p>
             <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://sakana-search.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://sakana-search.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/sakana-search"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
            <a rel="noopener" href="reports/data-sakana-search.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/web-sakana.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -210,7 +244,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Lyaqati: Fitness App Landing Page</span><span class="ar" dir="rtl">ليّاقتي: صفحة هبوط لتطبيق لياقة</span></h3>
             <p><span class="en">Arabic RTL landing page with a working calorie calculator, monthly and yearly pricing toggle, FAQ and light and dark modes.</span><span class="ar" dir="rtl">صفحة هبوط عربية بحاسبة سعرات تعمل فعليا، وتبديل بين الأسعار الشهرية والسنوية، وأسئلة شائعة ووضع فاتح وداكن.</span></p>
             <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://lyaqati.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://lyaqati.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/lyaqati"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-lyaqati.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/web-lyaqati.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -222,7 +256,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Cleans two years of public transaction data and answers what sells, where, who comes back, and which customers matter most; the live app lets a visitor write a note on any month, saved in the site&#x27;s database.</span><span class="ar" dir="rtl">تنظيف بيانات معاملات عامة لسنتين والإجابة عن: ما الذي يُباع، وأين، ومن يعود للشراء، وأي العملاء الأهم، مع تطبيق حيّ يتيح للزائر كتابة ملاحظة على أي شهر تُحفظ في قاعدة بيانات الموقع.</span></p>
             <ul class="stack"><li>Python</li><li>pandas</li><li>FastAPI</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://online-retail-sales-analysis-nine.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://online-retail-sales-analysis-nine.vercel.app/"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://online-retail-sales-analysis-nine.vercel.app/docs"><span class="en">API docs</span><span class="ar" dir="rtl">توثيق الـ API</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/data-online-retail.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
@@ -235,7 +269,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">One-page monthly review of which branch is under target and which category drags it down, in a formula-driven Excel workbook; a visitor can pin a branch target and it is stored in the site&#x27;s database and applied to the branch table.</span><span class="ar" dir="rtl">مراجعة شهرية في صفحة واحدة توضح أي فرع تحت المستهدف وأي فئة تسحبه للأسفل، في ملف Excel بمعادلات حية، ويتيح للزائر تثبيت هدف لفرع يُحفظ في قاعدة بيانات الموقع ويُطبَّق على جدول الفروع.</span></p>
             <ul class="stack"><li>Python</li><li>pandas</li><li>FastAPI</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://branch-sales-vs-target.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://branch-sales-vs-target.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/data-branch-vs-target.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/branch-sales-vs-target"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/data-branch-vs-target.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -247,7 +281,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Churn classifier on IBM&#x27;s public Telco dataset with a leakage audit, a baseline, model comparison and a cost-based threshold, plus a saved-scenario calculator for retention campaigns.</span><span class="ar" dir="rtl">نموذج تصنيف لفقدان العملاء على مجموعة بيانات IBM العامة (Telco)، مع فحص تسرب البيانات ونموذج أساسي ومقارنة نماذج وحد قرار مبني على التكلفة.</span></p>
             <ul class="stack"><li>Python</li><li>scikit-learn</li><li>FastAPI</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://telco-churn-prediction-gules.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://telco-churn-prediction-gules.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/data-telco-churn.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/telco-churn-prediction"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/data-telco-churn.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -258,7 +292,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Noor Store Sales Data Analysis</span><span class="ar" dir="rtl">تحليل بيانات مبيعات متجر نور</span></h3>
             <p><span class="en">Cleans a year of store orders and delivers KPIs, charts and recommendations as a report, an Excel workbook and a dashboard; the live app also lets a visitor note why a month moved, saved in the site&#x27;s database.</span><span class="ar" dir="rtl">تنظيف طلبات سنة كاملة لمتجر وتقديم مؤشرات ورسوم وتوصيات في تقرير وملف Excel ولوحة متابعة، مع تطبيق حيّ يتيح للزائر تدوين سبب تحرك أي شهر في قاعدة بيانات الموقع.</span></p>
             <ul class="stack"><li>Python</li><li>pandas</li><li>FastAPI</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://noor-sales-analysis.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://noor-sales-analysis.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/noor-sales-dashboard/"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/noor-sales-analysis"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
@@ -271,7 +305,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Premier League managers and their stints scraped from a public source, stored in SQLite, analyzed with pandas and served by an Express API with charts.</span><span class="ar" dir="rtl">مدربو الدوري الإنجليزي وفتراتهم، مجمّعة من مصدر عام ومخزنة في SQLite ومحللة بـ pandas ومقدمة عبر واجهة Express مع رسوم بيانية.</span></p>
             <ul class="stack"><li>Python</li><li>pandas</li><li>SQLite</li><li>Node.js</li><li>Express</li><li>Chart.js</li><li>Docker</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://coach-analyzer.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://coach-analyzer.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/coach-analyzer-dashboard/"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/coach-analyzer-api"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
@@ -283,7 +317,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Bazaar El-Nil: Mini Online Store</span><span class="ar" dir="rtl">بازار النيل: متجر إلكتروني مصغر</span></h3>
             <p><span class="en">Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, order checkout and tracking.</span><span class="ar" dir="rtl">رحلة شراء كاملة: كتالوج بأنواع ومخزون، وسلة محفوظة، وأكواد خصم، ومناطق شحن، وإتمام الطلب وتتبعه.</span></p>
             <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://bazaar-el-nil.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://bazaar-el-nil.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/bazaar-el-nil"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-bazaar-el-nil.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/ecom-bazaar-el-nil.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -295,7 +329,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Contribution per unit and break-even at different prices from listed seller prices and stated cost assumptions.</span><span class="ar" dir="rtl">هامش المساهمة للوحدة ونقطة التعادل عند أسعار مختلفة، اعتمادا على أسعار بائعين معلنة وافتراضات تكلفة موضحة.</span></p>
             <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://pricing-feasibility.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://pricing-feasibility.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/ecom-pricing-study.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/pricing-feasibility"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/ecom-pricing-study.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -307,18 +341,18 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">Order lifecycle from create to return, protection against double-posting stock movements, weekly reports and ABC classification.</span><span class="ar" dir="rtl">دورة الطلب من الإنشاء حتى المرتجع، وحماية من تكرار حركات المخزون، وتقارير أسبوعية وتصنيف ABC.</span></p>
             <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Jest</li><li>Playwright</li></ul>
             <p class="src"><span class="en">Data: real public dataset</span><span class="ar" dir="rtl">البيانات: مجموعة بيانات عامة حقيقية</span></p>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://multi-channel-orders-inventory.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://multi-channel-orders-inventory.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://moamen-altanahy.github.io/reports/ecom-orders-inventory.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/multi-channel-orders-inventory"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/ecom-orders-inventory.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
             </div>
           </article>
-        <article class="card">
-            <span class="tag"><span class="en">E-commerce</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
+        <article class="card" data-project="ecom-dukkan">
+            <span class="tag"><span class="en">E-commerce A sale rung up in the shop becomes a confirmed Odoo sale order (customer, product by SKU, order lines), the delivery moves Odoo's stock, and Odoo's on-hand quantity is read back into the shop's catalog. Pushing the same sale twice creates one order. Verified in CI against the official Odoo 18 image on Postgres.</span><span class="ar" dir="rtl">التجارة الإلكترونية</span></span>
             <h3><span class="en">Dukkan: Small-Store Management System</span><span class="ar" dir="rtl">دكان: نظام إدارة متجر صغير</span></h3>
-            <p><span class="en">Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.</span><span class="ar" dir="rtl">تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV.</span></p>
+            <p><span class="en">Arabic RTL web app for a grocery store with a double-entry ledger, checkout with stock validation, returns, reports and CSV export.</span><span class="ar" dir="rtl">تطبيق ويب عربي لمحل بقالة بقيد مزدوج وإتمام بيع مع التحقق من المخزون ومرتجعات وتقارير وتصدير CSV. أي بيعة بتتعمل في المحل بتتحول لأمر بيع مؤكد في Odoo (العميل، والصنف بالـSKU، وسطور الأمر)، والتسليم بيحرّك مخزون Odoo، والكمية المتاحة في Odoo بترجع تتقرأ في كتالوج المحل. لو نفس البيعة اتدفعت مرتين بيتعمل أمر واحد. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres.</span></p>
             <ul class="stack"><li>Python</li><li>SQLite</li><li>HTML</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://dukkan-tan.vercel.app/demo"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://dukkan-tan.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/dukkan"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             </div>
@@ -329,7 +363,7 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">Noor Store: Online Store with Live Accounting</span><span class="ar" dir="rtl">متجر نور: متجر إلكتروني بمحاسبة لحظية</span></h3>
             <p><span class="en">Arabic online store with cart and checkout where every order becomes an invoice and revenue entry and updates stock, plus a KPI dashboard.</span><span class="ar" dir="rtl">متجر إلكتروني عربي بسلة ودفع، وكل طلب يتحول إلى فاتورة وقيد إيراد ويحدّث المخزون، مع لوحة مؤشرات.</span></p>
             <ul class="stack"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
-            <div class="acts">
+            <div class="acts"><a class="try" rel="noopener" href="https://moamenaltanahy.pythonanywhere.com/demo"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
             <a class="live" rel="noopener" href="https://moamenaltanahy.pythonanywhere.com"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/noor-store"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             <a rel="noopener" href="reports/data-noor-store.html"><span class="en">Engineering notes</span><span class="ar" dir="rtl">ملاحظات هندسية</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/ecom-noor-store.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -340,8 +374,9 @@ html[lang="ar"] .en{display:none}
             <h3><span class="en">VAT Invoicing and Receivables Aging</span><span class="ar" dir="rtl">فوترة ضريبة القيمة المضافة وأعمار الديون</span></h3>
             <p><span class="en">An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, <span data-live-tests data-project="vat-invoicing-aging">53</span> tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database.</span><span class="ar" dir="rtl">نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، و<span data-live-tests data-project="vat-invoicing-aging">53</span> اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة.</span></p>
             <ul class="stack"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>React</li><li>PDFKit</li></ul>
-            <div class="acts">
-            <a class="live" rel="noopener" href="https://vat-invoicing.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <div class="acts"><a class="try" rel="noopener" href="https://vat-invoicing.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://moamen-altanahy.github.io/dashboards/vat-invoicing.html"><span class="en">Open the dashboard</span><span class="ar" dir="rtl">افتح لوحة البيانات</span></a>
+            <a rel="noopener" href="https://vat-invoicing.vercel.app"><span class="en">Open the app (API-backed)</span><span class="ar" dir="rtl">افتح التطبيق (بواجهة البرمجة)</span></a>
             <a rel="noopener" href="https://github.com/moamen-altanahy/vat-invoicing"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
             </div>
           </article>
@@ -352,7 +387,7 @@ html[lang="ar"] .en{display:none}
             <p><span class="en">A collector's app for receivables: the day's route ordered by how late the money is and how much of it there is, a payment recorded at the counter with a photo of the receipt and the GPS point, and a receipt shared before the rep leaves the shop. An installable web app that opens from the home screen, works with no signal and syncs in the background, and a retry can never collect the same payment twice. The manager gets the day's collections by method, the worst debtors and an audit trail.</span><span class="ar" dir="rtl">تطبيق لمندوب التحصيل: خط سير اليوم مرتب حسب تأخر المبلغ وحجمه، والدفعة تتسجل عند العميل بصورة إيصال ونقطة GPS، والإيصال يتشارك قبل ما المندوب يمشي من المحل. تطبيق ويب قابل للتثبيت بيفتح من الشاشة الرئيسية، وشغال بدون شبكة وبيزامن في الخلفية، وإعادة المحاولة مستحيل تحصل نفس الدفعة مرتين. والمدير بيشوف تحصيل اليوم حسب طريقة الدفع وأسوأ المديونين وسجل تدقيق.</span></p>
             <ul class="stack"><li>Python</li><li>uvicorn</li><li>PostgreSQL</li><li>SQLite</li><li>PWA</li><li>Service worker</li><li>JavaScript</li></ul>
             <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
-            <div class="acts">
+            <div class="acts"><span class="soon" title="a guided walkthrough is being built"><span class="en">Walkthrough coming</span><span class="ar" dir="rtl">جولة إرشادية قريبا</span></span>
             <a class="live" rel="noopener" href="https://tahsil-nine.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
             <a rel="noopener" href="https://tahsil-nine.vercel.app/docs"><span class="en">API docs</span><span class="ar" dir="rtl">توثيق الـ API</span></a>
             <a rel="noopener" href="case-studies/app-tahsil.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
@@ -360,7 +395,64 @@ html[lang="ar"] .en{display:none}
             </div>
           </article>
       
-    </div>
+                    <article class="card" data-project="bank-reconciliation-mizan">
+            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <h3><span class="en">Bank reconciliation: the statement, the ledger and collections, with every difference explained</span><span class="ar" dir="rtl">مطابقة البنك: كشف البنك ودفتر المبيعات والتحصيل، وكل فرق مفسّر</span></h3>
+            <p><span class="en">A reconciliation workspace for the work accountants do at month end. It takes a bank statement, a sales ledger and a payments export, matches them line by line, and gives every difference a type and a plain reason: bank fees deducted before deposit, rounding of a few cents, overpayments and underpayments, the same invoice collected twice, a statement line that appears twice, payments that reach the bank days late, money received for an invoice the ledger does not have, collections that never appear on the statement, batched payouts, one transfer covering several invoices, receipts with no reference, unidentified receipts and debits, unrecorded bank charges, and invoices past due with no payment. Each finding carries the accounting action that closes it, with the three source records side by side. Every bank line ends up matched or explained, so the summary reports what is left unaccounted. FastAPI over a hosted PostgreSQL, CSV upload with row-level validation errors, request ids and rate limits, automated tests run on SQLite and on a real PostgreSQL in CI, and a CI performance check that reconciles a full quarter of records. The quarter behind that check is generated test data, labelled as such everywhere.</span><span class="ar" dir="rtl">مساحة عمل للمطابقة البنكية، وهي الشغل اللي المحاسب بيعمله آخر الشهر. بتاخد كشف البنك ودفتر المبيعات وتقرير التحصيل، وتطابقهم سطر بسطر، وتدي كل فرق نوعه وسببه بكلام واضح: رسوم بياخدها مزود الدفع قبل الإيداع، فرق تقريب بسيط، دفعة زايدة أو ناقصة، فاتورة اتحصّلت مرتين، سطر متكرر في الكشف، دفعة وصلت البنك متأخرة، فلوس اتدفعت على فاتورة مش موجودة في الدفتر، تحصيل مش ظاهر في الكشف، إيداع مجمّع لعدة دفعات، تحويل واحد بيسدد كذا فاتورة، إيصال من غير مرجع، إيداع أو خصم مجهول، مصاريف بنك مش مسجلة، وفاتورة مستحقة من غير دفعة. وكل فرق معاه الإجراء المحاسبي اللي يقفله، والثلاث سجلات جنب بعض. وكل سطر في البنك بينتهي إما مطابق أو مفسّر، فالمخلص بيقول المتبقي غير مبرّر. FastAPI على PostgreSQL مستضافة، ورفع CSV بتحقق سطر بسطر، وrequest id وحدود معدل الطلبات، واختبارات آلية بتشتغل على SQLite وعلى PostgreSQL حقيقي في CI، وفحص أداء بيراجع ربع سنة كامل من السجلات. بيانات الربع اللي في الفحص مُولّدة للاختبار، ومكتوب ده في كل مكان.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GitHub Actions</li><li>pytest</li><li>HTML/CSS/JS</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts"><a class="try" rel="noopener" href="https://mizan-recon.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a><a class="live" rel="noopener" href="https://mizan-recon.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a><a rel="noopener" href="https://mizan-recon.vercel.app/case-study"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a><a rel="noopener" href="https://github.com/moamen-altanahy/bank-reconciliation"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://mizan-recon.vercel.app/case-study"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a></div>
+          </article>
+        
+        <article class="card" data-project="accounting-fatoura">
+            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <h3><span class="en">Fatoura: an invoice email parsed, checked, written to a sheet and posted to the ledger</span><span class="ar" dir="rtl">فاتورة: إيميل الفاتورة يتفك ويتراجع ويتكتب في الشيت ويترحّل على الدفتر</span></h3>
+            <p><span class="en">An invoice arrives by email. The message and its PDF attachment are read, the vendor, invoice number, date, line items, VAT and total are pulled out, and seven checks run before anything is written: the fields are there, the arithmetic adds up, the line items match the net, the VAT rate matches Egypt's 14%, the vendor is known, the invoice is not a duplicate, and the date is not in the future. A clean invoice becomes a row in the sheet (a CSV that opens in Excel or imports into Google Sheets) and one journal entry: expense debit, VAT input debit, accounts payable credit. An invoice that does not add up is held with the arithmetic shown both ways and no journal entry at all. A resend is refused by a fingerprint of vendor and invoice number, so it cannot post twice. An unknown vendor posts to general purchases with a flag instead of stopping the books. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, and a trial balance the tests assert is level after every posting.</span><span class="ar" dir="rtl">الفاتورة بتيجي على الإيميل. الرسالة ومرفقها PDF بيتقروا، ويتطلع منهم المورد ورقم الفاتورة والتاريخ والبنود والضريبة والإجمالي، وبعدين سبع فحوص قبل أي كتابة: الحقول موجودة، والحساب مظبوط، والبنود بتساوي الصافي، ونسبة الضريبة ١٤٪، والمورد مسجل، والفاتورة مش مكررة، والتاريخ مش في المستقبل. الفاتورة السليمة بتتحول لصف في الشيت (ملف CSV بيفتح في Excel أو يتستورد في Google Sheets) وقيد واحد: مصروف مدين، وضريبة مشتريات مدينة، وحسابات دائنة. والفاتورة اللي حسابها مش مظبوط بتتوقف والحسابين معروضين ومفيش قيد خالص. والإعادة بتترفض ببصمة من المورد ورقم الفاتورة فمش ممكن تترحّل مرتين. والمورد غير المسجل بيترحّل على المشتريات العامة ومعاه تنبيه بدل ما يوقف الدفاتر. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، وميزان مراجعة الاختبارات بتأكد إنه متوازن بعد كل ترحيل.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pypdf</li><li>GitHub Actions</li><li>pytest</li><li>HTML/CSS/JS</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts"><a class="try" rel="noopener" href="https://fatoura-invoices.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://fatoura-invoices.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-fatoura.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/invoice-to-ledger"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+        <article class="card" data-project="app-wared-crm">
+            <span class="tag"><span class="en">App development</span><span class="ar" dir="rtl">تطوير التطبيقات</span></span>
+            <h3><span class="en">Wared: a Telegram, WhatsApp or web enquiry becomes a CRM record with an automatic reply</span><span class="ar" dir="rtl">وارد: استفسار من تليجرام أو واتساب أو الموقع يتحوّل لسجل عميل مع ردّ آلي</span></h3>
+            <p><span class="en">Freelance enquiries arrive in three places and all three are the same job. Three adapters read the documented payload of Telegram, the WhatsApp Cloud API and a web widget and produce one record. The handle is the identity, so a returning visitor updates their lead instead of creating a second one. The message is classified by rules that are written down and tested: language by script, service (accounting, ERP, web, data), intent (pricing, timeline, spam, general), and a budget only when a number carries a currency. It is scored, staged (qualified, new, needs_info, spam), and answered automatically in the language it was written in, quoting the real portfolio: the field of work, two projects that can be opened right now, the portfolio and GitHub links, and one qualifying question. A manual stage is never dragged backwards by a later message. Delivery is a stored state, never a claim: telegram, send_failed or queued_in_app. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI.</span><span class="ar" dir="rtl">استفسارات الشغل الحر بتوصل من تلات أماكن، والتلاتة نفس الشغل. تلات مُهايئات بتقرا شكل البيانات اللي كل مزود بيبعته — تليجرام، وواتساب كلاود، وصندوق الشات على الموقع — وتطلع سجل واحد. ومعرّف المحادثة هو الهوية، فالزائر اللي بيرجع بيحدّث سجله بدل ما يعمل سجل تاني. والرسالة بتتصنّف بقواعد مكتوبة وليها اختبارات: اللغة بالسكربت، والخدمة (محاسبة، ERP، ويب، بيانات)، والنية (سعر، ميعاد، سبام، عام)، والميزانية بس لما الرقم معاه عملة. وبتاخد تقييم ومرحلة (مؤهل، جديد، محتاج معلومات، سبام)، وبتترد عليها آليًا بنفس لغتها، والردّ بيقتبس البورتفوليو الحقيقي: مجال الشغل، ومشروعين يتفتحوا دلوقتي، ولينك البورتفوليو وGitHub، وسؤال واحد يوضّح المطلوب. والمرحلة اليدوية مش بترجع لورا بسبب رسالة جديدة. والتسليم حالة متخزنة مش ادعاء: telegram أو send_failed أو queued_in_app. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>GitHub Actions</li><li>pytest</li><li>HTML/CSS/JS</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts"><a class="try" rel="noopener" href="https://wared-crm.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://wared-crm.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/app-wared-crm.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/wared-chat-crm"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/app-wared-crm.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+        <article class="card" data-project="accounting-sabah">
+            <span class="tag"><span class="en">Accounting</span><span class="ar" dir="rtl">المحاسبة</span></span>
+            <h3><span class="en">Sabah: the morning report, computed from the trading rows and delivered at seven</span><span class="ar" dir="rtl">صباح: تقرير الصباح محسوب من صفوف التداول وبيتسلّم الساعة سبعة</span></h3>
+            <p><span class="en">One message at seven in the morning: what came in yesterday, what went out, and what does not add up. Sales and invoice count, expenses, net, and the amount actually deposited at the bank, split by channel and by branch - every figure computed from the trading rows, none stored. Then the day's discrepancies, each one naming the rows behind it: an expense with no receipt (vendor and amount), the same receipt number entered twice, an invoice that reached the till at zero, a bank deposit short of the till with the gap, and a trading day with no sales at all. The report is rendered in Arabic and English at generation time and stored with its delivery state, so the archive shows what was delivered, not a re-render. One row per date: regenerating replaces the stored copy instead of adding a second one. A real cron entry calls it at 05:00 UTC (07:00 Cairo). FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, over a month of 1,109 invoices and four planted problems that the rules find.</span><span class="ar" dir="rtl">رسالة واحدة الساعة سبعة الصبح: إيه اللي دخل إمبارح، وإيه اللي خرج، وإيه اللي مش مظبوط. المبيعات وعدد الفواتير، والمصروفات، والصافي، والمبلغ اللي اتدفع فعلاً في البنك، مقسوم بالقناة وبالفرع — كل رقم محسوب من صفوف التداول ومفيش رقم متخزن. وبعدين فروق اليوم، وكل فرق بيسمّي الصفوف اللي وراه: مصروف من غير إيصال (بالمورد والمبلغ)، ونفس رقم الإيصال متسجل مرتين، وفاتورة وصلت الخزنة بقيمة صفر، وإيداع بنكي ناقص عن الخزنة والفرق مكتوب، ويوم تداول مفيهوش مبيعات خالص. والتقرير بيتولّد بالعربي والإنجليزي وقت التوليد وبيتخزن مع حالة التسليم، فالأرشيف بيعرض اللي اتسلّم فعلًا مش إعادة توليد. وصف واحد لكل تاريخ: إعادة التوليد بتستبدل النسخة المتخزنة مش بتضيف تانية. وكرون حقيقي بينده الساعة ٥ بتوقيت UTC (٧ في القاهرة). FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، على شهر كامل فيه ١٠٩٩ فاتورة وأربع مشاكل مقصودة القواعد بتلاقيها.</span></p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Vercel Cron</li><li>GitHub Actions</li><li>pytest</li></ul>
+            <p class="src"><span class="en">Data: its own database, with a starter dataset</span><span class="ar" dir="rtl">البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية</span></p>
+            <div class="acts"><a class="try" rel="noopener" href="https://sabah-daily-report.vercel.app"><span class="en">Try it now</span><span class="ar" dir="rtl">جرّبه الآن</span></a>
+            <a class="live" rel="noopener" href="https://sabah-daily-report.vercel.app"><span class="en">Open the app</span><span class="ar" dir="rtl">افتح التطبيق</span></a>
+            <a rel="noopener" href="https://moamen-altanahy.github.io/reports/accounting-sabah.html"><span class="en">Open the report</span><span class="ar" dir="rtl">افتح التقرير</span></a>
+            <a rel="noopener" href="https://github.com/moamen-altanahy/sabah-daily-report"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a><a rel="noopener" href="https://moamen-altanahy.github.io/case-studies/accounting-sabah.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+            </div>
+          </article>
+          <article class="card" data-project="odoo-egypt-payroll">
+            <span class="tag"><span class="en">Web development · Payroll</span><span class="ar" dir="rtl">تطوير · رواتب</span></span>
+            <h3><span class="en">Payroll for an Egyptian company on Odoo Community</span><span class="ar" dir="rtl">الرواتب في شركة مصرية على نسخة أودو المجتمعية</span></h3>
+            <p><span class="en">Odoo Community ships no payroll, so the company ran it on a spreadsheet that got the 2024 salary-tax table wrong, dropped the insurance ceiling and the employee and employer shares, and produced a payslip the employee could not read. This module adds the payroll the free edition does not have: the six-column salary tax of Law 7/2024 with the personal exemption and the law's rounding, social insurance from a dated rate table, monthly payslips with a bilingual Arabic and English PDF, a payroll register, a balanced salary journal entry, and the monthly salary-tax return (Form 2). Live demo runs in a free Codespaces session: it sleeps after about 30 minutes idle and wakes on demand. GitHub shows a development-port warning first, so click Continue, then log in with admin / odoo-demo-2026. The demo carries sample data only.</span><span class="ar" dir="rtl">نسخة أودو المجتمعية مفيهاش رواتب، فالشركة كانت بتشتغل على شيت بيحسب جدول ضريبة 2024 غلط، وبيسقط حد التأمينات وحصة الموظف وصاحب العمل، وبيطلع إفادة الموظف مش قادر يقراها. الموديول بيضيف الرواتب اللي النسخة المجانية مفيهاش: ضريبة الدخل بجدول الستة أعمدة حسب قانون 7/2024 مع الإعفاء الشخصي وتقريب القانون، وتأمينات من جدول نسب بتاريخ سريان، وإفادات شهرية بـPDF عربي وإنجليزي، وسجل رواتب، وقيد رواتب متوازن، وإقرار ضريبة الرواتب (نموذج 2). العرض الحي شغال على جلسة Codespaces مجانية: بينام بعد حوالي ٣٠ دقيقة خمول وبيصحى عند الطلب. جيت هاب بيعرض تحذير إن ده بورت تطوير الأول، اضغط Continue وبعدها ادخل بـ admin / odoo-demo-2026. والعرض ببيانات تجريبية بس.</span></p>
+            <ul class="stack"><li>Python</li><li>Odoo 18</li><li>PostgreSQL</li><li>QWeb</li></ul>
+            <div class="acts">
+              <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll"><span class="en">Code</span><span class="ar" dir="rtl">الكود</span></a>
+              <a href="https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html"><span class="en">Case study</span><span class="ar" dir="rtl">دراسة الحالة</span></a>
+              <a href="https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4"><span class="en">Walkthrough</span><span class="ar" dir="rtl">جولة مرئية</span></a>
+              <a href="https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev"><span class="en">Live demo (temporary session)</span><span class="ar" dir="rtl">عرض حي (جلسة مؤقتة)</span></a>
+            </div>
+          </article>
+      </div>
   </section>
 
   <section id="contact" class="wrap contact">
@@ -374,8 +466,8 @@ html[lang="ar"] .en{display:none}
   </section>
 </main>
 <footer class="wrap foot"><span data-i18n="footer">Moamen Altanahy. Egypt. Remote only.</span></footer>
-<script src="app.js?v=39"></script>
-<script>(function(){var s=document.createElement("script");s.src="/production-cards.js?v=7";s.defer=true;document.body.appendChild(s);})();</script>
+<script src="app.js?v=45"></script>
+<script>(function(){var s=document.createElement("script");s.src="/production-cards.js?v=9";s.defer=true;document.body.appendChild(s);})();</script>
 <p class="links"><a href="https://moamen-altanahy.github.io/videos/erp-sales-purchasing-accounting.mp4" rel="noopener">Watch the walkthrough</a></p><script src="/production.js?v=7" defer></script>
 </body>
 </html>

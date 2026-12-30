@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T19:29:32+02:00",
-  "source": "independent live audit: /api/status, /api/health and the live demo of each app",
+  "generated_at": "2026-12-30T07:38:25+02:00",
+  "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
   "totals": {
-    "done": 191,
-    "staged": 28,
-    "pending": 6,
-    "cells": 225
+    "done": 226,
+    "staged": 32,
+    "pending": 12,
+    "cells": 270
   },
   "projects": [
     {
@@ -246,11 +246,11 @@
       "demo": "https://zaafaran-restaurant.vercel.app",
       "demo_live": true,
       "demo_status": 200,
-      "tests": 65,
-      "coverage": "76.05%",
-      "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/51516873766",
-      "deployed_commit": "1e224b8",
-      "checked_at": "2026-12-25T08:59:18+02:00"
+      "tests": 93,
+      "coverage": "54.14%",
+      "run": "https://github.com/moamen-altanahy/zaafaran-restaurant/actions/runs/52758621081",
+      "deployed_commit": "d7aca98",
+      "checked_at": "2026-12-30T15:25:00+02:00"
     },
     {
       "id": "web-lamsa-salon",
@@ -653,15 +653,13 @@
     {
       "id": "ux-audit-tool",
       "name": "UX audit tool",
-      "score": 8,
+      "score": 9,
       "of": 9,
-      "pending": [
-        "ci_staging"
-      ],
+      "pending": [],
       "items": {
         "database_api": "done",
         "tests_coverage": "done",
-        "ci_staging": "pending",
+        "ci_staging": "done",
         "security": "done",
         "performance": "done",
         "monitoring": "done",
@@ -672,42 +670,196 @@
       "demo": "https://ux-audit-tool-xi.vercel.app",
       "demo_live": true,
       "demo_status": 200,
-      "tests": 126,
-      "coverage": "90.02%",
-      "run": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52121367975",
-      "deployed_commit": "47f66cd",
-      "checked_at": "2026-12-27T16:20:00+02:00"
+      "tests": 174,
+      "coverage": "92.06%",
+      "run": "https://github.com/moamen-altanahy/ux-audit-tool/actions/runs/52592360085",
+      "deployed_commit": "dab37c6",
+      "checked_at": "2026-12-29T19:22:50+00:00",
+      "staging": {
+        "url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://ux-audit-tool-git-staging-moamen2006computer-4194.vercel.app/api/v1/health"
+      },
+      "tests_breakdown": {
+        "jest": 113,
+        "junit": 35,
+        "playwright": 26
+      },
+      "coverage_detail": {
+        "web_lines": 92.06,
+        "web_branches": 77,
+        "engine_lines": 83.9
+      },
+      "build_note": "Numbers from the CI run on d644287; the deployment serving the app is built from dab37c6, and CI also proves the Spring Boot engine returns the same findings as the TypeScript engine the app runs"
     },
     {
       "id": "bank-reconciliation-mizan",
       "name": "Mizan: bank reconciliation",
-      "score": 5,
+      "score": 9,
+      "of": 9,
+      "pending": [],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "done",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "demo": "https://mizan-recon.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 96,
+      "coverage": "92.4%",
+      "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52592276723",
+      "deployed_commit": "fa0eacd",
+      "checked_at": "2026-12-29T21:37:45+02:00"
+    },
+    {
+      "id": "accounting-fatoura",
+      "name": "Fatoura: invoice inbox to ledger",
+      "score": 7,
       "of": 9,
       "pending": [
         "ci_staging",
-        "security",
-        "monitoring",
+        "performance",
         "video_case_study"
       ],
       "items": {
         "database_api": "done",
         "tests_coverage": "done",
         "ci_staging": "waiting",
-        "security": "pending",
-        "performance": "done",
-        "monitoring": "pending",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
         "docs": "done",
         "seed_data": "done",
         "video_case_study": "pending"
       },
-      "demo": "https://mizan-recon.vercel.app",
+      "demo": "https://fatoura-invoices.vercel.app",
       "demo_live": true,
       "demo_status": 200,
-      "tests": 90,
-      "coverage": "92.9%",
-      "run": "https://github.com/moamen-altanahy/bank-reconciliation/actions/runs/52341777367",
-      "deployed_commit": "7f74b0f",
-      "checked_at": "2026-12-28T19:29:32+02:00"
+      "tests": 40,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/invoice-to-ledger/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "app-wared-crm",
+      "name": "Wared: chat enquiries to CRM",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "performance",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://wared-crm.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 33,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/wared-chat-crm/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "accounting-sabah",
+      "name": "Sabah: the morning report",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "performance",
+        "video_case_study"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "pending",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "pending"
+      },
+      "demo": "https://sabah-daily-report.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 19,
+      "coverage": "not published",
+      "run": "https://github.com/moamen-altanahy/sabah-daily-report/actions",
+      "deployed_commit": "main",
+      "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "yoho-protocol-bot",
+      "name": "YoHo protocol bot",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "database_api"
+      ],
+      "items": {
+        "database_api": "pending",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 88,
+      "coverage": "69%",
+      "run": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673",
+      "checked_at": "2026-12-30T07:56:00+02:00"
+    },
+    {
+      "id": "odoo-egypt-payroll",
+      "name": "Egypt payroll for Odoo",
+      "score": 6,
+      "of": 9,
+      "pending": [
+        "security",
+        "performance",
+        "monitoring"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "pending",
+        "performance": "pending",
+        "monitoring": "pending",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "demo": "https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev",
+      "demo_live": true,
+      "tests": 27,
+      "run": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions",
+      "checked_at": "2026-12-30T18:20:00+02:00",
+      "demo_status": 200,
+      "demo_note": "a free Codespaces session, temporary: sleeps after about 30 minutes idle and wakes on demand; GitHub shows a development-port warning before the Odoo login"
     }
   ]
 }

@@ -5,22 +5,20 @@
       "hero": true,
       "field": "web",
       "name": {
-        "en": "ERP for sales, purchasing and accounting, with a data-analytics layer",
-        "ar": "ERP للمبيعات والمشتريات والمحاسبة + طبقة تحليل بيانات"
+        "en": "An ERP for sales, purchasing and accounting, with an interactive data-analytics dashboard",
+        "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل البيانات التفاعلية"
       },
       "summary": {
-        "en": "A working ERP (invoices, stock, double entry to the piastre, roles, Arabic RTL) with a read-only analytics layer on top: 30 data-quality checks with approved repairs, dashboards for sales, purchases, profitability, inventory and collections, ABC and RFM and late-payment analysis, and weekly forecasts for demand and cash flow - each model measured against a baseline on data it never saw. The models never create a journal entry, move stock or change an invoice status, and a data-quality repair can never touch a posted document. NestJS API, React, PostgreSQL, 226 tests in total, and the live copy runs on a hosted PostgreSQL database. A Spring Boot service in Java (services/reporting-java, JUnit tests, its own CI job) reads the same PostgreSQL database.",
-        "ar": "نظام ERP كامل (فواتير، مخزون، قيد مزدوج بالقرش، صلاحيات، واجهة عربية RTL) وفوقه طبقة تحليل للقراءة فقط: تنظيف وجودة بيانات بـ٣٠ فحصاً وإصلاحات معتمدة، وداشبوردات مبيعات ومشتريات وربحية ومخزون وتحصيل، وتصنيف ABC وRFM وتحليل تأخر السداد، وتوقّعات أسبوعية للطلب والتدفق النقدي — كل نموذج مقارن بخط أساس ومقاس على بيانات لم يرها. النماذج لا تُنشئ قيداً ولا تحرّك مخزوناً ولا تغيّر حالة فاتورة، وإصلاح جودة البيانات لا يلمس مستنداً مرحّلاً. واجهة برمجة NestJS وReact وPostgreSQL، و226 اختبارًا إجمالًا، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. خدمة Spring Boot بلغة Java تقرأ نفس قاعدة PostgreSQL."
+        "en": "An ERP for sales, purchasing and accounting with an interactive data-analytics dashboard. Its modules: dashboard, customers, suppliers, items, invoices, sales, collections, stock and movements, chart of accounts, journal entries, financial reports, data analysis and system status. It writes sales and purchase invoices, returns and credit notes; stock at moving-average cost; payments, collections and receivables; double entry with a trial balance; balance sheet, income statement and cash flow; role permissions and an activity log; and it runs in Arabic right-to-left and English left-to-right. The dashboard adds an executive and profitability view, sales, purchasing, stock, customer and collection analysis, ABC and RFM, data quality and forecasts, search, drill-down, movement and period views, all read live from the API with no invented targets or figures. TypeScript, NestJS, React, PostgreSQL, HTML, CSS and JavaScript, SVG and CSS animations, a REST API, JWT with roles, automated tests and CI, Git, GitHub Pages and Vercel. The analytics dashboard shows that live data as an animated branching tree, from the headline numbers down to the invoice, the journal entry and the product.",
+        "ar": "نظام ERP للمبيعات والمشتريات والمحاسبة مع لوحة تحليل بيانات تفاعلية. وحداته: لوحة تحكم، عملاء، موردين، أصناف، فواتير، مبيعات، تحصيلات، مخزون وحركات، دليل حسابات، قيود يومية، تقارير مالية، تحليل بيانات، حالة نظام. بيعمل فواتير مبيعات وشراء ومرتجعات وإشعارات دائنة، مخزون بتكلفة المتوسط المتحرك، مدفوعات وتحصيلات وذمم، قيد مزدوج وميزان مراجعة، ميزانية عمومية وقائمة دخل وتدفق نقدي، صلاحيات وسجل نشاط، واجهة عربية RTL وإنجليزي LTR. والداشبورد بيضيف نظرة تنفيذية وربحية، تحليل مبيعات ومشتريات ومخزون وعملاء وتحصيل، ABC وRFM وجودة بيانات وتوقعات، بحث وDrill-down وإعادة حركة وفترات، وبيانات حية من API من غير أهداف أو أرقام مخترعة. التقنيات: TypeScript، NestJS، React، PostgreSQL، HTML/CSS/JS، SVG وCSS animations، REST API، JWT وصلاحيات، اختبارات آلية وCI، Git/GitHub/Pages/Vercel."
       },
       "stack": [
-        "NestJS",
         "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
+        "NestJS",
         "React",
-        "Tailwind",
-        "Java",
-        "Spring Boot"
+        "PostgreSQL",
+        "HTML/CSS/JS",
+        "SVG"
       ],
       "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
       "links": {
@@ -29,7 +27,7 @@
         "repo": "https://github.com/moamen-altanahy/erp-sales-purchasing-accounting",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/erp-sales-purchasing-accounting.html",
         "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
-        "analytics": "https://erp-accounting-two.vercel.app/analytics"
+        "analytics": "https://moamen-altanahy.github.io/erp-dashboard/"
       },
       "data": "own",
       "flagship": true
@@ -42,14 +40,15 @@
         "ar": "أعمار الديون وأولويات التحصيل"
       },
       "summary": {
-        "en": "Who owes what and for how long: aging buckets per customer, outstanding balances, DSO, and a ranked list of who to call first. It runs on 54,011 orders from a real 2018 marketplace register in Postgres, 1,233 of them still open, and the 97.72% collection rate it reports is computed from those rows, not typed into the page.",
-        "ar": "مين مديون بكام ومن إمتى: أعمار الديون لكل عميل، والأرصدة المستحقة، ومدة التحصيل، وقائمة مرتبة بمين تكلمه الأول. شغال على ٥٤٬٠١١ طلب من سجل سوق حقيقي لسنة ٢٠١٨ على Postgres، منهم ١٬٢٣٣ لسه مفتوحين، ونسبة التحصيل ٩٧٫٧٢٪ محسوبة من الصفوف دي مش مكتوبة في الصفحة."
+        "en": "Who owes what and for how long: aging buckets per customer, outstanding balances, DSO, and a ranked list of who to call first. It runs on 54,011 orders from a real 2018 marketplace register in Postgres, 1,233 of them still open, and the 97.72% collection rate it reports is computed from those rows, not typed into the page. The dashboard's browser code is TypeScript: the API's real shapes, compiled to the files the app serves, type-checked and unit-tested in CI.",
+        "ar": "مين مديون بكام ومن إمتى: أعمار الديون لكل عميل، والأرصدة المستحقة، ومدة التحصيل، وقائمة مرتبة بمين تكلمه الأول. شغال على ٥٤٬٠١١ طلب من سجل سوق حقيقي لسنة ٢٠١٨ على Postgres، منهم ١٬٢٣٣ لسه مفتوحين، ونسبة التحصيل ٩٧٫٧٢٪ محسوبة من الصفوف دي مش مكتوبة في الصفحة. كود المتصفح في اللوحة مكتوب بـTypeScript بأنواع الـAPI الحقيقية، ويُترجم إلى الملفات التي يخدمها التطبيق، مع فحص أنواع واختبارات وحدة في CI."
       },
       "stack": [
         "Python",
         "JavaScript",
         "FastAPI",
-        "PostgreSQL"
+        "PostgreSQL",
+        "TypeScript"
       ],
       "links": {
         "report": "https://moamen-altanahy.github.io/reports/accounting-receivables-aging.html",
@@ -178,8 +177,8 @@
         "ar": "حسابي برو للمحاسبة"
       },
       "summary": {
-        "en": "An Arabic accounting dashboard: sales and purchase invoices, 14% VAT computed per line, partial payments against a running balance, overdue alerts, a ledger, and the financial reports that follow from them. It is a browser app with no build step, and its starter dataset loads on demand, so a new account opens on a real set of books instead of an empty screen.",
-        "ar": "لوحة محاسبة عربية: فواتير بيع وشراء، ضريبة ١٤٪ محسوبة على كل سطر، مدفوعات جزئية بتراقب الرصيد، تنبيهات للمتأخر، دفتر أستاذ، والتقارير المالية اللي بتطلع منهم. تطبيق في المتصفح من غير خطوة بناء، وداتا البداية بتتحمل عند الطلب، عشان الحساب الجديد يفتح على دفاتر حقيقية مش على شاشة فاضية."
+        "en": "An Arabic accounting dashboard: sales and purchase invoices, 14% VAT computed per line, partial payments against a running balance, overdue alerts, a ledger, and the financial reports that follow from them. It is a browser app with no build step, and its starter dataset loads on demand, so a new account opens on a real set of books instead of an empty screen. Posted customer invoices and their double-entry journal entries are pulled from a real Odoo 18 instance over its external JSON-RPC API, mapped onto the app's own chart of accounts, and deduplicated per Odoo move, so a second sync creates nothing. Verified in CI against the official Odoo 18 image on Postgres.",
+        "ar": "لوحة محاسبة عربية: فواتير بيع وشراء، ضريبة ١٤٪ محسوبة على كل سطر، مدفوعات جزئية بتراقب الرصيد، تنبيهات للمتأخر، دفتر أستاذ، والتقارير المالية اللي بتطلع منهم. تطبيق في المتصفح من غير خطوة بناء، وداتا البداية بتتحمل عند الطلب، عشان الحساب الجديد يفتح على دفاتر حقيقية مش على شاشة فاضية. فواتير العملاء المرحّلة وقيودها المزدوجة بتتسحب من نسخة Odoo 18 حقيقية عن طريق الـAPI الخارجي JSON-RPC، وبتتحوّل على دليل حسابات التطبيق نفسه، وبيتشال المكرر لكل حركة Odoo، فالتزامن التاني مش بيعمل حاجة. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres."
       },
       "stack": [
         "HTML",
@@ -204,12 +203,12 @@
       "id": "web-zaafaran",
       "field": "web",
       "name": {
-        "en": "Zaafaran Restaurant: Menu and Order Cart",
-        "ar": "مطعم زعفران: المنيو وسلة الطلب"
+        "en": "Zaafaran Restaurant: ordering and operations",
+        "ar": "مطعم زعفران: الطلبات والتشغيل"
       },
       "summary": {
-        "en": "A restaurant menu with a cart that totals as you add, opening hours that block ordering when the kitchen is closed, and an order message ready to copy. 27 dishes come from Postgres through its API, so the menu is data the page reads, not text baked into it, and a price change is a row, not a deploy.",
-        "ar": "منيو مطعم بعربة بتحسب الإجمالي أول ما تضيف، ومواعيد عمل بتمنع الطلب لما المطبخ يكون مقفول، ورسالة طلب جاهزة للنسخ. ٢٧ طبق جايين من Postgres عن طريق الـAPI، فالمنيو داتا الصفحة بتقراها مش نص مدفون فيها، وتغيير السعر صف في الجدول مش نشر جديد."
+        "en": "A restaurant ordering and operations system, not just a menu: the customer places an order and tracks it, the kitchen sees tickets, and the owner gets a staff-gated analytics dashboard and an end-of-day Z report that reconciles the cash drawer. Next.js and PostgreSQL, menu management as data, 93 tests on green CI: 50 unit, 33 end-to-end against the API and 10 in a real browser, and an XSS hole in customer input closed during the redesign.",
+        "ar": "نظام طلبات وتشغيل مطعم، مش منيو بس: العميل بيطلب ويتابع طلبه، والمطبخ بيشوف التذاكر، وصاحب المطعم عنده لوحة تحليلات محجوبة للموظفين وتقرير Z لآخر اليوم بيطابق درج النقدية. Next.js وPostgreSQL، وإدارة القائمة داتا، و93 اختبارًا على تكامل مستمر أخضر: 50 وحدة، و33 شاملًا على الـAPI، و10 في متصفح حقيقي، وثغرة XSS في إدخال العميل اتقفلت في إعادة التصميم."
       },
       "stack": [
         "TypeScript",
@@ -220,10 +219,21 @@
         "Playwright"
       ],
       "links": {
-        "app": "https://zaafaran-restaurant.vercel.app",
+        "app": "https://zaafaran-restaurant.vercel.app/?demo=1",
         "repo": "https://github.com/moamen-altanahy/zaafaran-restaurant",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/web-zaafaran.html",
-        "report": "https://moamen-altanahy.github.io/reports/data-zaafaran-restaurant.html"
+        "report": "https://moamen-altanahy.github.io/reports/data-zaafaran-restaurant.html",
+        "demoNote": {
+          "en": "Try it puts you in a session of your own with orders already in it: order a dish, watch it reach the kitchen board, and open the end-of-day Z report. No signup, no real customer data, and nothing you do touches the shop's own orders. A reset clears your session, which expires after two hours anyway.",
+          "ar": "زر التجربة يدخلك جلسة خاصة بك فيها طلبات جاهزة: اطلب طبقا، شوفه على شاشة المطبخ، وافتح تقرير آخر اليوم (Z). بدون تسجيل، وبدون بيانات عملاء حقيقية، وكل اللي تعمله لا يمس طلبات المطعم نفسه. زر الإعادة يمسح جلستك، وهي تنتهي بعد ساعتين على أي حال."
+        },
+        "extra": [
+          {
+            "href": "https://moamen-altanahy.github.io/dashboards/zaafaran.html",
+            "en": "Open the dashboard",
+            "ar": "افتح لوحة البيانات"
+          }
+        ]
       },
       "data": "own",
       "flagship": false
@@ -537,8 +547,8 @@
         "ar": "دكان: نظام إدارة متجر صغير"
       },
       "summary": {
-        "en": "An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout validates stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries. A starter catalogue loads per shop and the empty-shop state is the default, so a new shop opens on real books rather than a blank page.",
-        "ar": "تطبيق متجر عربي من اليمين للشمال، ووراه دفتر مزدوج: الكاشير بيتأكد من المخزون قبل ما يبيع، والمرتجعات بترجع في الدفاتر، والتقارير وتصدير CSV بيطلعوا من نفس القيود. كتالوج بداية بيتحمل لكل محل وحالة المحل الفاضي هي الافتراضية، فالمحل الجديد بيفتح على دفاتر حقيقية مش على صفحة فاضية."
+        "en": "An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout validates stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries. A starter catalogue loads per shop and the empty-shop state is the default, so a new shop opens on real books rather than a blank page. A sale rung up in the shop becomes a confirmed Odoo sale order (customer, product by SKU, order lines), the delivery moves Odoo's stock, and Odoo's on-hand quantity is read back into the shop's catalog. Pushing the same sale twice creates one order. Verified in CI against the official Odoo 18 image on Postgres.",
+        "ar": "تطبيق متجر عربي من اليمين للشمال، ووراه دفتر مزدوج: الكاشير بيتأكد من المخزون قبل ما يبيع، والمرتجعات بترجع في الدفاتر، والتقارير وتصدير CSV بيطلعوا من نفس القيود. كتالوج بداية بيتحمل لكل محل وحالة المحل الفاضي هي الافتراضية، فالمحل الجديد بيفتح على دفاتر حقيقية مش على صفحة فاضية. أي بيعة بتتعمل في المحل بتتحول لأمر بيع مؤكد في Odoo (العميل، والصنف بالـSKU، وسطور الأمر)، والتسليم بيحرّك مخزون Odoo، والكمية المتاحة في Odoo بترجع تتقرأ في كتالوج المحل. لو نفس البيعة اتدفعت مرتين بيتعمل أمر واحد. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres."
       },
       "stack": [
         "Python",
@@ -702,10 +712,178 @@
         "app": "https://mizan-recon.vercel.app",
         "repo": "https://github.com/moamen-altanahy/bank-reconciliation",
         "caseStudy": "https://mizan-recon.vercel.app/case-study",
-        "report": "https://mizan-recon.vercel.app/case-study"
+        "report": "https://moamen-altanahy.github.io/reports/bank-reconciliation-mizan.html"
       },
       "data": "own",
       "flagship": false
+    },
+    {
+      "id": "accounting-fatoura",
+      "field": "accounting",
+      "name": {
+        "en": "Fatoura: an invoice email parsed, checked, written to a sheet and posted to the ledger",
+        "ar": "فاتورة: إيميل الفاتورة يتفك ويتراجع ويتكتب في الشيت ويترحّل على الدفتر"
+      },
+      "summary": {
+        "en": "An invoice arrives by email. The message and its PDF attachment are read, the vendor, invoice number, date, line items, VAT and total are pulled out, and seven checks run before anything is written: the fields are there, the arithmetic adds up, the line items match the net, the VAT rate matches Egypt's 14%, the vendor is known, the invoice is not a duplicate, and the date is not in the future. A clean invoice becomes a row in the sheet (a CSV that opens in Excel or imports into Google Sheets) and one journal entry: expense debit, VAT input debit, accounts payable credit. An invoice that does not add up is held with the arithmetic shown both ways and no journal entry at all. A resend is refused by a fingerprint of vendor and invoice number, so it cannot post twice. An unknown vendor posts to general purchases with a flag instead of stopping the books. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, and a trial balance the tests assert is level after every posting.",
+        "ar": "الفاتورة بتيجي على الإيميل. الرسالة ومرفقها PDF بيتقروا، ويتطلع منهم المورد ورقم الفاتورة والتاريخ والبنود والضريبة والإجمالي، وبعدين سبع فحوص قبل أي كتابة: الحقول موجودة، والحساب مظبوط، والبنود بتساوي الصافي، ونسبة الضريبة ١٤٪، والمورد مسجل، والفاتورة مش مكررة، والتاريخ مش في المستقبل. الفاتورة السليمة بتتحول لصف في الشيت (ملف CSV بيفتح في Excel أو يتستورد في Google Sheets) وقيد واحد: مصروف مدين، وضريبة مشتريات مدينة، وحسابات دائنة. والفاتورة اللي حسابها مش مظبوط بتتوقف والحسابين معروضين ومفيش قيد خالص. والإعادة بتترفض ببصمة من المورد ورقم الفاتورة فمش ممكن تترحّل مرتين. والمورد غير المسجل بيترحّل على المشتريات العامة ومعاه تنبيه بدل ما يوقف الدفاتر. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، وميزان مراجعة الاختبارات بتأكد إنه متوازن بعد كل ترحيل."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pypdf",
+        "GitHub Actions",
+        "pytest",
+        "HTML/CSS/JS"
+      ],
+      "links": {
+        "app": "https://fatoura-invoices.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/invoice-to-ledger",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-fatoura.html",
+        "report": "https://moamen-altanahy.github.io/reports/accounting-fatoura.html"
+      },
+      "data": "own",
+      "flagship": false
+    },
+    {
+      "id": "app-wared-crm",
+      "field": "appdev",
+      "name": {
+        "en": "Wared: a Telegram, WhatsApp or web enquiry becomes a CRM record with an automatic reply",
+        "ar": "وارد: استفسار من تليجرام أو واتساب أو الموقع يتحوّل لسجل عميل مع ردّ آلي"
+      },
+      "summary": {
+        "en": "Freelance enquiries arrive in three places and all three are the same job. Three adapters read the documented payload of Telegram, the WhatsApp Cloud API and a web widget and produce one record. The handle is the identity, so a returning visitor updates their lead instead of creating a second one. The message is classified by rules that are written down and tested: language by script, service (accounting, ERP, web, data), intent (pricing, timeline, spam, general), and a budget only when a number carries a currency. It is scored, staged (qualified, new, needs_info, spam), and answered automatically in the language it was written in, quoting the real portfolio: the field of work, two projects that can be opened right now, the portfolio and GitHub links, and one qualifying question. A manual stage is never dragged backwards by a later message. Delivery is a stored state, never a claim: telegram, send_failed or queued_in_app. FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI.",
+        "ar": "استفسارات الشغل الحر بتوصل من تلات أماكن، والتلاتة نفس الشغل. تلات مُهايئات بتقرا شكل البيانات اللي كل مزود بيبعته — تليجرام، وواتساب كلاود، وصندوق الشات على الموقع — وتطلع سجل واحد. ومعرّف المحادثة هو الهوية، فالزائر اللي بيرجع بيحدّث سجله بدل ما يعمل سجل تاني. والرسالة بتتصنّف بقواعد مكتوبة وليها اختبارات: اللغة بالسكربت، والخدمة (محاسبة، ERP، ويب، بيانات)، والنية (سعر، ميعاد، سبام، عام)، والميزانية بس لما الرقم معاه عملة. وبتاخد تقييم ومرحلة (مؤهل، جديد، محتاج معلومات، سبام)، وبتترد عليها آليًا بنفس لغتها، والردّ بيقتبس البورتفوليو الحقيقي: مجال الشغل، ومشروعين يتفتحوا دلوقتي، ولينك البورتفوليو وGitHub، وسؤال واحد يوضّح المطلوب. والمرحلة اليدوية مش بترجع لورا بسبب رسالة جديدة. والتسليم حالة متخزنة مش ادعاء: telegram أو send_failed أو queued_in_app. FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "GitHub Actions",
+        "pytest",
+        "HTML/CSS/JS"
+      ],
+      "links": {
+        "app": "https://wared-crm.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/wared-chat-crm",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/app-wared-crm.html",
+        "report": "https://moamen-altanahy.github.io/reports/app-wared-crm.html"
+      },
+      "data": "own",
+      "flagship": false
+    },
+    {
+      "id": "accounting-sabah",
+      "field": "accounting",
+      "name": {
+        "en": "Sabah: the morning report, computed from the trading rows and delivered at seven",
+        "ar": "صباح: تقرير الصباح محسوب من صفوف التداول وبيتسلّم الساعة سبعة"
+      },
+      "summary": {
+        "en": "One message at seven in the morning: what came in yesterday, what went out, and what does not add up. Sales and invoice count, expenses, net, and the amount actually deposited at the bank, split by channel and by branch - every figure computed from the trading rows, none stored. Then the day's discrepancies, each one naming the rows behind it: an expense with no receipt (vendor and amount), the same receipt number entered twice, an invoice that reached the till at zero, a bank deposit short of the till with the gap, and a trading day with no sales at all. The report is rendered in Arabic and English at generation time and stored with its delivery state, so the archive shows what was delivered, not a re-render. One row per date: regenerating replaces the stored copy instead of adding a second one. A real cron entry calls it at 05:00 UTC (07:00 Cairo). FastAPI on a hosted PostgreSQL, automated tests on SQLite and on a real PostgreSQL in CI, over a month of 1,109 invoices and four planted problems that the rules find.",
+        "ar": "رسالة واحدة الساعة سبعة الصبح: إيه اللي دخل إمبارح، وإيه اللي خرج، وإيه اللي مش مظبوط. المبيعات وعدد الفواتير، والمصروفات، والصافي، والمبلغ اللي اتدفع فعلاً في البنك، مقسوم بالقناة وبالفرع — كل رقم محسوب من صفوف التداول ومفيش رقم متخزن. وبعدين فروق اليوم، وكل فرق بيسمّي الصفوف اللي وراه: مصروف من غير إيصال (بالمورد والمبلغ)، ونفس رقم الإيصال متسجل مرتين، وفاتورة وصلت الخزنة بقيمة صفر، وإيداع بنكي ناقص عن الخزنة والفرق مكتوب، ويوم تداول مفيهوش مبيعات خالص. والتقرير بيتولّد بالعربي والإنجليزي وقت التوليد وبيتخزن مع حالة التسليم، فالأرشيف بيعرض اللي اتسلّم فعلًا مش إعادة توليد. وصف واحد لكل تاريخ: إعادة التوليد بتستبدل النسخة المتخزنة مش بتضيف تانية. وكرون حقيقي بينده الساعة ٥ بتوقيت UTC (٧ في القاهرة). FastAPI على PostgreSQL مستضافة، واختبارات آلية على SQLite وعلى PostgreSQL حقيقي في CI، على شهر كامل فيه ١٠٩٩ فاتورة وأربع مشاكل مقصودة القواعد بتلاقيها."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Vercel Cron",
+        "GitHub Actions",
+        "pytest"
+      ],
+      "links": {
+        "app": "https://sabah-daily-report.vercel.app",
+        "repo": "https://github.com/moamen-altanahy/sabah-daily-report",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-sabah.html",
+        "report": "https://moamen-altanahy.github.io/reports/accounting-sabah.html"
+      },
+      "data": "own",
+      "flagship": false
+    },
+    {
+      "id": "lean-impact-community-harvest",
+      "name": {
+        "en": "Community Harvest Project: website review",
+        "ar": "مراجعة موقع Community Harvest"
+      },
+      "field": "web",
+      "flagship": false,
+      "summary": {
+        "en": "A read-only review of the Community Harvest Project site for Lean Impact Alliance: every page checked on a desktop browser and on a 390 by 844 phone viewport, each finding written against the page it was seen on, and the fixes ranked by what they cost and what they buy.",
+        "ar": "مراجعة قراءة فقط لموقع Community Harvest Project لصالح Lean Impact Alliance: كل صفحة اتفحصت على المتصفح وعلى شاشة موبايل ٣٩٠ في ٨٤٤، وكل ملاحظة مكتوبة على الصفحة اللي اتشافت فيها، والإصلاحات مرتبة حسب تكلفتها وفايدتها."
+      },
+      "stack": [
+        "Accessibility review",
+        "UX review",
+        "WCAG AA",
+        "390 px viewport"
+      ],
+      "links": {
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html",
+        "report": "https://moamen-altanahy.github.io/reports/lean-impact-community-harvest.html"
+      }
+    },
+    {
+      "id": "yoho-protocol-bot",
+      "field": "web",
+      "name": {
+        "en": "YoHo protocol bot: a client deliverable, and the toolkit that found the protocol",
+        "ar": "بوت بروتوكول YoHo: شغل عميل، ومعه الطقم اللي جاب البروتوكول"
+      },
+      "summary": {
+        "en": "A Python bot delivered to a client that connects to a room in a mobile app over the app's own TCP/TLS protocol with no emulator and no phone in the loop: it scans the room list, filters it, joins a room, stays a set time, leaves and retries, with exponential backoff and jitter, a heartbeat that decides when a session is dead, and one clear log line per event. Every opcode, field name and result code lives in a JSON map, so the client's real protocol values go in without touching the code. Beside it, the toolkit that produced those values: a recording relay, a pcap converter, a Frida hook over the app's socket calls and its cipher, an analyzer that infers opcodes and writes a candidate map, and a server that speaks the same framing.",
+        "ar": "بوت بايثون اتسلّم لعميل، بيفتح اتصال TCP/TLS مباشر مع تطبيق موبايل على بروتوكوله هو، من غير محاكي ومن غير موبايل في النص: يعمل scan لقائمة الغرف، يفلترها، يدخل غرفة، يقعد فيها مدة، يخرج ويعيد المحاولة، مع backoff أُسّي وjitter وهارت-بيت بيقرر إمتى الجلسة ماتت، وسطر لوج واضح لكل حدث. كل أوب كود واسم حقل وقيمة كود في ملف JSON، فقيم العميل الحقيقية بتتحط من غير ما يتلمس الكود. ومعه الطقم اللي جاب القيم دي: بروكسي بيسجّل، ومحوّل pcap، وهوك Frida على سوكتات التطبيق وعلى تشفيره، ومحلل بيستنتج الأوب كودز ويكتب خريطة مرشّحة، وسيرفر بيتكلم نفس الفريمينج."
+      },
+      "stack": [
+        "Python 3.10+",
+        "JavaScript",
+        "asyncio",
+        "TLS sockets",
+        "struct",
+        "Frida",
+        "pcap",
+        "argparse",
+        "logging"
+      ],
+      "links": {
+        "repo": "https://github.com/moamen-altanahy/yoho-protocol-bot",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html",
+        "report": "https://moamen-altanahy.github.io/reports/yoho-protocol-bot.html"
+      },
+      "flagship": false
+    },
+    {
+      "id": "odoo-egypt-payroll",
+      "field": "web",
+      "name": {
+        "en": "Payroll for an Egyptian company on Odoo Community",
+        "ar": "الرواتب في شركة مصرية على نسخة أودو المجتمعية"
+      },
+      "summary": {
+        "en": "An Egyptian company running the free edition of Odoo had no payroll at all: Odoo Community ships none, and the spreadsheet they used got the 2024 salary-tax table wrong, dropped the social-insurance ceiling and the employee and employer shares, and produced a payslip the employee could not read. This module adds the payroll the free edition does not have: the six-column salary tax of Law 7/2024 with the personal exemption and the law's rounding, social insurance from a dated rate table with the subscription-wage floor and ceiling, monthly payslips with a bilingual Arabic and English PDF, a payroll register, a balanced salary journal entry in accounting, and the monthly salary-tax return (Form 2) as a CSV. 27 tests run by Odoo itself on a real database. Live demo runs in a free Codespaces session: it sleeps after about 30 minutes idle and wakes on demand. GitHub shows a development-port warning first, so click Continue, then log in with admin / odoo-demo-2026. The demo carries sample data only.",
+        "ar": "شركة مصرية على النسخة المجانية من أودو مفيهاش رواتب خالص: نسخة Community مفيهاش موديول رواتب، والشيت اللي كانوا بيشتغلوا بيه بيحسب جدول ضريبة 2024 غلط، وبيسقط حد التأمينات الاجتماعية وحصة الموظف وصاحب العمل، وبيطلع إفادة الموظف مش قادر يقراها. الموديول بيضيف الرواتب اللي النسخة المجانية مفيهاش: ضريبة الدخل بجدول الستة أعمدة حسب قانون 7/2024 مع الإعفاء الشخصي وتقريب القانون، وتأمينات من جدول نسب بتاريخ سريان مع حد الأجر الشهري، وإفادات شهرية بـPDF عربي وإنجليزي، وسجل رواتب، وقيد رواتب متوازن في المحاسبة، وإقرار ضريبة الرواتب الشهري (نموذج 2) كـCSV. 27 اختبار بيشغّلها أودو نفسه على قاعدة بيانات حقيقية. العرض الحي شغال على جلسة Codespaces مجانية: بينام بعد حوالي ٣٠ دقيقة خمول وبيصحى عند الطلب. جيت هاب بيعرض تحذير إن ده بورت تطوير الأول، اضغط Continue وبعدها ادخل بـ admin / odoo-demo-2026. والعرض ببيانات تجريبية بس."
+      },
+      "stack": [
+        "Python",
+        "Odoo 18",
+        "PostgreSQL",
+        "QWeb",
+        "XML"
+      ],
+      "links": {
+        "repo": "https://github.com/moamen-altanahy/odoo-egypt-payroll",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/odoo-egypt-payroll.html",
+        "video": "https://github.com/moamen-altanahy/odoo-egypt-payroll/raw/main/media/demo.mp4",
+        "extra": [
+          {
+            "href": "https://animated-halibut-964jpvx7vvxj3p6gg-8069.app.github.dev",
+            "en": "Live demo (temporary session)",
+            "ar": "عرض حي (جلسة مؤقتة)"
+          }
+        ]
+      }
     }
   ]
 }

@@ -69,8 +69,8 @@ and a scored report comes out with the element, the measured value and the fix f
   <li>Takes a public URL and a viewport. The address is validated, private and loopback hosts are
   refused, redirects are counted and the page has a byte cap, so a submission cannot be pointed at
   an internal service or used to pull an endless document.</li>
-  <li>Sends the fetched HTML to the audit engine, a Spring Boot service that parses the document and
-  its CSS and runs eleven rules: text contrast against WCAG AA, images without alt text, form fields
+  <li>Sends the fetched HTML to the audit engine, which parses the document and its CSS and runs
+  eleven rules: text contrast against WCAG AA, images without alt text, form fields
   without a programmatic label, heading order, link purpose, tap-target size, page language, the
   viewport zoom block, duplicate ids, skipped form error association and keyboard traps.</li>
   <li>Scores the page out of 100, stores the run with every finding and its evidence in PostgreSQL,
@@ -111,10 +111,11 @@ page: the status page reads them from the file CI publishes on every run to main
 they belong to. <a href="https://ux-audit-tool-xi.vercel.app/status">Open /status</a> to read them.</p>
 
 <h2>What is still missing</h2>
-<p>The engine needs a host that keeps a JVM running. Until that host is in place the deployed site can
-open any stored run and print its report, but a brand new submission cannot be measured, and the status
-page says so instead of pretending. The engine runs and is exercised by the test suite and by the
-walkthrough video; what is missing is the deployment, not the code.</p>
+<p>The rules run inside the deployed app in TypeScript, so a brand new submission is measured on the
+live site today: paste a URL and a scored, stored report comes back. The Spring Boot service stays as
+the reference engine, and CI boots it on every run to prove both implementations report the same
+findings on the same pages. What is still open is staging: its own database exists, the separate
+deployment does not yet.</p>
 
 <div class="ar-block">
 <h2>بالعربي</h2>
