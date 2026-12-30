@@ -177,8 +177,8 @@
         "ar": "حسابي برو للمحاسبة"
       },
       "summary": {
-        "en": "An Arabic accounting dashboard: sales and purchase invoices, 14% VAT computed per line, partial payments against a running balance, overdue alerts, a ledger, and the financial reports that follow from them. It is a browser app with no build step, and its starter dataset loads on demand, so a new account opens on a real set of books instead of an empty screen.",
-        "ar": "لوحة محاسبة عربية: فواتير بيع وشراء، ضريبة ١٤٪ محسوبة على كل سطر، مدفوعات جزئية بتراقب الرصيد، تنبيهات للمتأخر، دفتر أستاذ، والتقارير المالية اللي بتطلع منهم. تطبيق في المتصفح من غير خطوة بناء، وداتا البداية بتتحمل عند الطلب، عشان الحساب الجديد يفتح على دفاتر حقيقية مش على شاشة فاضية."
+        "en": "An Arabic accounting dashboard: sales and purchase invoices, 14% VAT computed per line, partial payments against a running balance, overdue alerts, a ledger, and the financial reports that follow from them. It is a browser app with no build step, and its starter dataset loads on demand, so a new account opens on a real set of books instead of an empty screen. Posted customer invoices and their double-entry journal entries are pulled from a real Odoo 18 instance over its external JSON-RPC API, mapped onto the app's own chart of accounts, and deduplicated per Odoo move, so a second sync creates nothing. Verified in CI against the official Odoo 18 image on Postgres.",
+        "ar": "لوحة محاسبة عربية: فواتير بيع وشراء، ضريبة ١٤٪ محسوبة على كل سطر، مدفوعات جزئية بتراقب الرصيد، تنبيهات للمتأخر، دفتر أستاذ، والتقارير المالية اللي بتطلع منهم. تطبيق في المتصفح من غير خطوة بناء، وداتا البداية بتتحمل عند الطلب، عشان الحساب الجديد يفتح على دفاتر حقيقية مش على شاشة فاضية. فواتير العملاء المرحّلة وقيودها المزدوجة بتتسحب من نسخة Odoo 18 حقيقية عن طريق الـAPI الخارجي JSON-RPC، وبتتحوّل على دليل حسابات التطبيق نفسه، وبيتشال المكرر لكل حركة Odoo، فالتزامن التاني مش بيعمل حاجة. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres."
       },
       "stack": [
         "HTML",
@@ -547,8 +547,8 @@
         "ar": "دكان: نظام إدارة متجر صغير"
       },
       "summary": {
-        "en": "An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout validates stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries. A starter catalogue loads per shop and the empty-shop state is the default, so a new shop opens on real books rather than a blank page.",
-        "ar": "تطبيق متجر عربي من اليمين للشمال، ووراه دفتر مزدوج: الكاشير بيتأكد من المخزون قبل ما يبيع، والمرتجعات بترجع في الدفاتر، والتقارير وتصدير CSV بيطلعوا من نفس القيود. كتالوج بداية بيتحمل لكل محل وحالة المحل الفاضي هي الافتراضية، فالمحل الجديد بيفتح على دفاتر حقيقية مش على صفحة فاضية."
+        "en": "An Arabic right-to-left store app with a double-entry ledger behind the shop: checkout validates stock before it sells, returns go back through the books, and reports and CSV export come out of the same entries. A starter catalogue loads per shop and the empty-shop state is the default, so a new shop opens on real books rather than a blank page. A sale rung up in the shop becomes a confirmed Odoo sale order (customer, product by SKU, order lines), the delivery moves Odoo's stock, and Odoo's on-hand quantity is read back into the shop's catalog. Pushing the same sale twice creates one order. Verified in CI against the official Odoo 18 image on Postgres.",
+        "ar": "تطبيق متجر عربي من اليمين للشمال، ووراه دفتر مزدوج: الكاشير بيتأكد من المخزون قبل ما يبيع، والمرتجعات بترجع في الدفاتر، والتقارير وتصدير CSV بيطلعوا من نفس القيود. كتالوج بداية بيتحمل لكل محل وحالة المحل الفاضي هي الافتراضية، فالمحل الجديد بيفتح على دفاتر حقيقية مش على صفحة فاضية. أي بيعة بتتعمل في المحل بتتحول لأمر بيع مؤكد في Odoo (العميل، والصنف بالـSKU، وسطور الأمر)، والتسليم بيحرّك مخزون Odoo، والكمية المتاحة في Odoo بترجع تتقرأ في كتالوج المحل. لو نفس البيعة اتدفعت مرتين بيتعمل أمر واحد. متحقق منه في CI على صورة Odoo 18 الرسمية على Postgres."
       },
       "stack": [
         "Python",
