@@ -828,9 +828,9 @@
         "video_case_study": "done"
       },
       "tests": 88,
-      "coverage": "71%",
-      "run": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52643098715",
-      "checked_at": "2026-12-30T07:38:25+02:00"
+      "coverage": "69%",
+      "run": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673",
+      "checked_at": "2026-12-30T07:56:00+02:00"
     }
   ]
 }
