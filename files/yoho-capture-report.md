@@ -146,7 +146,7 @@ INFERRED OPCODE ROLES  (verify before trusting)
   room_leave      ->   66 (0x42  ) c2s [medium] later client frame with a room-id field and a different opcode
   room_leave_ack  ->   67 (0x43  ) s2c [low] first server frame after room_leave
   ping            ->  112 (0x70  ) c2s [medium] small payload opcode sent 3x by the client
-  pong            ->   49 (0x31  ) s2c [low] most frequent server opcode (4x) while ping is running
+  pong            ->  113 (0x71  ) s2c [medium] short reply that follows 2 of 3 pings on the same connection, paired in time rather than by frequency
 
 ```
 

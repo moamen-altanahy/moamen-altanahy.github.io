@@ -129,12 +129,14 @@ bot reconnected from. Open it and read the tables.</p>
 · <a href="https://moamen-altanahy.github.io/files/yoho-capture.jsonl">the recording itself</a>
 · <a href="https://moamen-altanahy.github.io/files/yoho-capture-report.md">the report as the tool wrote it</a>
 · <a href="https://moamen-altanahy.github.io/files/yoho-protocol-map.candidate.json">the candidate protocol map</a></p>
-<p>What it got right on that session: hello, login, room list, join, leave and ping, each with the
+<p>What it gets right on that session: hello, login, room list, join, leave and ping, each with the
 field names the server actually used, and the result code 1001 caught as the one that is not zero.
-What it got wrong: it guessed the reply to a ping as opcode 49, which is the room-list reply, because
-the room list was the busiest server opcode in the window. It marked that guess low confidence, which
-is the honest part of the design: the report is a reading of traffic with its reasons, not a file to
-trust blindly.</p>
+The reply to a ping is the interesting one. The first version of the analyzer counted the busiest
+server opcode in the window and named 49, the room-list reply; the right answer was 113. So the rule
+changed: each ping is now paired with the first short server frame that follows it on the same
+connection, which is what a heartbeat reply actually is. It names 113 here, at medium confidence,
+because two of the three pings were answered and the third one died with the connection. A test pins
+that case, so the guess cannot quietly go back to counting.</p>
 
 <h2>The video</h2>
 <p>A run against the bundled server with a drop every 12 frames: connect, room list, join, stay, leave,
@@ -142,14 +144,21 @@ the connection cut, the backoff, the reconnect, and a join refused. The bot's ow
 wrote it. The server's per-frame dump is filtered out of the picture so the log stays readable.</p>
 <p><a href="https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4">Watch the run</a></p>
 
-<h2>What is not there</h2>
-<p>Three things, said plainly. There is no automated test suite in this delivery: the flow is exercised
-by running it against the bundled server, which is how the reconnect and the refused join above were
-produced, but a test file per module is not in the repository. There is no public deployment, because
-the bot needs the client's protocol values and a live account, and the client runs it on their own
-server; the code and the run steps are the deliverable. And the protocol values that ship are
-placeholders, which is deliberate: the real ones are the client's, and the toolkit exists so they can be
-put in place on their side without a code change.</p>
+<h2>The tests, and what is still not there</h2>
+<p>88 unittest cases, standard library only, so the project still runs with nothing installed. They
+cover the frame codec (round trip, bad magic, bad version, a truncated header, a partial payload, an
+oversized frame, a payload that is not JSON), the protocol map and its defaults, the room parser, the
+filter, the paged scan and the join loop with its cooldown, the backoff bounds with jitter, the
+cooldown state file, the capture splitter, the pcap reader, the recording relay end to end, the
+analyzer's opcode, field and code tables and its role inference including the ping pairing, the bundled
+server's replies, both log formats, the terminal panel, and a full bot session that reconnects after the
+server drops the connection. CI runs them on Python 3.10 and 3.12 on every push and pull request and
+publishes the coverage figure.</p>
+<p>Two things are still not there, said plainly. There is no public deployment, because the bot needs
+the client's protocol values and a live account, and the client runs it on their own server; the code,
+the tests and the run steps are the deliverable. And the protocol values that ship are placeholders,
+which is deliberate: the real ones are the client's, and the toolkit exists so they can be put in place
+on their side without a code change.</p>
 
 <hr>
 <div class="ar-block">
@@ -173,9 +182,14 @@ YoHo ويشتغل على بروتوكوله هو، من غير محاكي ومن
 على اتصالين، قايمة غرف، دخول، دخول مرفوض بكود ١٠٠١، واتصال مقطوع البوت رجع منه. والصراحة: المحلل
 غلط في تخمين رد الـping (قال ٤٩ وهو رد قايمة الغرف) وعلّم التخمين ده بثقة منخفضة، وده بالظبط سبب إن
 التقرير بيطلع الأسباب بدل ما يكتب الملف وخلاص.</p>
-<p>واللي مش موجود بصراحة: مفيش اختبارات آلية في التسليم ده — الجلسة بتتجرب بالتشغيل على السيرفر
-المرفق، ومفيش نشر عام لأن البوت محتاج قيم العميل وحساب شغّال والسيرفر بتاعهم. والقيم اللي بتتشحن
-أماكن فاضية بالقصد.</p>
+<p>وفيه ٨٨ اختبارًا بالـunittest من المكتبة القياسية، يعني المشروع لسه بيشتغل من غير أي مكتبة
+خارجية: الفريمينج، وخريطة البروتوكول وقيمها الافتراضية، وتحليل الغرف وفلترتها والـscan ولوب الدخول
+والكولداون، وحدود الـbackoff، وملف الحالة، ومقسّم الكابتشر، وقارئ الـpcap، والبروكسي من أوله لآخره،
+وجدول الأوب كودز والحقول والكودات واستنتاج الأدوار بما فيها ربط الـping برده، وردود السيرفر المرفق،
+وشكلين اللوج، ولوحة الأوامر، وجلسة بوت كاملة بتعيد الاتصال بعد ما السيرفر يقطع. والـCI بيشغّلهم على
+بايثون ٣.١٠ و٣.١٢ مع كل دفعة وبينشر نسبة التغطية.</p>
+<p>واللي لسه مش موجود: مفيش نشر عام لأن البوت محتاج قيم العميل وحساب شغّال والسيرفر بتاعهم، والقيم
+اللي بتتشحن أماكن فاضية بالقصد.</p>
 </div>
 
 <p class="note">Built in December 2026, delivered to a client who is not named here. <a href="https://moamen-altanahy.github.io/">Back to the portfolio</a> · <a href="mailto:moamen2006computer@gmail.com">Email me</a></p>

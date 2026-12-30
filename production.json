@@ -1919,7 +1919,7 @@
     },
     "yoho-protocol-bot": {
       "verified": true,
-      "verified_at": "2026-12-30T00:00:00Z",
+      "verified_at": "2026-12-30T00:10:00Z",
       "report": "/reports/yoho-protocol-bot.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"
@@ -1933,16 +1933,19 @@
           "note": "no database: the only state is a small JSON file of room cooldowns and the last join, written through a temporary file and an atomic rename"
         },
         "tests": {
-          "status": "pending",
-          "note": "the delivery carries no automated test suite; the flow is exercised by running it against the bundled server, and the recorded session on the case study is that run"
+          "status": "verified",
+          "value": "88 unittest cases, all passing on Python 3.10 and on Python 3.12, standard library only so the project still needs no dependency",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52643098715"
         },
         "coverage": {
-          "status": "pending",
-          "note": "no automated suite, so there is no coverage number to report"
+          "status": "verified",
+          "value": "71% of the 2,089 statements in the package and the tools, measured with coverage on every CI run; the interactive panel and the CLI entry point are the thinnest parts",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52643098715"
         },
         "ci_cd": {
-          "status": "not_applicable",
-          "note": "the bot runs on the client's own Linux server; the repository carries no pipeline"
+          "status": "verified",
+          "value": "a GitHub Actions workflow runs the suite on Python 3.10 and 3.12 on every push and pull request, then measures coverage, publishes the figure to the run summary and keeps the report as an artifact",
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52643098715"
         },
         "staging": {
           "status": "not_applicable",

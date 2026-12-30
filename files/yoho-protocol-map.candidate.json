@@ -15,7 +15,7 @@
     "room_leave": 66,
     "room_leave_ack": 67,
     "ping": 112,
-    "pong": 49,
+    "pong": 113,
     "event": 128,
     "error": 255
   },
@@ -934,11 +934,12 @@
         "sample": null
       },
       "pong": {
-        "opcode": 49,
-        "opcode_hex": "0x31",
+        "opcode": 113,
+        "opcode_hex": "0x71",
         "dir": "s2c",
-        "confidence": "low",
-        "evidence": "most frequent server opcode (4x) while ping is running"
+        "confidence": "medium",
+        "evidence": "short reply that follows 2 of 3 pings on the same connection, paired in time rather than by frequency",
+        "sample": null
       }
     },
     "suggested_fields": {
