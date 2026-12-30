@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T19:22:50+00:00",
+  "generated_at": "2026-12-30T07:38:25+02:00",
   "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
   "totals": {
-    "done": 213,
-    "staged": 30,
+    "done": 221,
+    "staged": 31,
     "pending": 9,
-    "cells": 252
+    "cells": 261
   },
   "projects": [
     {
@@ -806,6 +806,31 @@
       "run": "https://github.com/moamen-altanahy/sabah-daily-report/actions",
       "deployed_commit": "main",
       "checked_at": "2026-12-29T18:00:00+02:00"
+    },
+    {
+      "id": "yoho-protocol-bot",
+      "name": "YoHo protocol bot",
+      "score": 7,
+      "of": 9,
+      "pending": [
+        "ci_staging",
+        "database_api"
+      ],
+      "items": {
+        "database_api": "pending",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "tests": 88,
+      "coverage": "71%",
+      "run": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52643098715",
+      "checked_at": "2026-12-30T07:38:25+02:00"
     }
   ]
 }
