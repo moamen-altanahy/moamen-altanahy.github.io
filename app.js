@@ -71,6 +71,8 @@
       c.appendChild(el("span","tag",T[lang][p.field]+(p.flagship?" \u00b7 "+T[lang].featured:"")));
       c.appendChild(el("h3",null,p.name[lang]));
       c.appendChild(el("p",null,p.summary[lang]));
+      var L0=p.links||{};
+      if(L0.demoNote){var dn=el("p",null,(L0.demoNote[lang]||L0.demoNote.en));dn.className="demo";c.appendChild(dn);}
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
       if(T[lang]["data_"+p.data])c.appendChild(el("p","src",T[lang]["data_"+p.data]));
       var L=p.links||{},acts=el("div","acts");
@@ -83,6 +85,7 @@
       if(L.repo)acts.appendChild(link(L.repo,"",T[lang].repo));
       if(L.analytics){var an=link(L.analytics,"",T[lang].analytics);an.target="_blank";acts.appendChild(an);}
       if(L.fullApp)acts.appendChild(link(L.fullApp,"",T[lang].fullapp));
+      if(L.extra&&L.extra.length){L.extra.forEach(function(x){acts.appendChild(link(x.href,"",(x[lang]||x.en)));});}
       if(acts.children.length)c.appendChild(acts);
       if(L.loginNote){var nt=el("p",null,(L.loginNote[lang]||L.loginNote.en));nt.className="login";c.appendChild(nt);}
       return c;
