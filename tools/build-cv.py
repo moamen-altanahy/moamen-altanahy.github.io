@@ -106,6 +106,7 @@ CONTACT = ["+20 103 473 1274 | moamen2006computer@gmail.com",
 
 ACCOUNTING = {
     "compact": True,
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.15; } h2 { margin: 4pt 0 1.3pt 0; } p { margin: 0 0 1.3pt 0; }",
     "file": "Moamen_Altanahy_CV_accounting",
     "title": "Moamen Altanahy - Accountant and Bookkeeper CV",
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
@@ -121,6 +122,7 @@ ACCOUNTING = {
         {"heading": "Projects", "blocks": [
             ("pt", "<b>Accounts Receivable Workbook (Excel)</b> - Cash application, aging buckets and the exception list before month-end: 60 customers, 300 invoices, 243 receipts, all live formulas. moamen-altanahy.github.io/case-studies/accounting-ar-workbook.html"),
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - An interactive analytics dashboard over sales and purchase invoices, moving-average stock, double entry and trial balance, roles and activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Egyptian payroll on Odoo 18 Community: salary tax per Income Tax Law 91/2005 Article 8 as amended by Law 7/2024 (six-column table with the falling-bracket rule, EGP 20,000 personal exemption), social insurance at 11% employee / 18.75% employer with the subscription-wage floor and ceiling, bilingual payslips, balanced salary journal entries and the monthly Form 2 return. github.com/moamen-altanahy/odoo-egypt-payroll"),
             ("pt", "<b>VAT Invoicing and Receivables Aging</b> - 14% VAT on the invoice subtotal, gapless invoice numbers, partial payments, Arabic PDF invoices and aging buckets at any date (React, Node.js, PostgreSQL). vat-invoicing.vercel.app"),
             ("pt", "<b>Hisabati Pro</b> - Arabic accounting app: sales and purchase invoices, 14% VAT, partial payments, overdue alerts, ledger and financial reports. hisabati-pro.vercel.app"),
             ("pt", "<b>Small-Store Accounting System</b> - Double-entry journal with per-entry balance checks, trial balance, income statement and balance sheet for any date (Python, FastAPI, PostgreSQL). daftar-murex-xi.vercel.app"),
@@ -163,7 +165,7 @@ DATA = {
 WEB = {
     "file": "Moamen_Altanahy_CV_web_development",
     "compact": True,
-    "extra_css": "body { line-height: 1.15; } h2 { margin: 4.2pt 0 1.4pt 0; } p { margin: 0 0 1.4pt 0; }",
+    "extra_css": "body { font-size: 9.4pt; line-height: 1.12; } h2 { margin: 3.8pt 0 1.2pt 0; } p { margin: 0 0 1.2pt 0; }",
     "title": "Moamen Altanahy - Web Developer CV",
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
@@ -180,6 +182,7 @@ WEB = {
         {"heading": "Projects", "blocks": [
             ("pt", "<b>YoHo Protocol Bot (client project)</b> - Python service on a Linux server that speaks the app's own TCP/TLS protocol with no emulator: room scan and join, backoff reconnect, JSON-driven opcodes, structured logs (Python 3.10+ standard library, JavaScript, asyncio, TLS sockets, binary framing, Frida). moamen-altanahy.github.io/case-studies/yoho-protocol-bot.html - github.com/moamen-altanahy/yoho-protocol-bot"),
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - An interactive analytics dashboard over sales and purchase invoices, moving-average stock, double entry and trial balance, roles and activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status"),
+            ("pt", "<b>Odoo Egypt Payroll</b> - Odoo 18 Community module: built l10n_eg_payroll for Egyptian companies - data models, QWeb reports, accounting integration, a documented Python API and 27 automated tests in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
             ("pt", "<b>Orders and Bookings API</b> - Django REST API with JWT roles, a fixed order status flow, notifications, per-user rate limits (Django, PostgreSQL, Docker). Live test and coverage figures: django-orders-bookings-api.vercel.app/status"),
             ("pt", "<b>VAT Invoicing</b> - React front end on a Node/Express and PostgreSQL API: 14% VAT, gapless invoice numbers, partial payments and Arabic PDF invoices. vat-invoicing.vercel.app"),
             ("pt", "<b>Bazaar El-Nil Online Store</b> - Full purchase journey: catalog with variants and stock, saved cart, discount codes, shipping zones, checkout and tracking. moamen-altanahy.github.io/bazaar-el-nil"),
