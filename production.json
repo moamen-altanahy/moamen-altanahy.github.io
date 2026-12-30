@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T10:45:00Z",
+  "updated_at": "2026-12-30T10:56:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1959,13 +1959,74 @@
       }
     },
     "app-wared-crm": {
-      "verified": false,
-      "note": "Live with a hosted PostgreSQL, automated tests and CI on SQLite and PostgreSQL. Not yet at the full standard: no walkthrough video and no staging deployment.",
+      "verified": true,
+      "verified_at": "2026-12-30T10:56:00Z",
+      "note": "Staging runs the same commit as production on its own Neon database; the walkthrough was recorded from the live app on 30 December, and the test, coverage, response-time and restore figures come from the CI run on commit c8d59e8.",
       "app": {
         "url": "https://wared-crm.vercel.app"
       },
+      "report": "/reports/app-wared-crm.html",
+      "staging": {
+        "url": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app",
+        "health_url": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app/api/health"
+      },
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/app-wared-crm.mp4"
+      },
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/app-wared-crm.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL behind every route: the status route counts 7 leads, 14 messages and 7 automatic replies from it on every request, and a unique index on the normalised handle keeps one person as one lead",
+          "evidence": "https://wared-crm.vercel.app/api/status"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "34 tests over the three channel adapters, the classification rules, the reply, the lead lifecycle and the HTTP surface, plus the same pipeline against a real PostgreSQL 16; 34 pass there, 33 plus the skipped PostgreSQL test on SQLite",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "89% of the application's lines, printed by the same CI run",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "Every push to main and to staging runs the suite on SQLite and on PostgreSQL 16, then deploys to Vercel; this is the run that shipped commit c8d59e8",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "A second deployment of the same commit from the staging branch on its own Neon database; it holds its own leads, its health route answers ok, and an enquiry sent there never touches the production rows",
+          "evidence": "https://wared-crm-git-staging-moamen2006computer-4194.vercel.app/api/health"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Per-address rate limits on every write route, a verification token checked on the WhatsApp webhook handshake, no secret in the repository, and the reply composed from the profile module rather than from anything a visitor sends",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/blob/main/app/main.py"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "One query per read and a unique index on the lead handle; measured p95 over 60 requests per read endpoint came out between 1.55 and 1.74 ms",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A health route plus a status route that checks the database, the lead count and that every lead was answered, and a restore drill that dumps the database, restores it into a second one and compares all four tables: 4 of 4 matched from a 14,356 byte dump",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/actions/runs/52734423649"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "docs/API.md and docs/CHANNELS.md in the repository, the FastAPI reference at /docs, and the status route the case study reads",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/tree/main/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "Six enquiries across the three channels that ship with the app, covering a priced question, a timeline question, an unpriced hello and two languages, so the classifier and the reply are exercised on the first request",
+          "evidence": "https://github.com/moamen-altanahy/wared-chat-crm/blob/main/app/service.py"
+        }
       }
     },
     "accounting-sabah": {

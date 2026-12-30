@@ -50,7 +50,10 @@ footer.note a{color:var(--brand)}
       <a href="https://wared-crm.vercel.app/api/status" rel="noopener">Status page</a>
       <a href="https://wared-crm.vercel.app/docs" rel="noopener">API docs</a>
       <a href="https://github.com/moamen-altanahy/wared-chat-crm" rel="noopener">Code on GitHub</a>
+      <a href="https://moamen-altanahy.github.io/videos/app-wared-crm.mp4" rel="noopener">Walkthrough</a>
+      <a href="https://wared-crm-git-staging-moamen2006computer-4194.vercel.app" rel="noopener">Staging</a>
       <a href="../#projects">All projects</a>
+      <a href="https://moamen-altanahy.github.io/reports/app-wared-crm.html">Engineering report</a>
       <a href="mailto:moamen2006computer@gmail.com">Email</a>
     </div>
   </div>
@@ -101,6 +104,10 @@ footer.note a{color:var(--brand)}
 <li>The six sample enquiries are invented. The reply contains no price, no promise of availability and no client name.</li>
 </ul>
 
+<h2>How it is checked</h2>
+<p>Every push runs the suite twice, once on SQLite and once against a real PostgreSQL 16: 34 tests, 89% of the application's lines covered. After the tests the same run dumps the database, restores the dump into a second database and compares all four tables row for row (4 of 4 matched). A second deployment of the same commit runs on its own Neon database, so a change is tried against a copy of the pipeline before it reaches the real one. The walkthrough was recorded from the live app: an Arabic enquiry typed in, the classification and the reply it produced.</p>
+<p><a href="https://moamen-altanahy.github.io/videos/app-wared-crm.mp4">Watch the walkthrough</a> · <a href="https://wared-crm-git-staging-moamen2006computer-4194.vercel.app">Open the staging deployment</a></p>
+
 <hr>
 <div class="ar-block">
 <h2>بالعربي</h2>
@@ -108,6 +115,7 @@ footer.note a{color:var(--brand)}
 <p>«وارد» بياخد الرسالة زي ما هي، ويوحّدها، ويصنّفها، ويعمل أو يحدّث سجل عميل، ويكتب ردّ بنفس اللغة اللي الشخص كتب بيها.</p>
 <p><strong>تلات قرارات:</strong> التصنيف قواعد مكتوبة مش موديل لغوي، وكل قاعدة ليها اختبار — عشان السجل يقدر يقول ليه العميل أخد التقييم ده. والتسليم مش بيتزيّف: من غير توكن بوت الحالة بتتسجل «في انتظار الإرسال جوه التطبيق» ومش بيقال إنه اتبعت. والمرحلة اليدوية بتغلب الآلة: لو العميل اتعلّم «تم التواصل» أو «كسبناه»، رسالة جديدة بتحدّث التقييم ومش بترجّع المرحلة لورا.</p>
 <p><strong>اللي اتكسر:</strong> «عندي 500 فاتورة في الشهر» كان بيتقرا ميزانية 500، فبقى الرقم مايتحسبش فلوس غير لو معاه عملة أو لاحقة k أو أربع خانات على الأقل؛ و«داشبورد مبيعات في Power BI» كان بيتصنّف شغل ويب فنقلنا «داشبورد» لقائمة البيانات؛ والزائر اللي بيرجع كان بيتحول لتلات عملاء لما الـsession ناقص؛ وويب هوك واتساب كان بيستقبل إشعارات التسليم على نفس المسار فبقى يتعرف عليها ويترفض بسبب واضح.</p>
+<p><strong>إزاي بتتراجع:</strong> كل دفعة بتشغّل الاختبارات مرتين، مرة على SQLite ومرة على PostgreSQL 16 حقيقي: ٣٤ اختبار وتغطية ٨٩٪ من سطور التطبيق. وبعد الاختبارات نفس التشغيل بياخد نسخة من الداتابيز ويرجعها في داتابيز تانية ويقارن الأربع جداول صف صف (٤ من ٤ متطابقين). وفيه نشر تاني لنفس الكوميت على داتابيز Neon مستقلة، فأي تغيير بيتجرب على نسخة من المسار قبل ما يوصل للأصلي. والفيديو متصوّر من التطبيق الشغال: سؤال بالعربي اتكتب، والتصنيف والرد اللي طلعوا منه.</p>
 <p><strong>الحدود:</strong> مش CRM كامل (مفيش بايبلاين ولا حملات بريد ولا فواتير)، وإرسال تليجرام وواتساب محتاج توكن بوت ورقم أعمال موثّق، والاستفسارات الستة متخيّلة، والردّ مفيهوش سعر ولا وعد بمواعيد ولا اسم عميل.</p>
 </div>
 
