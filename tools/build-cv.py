@@ -13,6 +13,7 @@ h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacin
 p { margin: 0 0 2.4pt 0; }
 p.tight { margin-bottom: 1.2pt; }
 .u { white-space: nowrap; }
+a { color: #000; text-decoration: none; }
 ul { margin: 0 0 2.4pt 0; padding-left: 14pt; }
 li { margin: 0 0 1pt 0; }
 """
@@ -38,7 +39,8 @@ def linkify(html):
     """Keep every URL on one line: never let the renderer break a link in half."""
     def mark(m):
         return '<span class="u">%s</span>' % m.group(1)
-    return URL_RE.sub(mark, html)
+    parts = _re.split(r"(<[^>]*>)", html)
+    return "".join(p if p.startswith("<") else URL_RE.sub(mark, p) for p in parts)
 
 def render(cv):
     h = []
@@ -227,7 +229,7 @@ WEB = {
         ]},
         WEB_EXP,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Full-stack ERP over sales and purchase invoices: moving-average stock, double entry and trial balance, role permissions and an activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Full-stack ERP over sales and purchase invoices: moving-average stock, double entry and trial balance, role permissions and an activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). <a href=\"https://erp-accounting-two.vercel.app/status\">erp-accounting-two.vercel.app/status</a> | <a href=\"https://moamen-altanahy.github.io/erp-dashboard/\">moamen-altanahy.github.io/erp-dashboard/</a>"),
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Restaurant ordering and operations system: menu management, kitchen tickets, customer order tracking, a staff-gated analytics dashboard and an end-of-day Z report with cash-drawer reconciliation; 93 tests on green CI (50 unit, 43 end-to-end, 33 API and 10 in the browser), and the redesign closed an XSS hole in customer input (Next.js, PostgreSQL). moamen-altanahy.github.io/zaafaran-restaurant"),
                         ("p", "<b>VAT Invoicing</b> - Web app for Egyptian VAT invoices: React on a Node/Express and PostgreSQL API, with 14% VAT, partial payments and Arabic PDF invoices; 66 tests in CI, 91% line coverage. vat-invoicing.vercel.app"),
         ]},
