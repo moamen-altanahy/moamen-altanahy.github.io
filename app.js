@@ -77,7 +77,7 @@
       if(T[lang]["data_"+p.data])c.appendChild(el("p","src",T[lang]["data_"+p.data]));
       var L=p.links||{},acts=el("div","acts");
       if(L.demo)acts.appendChild(link(L.demo,"try",T[lang].try));
-      if(L.app)acts.appendChild(link(L.app,"live",T[lang].app));
+      if(L.app)acts.appendChild(link(L.app,(L.demo?"":"live"),T[lang].app));
       if(L.analytics){var db=link(L.analytics,"",T[lang].dashboard||T[lang].analytics);acts.appendChild(db);}
       if(L.report)acts.appendChild(link(L.report,(L.app?"":"live"),T[lang].report));
       else if(L.live)acts.appendChild(link(L.live,"live",T[lang].live));

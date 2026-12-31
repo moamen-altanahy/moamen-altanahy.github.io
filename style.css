@@ -44,7 +44,6 @@ html[dir=rtl] .card .tag{letter-spacing:0;text-transform:none}
 .card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .card .acts a{font-size:.9rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--brand);text-decoration:none}
 .card .acts a.live{background:var(--brand);color:#fff}
-.card .acts a.try{background:var(--soft);color:var(--brand-d)}
 .contact p{max-width:40rem}
 .links{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 .links li{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
