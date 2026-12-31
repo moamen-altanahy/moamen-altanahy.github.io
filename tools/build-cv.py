@@ -124,6 +124,16 @@ CERTS = {
     "heading": "Certificates",
     "blocks": [("p", "Certificates completed in 2026 from Saylor Academy, Cognitive Class, HP LIFE, SAP Learning, Kaggle, Cisco, freeCodeCamp and others. Full list with verification links: moamen-altanahy.github.io/certificates")],
 }
+DATA_CERT = {
+    "heading": "Certificates",
+    "blocks": [
+        ("pt", '<b>Data Analytics Associate</b>, insiderOne University, Nov 2026 - <a href="https://www.insiderone.in/c/IO-DAA-A5LNDBPZ">Verify</a>'),
+        ("pt", '<b>SQL Associate</b>, insiderOne University, Nov 2026 - <a href="https://www.insiderone.in/c/IO-SQL-AGZFXYD9">Verify</a>'),
+        ("pt", '<b>BUS607: Data-Driven Decision-Making</b>, Saylor Academy, Dec 2026 - <a href="https://learn.saylor.org/admin/tool/certificate/view.php?code=9070740004MA">Verify</a>'),
+        ("pt", '<b>BUS204: Business Statistics</b>, Saylor Academy, Dec 2026 - <a href="https://learn.saylor.org/admin/tool/certificate/view.php?code=4137822542MA">Verify</a>'),
+        ("pt", '<b>Advanced SQL</b>, Kaggle - <a href="https://www.kaggle.com/learn/certification/moamenaltanahy/advanced-sql">Verify</a>'),
+    ],
+}
 SELECTED_CERT = {
     "heading": "Certificates",
     "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
@@ -205,7 +215,7 @@ DATA = {
             ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Dashboard over 97,910 real marketplace orders: revenue, order status, late deliveries and payments, with filters that recompute every figure from the database rather than filtering a picture (Python, FastAPI). <a href=\"https://olist-marketplace-sales-dashboard.vercel.app\">olist-marketplace-sales-dashboard.vercel.app</a>"),
             ("p", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, a comparison of models and a decision threshold chosen from the cost of a missed customer against the cost of a wasted offer (scikit-learn, FastAPI). <a href=\"https://telco-churn-prediction-gules.vercel.app\">telco-churn-prediction-gules.vercel.app</a>"),
         ]},
-        EDU, SELECTED_CERT, LANGS,
+        EDU, DATA_CERT, LANGS,
     ],
 }
 
