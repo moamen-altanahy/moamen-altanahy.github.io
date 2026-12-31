@@ -19,7 +19,7 @@
       projects_note:"Four projects to start with: each opens a live app, with its code beside it. Two run on real public datasets.",
       archive_h:"The other projects",archive_note:"{m} more, same standard: each one opens a working page or its code.",
       all:"All",accounting:"Accounting",ecom:"E-commerce",data:"Data analysis",web:"Web development",appdev:"App development",
-      live:"Live app",app:"Open the app",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",dashboard:"Open the dashboard",docs:"API docs",case:"Case study",repo:"Code",
+      live:"Live app",app:"Open the app",try:"Try it now",report:"Open the report",fullapp:"Full app (Python)",analytics:"Open the analytics",dashboard:"Open the dashboard",docs:"API docs",case:"Case study",repo:"Code",
       data_public:"Data: real public dataset",data_own:"Data: its own database, with a starter dataset",
       src_public:"public dataset",src_own:"",
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
@@ -42,7 +42,7 @@
       projects_note:"أربعة مشاريع للبدء: كل واحد يفتح تطبيقًا شغّالًا وجانبه الكود. اثنان منها على بيانات عامة حقيقية.",
       archive_h:"بقية المشاريع",archive_note:"{m} مشروعًا آخر بنفس المستوى: كل واحد يفتح صفحة تعمل أو كوده.",
       all:"الكل",accounting:"المحاسبة",ecom:"التجارة الإلكترونية",data:"تحليل البيانات",web:"تطوير المواقع",appdev:"تطوير التطبيقات",
-      live:"التطبيق المباشر",app:"افتح التطبيق",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",dashboard:"افتح لوحة البيانات",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
+      live:"التطبيق المباشر",app:"افتح التطبيق",try:"جرّبه الآن",report:"افتح التقرير",fullapp:"التطبيق الكامل ببايثون",analytics:"جرّب التحليل مباشرة",dashboard:"افتح لوحة البيانات",docs:"توثيق الـ API",case:"دراسة الحالة",repo:"الكود",
       data_public:"البيانات: مجموعة بيانات عامة حقيقية",data_own:"البيانات: قاعدة بياناته الخاصة، مع مجموعة بيانات بداية",
       src_public:"بيانات عامة",src_own:"",
       contact_h:"التواصل",contact_p:"متاح للعمل عن بعد ومشاريع العمل الحر. أفضل طريقة للتواصل هي البريد الإلكتروني.",email_l:"البريد",
@@ -76,6 +76,7 @@
       var st=el("ul","stack");p.stack.forEach(function(s){st.appendChild(el("li",null,s));});c.appendChild(st);
       if(T[lang]["data_"+p.data])c.appendChild(el("p","src",T[lang]["data_"+p.data]));
       var L=p.links||{},acts=el("div","acts");
+      if(L.demo)acts.appendChild(link(L.demo,"try",T[lang].try));
       if(L.app)acts.appendChild(link(L.app,"live",T[lang].app));
       if(L.analytics){var db=link(L.analytics,"",T[lang].dashboard||T[lang].analytics);acts.appendChild(db);}
       if(L.report)acts.appendChild(link(L.report,(L.app?"":"live"),T[lang].report));

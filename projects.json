@@ -83,7 +83,8 @@
         "app": "https://django-orders-bookings-api.vercel.app",
         "repo": "https://github.com/moamen-altanahy/django-orders-bookings-api",
         "report": "https://moamen-altanahy.github.io/reports/backend-orders-bookings-api.html",
-        "caseStudy": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html"
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/backend-orders-bookings-api.html",
+        "demo": "https://django-orders-bookings-api.vercel.app/demo"
       },
       "data": "own",
       "flagship": true,
@@ -193,7 +194,8 @@
           "en": "Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati",
           "ar": "بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati"
         },
-        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html"
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html",
+        "demo": "https://hisabati-pro.vercel.app/demo"
       },
       "data": "own",
       "flagship": false,
@@ -652,7 +654,8 @@
         "docs": "https://tahsil-nine.vercel.app/docs",
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/app-tahsil.html",
         "repo": "https://github.com/moamen-altanahy/tahsil",
-        "report": "https://moamen-altanahy.github.io/reports/app-tahsil.html"
+        "report": "https://moamen-altanahy.github.io/reports/app-tahsil.html",
+        "demo": "https://tahsil-nine.vercel.app/demo"
       },
       "data": "own",
       "flagship": false
