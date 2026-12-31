@@ -129,13 +129,11 @@ SELECTED_CERT = {
 WEB_CERT = {
     "heading": "Certificates",
     "blocks": [
-        ("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526."),
-        ("pt", "<b>Frontend Development Associate</b>, insiderOne University, Nov 2026, insiderone.in/c/IO-FED-92ZH92UC"),
+        ("pt", "<b>Frontend Development Associate</b>, insiderOne University, Nov 2026 - insiderone.in/c/IO-FED-92ZH92UC"),
         ("pt", "<b>JavaScript Essentials 1 and JavaScript Essentials 2</b>, Cisco Networking Academy, Dec 2026"),
-        ("pt", "<b>Version Control and Collaboration Associate</b>, insiderOne University, Dec 2026, insiderone.in/c/IO-VCS-B3E6XUCT"),
-        ("pt", "<b>PRDV251: Introduction to HTML and CSS</b>, Saylor Academy, Dec 2026, learn.saylor.org/admin/tool/certificate/view.php?code=1606661786MA"),
-        ("pt", "<b>PRDV402: Introduction to JavaScript II</b>, Saylor Academy, Dec 2026, learn.saylor.org/admin/tool/certificate/view.php?code=7311059138MA"),
-        ("p", "Full list with verification links: moamen-altanahy.github.io/certificates"),
+        ("pt", "<b>CSS (Basic)</b>, HackerRank, Dec 2026 - hackerrank.com/profile/moamen2006compu1"),
+        ("pt", "<b>PRDV251: Introduction to HTML and CSS</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=1606661786MA"),
+        ("pt", "<b>PRDV402: Introduction to JavaScript II</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=7311059138MA"),
     ],
 }
 LANGS = {
