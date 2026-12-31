@@ -140,7 +140,7 @@
       },
       "data": "public",
       "flagship": false,
-      "build_note": "Numbers from the repository's own status file, written by CI run 52816794381 on commit b93adc8."
+      "build_note": "Numbers from the repository's own status file, written by CI run 52825654038 on commit 3da9a64; the deployment answering now reports commit 4fadd31."
     },
     {
       "id": "accounting-budget-variance",
