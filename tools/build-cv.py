@@ -32,7 +32,7 @@ p { margin: 0 0 2pt 0; }
 """
 
 import re as _re
-URL_RE = _re.compile(r"(?<![\w/.-])((?:https?://)?(?:[A-Za-z0-9-]+\.)+(?:com|io|app|dev|org|net|ai|co)(?:/[A-Za-z0-9\-._~%!$&'()*+,;=:@/?#\[\]]*)?)")
+URL_RE = _re.compile(r"(?<![\w/.-])((?:https?://)?(?:[A-Za-z0-9-]+\.)+(?:com|io|app|dev|org|net|ai|co|in)(?:/[A-Za-z0-9\-._~%!$&'()*+,;=:@/?#\[\]]*)?)")
 
 def linkify(html):
     """Keep every URL on one line: never let the renderer break a link in half."""
@@ -126,6 +126,18 @@ SELECTED_CERT = {
     "heading": "Certificates",
     "blocks": [("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526.")] + CERTS["blocks"],
 }
+WEB_CERT = {
+    "heading": "Certificates",
+    "blocks": [
+        ("p", "EDWartens: AI for Finance and Accounting Virtual Internship, Certificate of Completion (Dec 2026, 60 hours); Skills Transcript, grade A (Excellent), WL/INT/SKL/2026/00526."),
+        ("pt", "<b>Frontend Development Associate</b>, insiderOne University, Nov 2026, insiderone.in/c/IO-FED-92ZH92UC"),
+        ("pt", "<b>JavaScript Essentials 1 and JavaScript Essentials 2</b>, Cisco Networking Academy, Dec 2026"),
+        ("pt", "<b>Version Control and Collaboration Associate</b>, insiderOne University, Dec 2026, insiderone.in/c/IO-VCS-B3E6XUCT"),
+        ("pt", "<b>PRDV251: Introduction to HTML and CSS</b>, Saylor Academy, Dec 2026, learn.saylor.org/admin/tool/certificate/view.php?code=1606661786MA"),
+        ("pt", "<b>PRDV402: Introduction to JavaScript II</b>, Saylor Academy, Dec 2026, learn.saylor.org/admin/tool/certificate/view.php?code=7311059138MA"),
+        ("p", "Full list with verification links: moamen-altanahy.github.io/certificates"),
+    ],
+}
 LANGS = {
     "heading": "Languages",
     "blocks": [("p", "Arabic - native | English - Professional working proficiency | French - upper-intermediate")],
@@ -217,7 +229,7 @@ WEB = {
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Restaurant ordering and operations system: menu management, kitchen tickets, customer order tracking, a staff-gated analytics dashboard and an end-of-day Z report with cash-drawer reconciliation; 93 tests on green CI (50 unit, 43 end-to-end, 33 API and 10 in the browser), and the redesign closed an XSS hole in customer input (Next.js, PostgreSQL). moamen-altanahy.github.io/zaafaran-restaurant"),
                         ("p", "<b>VAT Invoicing</b> - Web app for Egyptian VAT invoices: React on a Node/Express and PostgreSQL API, with 14% VAT, partial payments and Arabic PDF invoices; 66 tests in CI, 91% line coverage. vat-invoicing.vercel.app"),
         ]},
-        EDU, SELECTED_CERT, LANGS,
+        EDU, WEB_CERT, LANGS,
     ],
 }
 
