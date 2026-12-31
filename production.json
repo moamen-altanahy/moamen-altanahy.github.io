@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T09:18:00Z",
+  "updated_at": "2026-12-31T09:22:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -1682,7 +1682,7 @@
     },
     "lean-impact-community-harvest": {
       "verified": true,
-      "verified_at": "2026-12-26T17:00:00Z",
+      "verified_at": "2026-12-31T09:22:00Z",
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
       },
