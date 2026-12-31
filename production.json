@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T09:22:00Z",
+  "updated_at": "2026-12-31T18:42:57+02:00",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -2221,6 +2221,17 @@
         }
       },
       "report": "/case-studies/odoo-egypt-payroll.html"
+    },
+    "security-incident-desk": {
+      "verified": false,
+      "app": {
+        "url": "https://hares-incident-desk.vercel.app"
+      },
+      "report": "/case-studies/security-incident-desk.html",
+      "case_study": {
+        "url": "https://moamen-altanahy.github.io/case-studies/security-incident-desk.html"
+      },
+      "build_note": "The independent audit file scores this project 8 of 9 on measured numbers: 52 tests green on CI, 89.22% line coverage, and a load test on the live deployment at p50 50 ms and p95 111 ms. This production block is not verified because the app does not publish a status file yet, so the card shows the audit score and no live figures."
     }
   }
 }
