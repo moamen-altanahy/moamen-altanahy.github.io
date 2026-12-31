@@ -143,8 +143,7 @@ html[dir="rtl"] .skills dd{text-align:right}
         <span class="entry-role"><span class="en">Freelance Backend Developer, client project</span><span class="ar" dir="rtl">مطوّر باك إند مستقل، مشروع عميل</span></span>
       </div>
       <ul>
-        <li><span class="en">A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.</span><span class="ar" dir="rtl">عميل بروتوكول بلغة Python لتطبيق محادثة يعمل بلا واجهة على سيرفر Linux، من غير محاكي ومن غير هاتف في الحلقة: يتكلّم إطارات TCP/TLS الثنائية الخاصة بالتطبيق مباشرة، ويفحص قائمة الغرف ويفلترها، وينضم إلى غرفة ويحتفظ بها مدة محددة ثم ينتقل.</span></li>
-        <li><span class="en">Reconnects by itself with exponential backoff and jitter and a heartbeat that raises a failure after repeated missed replies, and takes its settings from the environment so a credential never has to sit in a file. Delivered in two rounds, both covered by tests.</span><span class="ar" dir="rtl">يعيد الاتصال بنفسه بتراجع أُسّي مع تشتيت ونبض قلب يرفع فشل الاتصال بعد ردود مفقودة متكررة، ويأخذ إعداداته من البيئة حتى لا تحتاج أي بيانات دخول إلى ملف. سُلّم على جولتين، وكلتاهما مغطّاة باختبارات.</span></li>
+        <li><span class="en">A Python client for a chat app that runs headless on a Linux server: speaks the app's own TCP/TLS protocol, joins and rotates rooms on a timer, reconnects with backoff, and keeps credentials out of files. Delivered in two rounds, covered by tests.</span><span class="ar" dir="rtl">عميل بلغة Python لتطبيق محادثة يعمل بلا واجهة على سيرفر Linux: يتكلّم بروتوكول التطبيق نفسه TCP/TLS، وينضم إلى الغرف وينتقل بينها بمؤقت، ويعيد الاتصال بـ backoff، ويُبقي بيانات الدخول خارج الملفات. سُلّم على جولتين، ومغطّى باختبارات.</span></li>
       </ul>
     </div>
 

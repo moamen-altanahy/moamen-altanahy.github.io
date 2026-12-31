@@ -105,8 +105,7 @@ WEB_EXP = {
         ]),
         ("p", "<b>Freelance Backend Developer, client project</b>"),
         ("ul", [
-            "A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.",
-            "Reconnects by itself with exponential backoff and jitter and a heartbeat that raises a failure after repeated missed replies, and takes its settings from the environment so a credential never has to sit in a file. Delivered in two rounds, both covered by tests.",
+            "A Python client for a chat app that runs headless on a Linux server: speaks the app's own TCP/TLS protocol, joins and rotates rooms on a timer, reconnects with backoff, and keeps credentials out of files. Delivered in two rounds, covered by tests.",
         ]),
         ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b>"),
         ("ul", [
