@@ -83,6 +83,11 @@ SHARED_EXP = {
 WEB_EXP = {
     "heading": "Experience",
     "blocks": [
+        ("p", "<b>Freelance Backend Developer, client project</b> - Remote, Dec 2026"),
+        ("ul", [
+            "A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.",
+            "Reconnects by itself with exponential backoff and jitter and a heartbeat that raises a failure after repeated missed replies, and takes its settings from the environment so a credential never has to sit in a file. Delivered in two rounds, both covered by tests.",
+        ]),
         ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote, 2026"),
         ("ul", [
             "Website audit for Community Harvest Project, covering navigation, mobile, accessibility and donation paths, delivered as a prioritized gap report.",
