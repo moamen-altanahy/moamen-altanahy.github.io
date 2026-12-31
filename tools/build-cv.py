@@ -156,6 +156,11 @@ LANGS = {
     "heading": "Languages",
     "blocks": [("p", "Arabic - native | English - Professional working proficiency | French - upper-intermediate")],
 }
+DATA_LANGS = {
+    "heading": "Languages",
+    "blocks": [("p", "English - Professional working proficiency | French - upper-intermediate")],
+}
+
 CONTACT = ["+20 103 473 1274 | moamen2006computer@gmail.com",
            "linkedin.com/in/moamen-altanahy-383903421 | moamen-altanahy.github.io | github.com/moamen-altanahy"]
 
@@ -215,7 +220,7 @@ DATA = {
             ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Dashboard over 97,910 real marketplace orders: revenue, order status, late deliveries and payments, with filters that recompute every figure from the database rather than filtering a picture (Python, FastAPI). <a href=\"https://olist-marketplace-sales-dashboard.vercel.app\">olist-marketplace-sales-dashboard.vercel.app</a>"),
             ("p", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, a comparison of models and a decision threshold chosen from the cost of a missed customer against the cost of a wasted offer (scikit-learn, FastAPI). <a href=\"https://telco-churn-prediction-gules.vercel.app\">telco-churn-prediction-gules.vercel.app</a>"),
         ]},
-        EDU, DATA_CERT, LANGS,
+        EDU, DATA_CERT, DATA_LANGS,
     ],
 }
 
