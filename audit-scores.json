@@ -2,10 +2,10 @@
   "generated_at": "2026-12-30T07:38:25+02:00",
   "source": "https://raw.githubusercontent.com/moamen-altanahy/ux-audit-tool/metrics/metrics.json",
   "totals": {
-    "done": 226,
-    "staged": 32,
+    "done": 234,
+    "staged": 33,
     "pending": 12,
-    "cells": 270
+    "cells": 279
   },
   "projects": [
     {
@@ -857,6 +857,44 @@
       "tests": 27,
       "run": "https://github.com/moamen-altanahy/odoo-egypt-payroll/actions",
       "checked_at": "2026-12-30T18:20:00+02:00"
+    },
+    {
+      "id": "security-incident-desk",
+      "name": "Hares security incident desk",
+      "score": 8,
+      "of": 9,
+      "pending": [
+        "ci_staging"
+      ],
+      "items": {
+        "database_api": "done",
+        "tests_coverage": "done",
+        "ci_staging": "waiting",
+        "security": "done",
+        "performance": "done",
+        "monitoring": "done",
+        "docs": "done",
+        "seed_data": "done",
+        "video_case_study": "done"
+      },
+      "demo": "https://hares-incident-desk.vercel.app",
+      "demo_live": true,
+      "demo_status": 200,
+      "tests": 52,
+      "tests_breakdown": {
+        "unit": 18,
+        "integration": 34
+      },
+      "coverage": "89.22%",
+      "coverage_detail": {
+        "lines": 89.22,
+        "branches": 76.28,
+        "functions": 90.14
+      },
+      "run": "https://github.com/moamen-altanahy/hares-incident-desk/actions/runs/52975432308",
+      "deployed_commit": "be126a8",
+      "checked_at": "2026-12-31T18:38:54+02:00",
+      "build_note": "Measured on 31 December: 52 automated tests green on the CI run for be126a8; line coverage 89.22% (branches 76.28%, functions 90.14%) from a coverage run of the same suite against the test database; a load test against the live deployment of 200 requests at 8 concurrent gave p50 50 ms, p95 111 ms, p99 220 ms with no errors. CI and staging is the one open cell: CI is green on main and a fifteen-minute sweep runs from Actions, but the app deploys straight to production on Vercel, so there is no separate staging environment."
     }
   ]
 }
