@@ -888,13 +888,13 @@
       "coverage": "89.22%",
       "coverage_detail": {
         "lines": 89.22,
-        "branches": 76.28,
+        "branches": 75.77,
         "functions": 90.14
       },
-      "run": "https://github.com/moamen-altanahy/hares-incident-desk/actions/runs/52975432308",
-      "deployed_commit": "be126a8",
-      "checked_at": "2026-12-31T18:38:54+02:00",
-      "build_note": "Measured on 31 December: 52 automated tests green on the CI run for be126a8; line coverage 89.22% (branches 76.28%, functions 90.14%) from a coverage run of the same suite against the test database; a load test against the live deployment of 200 requests at 8 concurrent gave p50 50 ms, p95 111 ms, p99 220 ms with no errors. CI and staging is the one open cell: CI is green on main and a fifteen-minute sweep runs from Actions, but the app deploys straight to production on Vercel, so there is no separate staging environment."
+      "run": "https://github.com/moamen-altanahy/hares-incident-desk/actions/runs/53023781086",
+      "deployed_commit": "6211239",
+      "checked_at": "2026-12-31T21:18:29+02:00",
+      "build_note": "Measured by the repository's own CI, not by hand: the status workflow runs the suite with coverage and a load test against the live deployment on every push to main, and publishes the result to the status branch (run 53023781076). On commit 6211239 that is 52 tests green, 89.22% line coverage (branches 75.77%, functions 90.14%) and p95 270 ms from 200 requests at 8 concurrent. CI and staging is the one open cell: CI is green on main and a fifteen-minute sweep runs from Actions, but the app deploys straight to production on Vercel, so there is no separate staging environment."
     }
   ]
 }
