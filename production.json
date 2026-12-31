@@ -2231,7 +2231,10 @@
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/security-incident-desk.html"
       },
-      "build_note": "The independent audit file scores this project 8 of 9 on measured numbers: 52 tests green on CI, 89.22% line coverage, and a load test on the live deployment at p50 50 ms and p95 111 ms. This production block is not verified because the app does not publish a status file yet, so the card shows the audit score and no live figures."
+      "build_note": "The numbers on this card are written by CI, not by hand: the status workflow runs the suite with coverage and a load test against the live deployment and publishes status.json to the status branch (run https://github.com/moamen-altanahy/hares-incident-desk/actions/runs/53023781076). Latest measurement: 52 tests, 89.22% lines, p95 270 ms at 6211239. This production block itself is still unverified by the independent audit, so the panel stays closed.",
+      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/hares-incident-desk/status/status.json",
+      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/hares-incident-desk/status/status.json",
+      "head_url": "https://api.github.com/repos/moamen-altanahy/hares-incident-desk/commits/main"
     }
   }
 }
