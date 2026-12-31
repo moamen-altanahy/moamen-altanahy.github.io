@@ -196,9 +196,9 @@ DATA = {
         ]},
         SHARED_EXP_NO_DATE,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Analytics over live sales and purchase invoices inside a working ERP: moving-average stock, double entry and trial balance, ABC and RFM on real customers, and drill-down by region and product, with role permissions and an activity log (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status | moamen-altanahy.github.io/erp-dashboard/"),
-            ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Dashboard over 97,910 real marketplace orders: revenue, order status, late deliveries and payments, with filters that recompute every figure from the database rather than filtering a picture (Python, FastAPI). olist-marketplace-sales-dashboard.vercel.app"),
-            ("p", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, a comparison of models and a decision threshold chosen from the cost of a missed customer against the cost of a wasted offer (scikit-learn, FastAPI). telco-churn-prediction-gules.vercel.app"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Analytics over live sales and purchase invoices inside a working ERP: moving-average stock, double entry and trial balance, ABC and RFM on real customers, and drill-down by region and product, with role permissions and an activity log (NestJS, React, PostgreSQL). <a href=\"https://erp-accounting-two.vercel.app/status\">erp-accounting-two.vercel.app/status</a> | <a href=\"https://moamen-altanahy.github.io/erp-dashboard/\">moamen-altanahy.github.io/erp-dashboard/</a>"),
+            ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Dashboard over 97,910 real marketplace orders: revenue, order status, late deliveries and payments, with filters that recompute every figure from the database rather than filtering a picture (Python, FastAPI). <a href=\"https://olist-marketplace-sales-dashboard.vercel.app\">olist-marketplace-sales-dashboard.vercel.app</a>"),
+            ("p", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, a comparison of models and a decision threshold chosen from the cost of a missed customer against the cost of a wasted offer (scikit-learn, FastAPI). <a href=\"https://telco-churn-prediction-gules.vercel.app\">telco-churn-prediction-gules.vercel.app</a>"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
