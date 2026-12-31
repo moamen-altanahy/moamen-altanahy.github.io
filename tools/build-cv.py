@@ -80,15 +80,29 @@ SHARED_EXP = {
     "blocks": EGIG_EXP + UARC_EXP,
 }
 
+def _undated(blocks):
+    out = []
+    for b in blocks:
+        if b[0] == "p":
+            out.append(("p", b[1].replace(", Nov 2026", "").replace(", Dec 2026", "").replace(", 2026", "")))
+        else:
+            out.append(b)
+    return out
+
+SHARED_EXP_NO_DATE = {
+    "heading": "Experience",
+    "blocks": _undated(EGIG_EXP + UARC_EXP),
+}
+
 WEB_EXP = {
     "heading": "Experience",
     "blocks": [
-        ("p", "<b>Freelance Backend Developer, client project</b> - Remote, Dec 2026"),
+        ("p", "<b>Freelance Backend Developer, client project</b> - Remote"),
         ("ul", [
             "A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.",
             "Reconnects by itself with exponential backoff and jitter and a heartbeat that raises a failure after repeated missed replies, and takes its settings from the environment so a credential never has to sit in a file. Delivered in two rounds, both covered by tests.",
         ]),
-        ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote, 2026"),
+        ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote"),
         ("ul", [
             "Website audit for Community Harvest Project, covering navigation, mobile, accessibility and donation paths, delivered as a prioritized gap report.",
         ]),
@@ -128,7 +142,7 @@ ACCOUNTING = {
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
             ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), QuickBooks, SAP ERP (Payables, Receivables, Closing), SQL, Python, JavaScript, Java, Spring Boot"),
         ]},
-        SHARED_EXP,
+        SHARED_EXP_NO_DATE,
         {"heading": "Projects", "blocks": [
             ("pt", "<b>Accounts Receivable Workbook (Excel)</b> - Cash application, aging buckets and the exception list before month-end: 60 customers, 300 invoices, 243 receipts, all live formulas. moamen-altanahy.github.io/case-studies/accounting-ar-workbook.html"),
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - An interactive analytics dashboard over sales and purchase invoices, moving-average stock, double entry and trial balance, roles and activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app"),
@@ -159,7 +173,7 @@ DATA = {
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
             ("p", "<b>Tools:</b> Microsoft Excel (Pivot Tables, SUMIFS, Lookups, Dashboards), JavaScript, Java, Spring Boot"),
         ]},
-        SHARED_EXP,
+        SHARED_EXP_NO_DATE,
         {"heading": "Projects", "blocks": [
             ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Sales dashboard on 97,910 real orders: revenue, states, late deliveries and payments, with filters that recompute every figure (Python, FastAPI). olist-marketplace-sales-dashboard.vercel.app"),
             ("pt", "<b>E-commerce Sales Analysis (Online Retail II)</b> - Cleans two years of public transaction data and answers what sells, where, who comes back and which customers matter most (pandas, FastAPI). online-retail-sales-analysis-nine.vercel.app"),
