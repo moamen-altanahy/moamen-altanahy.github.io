@@ -190,10 +190,6 @@
         "report": "https://moamen-altanahy.github.io/reports/accounting-hisabati-pro.html",
         "app": "https://hisabati-pro.vercel.app",
         "repo": "https://github.com/moamen-altanahy/hisabati-pro",
-        "loginNote": {
-          "en": "Sign in with the guest account: guest@hisabati.app / Guest-2026-Hisabati",
-          "ar": "بيانات الدخول: guest@hisabati.app / Guest-2026-Hisabati"
-        },
         "caseStudy": "https://moamen-altanahy.github.io/case-studies/accounting-hisabati-pro.html",
         "demo": "https://hisabati-pro.vercel.app/demo"
       },
