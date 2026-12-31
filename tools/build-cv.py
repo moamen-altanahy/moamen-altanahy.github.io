@@ -100,7 +100,7 @@ WEB_EXP = {
     "blocks": [
         ("p", "<b>Application Developer, IGIFI</b>"),
         ("ul", [
-            "Built and shipped CursorisKey, a Python desktop app for Windows and Linux that moves the mouse pointer with the keyboard: v0.2.9.1 release with tests and CI, a packaged build with SHA256 checksums, and the QA issues closed.",
+            "Built and shipped CursorisKey, a Python desktop app for Windows and Linux that moves the mouse pointer with the keyboard: v0.2.9 release with tests and CI, a packaged build with SHA256 checksums, and the QA issues closed.",
             "Implemented and shipped QuickKeyPress features through GitHub issues and pull requests: shortcut search, browsing by category and saved favourites.",
         ]),
         ("p", "<b>Freelance Backend Developer, client project</b>"),
