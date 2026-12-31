@@ -182,7 +182,7 @@ ACCOUNTING = {
 
 DATA = {
     "compact": True,
-    "extra_css": "body { font-size: 9.4pt; line-height: 1.14; } h2 { margin: 4pt 0 1.3pt 0; } p { margin: 0 0 1.3pt 0; }",
+    "extra_css": "body { font-size: 10.8pt; line-height: 1.27; } h2 { margin: 7pt 0 2.4pt 0; } p { margin: 0 0 2.4pt 0; } li { margin: 0 0 1.6pt 0; }",
     "file": "Moamen_Altanahy_CV_data_analysis",
     "title": "Moamen Altanahy - Data Analyst CV",
     "subtitle": "Data Analyst | Remote, available immediately",
@@ -196,16 +196,9 @@ DATA = {
         ]},
         SHARED_EXP_NO_DATE,
         {"heading": "Projects", "blocks": [
-            ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Sales dashboard on 97,910 real orders: revenue, states, late deliveries and payments, with filters that recompute every figure (Python, FastAPI). olist-marketplace-sales-dashboard.vercel.app"),
-            ("pt", "<b>E-commerce Sales Analysis (Online Retail II)</b> - Cleans two years of public transaction data and answers what sells, where, who comes back and which customers matter most (pandas, FastAPI). online-retail-sales-analysis-nine.vercel.app"),
-            ("pt", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, model comparison and a cost-based threshold (scikit-learn, FastAPI). telco-churn-prediction-gules.vercel.app"),
-            ("pt", "<b>Branch Sales vs Target</b> - One-page monthly review showing which branch is under target and which category drags it down (pandas, FastAPI). branch-sales-vs-target.vercel.app"),
-            ("pt", "<b>Coach Analyzer</b> - Premier League manager data scraped from a public source, stored in SQLite, analysed with pandas and served by an API with charts (pandas, SQLite, Node.js). coach-analyzer.vercel.app"),
-            ("pt", "<b>Noor Store Sales Analysis</b> - A year of store orders cleaned into KPIs, charts and recommendations, delivered as a report, an Excel workbook and a dashboard (pandas, FastAPI). noor-sales-analysis.vercel.app"),
-            ("pt", "<b>Odoo Egypt Payroll</b> - Data models and the accounting integration behind a payroll module on Odoo 18 Community: the salary and tax structures that Egyptian payroll needs, the journal entries the module posts, a documented Python API and 27 automated tests in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
-            ("pt", "<b>Odoo integrations</b> - Odoo module development and integrations: built an Odoo 18 Community module and connected three applications to Odoo through its external API - invoices and double-entry journal entries, sales orders and stock movements, and financial analytics - with tests that run against a real Odoo instance in CI."),
-            ("p", "<b>Receivables Aging and Collection Priorities</b> - Aging buckets, outstanding balances, DSO and a ranked list of customers to call first (SQL, PostgreSQL). receivables-aging.vercel.app"),
-            ("pt", "<b>Accessibility and UX audit tool</b> - eleven accessibility and UX rules scored out of 100; built first as a Spring Boot service, then ported to TypeScript and proven equal. moamen-altanahy.github.io/reports/ux-audit-tool"),
+            ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Analytics over live sales and purchase invoices inside a working ERP: moving-average stock, double entry and trial balance, ABC and RFM on real customers, and drill-down by region and product, with role permissions and an activity log (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status | moamen-altanahy.github.io/erp-dashboard/"),
+            ("pt", "<b>Olist Marketplace Sales Dashboard</b> - Dashboard over 97,910 real marketplace orders: revenue, order status, late deliveries and payments, with filters that recompute every figure from the database rather than filtering a picture (Python, FastAPI). olist-marketplace-sales-dashboard.vercel.app"),
+            ("p", "<b>Customer Churn Analysis (Telco)</b> - Churn classifier on IBM's public Telco data with a leakage audit, a baseline, a comparison of models and a decision threshold chosen from the cost of a missed customer against the cost of a wasted offer (scikit-learn, FastAPI). telco-churn-prediction-gules.vercel.app"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
