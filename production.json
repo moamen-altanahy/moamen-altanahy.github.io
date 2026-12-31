@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T09:15:00Z",
+  "updated_at": "2026-12-31T09:18:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -91,7 +91,7 @@
     },
     "vat-invoicing-aging": {
       "verified": true,
-      "verified_at": "2026-12-21T08:32:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://vat-invoicing.vercel.app"
       },
@@ -536,7 +536,7 @@
     },
     "data-olist-marketplace": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://olist-marketplace-sales-dashboard.vercel.app"
       },
@@ -608,7 +608,7 @@
     },
     "data-online-retail": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://online-retail-sales-analysis-nine.vercel.app/"
       },
@@ -680,7 +680,7 @@
     },
     "data-branch-vs-target": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://branch-sales-vs-target.vercel.app"
       },
@@ -752,7 +752,7 @@
     },
     "data-telco-churn": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://telco-churn-prediction-gules.vercel.app"
       },
@@ -896,7 +896,7 @@
     },
     "web-lamsa-salon": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://lamsa-salon-delta.vercel.app"
       },
@@ -968,7 +968,7 @@
     },
     "web-lyaqati": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://lyaqati.vercel.app"
       },
@@ -1039,7 +1039,7 @@
     },
     "web-sakana": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://sakana-search.vercel.app"
       },
@@ -1111,7 +1111,7 @@
     },
     "data-noor-sales-analysis": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://noor-sales-analysis.vercel.app"
       },
@@ -1182,7 +1182,7 @@
     },
     "data-coach-analyzer": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://coach-analyzer.vercel.app"
       },
@@ -1253,7 +1253,7 @@
     },
     "ecom-bazaar-el-nil": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://bazaar-el-nil.vercel.app"
       },
@@ -1325,7 +1325,7 @@
     },
     "ecom-pricing-study": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://pricing-feasibility.vercel.app"
       },
@@ -1396,7 +1396,7 @@
     },
     "ecom-orders-inventory": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://multi-channel-orders-inventory.vercel.app"
       },
@@ -1467,7 +1467,7 @@
     },
     "ecom-dukkan": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://dukkan-tan.vercel.app"
       },
@@ -1537,7 +1537,7 @@
     },
     "ecom-noor-store": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://moamenaltanahy.pythonanywhere.com"
       },
@@ -1675,7 +1675,7 @@
           "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
         }
       },
-      "verified_at": "2026-12-24T22:26:08Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/app-tahsil.mp4"
       }
