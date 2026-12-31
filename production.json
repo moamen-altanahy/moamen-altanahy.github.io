@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T11:05:00Z",
+  "updated_at": "2026-12-31T09:22:00Z",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -17,7 +17,7 @@
   "projects": {
     "erp-sales-purchasing-accounting": {
       "verified": true,
-      "verified_at": "2026-12-25T06:58:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://erp-accounting-two.vercel.app"
       },
@@ -91,7 +91,7 @@
     },
     "vat-invoicing-aging": {
       "verified": true,
-      "verified_at": "2026-12-21T08:32:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://vat-invoicing.vercel.app"
       },
@@ -162,7 +162,7 @@
     },
     "accounting-small-store": {
       "verified": true,
-      "verified_at": "2026-12-19T01:30:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://daftar-murex-xi.vercel.app"
       },
@@ -230,7 +230,7 @@
           "evidence": "https://github.com/moamen-altanahy/daftar/blob/main/app/seed.py"
         }
       },
-      "build_note": "Numbers from the repository's own status file, written by CI run 50419013558 on commit 6b3ebd1; the deployment answering now reports commit 3be10ae.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 52825654038 on commit 3da9a64; the deployment answering now reports commit 4fadd31.",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/accounting-small-store.mp4"
       },
@@ -238,7 +238,7 @@
     },
     "accounting-budget-variance": {
       "verified": true,
-      "verified_at": "2026-12-19T01:30:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://nyc-variance.vercel.app"
       },
@@ -250,7 +250,7 @@
       "guided": {
         "url": "https://nyc-variance.vercel.app/demo"
       },
-      "build_note": "Numbers from the repository's own status file, written by CI run 50384584521 on commit 406d814; the deployment answering now reports commit 539416b.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 52742667748 on commit ec3670d, and the deployment answering now runs that same commit.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -314,7 +314,7 @@
     },
     "accounting-receivables-aging": {
       "verified": true,
-      "verified_at": "2026-12-18T23:20:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://receivables-aging.vercel.app"
       },
@@ -326,7 +326,7 @@
       "guided": {
         "url": "https://receivables-aging.vercel.app/demo"
       },
-      "build_note": "Numbers from the repository's own status file, written by CI run 50384591390 on commit 4149126; the deployment answering now reports commit 84ea83f.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 52825667882 on commit 39e1802; the deployment answering now reports commit caf5417.",
       "axes": {
         "database_api": {
           "status": "verified",
@@ -389,7 +389,7 @@
     },
     "accounting-hisabati-pro": {
       "verified": true,
-      "verified_at": "2026-12-19T01:30:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://hisabati-pro.vercel.app"
       },
@@ -401,7 +401,7 @@
       "guided": {
         "url": "https://hisabati-pro.vercel.app/demo"
       },
-      "build_note": "Numbers from the repository's own status file, written by CI run 50384598504 on commit b80f83a; the deployment answering now reports commit 650004c.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 52825660962 on commit edf7541; the deployment answering now reports commit 9915577.",
       "axes": {
         "database_api": {
           "status": "pending",
@@ -463,7 +463,7 @@
     },
     "backend-orders-bookings-api": {
       "verified": true,
-      "verified_at": "2026-12-19T01:30:00Z",
+      "verified_at": "2026-12-31T09:15:00Z",
       "app": {
         "url": "https://django-orders-bookings-api.vercel.app"
       },
@@ -475,7 +475,7 @@
       "guided": {
         "url": "https://django-orders-bookings-api.vercel.app/demo"
       },
-      "build_note": "Numbers from the repository's own status file, written by CI run 50384602351 on commit e7eda5b; the deployment answering now reports commit 4ba8a79.",
+      "build_note": "Numbers from the repository's own status file, written by CI run 52785140143 on commit f169380; the deployment answering now reports commit 0c26b0c.",
       "axes": {
         "database_api": {
           "status": "pending",
@@ -536,7 +536,7 @@
     },
     "data-olist-marketplace": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://olist-marketplace-sales-dashboard.vercel.app"
       },
@@ -608,7 +608,7 @@
     },
     "data-online-retail": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://online-retail-sales-analysis-nine.vercel.app/"
       },
@@ -680,7 +680,7 @@
     },
     "data-branch-vs-target": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://branch-sales-vs-target.vercel.app"
       },
@@ -752,7 +752,7 @@
     },
     "data-telco-churn": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://telco-churn-prediction-gules.vercel.app"
       },
@@ -896,7 +896,7 @@
     },
     "web-lamsa-salon": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://lamsa-salon-delta.vercel.app"
       },
@@ -968,7 +968,7 @@
     },
     "web-lyaqati": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://lyaqati.vercel.app"
       },
@@ -1039,7 +1039,7 @@
     },
     "web-sakana": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://sakana-search.vercel.app"
       },
@@ -1111,7 +1111,7 @@
     },
     "data-noor-sales-analysis": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://noor-sales-analysis.vercel.app"
       },
@@ -1182,7 +1182,7 @@
     },
     "data-coach-analyzer": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://coach-analyzer.vercel.app"
       },
@@ -1253,7 +1253,7 @@
     },
     "ecom-bazaar-el-nil": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://bazaar-el-nil.vercel.app"
       },
@@ -1325,7 +1325,7 @@
     },
     "ecom-pricing-study": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://pricing-feasibility.vercel.app"
       },
@@ -1396,7 +1396,7 @@
     },
     "ecom-orders-inventory": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://multi-channel-orders-inventory.vercel.app"
       },
@@ -1467,7 +1467,7 @@
     },
     "ecom-dukkan": {
       "verified": true,
-      "verified_at": "2026-12-20T02:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://dukkan-tan.vercel.app"
       },
@@ -1537,7 +1537,7 @@
     },
     "ecom-noor-store": {
       "verified": true,
-      "verified_at": "2026-12-21T09:30:00Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "app": {
         "url": "https://moamenaltanahy.pythonanywhere.com"
       },
@@ -1675,14 +1675,14 @@
           "evidence": "https://github.com/moamen-altanahy/tahsil/blob/main/app/seed.py"
         }
       },
-      "verified_at": "2026-12-24T22:26:08Z",
+      "verified_at": "2026-12-31T09:18:00Z",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/app-tahsil.mp4"
       }
     },
     "lean-impact-community-harvest": {
       "verified": true,
-      "verified_at": "2026-12-26T17:00:00Z",
+      "verified_at": "2026-12-31T09:22:00Z",
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/lean-impact-community-harvest.html"
       },

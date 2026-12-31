@@ -90,7 +90,7 @@
     box.appendChild(meta);
     var src = (entry.axes && entry.axes.tests && entry.axes.tests.source) || entry.status_url || entry.tests_source;
     if (src) {
-      fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "b=" + Math.floor(Date.now() / 300000), { cache: "default" })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (j) {
           var d = (j && j.data && (j.data.tests || j.data.coverage || j.data.load)) ? j.data
