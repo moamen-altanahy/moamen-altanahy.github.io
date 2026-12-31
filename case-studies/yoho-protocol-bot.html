@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A bot that speaks a mobile app's own protocol, and the toolkit that finds it | Moamen Altanahy</title>
-<meta name="description" content="A Python bot for a client that connects to a room in a mobile app over its own TCP/TLS protocol, with no emulator: room scan, join, dwell, automatic reconnect and clear logs. Beside it, the capture toolkit that turns real traffic into the protocol map.">
+<meta name="description" content="A Python bot for a client that connects to a room in a mobile app over its own TCP/TLS protocol, with no emulator: room scan, join, dwell, boxes opened in the same session, automatic reconnect and clear logs. Beside it, the capture toolkit that turns real traffic into the protocol map.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A bot that speaks a mobile app's own protocol, and the toolkit that finds it">
 <meta property="og:description" content="The client wanted a bot with no emulator. The protocol was undocumented, so the deliverable was two things: the bot, and the toolkit that reads the protocol out of real traffic.">
@@ -61,6 +61,11 @@ YoHo app over the app's own TCP/TLS protocol with no emulator and no phone in th
 list, filters it, joins a room, stays for a set time, leaves, and starts again. The client's own
 protocol values are theirs, so what is published is the code, the toolkit and the placeholders.</p>
 
+<p><strong>And then the second round.</strong> The client came back with three things they wanted next: the
+account's boxes opened in the same run instead of by hand, a login that does not need a token captured
+first, and settings that can be set from the environment so a password never has to sit in a file. All
+three are in the same repository now, tested the same way.</p>
+
 <p><strong>Code.</strong> <a href="https://github.com/moamen-altanahy/yoho-protocol-bot">github.com/moamen-altanahy/yoho-protocol-bot</a>
 · <strong>The analyzer on a recorded session.</strong>
 <a href="https://moamen-altanahy.github.io/yoho-capture-analyzer/">/yoho-capture-analyzer/</a></p>
@@ -75,6 +80,13 @@ protocol values are theirs, so what is published is the code, the toolkit and th
 <tr><td>Reconnects by itself</td><td><code>bot.py</code>: exponential backoff with jitter, a heartbeat that raises a connection failure after repeated missed replies, and a backoff that resets once a session has been healthy for a while</td></tr>
 <tr><td>Clear logs</td><td><code>logging_setup.py</code>: one line per event, readable text or JSON lines, rotating file at 5 MB with three backups, every field named</td></tr>
 <tr><td>The code with the steps to run it</td><td>README in Arabic and in English, <code>config.example.json</code>, a systemd unit, and a server that speaks the same framing so the whole flow runs before any credential exists</td></tr>
+</table>
+<p>The second round added three requirements, and each one is a file too:</p>
+<table>
+<tr><th>What was asked next</th><th>Where the code answers it</th></tr>
+<tr><td>Open the account's boxes in the same run</td><td><code>boxes.py</code>: the box list is paged, filtered by name, type and count, opened with a chosen count, and the rewards are read out of the reply whatever key the server uses and recorded in <code>state.json</code>. It runs on its own loop beside the room loop, so a refused box cannot stop a room and a failed box cannot stop the next one</td></tr>
+<tr><td>Sign in without capturing a token first</td><td><code>adapter.py</code>: <code>auth.mode</code> is <code>password</code>, <code>token</code> or <code>auto</code>. A password login sends the account and the password, keeps the token the server returns for reconnects, and a rejected token falls back to the credentials once, which is what makes <code>auto</code> safe</td></tr>
+<tr><td>Keep the client's password out of the repository</td><td><code>config.py</code> plus <code>.env.example</code>: defaults, then <code>config.json</code> if it exists, then <code>.env</code>, then the real environment. <code>config.json</code> is optional once <code>YOHO_HOST</code> is set, an empty variable never wipes a setting, and a bad value stops the bot at startup with the variable's name instead of starting with half a setting</td></tr>
 </table>
 
 <h2>How it is put together</h2>
@@ -138,6 +150,31 @@ connection, which is what a heartbeat reply actually is. It names 113 here, at m
 because two of the three pings were answered and the third one died with the connection. A test pins
 that case, so the guess cannot quietly go back to counting.</p>
 
+<h2>Boxes, and a login that needs no token</h2>
+<p>The box loop is the part I would show a client who asks whether the bot only does the one thing. It
+lists the boxes, filters them (name, type, a minimum count), opens up to a set number per pass, and
+reads the rewards out of whatever shape the reply uses: a list under <code>rewards</code>,
+<code>items</code>, <code>drops</code>, <code>awards</code> or <code>prize</code>, one object, or the
+same again nested under <code>data</code>. An unexpected key does not turn into an empty result, which
+is the failure a client would notice as "the bot says nothing happened".</p>
+<p>Failure is split by cause, because the two mean different things. A refusal from the server
+(<code>box_empty</code>, <code>box_locked</code>, <code>insufficient</code>) puts that box on a
+cooldown at once and is not retried: the server answered. A timeout is retried up to the configured
+attempts, and only then does the box go on cooldown. A lost connection is re-raised rather than
+swallowed, so the session's backoff takes over instead of the box loop spinning on a dead socket.</p>
+<p>The login changed for a practical reason. Capturing a token from the app is the slowest part of
+setting the bot up, and a token expires; the client's own account and password do not. So
+<code>password</code> is now the default mode, the token the server returns is kept for reconnects,
+and <code>auto</code> tries the token first and falls back to the credentials when it is rejected.
+Settings moved to the environment for the same reason a password should never be in a git repository:
+<code>.env</code> and <code>config.json</code> are both ignored, and what is published is
+<code>.env.example</code> with placeholders.</p>
+<p>What a box pass looks like against the bundled server, in the bot's own log:</p>
+<pre><code>boxes scanned | total=2 top="['Standard Box(12)', 'Golden Box(3)']"
+box opened | box_id=BX001 box="Standard Box" count=1 rewards="Diamond x4" balance=1000
+box opened | box_id=BX002 box="Golden Box" count=1 rewards="Diamond x5" balance=1000</code></pre>
+<p>Those rewards are the bundled server's, not the client's.</p>
+
 <h2>The video</h2>
 <p>A run against the bundled server with a drop every 12 frames: connect, room list, join, stay, leave,
 the connection cut, the backoff, the reconnect, and a join refused. The bot's own log, in the order it
@@ -152,8 +189,13 @@ filter, the paged scan and the join loop with its cooldown, the backoff bounds w
 cooldown state file, the capture splitter, the pcap reader, the recording relay end to end, the
 analyzer's opcode, field and code tables and its role inference including the ping pairing, the bundled
 server's replies, both log formats, the terminal panel, and a full bot session that reconnects after the
-server drops the connection. CI runs them on Python 3.10 and 3.12 on every push and pull request and
-publishes the coverage figure.</p>
+server drops the connection. The second round added tests for the box parser and its tolerant field
+names, every reward shape, the box filter and pager, the box loop's cap, its retries, its cooldown and
+its refusal to swallow a lost connection, the reward totals in the state file, each login mode over a
+real socket including the fallback from a rejected token, the two box calls over the same socket, and
+the config layers: the <code>.env</code> reader, the precedence between file, <code>.env</code> and the
+environment, the optional config file, and a bad value stopping with its variable name. CI runs them on
+Python 3.10 and 3.12 on every push and pull request and publishes the coverage figure.</p>
 <p>Two things are still not there, said plainly. There is no public deployment, because the bot needs
 the client's protocol values and a live account, and the client runs it on their own server; the code,
 the tests and the run steps are the deliverable. And the protocol values that ship are placeholders,
@@ -167,6 +209,9 @@ on their side without a code change.</p>
 YoHo ويشتغل على بروتوكوله هو، من غير محاكي ومن غير موبايل في النص: يعمل scan لقائمة الغرف، يفلترها،
 يدخل غرفة، يقعد فيها مدة، يخرج، ويبدأ من الأول. قيم البروتوكول الحقيقية بتاعة العميل، فاللي منشور هو
 الكود والطقم وأماكن القيم فاضية.</p>
+<p>وبعد أول تسليم رجع العميل بتلات طلبات: إن البوت يفتح صناديق الحساب في نفس التشغيل، ودخول من غير
+ما يحتاج توكن متسجّل الأول، وإعدادات تيجي من البيئة عشان كلمة السر ما تقعدش في ملف جوّه الريبو.
+التلاتة موجودين في نفس الريبو دلوقتي، ومتجرّبين بنفس الطريقة.</p>
 <p>الطلب كان ست بنود، وكل بند له ملف مش وعد: بايثون على لينكس (<code>yoho/</code>، مكتبة قياسية بس)،
 بروتوكول مباشر (<code>transport.py</code> و<code>frames.py</code>: هيدر ١٤ بايت + JSON)، بحث ودخول
 الغرف (<code>rooms.py</code>)، إعادة اتصال تلقائية (<code>bot.py</code>: backoff أُسّي مع jitter
@@ -182,6 +227,13 @@ YoHo ويشتغل على بروتوكوله هو، من غير محاكي ومن
 على اتصالين، قايمة غرف، دخول، دخول مرفوض بكود ١٠٠١، واتصال مقطوع البوت رجع منه. والصراحة: المحلل
 غلط في تخمين رد الـping (قال ٤٩ وهو رد قايمة الغرف) وعلّم التخمين ده بثقة منخفضة، وده بالظبط سبب إن
 التقرير بيطلع الأسباب بدل ما يكتب الملف وخلاص.</p>
+<p>ولوب الصناديق: بيجيب القايمة، يفلترها بالاسم والنوع والكمية، يفتح عدد محدود في الدورة، ويقرأ
+الجوائز من أي شكل للرد (قايمة تحت <code>rewards</code> أو <code>items</code> أو <code>drops</code>
+أو <code>awards</code> أو <code>prize</code>، أو أوبجكت واحد، أو نفس الكلام جوّه <code>data</code>)،
+وبيسجّل الإجماليات في <code>state.json</code>. والرفض من السيرفر (<code>box_empty</code> /
+<code>box_locked</code> / <code>insufficient</code>) بيتحط في كولداون على طول ومش بيتعاد لأن
+السيرفر رد، والتايم أوت بيتعاد لحد عدد المحاولات وبعدها كولداون، والاتصال المقطوع بيترفع للجلسة
+عشان الـbackoff يشتغل بدل ما اللوب يلف على سوكت ميت.</p>
 <p>وفيه <span data-yoho="tests-ar">عدد الاختبارات مش مقروء هنا</span> بالـunittest من المكتبة القياسية، يعني المشروع لسه بيشتغل من غير أي مكتبة
 خارجية: الفريمينج، وخريطة البروتوكول وقيمها الافتراضية، وتحليل الغرف وفلترتها والـscan ولوب الدخول
 والكولداون، وحدود الـbackoff، وملف الحالة، ومقسّم الكابتشر، وقارئ الـpcap، والبروكسي من أوله لآخره،

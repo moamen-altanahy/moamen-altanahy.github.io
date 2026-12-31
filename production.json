@@ -2101,7 +2101,7 @@
     },
     "yoho-protocol-bot": {
       "verified": true,
-      "verified_at": "2026-12-30T05:52:00Z",
+      "verified_at": "2026-12-31T10:55:00Z",
       "report": "/reports/yoho-protocol-bot.html",
       "video": {
         "url": "https://moamen-altanahy.github.io/videos/yoho-protocol-bot.mp4"
@@ -2112,24 +2112,24 @@
       "axes": {
         "database_api": {
           "status": "not_applicable",
-          "note": "no database: the only state is a small JSON file of room cooldowns and the last join, written through a temporary file and an atomic rename"
+          "note": "no database: the state is a small JSON file of room cooldowns, the last join, and the boxes opened with their reward totals, written through a temporary file and an atomic rename"
         },
         "tests": {
           "status": "verified",
           "kind": "tests",
           "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52951545293"
         },
         "coverage": {
           "status": "verified",
           "kind": "coverage",
           "source": "https://raw.githubusercontent.com/moamen-altanahy/yoho-protocol-bot/status/status.json",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52951545293"
         },
         "ci_cd": {
           "status": "verified",
           "value": "a GitHub Actions workflow runs the suite on Python 3.10 and 3.12 on every push and pull request, measures coverage, keeps the report as an artifact, and publishes the numbers the card shows to a status branch, so the card reads them instead of storing them",
-          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52689458673"
+          "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/actions/runs/52951545293"
         },
         "staging": {
           "status": "not_applicable",
@@ -2137,7 +2137,7 @@
         },
         "security": {
           "status": "verified",
-          "value": "the device id and the token live only in config.json, which git ignores; the map ships with placeholders; the reader refuses a bad magic, an unexpected version and a payload over 32 MB, and the token never reaches a log line",
+          "value": "no credential is in the repository: the device id, token, account and password live in config.json or the environment, both ignored by git, and only placeholders ship in config.example.json and .env.example; the reader refuses a bad magic, an unexpected version and a payload over 32 MB; the token and the password never reach a log line",
           "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
         },
         "performance": {
@@ -2152,12 +2152,12 @@
         },
         "docs": {
           "status": "verified",
-          "value": "README in Arabic and in English with the run steps and a systemd unit, CAPTURE.md with three routes to the protocol values, config.example.json, and the six client requirements mapped to the file that answers each",
+          "value": "README in Arabic and in English with the run steps, the login modes and a systemd unit, CAPTURE.md with three routes to the protocol values, config.example.json, .env.example with every variable, and the client's requirements mapped to the file that answers each",
           "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/README.md"
         },
         "seed_data": {
           "status": "verified",
-          "value": "the bundled server builds 120 rooms with a share of locked ones, refuses a share of joins with a result code, and drops the connection every N frames on command, so the whole flow runs with no credential",
+          "value": "the bundled server builds 120 rooms with a share of locked ones, refuses a share of joins with a result code, answers a password login, carries three boxes with one empty, and drops the connection every N frames on command, so the whole flow runs with no credential",
           "evidence": "https://github.com/moamen-altanahy/yoho-protocol-bot/blob/main/tools/mock_server.py"
         }
       },
