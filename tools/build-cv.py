@@ -133,7 +133,7 @@ WEB_CERT = {
         ("pt", "<b>JavaScript Essentials 1 and JavaScript Essentials 2</b>, Cisco Networking Academy, Dec 2026"),
         ("pt", "<b>CSS (Basic)</b>, HackerRank, Dec 2026 - hackerrank.com/profile/moamen2006compu1"),
         ("pt", "<b>PRDV251: Introduction to HTML and CSS</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=1606661786MA"),
-        ("pt", "<b>PRDV402: Introduction to JavaScript II</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=7311059138MA"),
+        ("pt", "<b>CS302: Software Engineering (2024.A.01)</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=7470216681MA"),
     ],
 }
 LANGS = {
