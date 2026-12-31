@@ -203,7 +203,7 @@ WEB = {
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Web developer with two years of hands-on work on real projects with companies and as a freelancer, and on training projects, plus 50+ certificates in web development.")]},
+        {"heading": "Summary", "blocks": [("p", "Web developer with two years of hands-on work on real projects with companies and as a freelancer, and on training projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
