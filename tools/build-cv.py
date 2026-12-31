@@ -81,10 +81,11 @@ SHARED_EXP = {
 }
 
 def _undated(blocks):
+    import re as _r
     out = []
     for b in blocks:
         if b[0] == "p":
-            out.append(("p", b[1].replace(", Nov 2026", "").replace(", Dec 2026", "").replace(", 2026", "")))
+            out.append(("p", _r.sub(r" - Remote(?:, [A-Z][a-z]{2} \d{4}|, \d{4})", "", b[1])))
         else:
             out.append(b)
     return out
@@ -97,12 +98,12 @@ SHARED_EXP_NO_DATE = {
 WEB_EXP = {
     "heading": "Experience",
     "blocks": [
-        ("p", "<b>Freelance Backend Developer, client project</b> - Remote"),
+        ("p", "<b>Freelance Backend Developer, client project</b>"),
         ("ul", [
             "A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.",
             "Reconnects by itself with exponential backoff and jitter and a heartbeat that raises a failure after repeated missed replies, and takes its settings from the environment so a credential never has to sit in a file. Delivered in two rounds, both covered by tests.",
         ]),
-        ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote"),
+        ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b>"),
         ("ul", [
             "Website audit for Community Harvest Project, covering navigation, mobile, accessibility and donation paths, delivered as a prioritized gap report.",
         ]),
