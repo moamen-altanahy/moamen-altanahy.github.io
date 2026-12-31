@@ -98,6 +98,11 @@ SHARED_EXP_NO_DATE = {
 WEB_EXP = {
     "heading": "Experience",
     "blocks": [
+        ("p", "<b>Application Developer, IGIFI</b>"),
+        ("ul", [
+            "Built and shipped CursorisKey, a Python desktop app for Windows and Linux that moves the mouse pointer with the keyboard: v0.2.9.1 release with tests and CI, a packaged build with SHA256 checksums, and the QA issues closed.",
+            "Implemented and shipped QuickKeyPress features through GitHub issues and pull requests: shortcut search, browsing by category and saved favourites.",
+        ]),
         ("p", "<b>Freelance Backend Developer, client project</b>"),
         ("ul", [
             "A Python protocol client for a chat app that runs headless on a Linux server, with no emulator and no phone in the loop: it speaks the app's own TCP/TLS binary framing directly, scans and filters the room list, joins a room, holds it for a set time and then rotates.",
