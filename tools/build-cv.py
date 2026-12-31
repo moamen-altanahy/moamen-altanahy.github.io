@@ -215,7 +215,7 @@ WEB = {
         {"heading": "Projects", "blocks": [
             ("pt", "<b>ERP: Sales, Purchasing and Accounting</b> - Full-stack ERP over sales and purchase invoices: moving-average stock, double entry and trial balance, role permissions and an activity log, Arabic RTL and English LTR, with ABC, RFM and drill-down on live data (NestJS, React, PostgreSQL). erp-accounting-two.vercel.app/status"),
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Restaurant ordering and operations system: menu management, kitchen tickets, customer order tracking, a staff-gated analytics dashboard and an end-of-day Z report with cash-drawer reconciliation; 93 tests on green CI (50 unit, 43 end-to-end, 33 API and 10 in the browser), and the redesign closed an XSS hole in customer input (Next.js, PostgreSQL). moamen-altanahy.github.io/zaafaran-restaurant"),
-            ("p", "<b>Odoo Egypt Payroll</b> - Odoo 18 Community module for Egyptian payroll: data models, QWeb reports, accounting integration, a documented Python API and 27 automated tests in CI; connected three applications to Odoo through its external API - invoices and double-entry journal entries, sales orders and stock movements, and financial analytics - with tests that run against a real Odoo instance in CI. github.com/moamen-altanahy/odoo-egypt-payroll"),
+                        ("p", "<b>VAT Invoicing</b> - Web app for Egyptian VAT invoices: a React front end on a Node/Express and PostgreSQL API, with 14% VAT invoices, partial payments and Arabic PDF invoices. vat-invoicing.vercel.app"),
         ]},
         EDU, SELECTED_CERT, LANGS,
     ],
