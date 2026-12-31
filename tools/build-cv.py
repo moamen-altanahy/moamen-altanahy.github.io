@@ -61,23 +61,28 @@ def render(cv):
     h.append("</body></html>")
     return linkify("".join(h))
 
+EGIG_EXP = [
+    ("p", "<b>Freelance Data-Cleaning Project, eGig Client</b> - Remote, Nov 2026"),
+    ("ul", [
+        "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline, and flagged one figure that did not match the source instead of changing it.",
+    ]),
+]
+
+UARC_EXP = [
+    ("p", "<b>Research Volunteer, United Animal Rescue of Canada</b> - Remote, Dec 2026"),
+    ("ul", [
+        "Checked 15 Alberta animal-rescue organisations against the Canada Revenue Agency registry and recorded service area, contacts, funding and a dated source link for each.",
+    ]),
+]
+
 SHARED_EXP = {
     "heading": "Experience",
-    "blocks": [
-        ("p", "<b>Freelance Data-Cleaning Project, eGig Client</b> - Remote, Nov 2026"),
-        ("ul", [
-            "Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline, and flagged one figure that did not match the source instead of changing it.",
-        ]),
-        ("p", "<b>Research Volunteer, United Animal Rescue of Canada</b> - Remote, Dec 2026"),
-        ("ul", [
-            "Checked 15 Alberta animal-rescue organisations against the Canada Revenue Agency registry and recorded service area, contacts, funding and a dated source link for each.",
-        ]),
-    ],
+    "blocks": EGIG_EXP + UARC_EXP,
 }
 
 WEB_EXP = {
     "heading": "Experience",
-    "blocks": SHARED_EXP["blocks"] + [
+    "blocks": [
         ("p", "<b>Volunteer Web/UX Reviewer, Lean Impact Alliance</b> - Remote, 2026"),
         ("ul", [
             "Website audit for Community Harvest Project, covering navigation, mobile, accessibility and donation paths, delivered as a prioritized gap report.",
