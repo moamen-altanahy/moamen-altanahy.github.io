@@ -60,7 +60,15 @@ html[dir="rtl"] .skills dd{text-align:right}
   .top,.cta,.mirror,.foot,.cvswitch{display:none}
   body{background:#fff}
   .cv{padding:0}
-  .cv section{break-inside:avoid}
+  .cv h1{font-size:1.9rem;margin-bottom:2px}
+  .cv .headline{margin-bottom:6px}
+  .contactline{margin-bottom:12px}
+  .cv section{margin:14px 0}
+  .cv h2{margin-bottom:6px;padding-bottom:4px}
+  .entry{margin-bottom:10px}
+  .proj{margin-bottom:9px}
+  .cv section{break-inside:auto}
+  .entry,.proj{break-inside:avoid}
 }
 </style>
 </head>
@@ -103,13 +111,13 @@ html[dir="rtl"] .skills dd{text-align:right}
   </div>
   <section>
     <h2><span class="en">Summary</span><span class="ar" dir="rtl">الملخص</span></h2>
-    <p><span class="en">Application developer with about two and a half years of hands-on project work, and two years with JavaScript, Python and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds business applications as web apps: a multi-company ERP covering sales, purchasing, stock and double-entry accounting, an orders and bookings API, and a security incident management system, each with role permissions, an audit row on every write and an automated test suite.</span><span class="ar" dir="rtl">مطوّر تطبيقات بخبرة عملية في المشاريع تقارب سنتين ونصف، وسنتين في JavaScript وPython وSQL. خلفية في نظم المعلومات الإدارية، وشهادات في تطوير الويب وPython وSQL. يبني تطبيقات أعمال كتطبيقات ويب: نظام ERP متعدد الشركات للمبيعات والمشتريات والمخزون والمحاسبة بالقيد المزدوج، وواجهة طلبات وحجوزات، ولكل منهما صلاحيات أدوار وسجل تدقيق على كل كتابة ومجموعة اختبارات آلية.</span></p>
+    <p><span class="en">Application developer with about two and a half years of hands-on project work, and two years with JavaScript, Python and SQL. Builds business applications as web apps: a multi-company ERP, an orders and bookings API, and a security incident management system, each with role permissions, an audit row on every write and an automated test suite.</span><span class="ar" dir="rtl">مطوّر تطبيقات بخبرة عملية في المشاريع تقارب سنتين ونصف، وسنتين في JavaScript وPython وSQL. يبني تطبيقات أعمال كتطبيقات ويب: نظام ERP متعدد الشركات للمبيعات والمشتريات والمخزون والمحاسبة بالقيد المزدوج، وواجهة طلبات وحجوزات، ولكل منهما صلاحيات أدوار وسجل تدقيق على كل كتابة ومجموعة اختبارات آلية.</span></p>
   </section>
   <section>
     <h2><span class="en">Skills</span><span class="ar" dir="rtl">المهارات</span></h2>
     <dl class="skills">
       <dt><span class="en">Application</span><span class="ar" dir="rtl">التطبيق</span></dt>
-      <dd><span class="en">Multi-company roles and permissions, Double-entry accounting, Stock and purchasing, Order and booking lifecycle, Audit row on every write, Idempotent requests</span><span class="ar" dir="rtl">أدوار وصلاحيات لكل شركة، محاسبة بالقيد المزدوج، مخزون ومشتريات، دورة حياة الطلب والحجز، سجل تدقيق على كل كتابة، طلبات لا تتكرر</span></dd>
+      <dd><span class="en">Multi-company roles, Double-entry accounting, Stock and purchasing, Order and booking lifecycle, Audit row on every write</span><span class="ar" dir="rtl">أدوار وصلاحيات لكل شركة، محاسبة بالقيد المزدوج، مخزون ومشتريات، دورة حياة الطلب والحجز، سجل تدقيق على كل كتابة، طلبات لا تتكرر</span></dd>
       <dt><span class="en">Data and testing</span><span class="ar" dir="rtl">البيانات والاختبارات</span></dt>
       <dd><span class="en">PostgreSQL, Schema migrations, Seed data, Unit, integration and end-to-end tests, Coverage reports, Rate limits</span><span class="ar" dir="rtl">PostgreSQL، ترحيل المخطط، بيانات تأسيسية، اختبارات وحدة وتكامل وشاملة، تقارير تغطية، حدود معدل الطلبات</span></dd>
       <dt><span class="en">Tools</span><span class="ar" dir="rtl">الأدوات</span></dt>
@@ -124,8 +132,7 @@ html[dir="rtl"] .skills dd{text-align:right}
         <span class="entry-org"><span class="en">eGig Client</span><span class="ar" dir="rtl">عميل eGig</span></span>
       </div>
       <ul>
-        <li><span class="en">Rebuilt three image-based tables as a clean Excel workbook with formula totals; delivered a PDF and an editable file before the deadline.</span><span class="ar" dir="rtl">أعاد بناء ثلاثة جداول من صور إلى ملف Excel نظيف بإجماليات بالمعادلات؛ وسلّم ملف PDF وملفًا قابلًا للتعديل قبل الموعد النهائي.</span></li>
-        <li><span class="en">Flagged one figure that did not match the source instead of changing it.</span><span class="ar" dir="rtl">نبّه إلى رقم واحد لا يطابق المصدر بدلًا من تغييره.</span></li>
+        <li><span class="en">Rebuilt three image-based tables as a clean Excel workbook with formula totals, delivered the PDF and an editable file before the deadline, and flagged one figure that did not match the source instead of changing it.</span><span class="ar" dir="rtl">أعاد بناء ثلاثة جداول من صور إلى ملف Excel نظيف بإجماليات بالمعادلات، وسلّم PDF وملفًا قابلًا للتعديل قبل الموعد، ونبّه إلى رقم واحد لا يطابق المصدر بدلًا من تغييره.</span></li>
       </ul>
     </div>
     <div class="entry">
@@ -134,7 +141,7 @@ html[dir="rtl"] .skills dd{text-align:right}
         <span class="entry-org"><span class="en">United Animal Rescue of Canada</span><span class="ar" dir="rtl">United Animal Rescue of Canada</span></span>
       </div>
       <ul>
-        <li><span class="en">Checked 15 Alberta animal-rescue organisations against the Canada Revenue Agency registry and recorded service area, contacts, funding and a dated source link for each.</span><span class="ar" dir="rtl">راجع 15 منظمة إنقاذ حيوانات في ألبرتا مقابل سجل وكالة الإيرادات الكندية، وسجّل لكل واحدة نطاق الخدمة وجهات الاتصال والتمويل ورابط مصدر بتاريخ.</span></li>
+        <li><span class="en">Checked 15 Alberta animal-rescue organisations against the Canada Revenue Agency registry, with service area, contacts, funding and a dated source link for each.</span><span class="ar" dir="rtl">راجع 15 منظمة إنقاذ حيوانات في ألبرتا مقابل سجل وكالة الإيرادات الكندية، وسجّل لكل واحدة نطاق الخدمة وجهات الاتصال والتمويل ورابط مصدر بتاريخ.</span></li>
       </ul>
     </div>
   </section>
@@ -142,25 +149,18 @@ html[dir="rtl"] .skills dd{text-align:right}
     <h2><span class="en">Projects</span><span class="ar" dir="rtl">المشاريع</span></h2>
     <div class="proj">
       <p class="proj-name"><span class="en">ERP for sales, purchasing and accounting</span><span class="ar" dir="rtl">نظام ERP للمبيعات والمشتريات والمحاسبة</span></p>
-      <p><span class="en">A multi-company ERP on one Postgres database: customers and suppliers, invoices and payments, stock and purchasing, double entry down to the piastre, four roles per company, and a read-only analytics layer on top. Arabic RTL throughout.</span><span class="ar" dir="rtl">نظام ERP متعدد الشركات على قاعدة Postgres واحدة: عملاء وموردون، فواتير ومدفوعات، مخزون ومشتريات، قيد مزدوج حتى القرش، أربعة أدوار لكل شركة، وطبقة تحليل للقراءة فقط فوقه. واجهة عربية من اليمين لليسار.</span></p>
-      <ul>
-      <li><span class="en">Permissions are checked on the server for every call, against the role the account holds now, not the one it held when it signed in.</span><span class="ar" dir="rtl">الصلاحيات تُفحص على السيرفر في كل طلب، على الدور الحالي للحساب لا على الدور وقت تسجيل الدخول.</span></li>
-      <li><span class="en">Every write leaves an audit row with the actor, the record, the ip and the request id, and the audit log cannot be written or edited through the API.</span><span class="ar" dir="rtl">كل كتابة تترك صف تدقيق فيه الفاعل والسجل وعنوان IP ومعرّف الطلب، وسجل التدقيق لا يُكتب أو يُعدّل من الواجهة.</span></li>
-      </ul>
-      <a class="go" href="https://erp-accounting-two.vercel.app" rel="noopener">erp-accounting-two.vercel.app</a>
-      <a class="go" href="https://erp-accounting-two.vercel.app/status" rel="noopener">Live test and coverage figures: erp-accounting-two.vercel.app/status</a>
+      <p><span class="en">A multi-company ERP on one Postgres database: customers and suppliers, invoices and payments, stock and purchasing, double entry down to the piastre, four roles per company checked on the server, and an audit row on every write. Arabic RTL throughout.</span><span class="ar" dir="rtl">نظام ERP متعدد الشركات على قاعدة Postgres واحدة: عملاء وموردون، فواتير ومدفوعات، مخزون ومشتريات، قيد مزدوج حتى القرش، أربعة أدوار لكل شركة تُفحص على السيرفر، وصف تدقيق على كل كتابة. واجهة عربية من اليمين لليسار.</span></p>
+      <a class="go" href="https://erp-accounting-two.vercel.app" rel="noopener">erp-accounting-two.vercel.app · live test and coverage figures at /status</a>
     </div>
     <div class="proj">
       <p class="proj-name"><span class="en">Orders and bookings API</span><span class="ar" dir="rtl">واجهة الطلبات والحجوزات</span></p>
-      <p><span class="en">A REST API for orders and bookings with JWT authentication, per-user rate limits, a status lifecycle on every order, notifications, and a health route that opens the database. Django REST on PostgreSQL.</span><span class="ar" dir="rtl">واجهة REST للطلبات والحجوزات بمصادقة JWT، وحدود معدل لكل مستخدم، ودورة حالة لكل طلب، وإشعارات، ومسار صحة يفتح قاعدة البيانات. Django REST على PostgreSQL.</span></p>
+      <p><span class="en">A REST API for orders with JWT authentication, per-user rate limits, a status lifecycle on every order and notifications. Django REST on PostgreSQL, 154 tests.</span><span class="ar" dir="rtl">واجهة REST للطلبات بمصادقة JWT، وحدود معدل لكل مستخدم، ودورة حالة لكل طلب، وإشعارات. Django REST على PostgreSQL، و154 اختبارًا.</span></p>
       <a class="go" href="https://django-orders-bookings-api.vercel.app" rel="noopener">django-orders-bookings-api.vercel.app</a>
-      <a class="go" href="https://django-orders-bookings-api.vercel.app/status" rel="noopener">Live test and coverage figures: django-orders-bookings-api.vercel.app/status</a>
     </div>
     <div class="proj">
       <p class="proj-name"><span class="en">Hares: security incident management system</span><span class="ar" dir="rtl">حارس: نظام إدارة الحوادث الأمنية</span></p>
-      <p><span class="en">Incident intake, severity from fixed rules with an audited override, SLA clocks per severity with computed deadlines, a timeline per incident, on-call rotations, postmortems that must be published before a severe incident closes, an append-only audit log and server-side role checks. Node.js, Express and PostgreSQL, 52 automated tests, CI and a scheduled sweep, live on Vercel.</span><span class="ar" dir="rtl">بلاغات الحوادث، وخطورة بقواعد ثابتة مع تغيير مسجّل، وعدّادات SLA لكل خطورة بمواعيد محسوبة، وخط زمني لكل حادثة، ومناوبات، وتحليل ما بعد الحادثة لازم ينشر قبل إغلاق الحادثة الخطيرة، وسجل تدقيق للإضافة فقط وصلاحيات على السيرفر. Node.js وExpress وPostgreSQL، و52 اختبارًا آليًا، وتكامل مستمر وفحص دوري، ومنشور على Vercel.</span></p>
-      <a class="go" href="https://hares-incident-desk.vercel.app" rel="noopener">hares-incident-desk.vercel.app</a>
-      <a class="go" href="https://moamen-altanahy.github.io/case-studies/security-incident-desk.html" rel="noopener">Case study: how the SLA clock, the audit log and the postmortem gate work</a>
+      <p><span class="en">Incident intake, severity from fixed rules with an audited override, SLA clocks per severity with computed deadlines, a timeline per incident, on-call rotations, postmortems required before a severe incident closes, and an append-only audit log. Node.js, Express and PostgreSQL, 52 tests, CI and a scheduled sweep, live on Vercel.</span><span class="ar" dir="rtl">بلاغات الحوادث، وخطورة بقواعد ثابتة مع تغيير مسجّل، وعدّادات SLA لكل خطورة بمواعيد محسوبة، وخط زمني لكل حادثة، ومناوبات، وتحليل ما بعد الحادثة لازم ينشر قبل إغلاق الحادثة الخطيرة، وسجل تدقيق للإضافة فقط وصلاحيات على السيرفر. Node.js وExpress وPostgreSQL، و52 اختبارًا آليًا، وتكامل مستمر وفحص دوري، ومنشور على Vercel.</span></p>
+      <a class="go" href="https://hares-incident-desk.vercel.app" rel="noopener">hares-incident-desk.vercel.app · case study at moamen-altanahy.github.io/case-studies</a>
     </div>
   </section>
   <section>
@@ -175,7 +175,7 @@ html[dir="rtl"] .skills dd{text-align:right}
   </section>
   <section>
     <h2><span class="en">Certificates</span><span class="ar" dir="rtl">الشهادات</span></h2>
-    <p><span class="en">Certificates completed in 2026 from Saylor Academy, Cognitive Class, HP LIFE, SAP Learning, Kaggle, Cisco, freeCodeCamp and others. Full list with verification links: </span><span class="ar" dir="rtl">شهادات مكتملة في 2026 من Saylor Academy وCognitive Class وHP LIFE وSAP Learning وKaggle وCisco وfreeCodeCamp وغيرها. القائمة الكاملة مع روابط التحقق: </span><a href="../../certificates/" dir="ltr">moamen-altanahy.github.io/certificates</a></p>
+    <p><span class="en">240 certificates completed in 2026. Full list with verification links: </span><span class="ar" dir="rtl">240 شهادة مكتملة في 2026. القائمة الكاملة مع روابط التحقق: </span><a href="../../certificates/" dir="ltr">moamen-altanahy.github.io/certificates</a></p>
   </section>
   <section>
     <h2><span class="en">Languages</span><span class="ar" dir="rtl">اللغات</span></h2>
