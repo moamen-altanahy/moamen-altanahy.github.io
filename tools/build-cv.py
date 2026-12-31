@@ -235,7 +235,7 @@ ECOMMERCE = {
             ("pt", "<b>Store operations:</b> Order lifecycle, Multi-channel orders, Inventory ledger, ABC classification, Weekly reports, Product pricing and break-even, KPI dashboards"),
             ("p", "<b>Tools:</b> HTML, CSS, JavaScript, Python, Flask, FastAPI, Node.js, PostgreSQL, SQLite, Microsoft Excel"),
         ]},
-        SHARED_EXP,
+        SHARED_EXP_NO_DATE,
         {"heading": "Projects", "blocks": [
             ("pt", "<b>Bazaar El-Nil: Mini Online Store</b> - The full purchase journey: catalog with variants and stock, a saved cart, discount codes, shipping zones, checkout and order tracking. 31 products, 5 categories and 5 delivery zones come from Postgres, and stock is checked at checkout. moamen-altanahy.github.io/bazaar-el-nil"),
             ("pt", "<b>Noor Store: Online Store with Live Accounting</b> - An Arabic store with cart and checkout where every order becomes an invoice and a revenue entry and moves stock, plus a KPI dashboard built from those entries (Python, Flask, SQLite). moamenaltanahy.pythonanywhere.com"),
@@ -260,7 +260,7 @@ APPS = {
             ("pt", "<b>Device and data:</b> Camera photo capture, GPS location, Offline queue, Idempotent requests, Audit trail, Role permissions"),
             ("p", "<b>Tools:</b> JavaScript, HTML, CSS, Python, FastAPI, uvicorn, PostgreSQL, SQLite, Git"),
         ]},
-        SHARED_EXP,
+        SHARED_EXP_NO_DATE,
         {"heading": "Project", "blocks": [
             ("pt", "<b>Tahsil: field collections for receivables, offline on a phone</b> - A collector's app for receivables with a summary screen for the manager, on one Postgres database. The day's route is ordered by how late the money is and how much of it there is; the payment is recorded at the counter with a photo of the receipt and the GPS point, and the receipt can be shared before the rep leaves the shop. It opens from the home screen, keeps working with no signal and syncs in the background (Python, FastAPI, PostgreSQL, PWA). tahsil-nine.vercel.app"),
             ("ul", [
