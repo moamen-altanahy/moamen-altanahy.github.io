@@ -188,7 +188,7 @@ DATA = {
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with two years of hands-on work on real projects with companies and as a freelancer, and on training projects in data analysis, plus 50+ certificates in data science and analytics.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with two years of hands-on work on real projects with companies and as a freelancer, and on training projects in data analysis.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
