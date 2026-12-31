@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hares, a security incident desk: a case study | Moamen Altanahy</title>
+<meta name="description" content="How a security incident system was built so the clock, the severity and the record hold up: severity as a rule, deadlines computed rather than stored, a status table, a postmortem gate before closing, an audit log the database refuses to edit, and a sweep that marks what is late.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hares, a security incident desk: a case study">
+<meta property="og:description" content="Severity as a rule, deadlines computed rather than stored, a postmortem gate, an append-only audit log, and the two bugs the tests caught.">
+<meta property="og:url" content="https://moamen-altanahy.github.io/case-studies/security-incident-desk.html">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--ink:#1f2a30;--mut:#52636d;--line:#dbe3e6;--brand:#0f766e;--bg:#f6f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+header.top{background:var(--brand);color:#fff;padding:26px 20px}
+header.top .in{max-width:820px;margin:0 auto}
+header.top .kick{margin:0 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.top h1{margin:0 0 10px;font-size:1.6rem;line-height:1.25}
+header.top .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+header.top .links a{display:inline-block;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font-size:.86rem}
+header.top .links a.primary{background:#fff;color:var(--brand);border-color:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin-top:22px}
+article h2{margin:26px 0 8px;font-size:1.15rem}
+article h2:first-of-type{margin-top:6px}
+article p{margin:0 0 12px}
+article ul{margin:0 0 14px;padding-inline-start:22px}
+article li{margin:0 0 6px}
+article a{color:var(--brand)}
+article code{background:#eef4f4;padding:1px 5px;border-radius:5px;font-size:.92em}
+article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.92rem}
+article th,article td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+article th{background:#f2f7f7}
+article hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.ar-block{direction:rtl;text-align:right}
+footer.note{max-width:820px;margin:18px auto 40px;padding:0 20px;color:var(--mut);font-size:.86rem}
+footer.note p{margin:0 0 6px}
+footer.note a{color:var(--brand)}
+@media (max-width:640px){article{padding:20px 16px}header.top h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <p class="kick">Case study</p>
+    <h1>Hares, a security incident desk</h1>
+    <div class="links">
+      <a class="primary" href="https://hares-incident-desk.vercel.app" rel="noopener">Open the live app</a>
+      <a href="https://hares-incident-desk.vercel.app/docs" rel="noopener">API reference</a>
+      <a href="https://hares-incident-desk.vercel.app/status" rel="noopener">Status page</a>
+      <a href="https://github.com/moamen-altanahy/hares-incident-desk" rel="noopener">Code on GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<article>
+
+<p><strong>Live.</strong> <a href="https://hares-incident-desk.vercel.app">https://hares-incident-desk.vercel.app</a> ·
+<strong>Code.</strong> <a href="https://github.com/moamen-altanahy/hares-incident-desk">https://github.com/moamen-altanahy/hares-incident-desk</a> ·
+<strong>Sign in</strong> with <code>layla@hares.app</code> and the password shown on the sign-in page; the page also lists a responder and a viewer account so the permissions can be compared.</p>
+
+<h2>The problem</h2>
+<p>A security report arrives as an email, a message to whoever is known, or a phone call at the wrong hour.
+Severity is decided by whoever is loudest that day, so the same kind of report gets treated differently in
+two different weeks. Nobody can answer the only question that matters at 3am: what is open, and what is
+already late. Postmortems are promised and then forgotten, because nothing in the process needs one. And
+when a customer asks who did what to an incident, the answer is somebody's memory of a chat thread.</p>
+<p>The system had to fix the clock, the decision and the record, not just store tickets.</p>
+
+<h2>What was built</h2>
+<p>Intake from a public form and from inside the team; severity from fixed weights on impact, data risk and
+service tier, with an admin override that needs a written reason; an acknowledgement target and a resolution
+target for each severity, computed from the detection time; a timeline per incident; weekly primary and
+secondary on-call rotations per team, with a page that writes an alert; postmortems with action items, owners
+and due dates, which must be published before a SEV1 or SEV2 can close; an audit log of every action; roles
+checked on the server; and a dashboard of what is open, what is late and who is holding the pager.</p>
+<p>Node.js and Express behind a single serverless function, PostgreSQL, plain JavaScript in the browser with an
+English and an Arabic interface, 52 automated tests, GitHub Actions for CI and for a fifteen-minute sweep,
+deployed on Vercel against a Neon database.</p>
+
+<h2>The hard parts</h2>
+<p><strong>Severity is a rule, not an opinion.</strong> The intake answers carry weights - impact, data risk, service
+tier - and the score maps to SEV1 to SEV4 in one function. The same answers always produce the same first
+severity. A person can still override it, but only an admin, only with a reason of a few words, and the change
+is written to the timeline and to the audit log with the before and the after. That is the difference between
+a system that records decisions and one that makes them consistently.</p>
+<p><strong>Deadlines are computed, and overdue is a comparison.</strong> The acknowledgement and resolution deadlines
+are derived from the severity and the detection time, and they move when the severity moves. Nothing stores
+&quot;overdue&quot; as a flag that a background job has to keep true: the dashboard compares the deadline with the
+clock on every read, so it is right even if the scheduled job never ran. The sweep's job is narrower and more
+honest - it records that the breach happened, writes the event and raises the alert.</p>
+<p><strong>Closing is gated by the postmortem.</strong> The status moves through a table: new, acknowledged, mitigated,
+resolved, closed, with reopen from resolved or closed. Anything else is refused with the moves that are
+allowed. Closing a SEV1 or SEV2 needs a published postmortem, so the document is part of the workflow instead
+of a promise made in a meeting. Only an admin can close, and only an admin can publish.</p>
+<p><strong>The audit log is append-only in the database, not in the code.</strong> A trigger raises an exception on
+UPDATE and DELETE, so a bug in a handler or a careless migration cannot rewrite history. Every mutating route
+writes its row inside the same transaction as the change it describes, with the actor, the address and the
+request id, and an integration test proves the table refuses an update.</p>
+<p><strong>Roles are enforced where the data is.</strong> The matrix from action to roles lives in one file, each route
+asks for an action, and the interface only hides what the API would refuse. The tests check both halves: a
+viewer is refused a write, and a responder is refused an admin action.</p>
+<p><strong>Alerts are records, not console output.</strong> A page, an SLA breach, an escalation and a missing
+postmortem each write a row with a target and a status, and the sweep delivers queued rows to a webhook when
+one is configured. The status page reads the same table.</p>
+
+<h2>Two bugs worth naming</h2>
+<p><strong>The sweep failed every fifteen minutes and it was my design, not the site.</strong> The workflow I wrote
+refused to run without a base URL, which is reasonable, except the base URL could not exist until the app was
+deployed. So the pipeline went red every quarter of an hour with nothing behind it. The fix separates the two
+cases: when the deployment secret is missing the job says so and skips, and when it is present the job runs and
+fails loudly if the app does not answer. A green pipeline that means something is worth more than one that is
+green because it does nothing.</p>
+<p><strong>A password check that accepted a corrupted record.</strong> The unit test for a malformed stored hash failed:
+an empty digest decoded to an empty buffer, the derivation produced an empty buffer, the two compared equal,
+and the function said yes. It now rejects a record whose digest is not the expected length and is not hex
+before it hashes anything. That is the kind of bug that never shows up in a demo and always shows up in an
+audit.</p>
+
+<h2>The data</h2>
+<p>The database holds 132 incidents across 92 days, with 1,115 timeline events, 33 postmortems, 64 action items,
+50 alerts, 489 audit rows and 961 health checks, written by a deterministic seed so the same history can be
+regenerated and checked. The dashboard reads those rows: 23 open incidents, 3 past their acknowledgement
+target, 14 past their resolution target, a median acknowledgement of under two hours and 88% of
+acknowledgements inside their target. No figure on the page is typed in by hand.</p>
+
+<h2>What is deliberately not there</h2>
+<p>No real customer traffic: this is a system built to be examined, and the incident history is seeded, not
+harvested from a company. Email delivery is a webhook hook rather than a mail provider, so alerts arrive in
+the app and in whatever endpoint you point them at. There is no single sign-on and no multi-factor: the demo
+accounts are published on purpose, because a visitor has to be able to try three different roles in a minute.</p>
+
+<hr>
+<div class="ar-block" dir="rtl" lang="ar">
+<h2>النسخة العربية</h2>
+<p>نظام لإدارة الحوادث الأمنية: بلاغ من فورم عام أو من داخل الفريق، وخطورة محسوبة بأوزان ثابتة، وأهداف استلام وحل لكل خطورة، وخط زمني لكل حادثة، ومناوبات أسبوعية مع نداء، وتحليل ما بعد الحادثة لا يُنشر بعده الإغلاق، وسجل تدقيق لا تُعدّله قاعدة البيانات، وصلاحيات على السيرفر، ولوحة للعمل المفتوح والمتأخر. منشور على Vercel بقاعدة PostgreSQL، وفيه 52 اختبارًا آليًا.</p>
+<p><strong>المشكلة.</strong> البلاغ الأمني بيوصل إيميل أو رسالة لشخص معروف أو تليفون في وقت غلط. الخطورة بتتحدد حسب مين صوته أعلى، فنفس نوع البلاغ بيتعامل بطريقتين في أسبوعين. ومحدش يعرف يجيب على السؤال الوحيد المهم الساعة ٣ الفجر: إيه المفتوح، وإيه اللي اتأخر خلاص. والتحليل بعد الحادثة بيتوعد وينسى، لأن مفيش حاجة في العملية محتاجاه. ولما حد يسأل مين عمل إيه في حادثة، الإجابة بتبقى ذاكرة حد في شات.</p>
+<p><strong>أصعب النقاط.</strong> الخطورة قاعدة واحدة مش رأي: أوزان على الأثر واحتمال تسريب البيانات وأهمية الخدمة، ونفس الإجابات بتطلع نفس الخطورة دائمًا، والتغيير اليدوي للمدير فقط وبسبب مكتوب وبيتسجل قبل وبعد. والمواعيد محسوبة من وقت الاكتشاف، والتأخير مقارنة بالساعة عند القراءة مش علامة محفوظة لازم وظيفة دورية تفضل تصححها؛ والفحص الدوري وظيفته أضيق وأصدق: يسجل إن التجاوز حصل ويكتب الحدث والتنبيه. والإغلاق مقفول بالتحليل: حادثة حرجة أو عالية ما تتقفلش قبل نشر تحليل بمهام ومسؤولين. وسجل التدقيق للإضافة فقط على مستوى قاعدة البيانات نفسها: trigger بيرفض التعديل والحذف، فخطأ في الكود أو هجرة متسرعة ما يقدرش يغيّر التاريخ. والصلاحيات بتتفحص عند البيانات، والاختبارات بتتأكد من الاتجاهين: المشاهد مرفوض في الكتابة، والمستجيب مرفوض في إجراء المدير.</p>
+<p><strong>خطآن يستحقان الذكر.</strong> أول واحد: الفحص الدوري كان بيفشل كل ربع ساعة، والسبب تصميمي أنا: الوركفلو كان بيرفض يشتغل قبل وجود رابط النشر، والرابط مش ممكن يوجد قبل النشر. الإصلاح بيفرّق الحالتين: لو السر مش موجود الوظيفة تقول كده وتتخطى، ولو موجود بتشتغل وتفشل بصوت عالي لو التطبيق مش بيرد. والتاني: اختبار كلمة المرور فشل لأن سجلًا تالفًا كان بيتقبل: الملخص الفاضي بيتفك إلى مصفوفة فاضية، والاشتقاق بيرجع مصفوفة فاضية، والمقارنة بتنجح. دلوقتي بيتم رفض أي سجل مش بالطول المتوقع ومش hex قبل أي حساب. ده نوع الخطأ اللي ما يظهرش في عرض تجريبي ويظهر دايمًا في مراجعة.</p>
+<p><strong>ما ليس موجودًا بقصد.</strong> لا حركة عملاء حقيقية: ده نظام معمول يتفحص، وتاريخ الحوادث مزروع لا مجمّع من شركة. وإرسال البريد خطاف webhook مش مزود بريد، فالتنبيهات بتوصل في التطبيق وفي أي نقطة توجّهها. ولا تسجيل دخول موحّد ولا مصادقة متعددة العوامل: الحسابات التجريبية معلنة بقصد، عشان الزائر يجرب ثلاثة أدوار في دقيقة.</p>
+</div>
+
+</article>
+</div>
+<footer class="note">
+  <p class="back">Every number on this page was read from the live deployment or from its database.</p>
+  <p class="back">Back to <a href="https://moamen-altanahy.github.io/">the rest of the portfolio</a>, or write to <a href="mailto:moamen2006computer@gmail.com">moamen2006computer@gmail.com</a> if you want this built for your company.</p>
+</footer>
+</body>
+</html>

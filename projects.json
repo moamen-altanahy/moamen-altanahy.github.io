@@ -33,6 +33,35 @@
       "flagship": true
     },
     {
+      "id": "security-incident-desk",
+      "hero": false,
+      "field": "web",
+      "name": {
+        "en": "Hares: a security incident desk with SLA clocks, on-call and an append-only audit log",
+        "ar": "حارس: مكتب لإدارة الحوادث الأمنية بعدّادات SLA ومناوبة وسجل تدقيق لا يُعدّل"
+      },
+      "summary": {
+        "en": "A security incident management system: public and internal intake, severity from fixed weights on impact, data risk and service tier with an admin override that needs a written reason, acknowledgement and resolution targets per severity with deadlines computed from the detection time, a timeline per incident, weekly on-call rotations with paging, postmortems with action items that must be published before a SEV1 or SEV2 closes, an audit log the database refuses to update or delete, roles checked on the server, and a dashboard of open and overdue work. Node.js, Express and PostgreSQL, 52 automated tests, GitHub Actions for CI and a fifteen-minute sweep that records health checks and marks breaches, deployed on Vercel with a Neon database.",
+        "ar": "نظام لإدارة الحوادث الأمنية: بلاغ عام وداخلي، وخطورة بأوزان ثابتة على الأثر واحتمال تسريب البيانات وأهمية الخدمة مع إمكانية تغيير من المدير بسبب مكتوب، وأهداف استلام وحل لكل خطورة بمواعيد محسوبة من وقت الاكتشاف، وخط زمني لكل حادثة، ودورات مناوبة أسبوعية مع نداء، وتحليل ما بعد الحادثة بمهام لازم ينشر قبل إغلاق الحادثة الحرجة أو العالية، وسجل تدقيق قاعدة البيانات بترفض تعديله أو حذفه، وصلاحيات بتتفحص على السيرفر، ولوحة للعمل المفتوح والمتأخر. Node.js وExpress وPostgreSQL، و52 اختبارًا آليًا، وGitHub Actions للتكامل المستمر وفحص كل ربع ساعة بيسجل فحوص الصحة ويعلّم التجاوزات، ومنشور على Vercel بقاعدة بيانات Neon."
+      },
+      "stack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "JavaScript",
+        "GitHub Actions"
+      ],
+      "links": {
+        "app": "https://hares-incident-desk.vercel.app",
+        "docs": "https://hares-incident-desk.vercel.app/docs",
+        "status": "https://hares-incident-desk.vercel.app/status",
+        "repo": "https://github.com/moamen-altanahy/hares-incident-desk",
+        "caseStudy": "https://moamen-altanahy.github.io/case-studies/security-incident-desk.html"
+      },
+      "data": "seeded",
+      "flagship": true
+    },
+    {
       "id": "accounting-receivables-aging",
       "field": "accounting",
       "name": {
