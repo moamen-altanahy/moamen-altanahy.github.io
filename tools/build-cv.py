@@ -136,6 +136,10 @@ WEB_CERT = {
         ("pt", "<b>CS302: Software Engineering (2024.A.01)</b>, Saylor Academy, Dec 2026 - learn.saylor.org/admin/tool/certificate/view.php?code=7470216681MA"),
     ],
 }
+WEB_LANGS = {
+    "heading": "Languages",
+    "blocks": [("p", "English - Professional working proficiency | French - upper-intermediate")],
+}
 LANGS = {
     "heading": "Languages",
     "blocks": [("p", "Arabic - native | English - Professional working proficiency | French - upper-intermediate")],
@@ -227,7 +231,7 @@ WEB = {
             ("pt", "<b>Zaafaran Restaurant Ordering</b> - Restaurant ordering and operations system: menu management, kitchen tickets, customer order tracking, a staff-gated analytics dashboard and an end-of-day Z report with cash-drawer reconciliation; 93 tests on green CI (50 unit, 43 end-to-end, 33 API and 10 in the browser), and the redesign closed an XSS hole in customer input (Next.js, PostgreSQL). moamen-altanahy.github.io/zaafaran-restaurant"),
                         ("p", "<b>VAT Invoicing</b> - Web app for Egyptian VAT invoices: React on a Node/Express and PostgreSQL API, with 14% VAT, partial payments and Arabic PDF invoices; 66 tests in CI, 91% line coverage. vat-invoicing.vercel.app"),
         ]},
-        EDU, WEB_CERT, LANGS,
+        EDU, WEB_CERT, WEB_LANGS,
     ],
 }
 
