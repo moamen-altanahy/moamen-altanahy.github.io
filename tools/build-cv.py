@@ -198,7 +198,7 @@ DATA = {
 WEB = {
     "file": "Moamen_Altanahy_CV_web_development",
     "compact": True,
-    "extra_css": "body { font-size: 9.4pt; line-height: 1.12; } h2 { margin: 3.8pt 0 1.2pt 0; } p { margin: 0 0 1.2pt 0; }",
+    "extra_css": "body { font-size: 10.2pt; line-height: 1.22; } h2 { margin: 5pt 0 1.6pt 0; } p { margin: 0 0 1.6pt 0; }",
     "title": "Moamen Altanahy - Web Developer CV",
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
