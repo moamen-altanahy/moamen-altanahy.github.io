@@ -163,6 +163,9 @@ DATA_LANGS = {
 
 CONTACT = ["+20 103 473 1274 | moamen2006computer@gmail.com",
            "linkedin.com/in/moamen-altanahy-383903421 | moamen-altanahy.github.io | github.com/moamen-altanahy"]
+# Freelance platforms such as Workana warn against contact details in a proposal, so the
+# no-contact build carries city and country, the portfolio and LinkedIn, and nothing else.
+NO_CONTACT = ["Mansoura, Egypt | moamen-altanahy.github.io | linkedin.com/in/moamen-altanahy-383903421"]
 
 ACCOUNTING = {
     "compact": True,
@@ -302,10 +305,16 @@ APPS = {
     ],
 }
 
+NO_CONTACT_BUILD = "--no-contact" in sys.argv
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cv")
+if NO_CONTACT_BUILD:
+    OUT = os.path.join(OUT, "no-contact")
 TMP = tempfile.mkdtemp(prefix="cvbuild-")
 os.makedirs(OUT, exist_ok=True)
-for cv in (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS):
+BUILD = (ACCOUNTING, DATA, WEB) if NO_CONTACT_BUILD else (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS)
+for cv in BUILD:
+    if NO_CONTACT_BUILD:
+        cv = dict(cv, contact=NO_CONTACT)
     html_path = os.path.join(TMP, cv["file"] + ".html")
     pdf_path = os.path.join(OUT, cv["file"] + ".pdf")
     open(html_path, "w", encoding="utf-8").write(render(cv))
