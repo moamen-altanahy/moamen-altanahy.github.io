@@ -2,7 +2,7 @@
   var prod={};
   var T={
     en:{brand:"Moamen Altanahy",nav_work:"Work",nav_projects:"Projects",nav_certs:"Certificates",nav_contact:"Contact",available:"Available now. Remote only.",name:"Moamen Altanahy",
-      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. {n} live projects, all online.",
+      role:"Works remotely in accounting, e-commerce, data analysis, web development and app development. {n} projects, 30 live right now.",
       cta_email:"Email me",cta_github:"GitHub profile",cta_projects:"See all {n} projects",
       flag_kicker:"Main project",
       flag_name:"ERP: Sales, Purchasing and Accounting",
@@ -25,7 +25,7 @@
       contact_h:"Contact",contact_p:"Open to remote work and freelance projects. Email is the best way to reach me.",email_l:"Email",
       footer:"Moamen Altanahy. Egypt. Remote only.",title:"Moamen Altanahy | Portfolio",loadfail:"Could not load the project list."},
     ar:{brand:"مؤمن الطناحي",nav_work:"أعمالي",nav_projects:"المشاريع",nav_certs:"الشهادات",nav_contact:"التواصل",available:"متاح الآن. عمل عن بعد فقط.",name:"مؤمن الطناحي",
-      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ {n} مشروعًا منشورًا على الإنترنت.",
+      role:"أعمل عن بُعد في المحاسبة والتجارة الإلكترونية وتحليل البيانات وتطوير المواقع وتطوير التطبيقات، ولديّ {n} مشروعًا، 30 منهم حي تقدر تفتحهم دلوقتي.",
       cta_email:"راسلني",cta_github:"حسابي على GitHub",cta_projects:"شاهد كل المشاريع ({n})",
       flag_kicker:"المشروع الرئيسي",
       flag_name:"نظام ERP للمبيعات والمشتريات والمحاسبة",
