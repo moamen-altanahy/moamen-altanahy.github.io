@@ -18,7 +18,10 @@
         "React",
         "PostgreSQL",
         "HTML/CSS/JS",
-        "SVG"
+        "SVG",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
       "links": {
@@ -49,7 +52,9 @@
         "Express",
         "PostgreSQL",
         "JavaScript",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Git",
+        "Linux"
       ],
       "links": {
         "app": "https://hares-incident-desk.vercel.app",
@@ -106,7 +111,10 @@
         "Django",
         "PostgreSQL",
         "Celery",
-        "Docker"
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://django-orders-bookings-api.vercel.app",
@@ -243,7 +251,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://zaafaran-restaurant.vercel.app/?demo=1",
@@ -282,7 +293,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://lamsa-salon-delta.vercel.app",
@@ -310,7 +324,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://sakana-search.vercel.app",
@@ -338,7 +355,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://lyaqati.vercel.app",
@@ -705,7 +725,9 @@
         "Java 21",
         "Jest",
         "Playwright",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Git",
+        "Linux"
       ],
       "links": {
         "app": "https://ux-audit-tool-xi.vercel.app",
@@ -873,7 +895,10 @@
         "Frida",
         "pcap",
         "argparse",
-        "logging"
+        "logging",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "repo": "https://github.com/moamen-altanahy/yoho-protocol-bot",
@@ -898,7 +923,10 @@
         "Odoo 18",
         "PostgreSQL",
         "QWeb",
-        "XML"
+        "XML",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "repo": "https://github.com/moamen-altanahy/odoo-egypt-payroll",
