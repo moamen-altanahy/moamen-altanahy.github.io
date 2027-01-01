@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T18:42:57+02:00",
+  "updated_at": "2027-01-01T12:14:03+02:00",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -708,7 +708,7 @@
         },
         "ci_cd": {
           "status": "verified",
-          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/53123651097",
           "kind": "run",
           "source": "https://branch-sales-vs-target.vercel.app/status.json"
         },
@@ -718,9 +718,9 @@
           "evidence": "https://branch-sales-vs-target-staging.vercel.app/api/health"
         },
         "security": {
-          "status": "pending",
-          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
-          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/docs/DECISIONS.md"
+          "status": "verified",
+          "evidence": "https://branch-sales-vs-target.vercel.app/status",
+          "value": "Admin key and a write rate limit on the targets route, rate limits read from configuration with 429 and Retry-After, security headers on every answer, and an append-only audit log of who changed what, when and from which IP; a test proves the refusal and the row"
         },
         "performance": {
           "status": "verified",
