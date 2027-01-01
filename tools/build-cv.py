@@ -306,20 +306,31 @@ APPS = {
 }
 
 NO_CONTACT_BUILD = "--no-contact" in sys.argv
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cv")
-if NO_CONTACT_BUILD:
-    OUT = os.path.join(OUT, "no-contact")
-TMP = tempfile.mkdtemp(prefix="cvbuild-")
-os.makedirs(OUT, exist_ok=True)
-BUILD = (ACCOUNTING, DATA, WEB) if NO_CONTACT_BUILD else (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS)
-for cv in BUILD:
-    if NO_CONTACT_BUILD:
-        cv = dict(cv, contact=NO_CONTACT)
-    html_path = os.path.join(TMP, cv["file"] + ".html")
-    pdf_path = os.path.join(OUT, cv["file"] + ".pdf")
+def build(cv, out_dir, name=None):
+    """Render one CV to PDF and return its path."""
+    os.makedirs(out_dir, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="cvbuild-")
+    html_path = os.path.join(tmp, (name or cv["file"]) + ".html")
+    pdf_path = os.path.join(out_dir, (name or cv["file"]) + ".pdf")
     open(html_path, "w", encoding="utf-8").write(render(cv))
     subprocess.run(["google-chrome", "--headless", "--no-sandbox", "--disable-gpu",
                     "--no-pdf-header-footer", "--print-to-pdf=" + pdf_path,
                     "file://" + html_path], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(pdf_path, os.path.getsize(pdf_path))
+    return pdf_path
+
+
+def main():
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cv")
+    if NO_CONTACT_BUILD:
+        out = os.path.join(out, "no-contact")
+    build_set = (ACCOUNTING, DATA, WEB) if NO_CONTACT_BUILD else (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS)
+    for cv in build_set:
+        if NO_CONTACT_BUILD:
+            cv = dict(cv, contact=NO_CONTACT)
+        build(cv, out)
+
+
+if __name__ == "__main__":
+    main()
