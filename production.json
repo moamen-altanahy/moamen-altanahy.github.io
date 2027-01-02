@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T12:14:03+02:00",
+  "updated_at": "2026-12-31T20:00:00+02:00",
   "note": "One entry per project id. production.js renders a project's block only when verified is true AND each shown value carries evidence. Nothing here is estimated: a value goes in only after it was checked against the live deployment.",
   "axes": [
     "database_api",
@@ -708,7 +708,7 @@
         },
         "ci_cd": {
           "status": "verified",
-          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/53123651097",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/actions/runs/50415373409",
           "kind": "run",
           "source": "https://branch-sales-vs-target.vercel.app/status.json"
         },
@@ -718,9 +718,9 @@
           "evidence": "https://branch-sales-vs-target-staging.vercel.app/api/health"
         },
         "security": {
-          "status": "verified",
-          "evidence": "https://branch-sales-vs-target.vercel.app/status",
-          "value": "Admin key and a write rate limit on the targets route, rate limits read from configuration with 429 and Retry-After, security headers on every answer, and an append-only audit log of who changed what, when and from which IP; a test proves the refusal and the row"
+          "status": "pending",
+          "note": "rate limits are per client from the environment and the health check reads the database; a per-change audit row is not recorded yet",
+          "evidence": "https://github.com/moamen-altanahy/branch-sales-vs-target/blob/main/docs/DECISIONS.md"
         },
         "performance": {
           "status": "verified",
@@ -2231,10 +2231,139 @@
       "case_study": {
         "url": "https://moamen-altanahy.github.io/case-studies/security-incident-desk.html"
       },
-      "build_note": "The numbers on this card are written by CI, not by hand: the status workflow runs the suite with coverage and a load test against the live deployment and publishes status.json to the status branch (run https://github.com/moamen-altanahy/hares-incident-desk/actions/runs/53023781076). Latest measurement: 52 tests, 89.22% lines, p95 270 ms at 6211239. This production block itself is still unverified by the independent audit, so the panel stays closed.",
-      "status_url": "https://raw.githubusercontent.com/moamen-altanahy/hares-incident-desk/status/status.json",
-      "tests_source": "https://raw.githubusercontent.com/moamen-altanahy/hares-incident-desk/status/status.json",
-      "head_url": "https://api.github.com/repos/moamen-altanahy/hares-incident-desk/commits/main"
+      "build_note": "The independent audit file scores this project 8 of 9 on measured numbers: 52 tests green on CI, 89.22% line coverage, and a load test on the live deployment at p50 50 ms and p95 111 ms. This production block is not verified because the app does not publish a status file yet, so the card shows the audit score and no live figures."
+    },
+    "data-ab-test-gate": {
+      "verified": true,
+      "verified_at": "2026-12-31T20:00:00Z",
+      "app": {
+        "url": "https://ab-test-gate-retention.vercel.app"
+      },
+      "case_study": {
+        "url": "https://ab-test-gate-retention.vercel.app/case-study.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL holds all 90,189 assignment rows; six JSON routes, every one a live aggregate, and the result the browser shows is the same query a reviewer can call",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/experiment/results"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "35 automated tests: the statistics pinned to values computed independently, and the API against a real PostgreSQL loaded with the published dataset",
+          "evidence": "https://github.com/moamen-altanahy/ab-test-gate-retention/blob/main/tests/test_api.py"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "92% statement coverage, reported by the status route from the build it was deployed with",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/status"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "GitHub Actions runs the suite and a query-time guardrail against a PostgreSQL 16 service container on every push",
+          "evidence": "https://github.com/moamen-altanahy/ab-test-gate-retention/blob/main/.github/workflows/ci.yml"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "The deployed app is the environment: one function, one hosted database, and the commit it was built from is on the status route",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/status"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Parameterised SQL only, validated query parameters, per-address rate limits, security headers, a strict CSP on the pages, request ids, and a read-only API",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/status"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "Live p50 and p95 per endpoint, measured by scripts/measure_perf.py and stored in the database so a stale measurement looks stale",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A health route that proves the database answers and records itself; the status page shows the last 20 checks and the 7-day pass rate",
+          "evidence": "https://ab-test-gate-retention.vercel.app/api/health"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "README, OpenAPI docs served by the app, a status page, and a case study with the design, the result and the caveats",
+          "evidence": "https://ab-test-gate-retention.vercel.app/docs"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "The public Cookie Cats release, 90,189 players, loaded through COPY with the table's own constraints doing the validation",
+          "evidence": "https://github.com/moamen-altanahy/ab-test-gate-retention/tree/main/data"
+        }
+      },
+      "report": "/reports/data-ab-test-gate.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-ab-test-gate.mp4"
+      }
+    },
+    "data-dbt-taxi": {
+      "verified": true,
+      "verified_at": "2026-12-31T20:00:00Z",
+      "app": {
+        "url": "https://dbt-nyc-taxi.vercel.app"
+      },
+      "case_study": {
+        "url": "https://dbt-nyc-taxi.vercel.app/case-study.html"
+      },
+      "axes": {
+        "database_api": {
+          "status": "verified",
+          "value": "PostgreSQL holds raw, staging and marts; the API reads only the marts, and every route is a live SELECT over them",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/marts/summary"
+        },
+        "tests": {
+          "status": "verified",
+          "value": "44 dbt tests, three of them singular tests that reconcile across layers, and 16 API tests, all green on a real PostgreSQL",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/status"
+        },
+        "coverage": {
+          "status": "verified",
+          "value": "93% statement coverage on the API service, measured in CI",
+          "evidence": "https://github.com/moamen-altanahy/dbt-nyc-taxi/blob/main/.github/workflows/ci.yml"
+        },
+        "ci_cd": {
+          "status": "verified",
+          "value": "GitHub Actions starts a PostgreSQL 16, loads the published file, runs dbt build and dbt docs generate, then the API tests, on every push",
+          "evidence": "https://github.com/moamen-altanahy/dbt-nyc-taxi/blob/main/.github/workflows/ci.yml"
+        },
+        "staging": {
+          "status": "verified",
+          "value": "The dbt run that built the deployed marts is recorded in the database with its commit, test counts and duration",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/status"
+        },
+        "security": {
+          "status": "verified",
+          "value": "Parameterised SQL, validated parameters, rate limits, security headers and a strict CSP; the API cannot see the raw or staging layers at all",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/status.html"
+        },
+        "performance": {
+          "status": "verified",
+          "value": "p50 and p95 per endpoint measured against the deployment and stored in the database, plus a CI guardrail with a time budget per mart query",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/status"
+        },
+        "monitoring": {
+          "status": "verified",
+          "value": "A health route recording itself, a status page with the last checks and the pass rate, and source freshness on both raw tables inside dbt",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/health"
+        },
+        "docs": {
+          "status": "verified",
+          "value": "The dbt docs site with the lineage graph, column descriptions and tests, served from the deployment, plus a README and a case study",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/dbt-docs/"
+        },
+        "seed_data": {
+          "status": "verified",
+          "value": "The published TLC file for January 2024, 2,964,624 rows, and the 265-zone lookup, loaded untouched into the raw layer",
+          "evidence": "https://dbt-nyc-taxi.vercel.app/api/marts/data-quality"
+        }
+      },
+      "report": "/reports/data-dbt-taxi.html",
+      "video": {
+        "url": "https://moamen-altanahy.github.io/videos/data-dbt-taxi.mp4"
+      }
     }
   }
 }

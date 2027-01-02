@@ -97,8 +97,8 @@
         "ar": "واجهة برمجية للطلبات والحجوزات"
       },
       "summary": {
-        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 162 tests across unit, integration and end-to-end against a real Postgres.",
-        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها 162 اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
+        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 154 tests across unit, integration and end-to-end against a real Postgres.",
+        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها 154 اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
       },
       "stack": [
         "Python",
@@ -634,8 +634,8 @@
         "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
       },
       "summary": {
-        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite of 69 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
-        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة 69 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
+        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite of 66 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
+        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة 66 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
       },
       "stack": [
         "Node.js",
@@ -912,6 +912,66 @@
           }
         ]
       }
+    },
+    {
+      "id": "data-ab-test-gate",
+      "field": "data",
+      "name": {
+        "en": "Cookie Cats gate placement: an A/B test read end to end, from power to the decision",
+        "ar": "بوابة Cookie Cats: تحليل A/B test من حساب القوة الإحصائية لحد القرار"
+      },
+      "summary": {
+        "en": "A real randomised experiment on 90,189 players, read in the order a product team should read it: the hypothesis and the metric that decides written down first, the sample size the effect needs (38,379 players per arm for 0.8 points at 80% power), a randomisation check before anything else, then the test. Moving the gate from level 30 to level 40 cost 0.82 points of 7-day retention (19.02% to 18.20%), a 4.3% relative drop with a 95% interval from -1.33 to -0.31 points, so the loss is not noise. Day-1 retention moved the same way without reaching significance, and the engagement guardrail did not improve. The split came back borderline on the chi-square check (6.90, p 0.0086) and the write-up says so and says why it does not overturn the result. The decision follows the rule written before the data: keep the gate at level 30. FastAPI on PostgreSQL, 35 tests, the statistics in plain Python with no scipy in the deployed bundle, a bilingual dashboard, a status page and a case study.",
+        "ar": "تجربة عشوائية حقيقية على 90,189 لاعب، بتتقرا بالترتيب الصح: الفرض والمقياس اللي بيقرر مكتوبين الأول، وحجم العينة اللي الأثر محتاجه (38,379 لاعب لكل مجموعة لـ0.8 نقطة بقوة 80%)، وفحص العشوائية قبل أي حاجة، وبعدين الاختبار. نقل البوابة من المستوى 30 للمستوى 40 كلّف 0.82 نقطة من الاحتفاظ بعد 7 أيام (من 19.02% لـ18.20%)، يعني هبوط 4.3% نسبيًا وفاصل ثقة 95% من -1.33 لـ-0.31 نقطة، فالخسارة مش ضوضاء. الاحتفاظ بعد يوم اتحرك نفس الاتجاه من غير معنوية، وحرس التماسّ ماحسّنش. وتوزيع المجموعتين طلع على الحد في فحص كاي تربيع (6.90 وp 0.0086) والدراسة بتقول ده وبتقول ليه مايقلبش النتيجة. والقرار ماشي على القاعدة المكتوبة قبل البيانات: البوابة تفضل عند المستوى 30. FastAPI على PostgreSQL، و35 اختبار، والإحصاء ببايثون عادي من غير scipy في الحزمة المنشورة، ولوحة عربي/إنجليزي وصفحة حالة ودراسة حالة."
+      },
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Statistics",
+        "GitHub Actions",
+        "pytest",
+        "Chart.js"
+      ],
+      "links": {
+        "app": "https://ab-test-gate-retention.vercel.app",
+        "docs": "https://ab-test-gate-retention.vercel.app/docs",
+        "repo": "https://github.com/moamen-altanahy/ab-test-gate-retention",
+        "caseStudy": "https://ab-test-gate-retention.vercel.app/case-study.html",
+        "report": "https://moamen-altanahy.github.io/reports/data-ab-test-gate.html"
+      },
+      "data": "public",
+      "flagship": true
+    },
+    {
+      "id": "data-dbt-taxi",
+      "field": "data",
+      "name": {
+        "en": "NYC yellow taxi in dbt: 2.9 million trips, five tested marts and a lineage graph",
+        "ar": "تاكسي نيويورك الأصفر في dbt: 2.9 مليون رحلة وخمسة marts متختبرة ورسم نسب"
+      },
+      "summary": {
+        "en": "January 2024 of New York's yellow taxis, 2,964,624 published rows, modelled with dbt on PostgreSQL. The raw layer keeps the published file untouched with a load stamp so source freshness is measured. Staging types every column and writes a quality flag instead of filtering: refunds, impossible durations, rows outside the month. Dimensions for zones, dates, payment types and vendors (the last two from seeds) feed a 2,926,173-row fact table and five marts, one of them incremental on day and zone. 44 dbt tests, three of them singular tests that reconcile across layers (the fact table's revenue must equal the clean staging rows, and the daily mart must equal the fact table) and relationships from the fact to every dimension. GitHub Actions starts a PostgreSQL 16, loads the real file, runs dbt build and dbt docs generate on every push. The published file carries $80.3M of clean revenue, a $27.44 average trip, 79.25% card payments and 1.2% of rows that are refunds, counted rather than hidden.",
+        "ar": "يناير 2024 لتاكسي نيويورك الأصفر، 2,964,624 صف منشور، بمشروع dbt على PostgreSQL. الطبقة الخام سايبة الملف المنشور زي ما هو بختم تحميل عشان نضج المصدر يتقاس. والـstaging بيحدد نوع كل عمود وبيكتب علامة جودة بدل ما يفلتر: مرتجعات، ومدد مستحيلة، وصفوف برة الشهر. والأبعاد للمناطق والتواريخ وأنواع الدفع والموردين (الاتنين الأخيرين من بذور) بتغذي جدول حقائق بـ2,926,173 صف وخمسة marts، واحد منهم incremental على اليوم والمنطقة. و44 اختبار dbt، منها اختبارات بتطابق بين الطبقات (إيراد جدول الحقائق لازم يساوي صفوف الـstaging النظيفة، وmart اليومي لازم يساوي جدول الحقائق) وعلاقات من الحقائق لكل بُعد. وGitHub Actions بيشغّل PostgreSQL 16، ويحمّل الملف الحقيقي، ويشغّل dbt build وdbt docs generate في كل دفعة. الملف المنشور فيه 80.3 مليون دولار إيراد نظيف، ومتوسط رحلة 27.44 دولار، و79.25% دفع بالكارت، و1.2% من الصفوف مرتجعات، معدودة مش مخفية."
+      },
+      "stack": [
+        "dbt",
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "FastAPI",
+        "GitHub Actions",
+        "pytest"
+      ],
+      "links": {
+        "app": "https://dbt-nyc-taxi.vercel.app",
+        "docs": "https://dbt-nyc-taxi.vercel.app/dbt-docs/",
+        "repo": "https://github.com/moamen-altanahy/dbt-nyc-taxi",
+        "caseStudy": "https://dbt-nyc-taxi.vercel.app/case-study.html",
+        "report": "https://moamen-altanahy.github.io/reports/data-dbt-taxi.html"
+      },
+      "data": "public",
+      "flagship": true
     }
   ]
 }
