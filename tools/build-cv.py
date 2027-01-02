@@ -325,7 +325,9 @@ def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cv")
     if NO_CONTACT_BUILD:
         out = os.path.join(out, "no-contact")
-    build_set = (ACCOUNTING, DATA, WEB) if NO_CONTACT_BUILD else (ACCOUNTING, DATA, WEB, ECOMMERCE, APPS)
+    # WEB is not built here: the published web CV is the user's own PDF, copied in verbatim,
+    # so a stray build must never overwrite it or recreate a second web file.
+    build_set = (ACCOUNTING, DATA) if NO_CONTACT_BUILD else (ACCOUNTING, DATA, ECOMMERCE, APPS)
     for cv in build_set:
         if NO_CONTACT_BUILD:
             cv = dict(cv, contact=NO_CONTACT)
