@@ -18,7 +18,10 @@
         "React",
         "PostgreSQL",
         "HTML/CSS/JS",
-        "SVG"
+        "SVG",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "report": "https://moamen-altanahy.github.io/reports/backend-erp.html",
       "links": {
@@ -49,7 +52,9 @@
         "Express",
         "PostgreSQL",
         "JavaScript",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Git",
+        "Linux"
       ],
       "links": {
         "app": "https://hares-incident-desk.vercel.app",
@@ -97,8 +102,8 @@
         "ar": "واجهة برمجية للطلبات والحجوزات"
       },
       "summary": {
-        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 154 tests across unit, integration and end-to-end against a real Postgres.",
-        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها 154 اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
+        "en": "A Django REST API for orders and bookings: customers register and see only their own orders, staff move an order through a fixed status flow, admins edit orders and manage users and roles, and every change writes a notification. Request limits answer 429 with Retry-After, and the suite runs 163 tests across unit, integration and end-to-end against a real Postgres.",
+        "ar": "واجهة برمجة بـDjango للطلبات والحجوزات: العميل يسجل ويشوف طلباته هو بس، والموظف يحرّك الطلب في مسار حالات ثابت، والمدير يعدّل الطلبات ويدير المستخدمين والأدوار، وكل تغيير بيكتب إشعار. حدود الطلبات بترد 429 مع Retry-After، والمجموعة فيها 163 اختبار بين وحدة وتكامل وشامل على Postgres حقيقي."
       },
       "stack": [
         "Python",
@@ -106,7 +111,10 @@
         "Django",
         "PostgreSQL",
         "Celery",
-        "Docker"
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://django-orders-bookings-api.vercel.app",
@@ -243,7 +251,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://zaafaran-restaurant.vercel.app/?demo=1",
@@ -282,7 +293,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://lamsa-salon-delta.vercel.app",
@@ -310,7 +324,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://sakana-search.vercel.app",
@@ -338,7 +355,10 @@
         "Node.js",
         "PostgreSQL",
         "Jest",
-        "Playwright"
+        "Playwright",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "app": "https://lyaqati.vercel.app",
@@ -634,8 +654,8 @@
         "ar": "فوترة ضريبة القيمة المضافة وأعمار الديون"
       },
       "summary": {
-        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite of 66 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
-        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة 66 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
+        "en": "An invoicing and receivables system: 14% VAT computed once on the invoice subtotal with money held as integer piasters, drafts that can be edited and deleted, issued invoices locked with a gapless number, partial payments against a running balance, a PDF per invoice that prints Arabic customer names correctly, and an aging report as of any date with Not due, 1-30, 31-60, 61-90 and 90+ buckets per customer and in total. React interface, an automated suite of 70 tests against a real PostgreSQL, and the live copy runs on a hosted PostgreSQL database. First request after idle costs about 1.7-1.8 s on either route (two measurements, 23 December 2026), while warm p95 is 195 ms on the invoice list and 203 ms on the aging report.",
+        "ar": "نظام فوترة وحسابات عملاء: ضريبة قيمة مضافة 14٪ بتتحسب مرة واحدة على إجمالي الفاتورة، والفلوس متخزنة بالقروش أرقام صحيحة. الفاتورة تبدأ مسودة تتعدل وتتحذف، وبعد الإصدار تاخد رقم متسلسل وتتقفل، والإلغاء مسموح لو مفيش دفعات. دفعات جزئية بتراقب الرصيد، وPDF لكل فاتورة بيكتب أسماء العملاء بالعربي صح، وتقرير أعمار ديون بأي تاريخ: لسه مستحقش / ١-٣٠ / ٣١-٦٠ / ٦١-٩٠ / أكتر من ٩٠ يوم لكل عميل وإجمالي. واجهة React، ومجموعة 70 اختبارًا على PostgreSQL حقيقي، والنسخة المباشرة على قاعدة PostgreSQL مستضافة. أول طلب بعد فترة خمول بياخد حوالي ١٫٧–١٫٨ ثانية على أي من المسارين (قياسان، ٢٣ ديسمبر ٢٠٢٦)، والـp95 في الوضع الدافئ ١٩٥ مللي لقائمة الفواتير و٢٠٣ مللي لتقرير الأعمار."
       },
       "stack": [
         "Node.js",
@@ -705,7 +725,9 @@
         "Java 21",
         "Jest",
         "Playwright",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Git",
+        "Linux"
       ],
       "links": {
         "app": "https://ux-audit-tool-xi.vercel.app",
@@ -873,7 +895,10 @@
         "Frida",
         "pcap",
         "argparse",
-        "logging"
+        "logging",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "repo": "https://github.com/moamen-altanahy/yoho-protocol-bot",
@@ -898,7 +923,10 @@
         "Odoo 18",
         "PostgreSQL",
         "QWeb",
-        "XML"
+        "XML",
+        "Git",
+        "GitHub Actions",
+        "Linux"
       ],
       "links": {
         "repo": "https://github.com/moamen-altanahy/odoo-egypt-payroll",
