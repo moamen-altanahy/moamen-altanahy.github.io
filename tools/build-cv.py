@@ -175,7 +175,7 @@ ACCOUNTING = {
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with two and a half years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations, plus 30+ accounting and finance certificates.")]},
+        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations, plus 30+ accounting and finance certificates.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
@@ -206,7 +206,7 @@ DATA = {
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with two and a half years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
@@ -235,7 +235,7 @@ WEB = {
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Web developer with two and a half years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
+        {"heading": "Summary", "blocks": [("p", "Web developer with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
@@ -260,7 +260,7 @@ ECOMMERCE = {
     "subtitle": "E-commerce Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "E-commerce developer with about two and a half years of hands-on project work in online stores, and two years with HTML, CSS, JavaScript and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds the whole purchase journey, from a catalog with variants and stock, a saved cart, discount codes and shipping zones through checkout and order tracking, and puts the books behind the shop, so every order becomes an invoice, moves stock and shows up in the dashboard.")]},
+        {"heading": "Summary", "blocks": [("p", "E-commerce developer with about two years of hands-on project work in online stores, and two years with HTML, CSS, JavaScript and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds the whole purchase journey, from a catalog with variants and stock, a saved cart, discount codes and shipping zones through checkout and order tracking, and puts the books behind the shop, so every order becomes an invoice, moves stock and shows up in the dashboard.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Storefront:</b> Catalog and variants, Stock checks at checkout, Saved cart, Discount codes, Shipping zones, Checkout, Order tracking, Returns"),
             ("pt", "<b>Store operations:</b> Order lifecycle, Multi-channel orders, Inventory ledger, ABC classification, Weekly reports, Product pricing and break-even, KPI dashboards"),
@@ -285,7 +285,7 @@ APPS = {
     "subtitle": "App Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "App developer with about two and a half years of hands-on project work, and two years with JavaScript, Python and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds phone apps as installable web apps: they open from the home screen, keep working with no signal and sync in the background, capture a photo and a location at the counter, and never record the same payment twice when a request is re-sent.")]},
+        {"heading": "Summary", "blocks": [("p", "App developer with about two years of hands-on project work, and two years with JavaScript, Python and SQL. Business information systems background, plus certificates in web development, Python and SQL. Builds phone apps as installable web apps: they open from the home screen, keep working with no signal and sync in the background, capture a photo and a location at the counter, and never record the same payment twice when a request is re-sent.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>App:</b> Installable web app (PWA), Home-screen install, Service worker, Offline-first caching, Background sync, App shell, Responsive phone layout"),
             ("pt", "<b>Device and data:</b> Camera photo capture, GPS location, Offline queue, Idempotent requests, Audit trail, Role permissions"),
