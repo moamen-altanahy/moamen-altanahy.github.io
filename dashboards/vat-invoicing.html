@@ -537,14 +537,18 @@ window.SNAPSHOT = {"today":"2026-12-30","source":{"name":"Invoices issued by thi
     var open=n.target-n.actual;
     el("statusLine").innerHTML=Math.abs(open)<1?t("onTarget"):(t("behind")+" <b>"+money(open)+"</b>");
     el("gAmount").textContent=money(n.actual);
-    el("gCap").textContent=money(n.actual)+" collected of "+money(n.target)+" invoiced";
+    el("gCap").textContent=(LANG==="ar")
+      ?(money(n.actual)+" محصّل من "+money(n.target)+" مفوتر")
+      :(money(n.actual)+" collected of "+money(n.target)+" invoiced");
   }
   function loadTrend(){
     var n=S.sel||S.tree.root;
     return get("/api/dash/trend"+baseQuery()+filterQs(n)).then(function(res){S.trend=res.rows;});
   }
   function renderTable(){
-    var h=["Invoice","Customer","Issued","Due","Bucket","Total","Paid","Balance"];
+    var h=(LANG==="ar")
+      ?["الفاتورة","العميل","تاريخ الإصدار","الاستحقاق","التقادم","الإجمالي","المدفوع","المتبقي"]
+      :["Invoice","Customer","Issued","Due","Bucket","Total","Paid","Balance"];
     el("tbl").querySelector("thead").innerHTML="<tr>"+h.map(function(x){return "<th>"+x+"</th>";}).join("")+"</tr>";
     el("tbl").querySelector("tbody").innerHTML=(S.invoices||[]).map(function(x){
       return "<tr><td>"+esc(x.number)+"</td><td>"+esc(x.customer)+"</td><td>"+esc(x.issue_date)+"</td><td>"+esc(x.due_date)+"</td><td>"+esc(x.bucket)+"</td><td class=n>"+money(x.total)+"</td><td class=n>"+money(x.paid)+"</td><td class=n>"+money(x.balance)+"</td></tr>";
@@ -595,6 +599,7 @@ window.SNAPSHOT = {"today":"2026-12-30","source":{"name":"Invoices issued by thi
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.textContent=t(labels[b.getAttribute("data-tab")]);});
     if(S.meta)pills();
     if(S.tree){renderStatus();renderTree(false);renderProfile();}
+    if(S.invoices)renderTable();
   }
   el("lang-en").onclick=function(){if(LANG!=="en"){LANG="en";lang();}};
   el("lang-ar").onclick=function(){if(LANG!=="ar"){LANG="ar";lang();}};
