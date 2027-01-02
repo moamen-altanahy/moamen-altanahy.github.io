@@ -175,7 +175,7 @@ ACCOUNTING = {
     "subtitle": "Accountant &amp; Bookkeeper | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations, plus 30+ accounting and finance certificates.")]},
+        {"heading": "Summary", "blocks": [("p", "Accountant and bookkeeper with two years of hands-on work on real projects with companies and as a freelancer, and on training projects in accounting and bookkeeping, plus 30+ accounting and finance certificates.")]},
         {"heading": "Skills", "blocks": [
             ("pt", "<b>Accounting:</b> Bookkeeping, General Ledger, Double-Entry, Journal Entries, Trial Balance, Financial Statements (Profit and Loss, Balance Sheet, Cash Flow), Financial Analysis, Variance Reporting, Bank Reconciliation"),
             ("pt", "<b>Reporting and Compliance:</b> Accounts Payable (AP), Accounts Receivable (AR), AP/AR Aging, Month-End Close, VAT, Tax Compliance, Budget vs Actual"),
@@ -206,7 +206,7 @@ DATA = {
     "subtitle": "Data Analyst | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Data analyst with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
+        {"heading": "Summary", "blocks": [("p", "Data analyst with two years of hands-on work on real projects with companies and as a freelancer, and on training projects in data analysis.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Data:</b> SQL (joins, CTEs, window functions), Python (pandas, matplotlib, scikit-learn), PostgreSQL, SQLite, Statistics, Data Cleaning, Feature Engineering"),
             ("pt", "<b>Reporting and Visualization:</b> Power BI, Tableau, IBM Cognos Analytics, Business Intelligence, Data Visualization, Data Storytelling, KPI Reporting, RFM Segmentation, Dashboards"),
@@ -235,7 +235,7 @@ WEB = {
     "subtitle": "Web Developer | Remote, available immediately",
     "contact": CONTACT,
     "sections": [
-        {"heading": "Summary", "blocks": [("p", "Web developer with two years of hands-on project work: 31 portfolio projects and volunteer work with nonprofit organizations.")]},
+        {"heading": "Summary", "blocks": [("p", "Web developer with two years of hands-on work on real projects with companies and as a freelancer, and on training projects.")]},
         {"heading": "Technical Skills", "blocks": [
             ("pt", "<b>Languages:</b> Python, JavaScript (ES6+), TypeScript, Java, HTML5, CSS3, SQL"),
             ("pt", "<b>Frontend:</b> React, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3"),
